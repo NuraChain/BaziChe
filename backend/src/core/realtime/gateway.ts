@@ -7,7 +7,6 @@ import type { Logger } from '@azerothjs/logger';
 import type { ServerConfig } from '../env.ts';
 import type { Principal } from '../http/auth.ts';
 import { admit, toWebRequest } from './admit.ts';
-import { createHandshakeLimit } from './handshake-limit.ts';
 import { BUDGET_WINDOW_MS, FRAME_BUDGETS, FRAME_FLOORS, parseClientFrame, pong, SIGNAL_DATA_MAX, type ClientFrame } from './frames.ts';
 import type { FrameContext, FrameHandlers } from './handlers.ts';
 import type { Connection, Hub } from './hub.ts';
@@ -17,7 +16,7 @@ export interface SocketWatch
 {
     /** An upgrade on the socket's path, before anything decides on it. */
     asked(): void;
-    gated(refusal: 'origin' | 'budget' | 'cookie' | null): void;
+    gated(refusal: 'origin' | 'cookie' | null): void;
     opened(): void;
     closed(code: number): void;
 }
@@ -32,7 +31,7 @@ export interface GatewayDeps
     hub: Hub;
     config: ServerConfig;
     log: Logger;
-    limits: { handshakes: number; sockets: number };
+    limits: { sockets: number };
     watch?: SocketWatch;
 }
 
@@ -80,8 +79,6 @@ const queue = (line: Line, work: () => Promise<void>) =>
  */
 export function attachRealtime(server: Server, deps: GatewayDeps): () => void
 {
-    const limit = createHandshakeLimit({ max: deps.limits.handshakes });
-
     const sweep = setInterval(() =>
     {
         void deps.hub.sweep().catch((error) => deps.log.error('realtime sweep failed', { error }));
@@ -121,8 +118,6 @@ export function attachRealtime(server: Server, deps: GatewayDeps): () => void
         verifyOrigin: admit({
             origin: deps.config.origin,
             secureCookies: deps.config.origin.startsWith('https://'),
-            limit,
-            trustProxy: deps.config.env === 'production',
             told: (refusal) => deps.watch?.gated(refusal)
         }),
 

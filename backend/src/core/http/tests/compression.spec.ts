@@ -4,9 +4,9 @@ import { join } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { App, json, pipeline, text } from '@azerothjs/http';
+import { App, pipeline, text } from '@azerothjs/http';
 
-import { accepts, gzipOnTheWay, ownTypes, precompressed } from '../compression.ts';
+import { accepts, ownTypes, precompressed } from '../compression.ts';
 
 let root = '';
 
@@ -29,8 +29,7 @@ function server()
     const app = new App();
     app.get('/assets/*path', () => text('from the app'));
     app.get('/world/*path', () => text('from the app'));
-    app.get('/api/big', () => json({ words: 'a sentence that repeats. '.repeat(200) }));
-    return { handler: pipeline(app, gzipOnTheWay, precompressed(root, ['/assets/', '/world/'])) };
+    return { handler: pipeline(app, precompressed(root, ['/assets/', '/world/'])) };
 }
 
 const get = (handler: ReturnType<typeof server>['handler'], path: string, headers: Record<string, string> = {}) =>
@@ -85,13 +84,6 @@ describe('what a reader is sent compressed', () =>
         expect((await get(handler, '/assets/%E0%A4%A.js', { 'accept-encoding': 'br' })).headers.get('content-encoding')).toBeNull();
     });
 
-    it('gzips what the app writes, and never spends brotli on the fly', async () =>
-    {
-        const { handler } = server();
-        const response = await get(handler, '/api/big', { 'accept-encoding': 'br, gzip' });
-        expect(response.headers.get('content-encoding')).toBe('gzip');
-        expect(JSON.parse(gunzipSync(Buffer.from(await response.arrayBuffer())).toString()).words).toContain('a sentence');
-    });
 });
 
 describe('the types the static server does not know', () =>

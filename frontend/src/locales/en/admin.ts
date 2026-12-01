@@ -160,7 +160,6 @@ export const admin = {
     'admin.family.other': 'Other addresses',
     'admin.refusal.ceiling': 'at the ceiling',
     'admin.refusal.origin': 'from another site',
-    'admin.refusal.budget': 'too many tries',
     'admin.refusal.cookie': 'not signed in',
     'admin.move.settled': 'settled',
     'admin.move.refunded': 'refunded',

@@ -10,7 +10,7 @@ export const CLOSE_CODES = ['1000', '1001', '1005', '1006', '1011', '4400', '440
 
 export type CloseCode = (typeof CLOSE_CODES)[number];
 
-export const REFUSALS = ['ceiling', 'origin', 'budget', 'cookie'] as const;
+export const REFUSALS = ['ceiling', 'origin', 'cookie'] as const;
 
 export type Refusal = (typeof REFUSALS)[number];
 

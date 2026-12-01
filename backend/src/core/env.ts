@@ -146,12 +146,10 @@ export function loadServerConfig()
             adminWallet: optional('ADMIN_WALLET_ADDRESS'),
 
             /**
-             * Requests per minute per address, for `/api` and `/ws`.
-             *
-             * A number rather than a constant because the responsive matrix pulls six hundred pages
-             * as fast as it can from ONE address - that is abusive traffic by any honest measure, and
-             * the limiter is right to refuse it. A load run raises this deliberately instead of the
-             * product shipping a limit shaped around a test.
+             * The proxy's ceiling on `/api` and `/ws`, in requests per minute per address. The proxy
+             * meters those; this server reads the number only for the two sign-in routes, which get a
+             * twentieth of it (`signInLimit`) and never fewer than ten. A load run raises it
+             * deliberately, at the proxy and here together.
              */
             apiRateMax: num('API_RATE_MAX'),
 
@@ -201,6 +199,15 @@ export function loadServerConfig()
     return Object.assign(config, {
         env,
         servePages: env === 'production',
+
+        /**
+         * Whether the reverse proxy's forwarded headers are believed: the client address it appends
+         * to `X-Forwarded-For` and the `X-Request-Id` it sends. Production always runs behind one
+         * proxy that owns the edge (TLS, compression, security headers, per-address limits), and
+         * this server's port is published to it alone; development has no proxy, so nothing a
+         * request says about itself is believed there.
+         */
+        trustProxy: env === 'production',
         ...(env === 'development' ? { origin: DEV_ORIGIN } : {})
     });
 }

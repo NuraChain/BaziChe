@@ -39,40 +39,6 @@ export function routedPath(pathname: string)
     return `/${ segments.join('/') }`;
 }
 
-/**
- * Whether a path is metered.
- *
- * `/ws` is still here and a test pins it, but once the realtime gateway registers its upgrade
- * listener this entry only ever catches a plain non-upgrade GET - which `mountPages` would 404
- * anyway. The real handshake meter is `realtime/handshake-limit.ts`, because an upgraded socket
- * never reaches a middleware.
- */
-export function isMetered(pathname: string)
-{
-    return pathname.startsWith('/api/') || pathname === '/api' || pathname === '/ws';
-}
-
-/**
- * The coarse per-IP ceiling for the API.
- *
- * It is a flood stop, not a business rule: the tight limits belong on the expensive individual
- * endpoints - sign-in, the SIWE nonce, message send, search - where they can be counted per
- * account rather than per address, and where a shared NAT does not make one user's burst
- * everybody's refusal.
- *
- * `trustProxy` must be turned on by any deployment that runs behind one, or every client shares
- * the proxy's address and this becomes a single global budget an attacker can exhaust for
- * everyone.
- */
-export function apiRateLimit(options: { limit?: number; windowMs?: number; trustProxy?: boolean } = {})
-{
-    return forPaths(isMetered, rateLimit({
-        limit: options.limit ?? 600,
-        windowMs: options.windowMs ?? 60_000,
-        trustProxy: options.trustProxy ?? false
-    }));
-}
-
 export const SIGN_IN_SHARE = 20;
 
 export const SIGN_IN_LEAST = 10;
@@ -87,6 +53,11 @@ export function signInLimit(apiLimit: number)
     return Math.max(SIGN_IN_LEAST, Math.floor(apiLimit / SIGN_IN_SHARE));
 }
 
+/**
+ * The sign-in routes' own ceiling, per address. The proxy meters `/api` as a whole; these two are
+ * the routes a caller who is not signed in makes rows and accounts with, so they keep a tighter
+ * budget here as well. `trustProxy` reads the address the proxy appended to `X-Forwarded-For`.
+ */
 export function signInRateLimit(options: { apiLimit: number; trustProxy: boolean })
 {
     return forPaths(isSignIn, rateLimit({

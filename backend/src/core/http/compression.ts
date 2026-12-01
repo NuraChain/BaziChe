@@ -4,7 +4,7 @@ import { extname } from 'node:path';
 import { Readable } from 'node:stream';
 
 import type { HandlerWrapper } from '@azerothjs/http';
-import { compressResponse, containedFile, contentTypeFor } from '@azerothjs/http/node';
+import { containedFile, contentTypeFor } from '@azerothjs/http/node';
 
 const PACKED = [['br', '.br'], ['gzip', '.gz']] as const;
 
@@ -105,14 +105,5 @@ export const ownTypes: HandlerWrapper = (next) => ({
         headers.set('content-type', type);
 
         return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
-    }
-});
-
-export const gzipOnTheWay: HandlerWrapper = (next) => ({
-    async handle(request)
-    {
-        const response = await next.handle(request);
-        const coding = accepts(request, 'gzip') ? 'gzip' : 'identity';
-        return compressResponse(new Request(request.url, { headers: { 'accept-encoding': coding } }), response);
     }
 });

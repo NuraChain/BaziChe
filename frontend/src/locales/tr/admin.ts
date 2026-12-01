@@ -163,7 +163,6 @@ export const admin: Pick<Dictionary, keyof typeof reference> = {
     'admin.family.other': 'Diğer adresler',
     'admin.refusal.ceiling': 'sınırda',
     'admin.refusal.origin': 'başka bir siteden',
-    'admin.refusal.budget': 'çok fazla deneme',
     'admin.refusal.cookie': 'giriş yapılmamış',
     'admin.move.settled': 'uzlaştı',
     'admin.move.refunded': 'iade edildi',

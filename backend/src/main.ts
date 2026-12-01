@@ -18,14 +18,13 @@ import { migrate, migrationSource, targetOf } from './core/db/migrate.ts';
 import { behindTheEntities } from './core/db/schema.ts';
 import { loadServerConfig } from './core/env.ts';
 import { watchBuild } from './core/http/build-watch.ts';
-import { gzipOnTheWay, ownTypes, precompressed } from './core/http/compression.ts';
-import { headersFor } from './core/http/headers.ts';
+import { ownTypes, precompressed } from './core/http/compression.ts';
 import { metricsAt } from './core/http/metrics.ts';
 import { createOps } from './core/http/ops.ts';
 import { SAMPLE_MS } from './core/ops/measures.ts';
 import { createMonitor } from './core/ops/monitor.ts';
 import { poolOf } from './api/reconcile/index.ts';
-import { apiRateLimit, signInRateLimit } from './core/http/rate-limit.ts';
+import { signInRateLimit } from './core/http/rate-limit.ts';
 import { createServerLogger } from './core/logger.ts';
 import { createChatService } from './api/chat/index.ts';
 import { createFranking } from './api/chat/index.ts';
@@ -37,7 +36,7 @@ import { callRoom } from './api/calls/index.ts';
 import { CALL_ROOM } from './core/realtime/rooms.ts';
 import { keyedQueue } from './core/lib/keyed-queue.ts';
 import { createHub } from './core/realtime/hub.ts';
-import { HANDSHAKES_A_MINUTE, SOCKETS_MOST, SOCKETS_PER_ACCOUNT } from './core/realtime/limits.ts';
+import { SOCKETS_MOST, SOCKETS_PER_ACCOUNT } from './core/realtime/limits.ts';
 import { SESSION_TTL_SECONDS } from './core/http/auth.ts';
 import { callFrames } from './api/calls/index.ts';
 import { chatFrames } from './api/chat/index.ts';
@@ -317,15 +316,17 @@ const app = buildApp({
 const handler = pipeline(
     app,
     ownTypes,
-    requestId(),
-    headersFor(config.env === 'production'),
-    gzipOnTheWay,
+    // The proxy's id, when it sends one, so a line here and its line in the proxy's log are found
+    // together.
+    requestId({ trustInbound: config.trustProxy }),
+
+    // The reverse proxy owns the edge: TLS and HSTS, the security headers, compressing what the
+    // app writes, and the per-address ceilings on /api and /ws. What stays here is the app's own.
     ...(ssr === undefined ? [] : [precompressed(CLIENT_DIR, ['/assets/', '/world/'])]),
 
-    // Scoped to /api and /ws. Wrapping the whole handler would meter the forty static assets a
-    // cold page load pulls, and a visitor would start taking 429s on their own JavaScript.
-    apiRateLimit({ limit: config.apiRateMax, trustProxy: config.env === 'production' }),
-    signInRateLimit({ apiLimit: config.apiRateMax, trustProxy: config.env === 'production' }),
+    // The two routes a signed-out caller makes rows and accounts with keep a tight ceiling of
+    // their own, beside the proxy's.
+    signInRateLimit({ apiLimit: config.apiRateMax, trustProxy: config.trustProxy }),
 
     // Inside the limiters, so a guess at the token is metered like any other request.
     metricsAt(config.metricsToken, () => monitor.metrics())
@@ -342,7 +343,7 @@ const detachRealtime = attachRealtime(served.server, {
     hub,
     config,
     log,
-    limits: { handshakes: HANDSHAKES_A_MINUTE, sockets: SOCKETS_MOST },
+    limits: { sockets: SOCKETS_MOST },
     watch: monitor
 });
 

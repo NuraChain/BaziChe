@@ -172,7 +172,6 @@ export const admin: Pick<Dictionary, keyof typeof reference> = {
     'admin.family.other': 'Otras direcciones',
     'admin.refusal.ceiling': 'en el límite',
     'admin.refusal.origin': 'desde otro sitio',
-    'admin.refusal.budget': 'demasiados intentos',
     'admin.refusal.cookie': 'sin sesión',
     'admin.move.settled': 'liquidados',
     'admin.move.refunded': 'reembolsados',

@@ -154,7 +154,6 @@ export const admin: Pick<Dictionary, keyof typeof reference> = {
     'admin.family.other': '其他地址',
     'admin.refusal.ceiling': '达到上限',
     'admin.refusal.origin': '来自其他网站',
-    'admin.refusal.budget': '尝试过多',
     'admin.refusal.cookie': '未登录',
     'admin.move.settled': '已结算',
     'admin.move.refunded': '已退款',

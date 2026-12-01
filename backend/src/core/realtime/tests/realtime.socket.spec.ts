@@ -68,7 +68,7 @@ const config = {
     origin: 'http://localhost:3100'
 } as unknown as ServerConfig;
 
-const limits = { handshakes: 1000, sockets: 100 };
+const limits = { sockets: 100 };
 
 // Generous on purpose. The per-account cap is exercised in `realtime-hub.spec.ts` against a
 // fake, where it is one assertion; here it would only mean an earlier test's socket silently

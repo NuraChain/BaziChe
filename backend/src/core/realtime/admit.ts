@@ -2,7 +2,6 @@ import type { IncomingMessage } from 'node:http';
 
 import { readSessionToken } from '../http/auth.ts';
 import { isOurs } from '../http/origin.ts';
-import type { HandshakeLimit } from './handshake-limit.ts';
 
 export interface AdmitOptions
 {
@@ -10,11 +9,9 @@ export interface AdmitOptions
     origin: string;
 
     secureCookies: boolean;
-    limit: HandshakeLimit;
-    trustProxy: boolean;
 
     /** Told what the gate decided: why it refused, or null for an upgrade it let through. */
-    told?(refusal: 'origin' | 'budget' | 'cookie' | null): void;
+    told?(refusal: 'origin' | 'cookie' | null): void;
 }
 
 /**
@@ -28,7 +25,7 @@ export interface AdmitOptions
  * cookie is PRESENT. Whether it names a live session is settled after the 101, and a socket that
  * fails it is closed 4401 with a close frame rather than destroyed.
  *
- * Three refusals, in cost order:
+ * Two refusals, in cost order:
  *
  * 1. The origin union. `isSameOrigin` alone breaks the QA run, where the browser is on
  *    `localhost:4900` and `PUBLIC_ORIGIN` is `localhost:3100`; `config.origin` alone breaks it
@@ -36,11 +33,12 @@ export interface AdmitOptions
  *    deployments, so the gate is the union and is no weaker than the framework's default.
  * 2. A missing or opaque Origin is refused. Stricter than the default, and right: this endpoint
  *    serves browsers, and a browser always sends one.
- * 3. The handshake budget, which is the only meter an upgraded request ever passes.
+ *
+ * How many handshakes one address may make is the reverse proxy's to meter, in front of `/ws`.
  */
 export function admit(options: AdmitOptions): (origin: string | null, request: IncomingMessage) => boolean
 {
-    const decided = (refusal: 'origin' | 'budget' | 'cookie' | null) =>
+    const decided = (refusal: 'origin' | 'cookie' | null) =>
     {
         options.told?.(refusal);
         return refusal === null;
@@ -53,36 +51,8 @@ export function admit(options: AdmitOptions): (origin: string | null, request: I
             return decided('origin');
         }
 
-        const address = clientAddress(request, options.trustProxy);
-        if (!options.limit.take(address))
-        {
-            return decided('budget');
-        }
-
         return decided(readSessionToken(toWebRequest(request), options.secureCookies) === null ? 'cookie' : null);
     };
-}
-
-/**
- * The address a handshake is budgeted against.
- *
- * `trustProxy` mirrors `apiRateLimit`'s production rule. Behind a proxy without it the whole
- * fleet keys on the proxy and the budget becomes one global bucket; in front of one WITH it,
- * anybody can set the header and own somebody else's bucket.
- */
-function clientAddress(request: IncomingMessage, trustProxy: boolean)
-{
-    if (trustProxy)
-    {
-        const forwarded = request.headers['x-forwarded-for'];
-        const joined = Array.isArray(forwarded) ? forwarded.join(',') : forwarded;
-        const address = joined?.split(',').at(-1)?.trim();
-        if (address !== undefined && address !== '')
-        {
-            return address;
-        }
-    }
-    return request.socket.remoteAddress ?? 'unknown';
 }
 
 /**

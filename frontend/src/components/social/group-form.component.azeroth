@@ -1,4 +1,4 @@
-import { FIRST_MEMBERS_MOST, SWITCH_DEFAULTS, mayIn, type GroupSwitches } from '../../../../backend/src/domains/group/roles.ts';
+import { FIRST_MEMBERS_MOST, SWITCH_DEFAULTS, mayIn, type GroupSwitches } from '../../../../backend/src/contract.ts';
 import type { GroupPrivacy, GroupSummary } from '../../api.ts';
 import { CRESTS, crestOf } from '../../data/crests.ts';
 import { GAMES, type GameId } from '../../data/games.ts';

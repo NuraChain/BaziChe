@@ -2,14 +2,14 @@ import { HttpError } from '@azerothjs/http';
 import type { DataSource, EntityManager } from 'typeorm';
 import { getAddress, toHex, type Address, type Hex } from 'viem';
 
-import { marketIdOf, termsHashOf, type MarketOnChain, type MarketsCall, type MarketsChain, type Terms, type Ticket } from '../../chain/markets.ts';
+import { marketIdOf, termsHashOf, type MarketOnChain, type MarketsCall, type MarketsChain, type Terms, type Ticket } from '../../core/chain/markets.ts';
 import { MarketDisclosure } from '../../entities/market-disclosure.entity.ts';
 import { MarketPosition } from '../../entities/market-position.entity.ts';
 import { Market } from '../../entities/market.entity.ts';
 import { MatchPlayer } from '../../entities/match-player.entity.ts';
 import { Match } from '../../entities/match.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
-import { cursorOf, keyOf, keysetAfter, olderThan } from '../../lib/keyset.ts';
+import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { MarketChoice, MarketLook, MarketPaying, MarketPositions, MarketPositionView, MarketsState, WalletCall } from '../../schemas.ts';
 import type { Engine } from '../match/engine.ts';
 import { voidedOf } from '../match/service.ts';

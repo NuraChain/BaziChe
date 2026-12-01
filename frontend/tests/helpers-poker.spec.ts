@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
 
-import { cardOf, rankOf, RANKS, type Rank, type Suit } from '../../backend/src/domains/match/cards/cards.ts';
-import { pokerEngine } from '../../backend/src/domains/match/engines/poker.ts';
-import { toCall } from '../../backend/src/domains/match/poker/betting.ts';
-import { evaluate } from '../../backend/src/domains/match/poker/evaluator.ts';
-import type { PokerAction, PokerState } from '../../backend/src/domains/match/poker/state.ts';
+import { cardOf, rankOf, RANKS, type Rank, type Suit } from '../../backend/src/contract.ts';
+import { pokerEngine } from '../../backend/src/contract.ts';
+import { toCall } from '../../backend/src/contract.ts';
+import { evaluate } from '../../backend/src/contract.ts';
+import type { PokerAction, PokerState } from '../../backend/src/contract.ts';
 import { coachOf, handOf, namedHand, pressed, priceOf } from '../src/game/helpers/poker.ts';
 import type { PokerBoard } from '../src/data/match.ts';
 

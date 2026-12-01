@@ -1,4 +1,4 @@
-import { FINISHED, RING_STEPS, YARD, cellAt, obstacle, ringIndex, type LudoColour, type Walker } from '../../../../backend/src/domains/match/ludo/board.ts';
+import { FINISHED, RING_STEPS, YARD, cellAt, obstacle, ringIndex, type LudoColour, type Walker } from '../../../../backend/src/contract.ts';
 import type { LudoBoard, LudoSeat } from '../../data/match.ts';
 import type { Tip } from './tip.ts';
 

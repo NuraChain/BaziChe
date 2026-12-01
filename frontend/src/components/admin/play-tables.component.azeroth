@@ -1,6 +1,6 @@
 import { createResource } from 'azerothjs';
 
-import type { AdminTables } from '../../../../backend/src/schemas.ts';
+import type { AdminTables } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import { GAMES } from '../../data/games.ts';
 import { attempt } from '../../lib/attempt.ts';

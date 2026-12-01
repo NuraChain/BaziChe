@@ -38,7 +38,7 @@ import IconButton from '../ui/icon-button.component.azeroth';
 import Slider from '../ui/slider.component.azeroth';
 import Segmented from '../ui/segmented.component.azeroth';
 import { CHAT_WELL } from '../ui/variants.ts';
-import { nextMissForfeits } from '../../../../backend/src/domains/match/turns.ts';
+import { nextMissForfeits } from '../../../../backend/src/contract.ts';
 
 const QUICK: readonly MessageKey[] = ['play.quick.luck', 'play.quick.nice', 'play.quick.gg', 'play.quick.go'];
 

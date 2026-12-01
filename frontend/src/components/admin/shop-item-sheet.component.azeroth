@@ -1,7 +1,7 @@
 import { untrack } from 'azerothjs';
 
-import { SALE_HOURS, type SaleHours } from '../../../../backend/src/domains/admin/roles.ts';
-import { SHOP_ITEM_STATUSES, type ShopItemStatus } from '../../../../backend/src/domains/shop/policy.ts';
+import { SALE_HOURS, type SaleHours } from '../../../../backend/src/contract.ts';
+import { SHOP_ITEM_STATUSES, type ShopItemStatus } from '../../../../backend/src/contract.ts';
 import { focusFirstInvalid } from '../../lib/form.ts';
 import { nuraOf, parseNura, typedNura } from '../../lib/nura.ts';
 import type { MessageKey } from '../../locales/en.ts';

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
-import type { ClientFrame } from '../../backend/src/realtime/frames.ts';
+import type { ClientFrame } from '../../backend/src/contract.ts';
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, runtime, setRuntime } from '../src/lib/runtime.ts';
 import type { LineFacts, VoiceCall, VoiceCallDeps, VoiceSignal } from '../src/services/voice.rtc.ts';

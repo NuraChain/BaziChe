@@ -1,7 +1,7 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
 import { EquippedItem, OwnedItem, ShopCollection, ShopItem, ShopOrder, User } from '../../entities/index.ts';
-import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../lib/keyset.ts';
+import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import type { AdminShop, AdminShopOrders } from '../../schemas.ts';
 import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, bundleOf, lookOf, type ShopCollection as Collection } from '../shop/catalogue.ts';
 import { refundAsked } from '../shop/orders.ts';

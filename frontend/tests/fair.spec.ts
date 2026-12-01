@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { Hex } from 'viem';
 
-import { STAKE_FIELDS, commitOf, stakeDigest as serverDigest } from '../../backend/src/chain/vault.ts';
-import { OPENING, bytesOf, hexOf, seedOf, stakeDraws } from '../../backend/src/domains/match/fair.ts';
-import { hmacSha256, keccak as serverKeccak } from '../../backend/src/lib/crypto.ts';
+import { STAKE_FIELDS, commitOf, stakeDigest as serverDigest } from '../../backend/src/contract.ts';
+import { OPENING, bytesOf, hexOf, seedOf, stakeDraws } from '../../backend/src/contract.ts';
+import { hmacSha256, keccak as serverKeccak } from '../../backend/src/contract.ts';
 import type { MatchProof } from '../src/api.ts';
 import { keccak, mac } from '../src/lib/fair.ts';
 import { check, stakeDigest } from '../src/lib/proof.ts';

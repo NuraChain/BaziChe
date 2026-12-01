@@ -1,5 +1,5 @@
 import type { GroupSummary } from '../../api.ts';
-import { mayOn, type GroupAct } from '../../../../backend/src/domains/group/roles.ts';
+import { mayOn, type GroupAct } from '../../../../backend/src/contract.ts';
 import type { GroupMember } from '../../stores/group-admin.store.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import Badge from '../ui/badge.component.azeroth';

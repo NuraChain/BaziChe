@@ -11,7 +11,7 @@ import type { GameId } from '../../data/games.ts';
 import { playersOf, scoreOf, type MatchPlayer } from '../../data/match.ts';
 import type { MatchView, TableMoney } from '../../api.ts';
 import type { Staked } from './boards.ts';
-import { potOf, shareOf } from '../../../../backend/src/domains/stake/policy.ts';
+import { potOf, shareOf } from '../../../../backend/src/contract.ts';
 import { resultWord } from './plate-tag.ts';
 
 const PAYING = new Set(['settling', 'settled', 'refunding', 'refunded', 'reclaimed']);

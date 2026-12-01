@@ -1,6 +1,6 @@
 import { useHead } from 'azerothjs';
 
-import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, type ShopCollection } from '../../../../backend/src/domains/shop/catalogue.ts';
+import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, type ShopCollection } from '../../../../backend/src/contract.ts';
 import Page from '../../components/app/page.component.azeroth';
 import PageHeader from '../../components/app/page-header.component.azeroth';
 import LazyLabTables from '../../components/shop/lazy-lab-tables.component.azeroth';

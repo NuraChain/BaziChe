@@ -1,7 +1,7 @@
 import { createResource, useHead } from 'azerothjs';
 
-import { GRANTED_ROLES, STAFF_ROLES, outranks, type GrantedRole } from '../../../../backend/src/domains/admin/roles.ts';
-import type { StaffList } from '../../../../backend/src/schemas.ts';
+import { GRANTED_ROLES, STAFF_ROLES, adminOutranks as outranks, type GrantedRole } from '../../../../backend/src/contract.ts';
+import type { StaffList } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.azeroth';
 import StaffRow, { type StaffMember } from '../../components/admin/staff-row.component.azeroth';

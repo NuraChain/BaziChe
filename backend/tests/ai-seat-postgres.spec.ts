@@ -5,7 +5,7 @@ import { SystemPlayer, Table, User } from '../src/entities/index.ts';
 import { createSocialService } from '../src/domains/social/service.ts';
 import { createTableService } from '../src/domains/table/service.ts';
 import { buildPorts } from '../src/services.ts';
-import type { ServerConfig } from '../src/env.ts';
+import type { ServerConfig } from '../src/core/env.ts';
 import { testPostgres, withPostgres } from './test-postgres.ts';
 
 it.skipIf(!testPostgres)('discloses the same AI seat to the player, waiting spectator, live spectator and result reader', () => withPostgres(async (db) =>

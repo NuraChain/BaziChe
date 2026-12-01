@@ -3,10 +3,10 @@ import { createHash } from 'node:crypto';
 import { BadRequestError, ConflictError, HttpError, UnauthorizedError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 
-import type { Principal } from '../../http/auth.ts';
+import type { Principal } from '../../core/http/auth.ts';
 import type { GrantedRole } from '../admin/roles.ts';
-import { hashToken, isAddress, mintNonce, mintToken, normalizeAddress } from '../../lib/crypto.ts';
-import { firstRow, rowsOf } from '../../lib/rows.ts';
+import { hashToken, isAddress, mintNonce, mintToken, normalizeAddress } from '../../core/lib/crypto.ts';
+import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { Avatar } from '../../entities/avatar.entity.ts';
 import { SiweNonce } from '../../entities/siwe-nonce.entity.ts';
 import { Suspension } from '../../entities/suspension.entity.ts';

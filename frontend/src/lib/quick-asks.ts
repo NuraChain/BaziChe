@@ -1,8 +1,8 @@
 import type { GameId } from '../data/games.ts';
 import { formatsOf, type TableRules } from '../data/tables.ts';
 import { useSettings } from '../stores/settings.store.ts';
-import { cubeLive } from '../../../backend/src/domains/match/backgammon/cube.ts';
-import type { QuickAsk } from '../../../backend/src/domains/table/quick.ts';
+import { cubeLive } from '../../../backend/src/contract.ts';
+import type { QuickAsk } from '../../../backend/src/contract.ts';
 
 export type { QuickAsk };
 

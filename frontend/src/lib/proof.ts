@@ -1,10 +1,10 @@
-import { backgammonEngine } from '../../../backend/src/domains/match/engines/backgammon.ts';
-import { chessEngine } from '../../../backend/src/domains/match/engines/chess.ts';
-import { hokmEngine } from '../../../backend/src/domains/match/engines/hokm.ts';
-import { ludoEngine } from '../../../backend/src/domains/match/engines/ludo.ts';
-import { pokerEngine } from '../../../backend/src/domains/match/engines/poker.ts';
-import { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from '../../../backend/src/domains/match/fair.ts';
-import type { Engine, ForfeitReason, Moment, TableConfig } from '../../../backend/src/domains/match/engine.ts';
+import { backgammonEngine } from '../../../backend/src/contract.ts';
+import { chessEngine } from '../../../backend/src/contract.ts';
+import { hokmEngine } from '../../../backend/src/contract.ts';
+import { ludoEngine } from '../../../backend/src/contract.ts';
+import { pokerEngine } from '../../../backend/src/contract.ts';
+import { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from '../../../backend/src/contract.ts';
+import type { Engine, ForfeitReason, Moment, TableConfig } from '../../../backend/src/contract.ts';
 import type { MatchPlay, MatchProof } from '../api.ts';
 import { keccak, mac } from './fair.ts';
 import { addressFrom } from './signer.ts';

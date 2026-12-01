@@ -21,8 +21,8 @@ import {
     type OpenedMessage
 } from '../lib/sealing.ts';
 import type { MemberSeal } from '../lib/seal-state.ts';
-import type { AlbumMark, FileAs } from '../../../backend/src/domains/chat/files.ts';
-import { THREAD_MOST, THREAD_PAGE, type MediaKind } from '../../../backend/src/domains/chat/pages.ts';
+import type { AlbumMark, FileAs } from '../../../backend/src/contract.ts';
+import { THREAD_MOST, THREAD_PAGE, type MediaKind } from '../../../backend/src/contract.ts';
 
 export interface ChatScope
 {

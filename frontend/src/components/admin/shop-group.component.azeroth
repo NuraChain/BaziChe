@@ -1,4 +1,4 @@
-import type { ShopCollection } from '../../../../backend/src/domains/shop/catalogue.ts';
+import type { ShopCollection } from '../../../../backend/src/contract.ts';
 import { collectionName } from '../../lib/shop.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import Badge from '../ui/badge.component.azeroth';

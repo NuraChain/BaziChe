@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 
 import { boardOf, feltOf, leadOf, rookOf, step, takenBy, type Felt, type Told } from '../src/game/chess-felt.ts';
 import { seeded } from '../src/game/stage/curves.ts';
-import { parseFen, squareNamed } from '../../backend/src/domains/match/chess/board.ts';
-import type { ChessState } from '../../backend/src/domains/match/chess/state.ts';
-import { chessEngine } from '../../backend/src/domains/match/engines/chess.ts';
-import type { Draws } from '../../backend/src/domains/match/engine.ts';
+import { parseFen, squareNamed } from '../../backend/src/contract.ts';
+import type { ChessState } from '../../backend/src/contract.ts';
+import { chessEngine } from '../../backend/src/contract.ts';
+import type { Draws } from '../../backend/src/contract.ts';
 
 type Board = Extract<ReturnType<typeof chessEngine.view>, { kind: 'chess' }>;
 

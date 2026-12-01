@@ -2,7 +2,7 @@ import { NotFoundError, type HttpError } from '@azerothjs/http';
 import { In, IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 import { getAddress, toHex, type Address, type Hex } from 'viem';
 
-import { commitOf, freshBytes, vaultIdOf, type Refusal, type Stake, type Vault, type VaultCall, type VaultGame } from '../../chain/vault.ts';
+import { commitOf, freshBytes, vaultIdOf, type Refusal, type Stake, type Vault, type VaultCall, type VaultGame } from '../../core/chain/vault.ts';
 import { EscrowSeat } from '../../entities/escrow-seat.entity.ts';
 import { Escrow } from '../../entities/escrow.entity.ts';
 import { Match } from '../../entities/match.entity.ts';
@@ -12,7 +12,7 @@ import { TableSeat } from '../../entities/table-seat.entity.ts';
 import { TableStake } from '../../entities/table-stake.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
 import { User } from '../../entities/user.entity.ts';
-import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../lib/keyset.ts';
+import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import type { VaultState } from '../../schemas.ts';
 import { inviterWalletOf } from '../invite/inviter.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/audit.ts';

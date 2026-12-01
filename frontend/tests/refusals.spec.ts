@@ -4,7 +4,7 @@ import { refusalOf } from '../src/lib/refusal.ts';
 import { en, type Dictionary, type MessageKey } from '../src/locales/en.ts';
 import { fa } from '../src/locales/fa.ts';
 import { messageText } from '../src/locales/format.ts';
-import { REFUSALS, isRefusal } from '../../backend/src/domains/match/refusals.ts';
+import { MATCH_REFUSALS as REFUSALS, isRefusal } from '../../backend/src/contract.ts';
 import { ApiError } from './fake-api.ts';
 
 const WORDS = Object.keys(REFUSALS);

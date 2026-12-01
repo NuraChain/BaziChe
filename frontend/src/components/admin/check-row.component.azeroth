@@ -1,4 +1,4 @@
-import type { AdminCheck } from '../../../../backend/src/schemas.ts';
+import type { AdminCheck } from '../../../../backend/src/contract.ts';
 import Icon from '../../icons/icon.component.azeroth';
 import { aboutOf, codeOf, FAMILY_MARKS, headlineOf, resolvedOf, sideOf } from '../../lib/check-words.ts';
 import { useLocale } from '../../stores/locale.store.ts';

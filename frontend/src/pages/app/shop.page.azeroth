@@ -1,6 +1,6 @@
 import { useHead } from 'azerothjs';
 
-import { BUNDLES, COLLECTION_BLURBS } from '../../../../backend/src/domains/shop/catalogue.ts';
+import { BUNDLES, COLLECTION_BLURBS } from '../../../../backend/src/contract.ts';
 import FeatureOff from '../../components/app/feature-off.component.azeroth';
 import Page from '../../components/app/page.component.azeroth';
 import PageHeader from '../../components/app/page-header.component.azeroth';

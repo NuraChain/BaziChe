@@ -1,4 +1,4 @@
-import { POLL_ANSWER_MOST, POLL_ANSWERS_LEAST, POLL_ANSWERS_MOST, POLL_QUESTION_MOST } from '../../../../backend/src/domains/channel/rules.ts';
+import { POLL_ANSWER_MOST, POLL_ANSWERS_LEAST, POLL_ANSWERS_MOST, POLL_QUESTION_MOST } from '../../../../backend/src/contract.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { useChannels } from '../../stores/channels.store.ts';
 import { useLocale } from '../../stores/locale.store.ts';

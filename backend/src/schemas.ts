@@ -19,7 +19,7 @@ import { FIRST_MEMBERS_MOST, GROUP_EVENTS, GROUP_REPORT_STATES, GROUP_RIGHTS, GR
 import { CHANNEL_BIO_MOST, CHANNEL_NAME_MOST, CHANNEL_POST_KINDS, CHANNEL_PRIVACY, CHANNEL_ROLES, CHANNEL_TEXT_MOST, POLL_ANSWER_MOST, POLL_ANSWERS_MOST, POLL_QUESTION_MOST } from './domains/channel/rules.ts';
 import { FILE_ALBUM_LEAST, FILE_ALBUM_MOST, FILE_AS } from './domains/chat/files.ts';
 import { MEDIA_KINDS } from './domains/chat/pages.ts';
-import { ALERT_KINDS, ALERT_LEVELS, FAMILIES, QUEUES, WORKERS } from './ops/measures.ts';
+import { ALERT_KINDS, ALERT_LEVELS, FAMILIES, QUEUES, WORKERS } from './core/ops/measures.ts';
 import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from './domains/system/rules.ts';
 
 const NUL = String.fromCharCode(0);

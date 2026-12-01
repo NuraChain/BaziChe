@@ -1,7 +1,7 @@
 import { createStore, createMemo, createResource, createSignal, untrack, type Getter } from 'azerothjs';
 
 import { client, type Notification } from '../api.ts';
-import type { Notice } from '../../../backend/src/domains/notify/notices.ts';
+import type { Notice } from '../../../backend/src/contract.ts';
 import { createGuesses } from '../lib/guess.ts';
 import { readingOf, type Reading } from '../lib/reading.ts';
 import { useAccount } from './account.store.ts';

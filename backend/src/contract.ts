@@ -1,0 +1,277 @@
+/**
+ * The backend's contract with the frontend: the ONE file under backend/src the application may import.
+ *
+ * Everything here is either a type or a pure value (constants, schema-derived helpers, the game engines
+ * the browser runs itself). Nothing that touches the database, the network or Node belongs here, because
+ * the browser bundle reaches through this file.
+ */
+
+export type { Api } from './api.ts';
+
+// core/chain/vault
+export { STAKE_FIELDS, commitOf, stakeDigest, stakeDomain } from './core/chain/vault.ts';
+
+// core/db/wallet-fixtures
+export { WALLET_FIXTURES } from './core/db/wallet-fixtures.ts';
+
+// core/lib/crypto
+export { hmacSha256, keccak } from './core/lib/crypto.ts';
+
+// core/lib/naming
+export { normalizeName } from './core/lib/naming.ts';
+
+// core/ops/measures
+export { ALERT_ABILITY, MOVES, QUEUES, REFUSALS as OPS_REFUSALS, WORKERS } from './core/ops/measures.ts';
+export type { AlertKind, Queue, Worker } from './core/ops/measures.ts';
+
+// core/realtime/frames
+export { FRAME_FLOORS, SEE_MOST } from './core/realtime/frames.ts';
+export type { ClientFrame, PresenceEntry, PresenceState, ServerFrame } from './core/realtime/frames.ts';
+
+// domains/admin/refusals
+export { STAFF_REFUSALS, isStaffRefusal } from './domains/admin/refusals.ts';
+export type { StaffRefusal } from './domains/admin/refusals.ts';
+
+// domains/admin/roles
+export { ACTION_KINDS, GRANTED_ROLES, LIVE_PAGE, LOG_PAGE, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, PEOPLE_PAGE, PLAY_PAGE, REPORTS_PAGE, REPORT_LISTS, SALE_HOURS, SEASON_NAME_MOST, SHOP_ORDERS_PAGE, STAFF_ROLES, SUSPEND_CATEGORIES, may, outranks as adminOutranks } from './domains/admin/roles.ts';
+export type { Ability, ActionKind, ClearPart, GrantedRole, MatchList, MinterState, NoticeHours, PeopleList, ReportList, ReportOutcome, ReportStatus, SaleHours, StaffRole, StuckKind, SuspendCategory, SuspendDays } from './domains/admin/roles.ts';
+
+// domains/call/refusals
+export { CALL_REFUSALS } from './domains/call/refusals.ts';
+export type { CallRefusal } from './domains/call/refusals.ts';
+
+// domains/call/rules
+export { CALL_ENDINGS, CALL_ROOM } from './domains/call/rules.ts';
+export type { CallEnding, CallKind } from './domains/call/rules.ts';
+
+// domains/channel/rules
+export { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST, CHANNEL_TEXT_MOST, POLL_ANSWERS_LEAST, POLL_ANSWERS_MOST, POLL_ANSWER_MOST, POLL_QUESTION_MOST } from './domains/channel/rules.ts';
+
+// domains/chat/edits
+export { EDIT_HOURS } from './domains/chat/edits.ts';
+
+// domains/chat/envelope
+export { PROTOCOL, epochCommitment, epochConfirmationText, fileAad, label, messageAad, recipientList, voiceAad } from './domains/chat/envelope.ts';
+export type { MessageAad } from './domains/chat/envelope.ts';
+
+// domains/chat/files
+export { FILE_ALBUM_LEAST, FILE_ALBUM_MOST, FILE_CAPTION_MOST, FILE_MOST, FILE_NAME_MOST, FILE_PHOTO_MOST, FILE_PHOTO_SIDE, FILE_THUMB_MOST, albumMarkOf, sentFileOf } from './domains/chat/files.ts';
+export type { AlbumMark, FileAs, FileRefusal, SentFile } from './domains/chat/files.ts';
+
+// domains/chat/pages
+export { MEDIA_PAGE, THREAD_MOST, THREAD_PAGE, threadSize } from './domains/chat/pages.ts';
+export type { MediaKind } from './domains/chat/pages.ts';
+
+// domains/chat/refusals
+export { isMessageRefusal } from './domains/chat/refusals.ts';
+
+// domains/chat/voice
+export { VOICE_FILE_MOST, VOICE_MOST_MS, VOICE_WAVE_BARS } from './domains/chat/voice.ts';
+export type { VoiceRefusal } from './domains/chat/voice.ts';
+
+// domains/device/recovery
+export { RECOVERY_PROTOCOL, recoveryChallenge } from './domains/device/recovery.ts';
+
+// domains/device/resource
+export { deviceLine, namesDevice } from './domains/device/resource.ts';
+
+// domains/donate/refusals
+export { isDonateRefusal } from './domains/donate/refusals.ts';
+
+// domains/group/refusals
+export { GROUP_REFUSALS } from './domains/group/refusals.ts';
+export type { GroupRefusal } from './domains/group/refusals.ts';
+
+// domains/group/roles
+export { FACES, FIRST_MEMBERS_MOST, GROUP_LOG_PAGE, GROUP_REPORTS_PAGE, GROUP_RIGHTS, LINK_HOURS, LINK_USES, MEMBERS_PAGE, MUTE_HOURS, PINS_MOST, RANK, SWITCHES, SWITCH_DEFAULTS, mayIn, mayOn, outranks as groupOutranks } from './domains/group/roles.ts';
+export type { GroupAct, GroupEventKind, GroupRight, GroupRole, GroupSwitch, GroupSwitches } from './domains/group/roles.ts';
+
+// domains/identity/handle
+export { checkHandle, handleFromAddress, normalizeHandle } from './domains/identity/handle.ts';
+export type { HandleRefusal } from './domains/identity/handle.ts';
+
+// domains/identity/signature
+export { deviceText, signInText, verifySignature } from './domains/identity/signature.ts';
+
+// domains/invite/policy
+export { TOP_INVITERS, VISITOR_SHAPE, codeFrom } from './domains/invite/policy.ts';
+export type { InviteFlag } from './domains/invite/policy.ts';
+
+// domains/market/refusals
+export { isMarketRefusal } from './domains/market/refusals.ts';
+
+// domains/match/backgammon/board
+export { BAR, OFF, START as BACKGAMMON_START, allHome, facing, keyOf, pips } from './domains/match/backgammon/board.ts';
+export type { Hop, Side } from './domains/match/backgammon/board.ts';
+
+// domains/match/backgammon/cube
+export { cubeLive } from './domains/match/backgammon/cube.ts';
+
+// domains/match/backgammon/engine
+export { apply as backgammonApply, create as backgammonCreate, legalMoves as backgammonLegalMoves } from './domains/match/backgammon/engine.ts';
+export type { Die } from './domains/match/backgammon/engine.ts';
+
+// domains/match/backgammon/moves
+export { canStep, diceOf, forcedDie, landing, longest, stage } from './domains/match/backgammon/moves.ts';
+
+// domains/match/backgammon/state
+export type { BackgammonAction, BackgammonEvent, BackgammonState } from './domains/match/backgammon/state.ts';
+
+// domains/match/cards/cards
+export { RANKS, SUITS, cardOf, rankOf, suitOf } from './domains/match/cards/cards.ts';
+export type { Rank, Suit } from './domains/match/cards/cards.ts';
+
+// domains/match/chess/board
+export { EMPTY, START as CHESS_START, colourOf, fenOf, kindOf, nameOf, opponent, parseFen, pieceOf, squareNamed } from './domains/match/chess/board.ts';
+export type { Colour, Kind, Piece, Position, Promotion } from './domains/match/chess/board.ts';
+
+// domains/match/chess/moves
+export { attacked, inCheck, kingOf, legalMoves as chessLegalMoves, play } from './domains/match/chess/moves.ts';
+export type { Move } from './domains/match/chess/moves.ts';
+
+// domains/match/chess/san
+export { sanOf } from './domains/match/chess/san.ts';
+
+// domains/match/chess/state
+export type { ChessState } from './domains/match/chess/state.ts';
+
+// domains/match/engine
+export type { Draws, Engine, ForfeitReason, Moment, TableConfig } from './domains/match/engine.ts';
+
+// domains/match/engines/backgammon
+export { backgammonEngine } from './domains/match/engines/backgammon.ts';
+
+// domains/match/engines/chess
+export { chessEngine } from './domains/match/engines/chess.ts';
+
+// domains/match/engines/hokm
+export { hokmEngine } from './domains/match/engines/hokm.ts';
+
+// domains/match/engines/ludo
+export { ludoEngine } from './domains/match/engines/ludo.ts';
+
+// domains/match/engines/poker
+export { pokerEngine } from './domains/match/engines/poker.ts';
+
+// domains/match/fair
+export { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from './domains/match/fair.ts';
+
+// domains/match/hokm/cards
+export { legalCards, trickWinner, worthKeeping } from './domains/match/hokm/cards.ts';
+
+// domains/match/hokm/engine
+export { apply as hokmApply, autoplay, create as hokmCreate, legalMoves as hokmLegalMoves } from './domains/match/hokm/engine.ts';
+
+// domains/match/hokm/scoring
+export { dealerOf } from './domains/match/hokm/scoring.ts';
+
+// domains/match/hokm/state
+export type { HokmEvent, HokmState } from './domains/match/hokm/state.ts';
+
+// domains/match/ludo/board
+export { ENTRY, FINISHED, RING_CELLS, RING_STEPS, TOKENS_PER_PLAYER, YARD, cellAt, coloursFor, obstacle, ringIndex } from './domains/match/ludo/board.ts';
+export type { Cell, LudoColour, Walker } from './domains/match/ludo/board.ts';
+
+// domains/match/ludo/engine
+export { apply as ludoApply, create as ludoCreate } from './domains/match/ludo/engine.ts';
+
+// domains/match/ludo/state
+export type { EngineAction, GameEvent, LudoState } from './domains/match/ludo/state.ts';
+
+// domains/match/pauses
+export { PAUSES } from './domains/match/pauses.ts';
+
+// domains/match/poker/betting
+export { toCall } from './domains/match/poker/betting.ts';
+
+// domains/match/poker/engine
+export { apply as pokerApply, create as pokerCreate, legalMoves as pokerLegalMoves } from './domains/match/poker/engine.ts';
+
+// domains/match/poker/evaluator
+export { evaluate } from './domains/match/poker/evaluator.ts';
+export type { Category } from './domains/match/poker/evaluator.ts';
+
+// domains/match/poker/pots
+export { leftOf, split, standing } from './domains/match/poker/pots.ts';
+
+// domains/match/poker/state
+export { HANDS_PER_LEVEL, STACK } from './domains/match/poker/state.ts';
+export type { PokerAction, PokerState, Street } from './domains/match/poker/state.ts';
+
+// domains/match/refusals
+export { REFUSALS as MATCH_REFUSALS, isRefusal } from './domains/match/refusals.ts';
+
+// domains/match/sides
+export { partnerOf, sideOf, variantOf } from './domains/match/sides.ts';
+
+// domains/match/turns
+export { WATCH_TAIL, nextMissForfeits, turnMs } from './domains/match/turns.ts';
+
+// domains/notify/notices
+export { NOTICES, NOTICE_OF } from './domains/notify/notices.ts';
+export type { Notice } from './domains/notify/notices.ts';
+
+// domains/party/parties
+export { createParties } from './domains/party/parties.ts';
+export type { Parties, PartyWhy } from './domains/party/parties.ts';
+
+// domains/party/registry
+export { createRegistry } from './domains/party/registry.ts';
+
+// domains/party/rules
+export { INVITE_MS, PARTY_REFUSALS, isPartyRefusal } from './domains/party/rules.ts';
+
+// domains/reconcile/kinds
+export { CHECKS_PAGE, CHECK_LISTS } from './domains/reconcile/kinds.ts';
+export type { CheckFamily, CheckKind, CheckList, CheckResolution } from './domains/reconcile/kinds.ts';
+
+// domains/shop/catalogue
+export { BUNDLES, CELEBRATION_SLOT, COLLECTION_BLURBS, COLLECTION_NAMES, FEATURED_FIRST, GAME_SLOTS, LEGENDARY_COLLECTIONS, LOOKS, PROFILE_SLOTS, SHOP_COLLECTIONS, SHOP_KINDS, SHOP_SLOTS, bundleOf, bundlePriceFor, isItemId, lookOf, tableSlotsOf } from './domains/shop/catalogue.ts';
+export type { LookId, ShopCollection, ShopGame, ShopKind, ShopSlot } from './domains/shop/catalogue.ts';
+
+// domains/shop/policy
+export { OWNED_VIA, SHOP_ITEM_STATUSES } from './domains/shop/policy.ts';
+export type { OrderState, OwnedVia, ShopItemStatus } from './domains/shop/policy.ts';
+
+// domains/shop/refusals
+export { isShopRefusal } from './domains/shop/refusals.ts';
+
+// domains/shop/reprice
+export { REPRICE_LEAST, REPRICE_MOST, isRepricePercent, movedBy, repriced } from './domains/shop/reprice.ts';
+
+// domains/social/names
+export { NAMES_MAX, PEOPLE_FOUND_MAX, SEARCH_FROM, searchNeedle } from './domains/social/names.ts';
+
+// domains/stake/policy
+export { ESCROW_STATES, MAX_STAKE_NURA, MAX_STAKE_WEI, MIN_TABLE_STAKE_WEI, STAKE_LADDER, STAKE_STEP_WEI, cutOf, feeFor, potOf, shareOf } from './domains/stake/policy.ts';
+
+// domains/support/rules
+export { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES } from './domains/support/rules.ts';
+export type { SupportStatus } from './domains/support/rules.ts';
+
+// domains/system/rules
+export { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST, isSkill } from './domains/system/rules.ts';
+export type { Skill } from './domains/system/rules.ts';
+
+// domains/table/clocks
+export { CLOCK_DEFAULT, clockOf } from './domains/table/clocks.ts';
+export type { ClockId } from './domains/table/clocks.ts';
+
+// domains/table/quick
+export { chairFor, quickOf, seatsByDefault } from './domains/table/quick.ts';
+export type { QuickAsk } from './domains/table/quick.ts';
+
+// domains/table/refusals
+export { TABLE_REFUSALS, isTableRefusal } from './domains/table/refusals.ts';
+export type { TableRefusal } from './domains/table/refusals.ts';
+
+// domains/table/teams
+export { guestChairs, teamsOf } from './domains/table/teams.ts';
+export type { Partners } from './domains/table/teams.ts';
+
+// domains/table/voices
+export { scopeFor } from './domains/table/voices.ts';
+export type { VoiceScope } from './domains/table/voices.ts';
+
+// schemas
+export type { Account, AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, ArchiveList, Attestation, CallHistory, CallView, CallsState, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, Challenge, ChannelPost, ChannelSummary, ChatMessage, ConversationDevices, ConversationSigners, ConversationSummary, Device, DeviceList, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EarnedAchievement, EpochState, GameSummary, GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchHistory, MatchHistoryEntry, MatchLog, MatchPlay, MatchProof, MatchView, MatchWatch, MuteSubject, NftItem, NftPage, Notification, NotificationKind, PartyInvite, PartyState, PartyView, PeerDevice, PeerSigner, PersonRecord, PersonSummary, PersonView, PlayerRecord, Privacy, ProfileSponsorAsk, Progress, RecoveryState, SeasonView, ServerInfo, SessionState, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, SocialGraph, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WalletCall, WatchableTables } from './schemas.ts';

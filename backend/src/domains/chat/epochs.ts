@@ -2,7 +2,7 @@ import { BadRequestError, ForbiddenError, NotFoundError } from '@azerothjs/http'
 import { webcrypto } from 'node:crypto';
 import { In, IsNull, type DataSource } from 'typeorm';
 
-import { firstRow, rowsOf } from '../../lib/rows.ts';
+import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { ConversationEpoch } from '../../entities/conversation-epoch.entity.ts';
 import { Device } from '../../entities/device.entity.ts';
 import { EpochKey } from '../../entities/epoch-key.entity.ts';

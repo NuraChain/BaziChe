@@ -1,6 +1,6 @@
 import { batch, createEffect, createRoot, createSignal, createStore, untrack } from 'azerothjs';
 
-import { VOICE_FILE_MOST, VOICE_MOST_MS } from '../../../backend/src/domains/chat/voice.ts';
+import { VOICE_FILE_MOST, VOICE_MOST_MS } from '../../../backend/src/contract.ts';
 import { runtime } from '../lib/runtime.ts';
 import { onForgotten } from '../lib/voice-held.ts';
 import { forgetPrimedVoice } from '../lib/primed-voice.ts';

@@ -1,7 +1,7 @@
 import { createResource, untrack, useHead } from 'azerothjs';
 
-import { REPORT_LISTS, type ReportList } from '../../../../backend/src/domains/admin/roles.ts';
-import type { AdminReports } from '../../../../backend/src/schemas.ts';
+import { REPORT_LISTS, type ReportList } from '../../../../backend/src/contract.ts';
+import type { AdminReports } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.azeroth';
 import ReportRow, { REPORT_COLUMNS, type AdminReportRow } from '../../components/admin/report-row.component.azeroth';

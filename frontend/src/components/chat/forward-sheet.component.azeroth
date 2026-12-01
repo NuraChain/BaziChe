@@ -1,4 +1,4 @@
-import { mayIn } from '../../../../backend/src/domains/group/roles.ts';
+import { mayIn } from '../../../../backend/src/contract.ts';
 import type { Conversation, Message } from '../../data/chat.ts';
 import type { GameId } from '../../data/games.ts';
 import Icon from '../../icons/icon.component.azeroth';

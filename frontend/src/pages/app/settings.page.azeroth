@@ -46,7 +46,7 @@ import { useVault } from '../../stores/vault.store.ts';
 import { useWallet } from '../../stores/wallet.store.ts';
 import { useVoice } from '../../stores/voice.store.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { NOTICES, type Notice } from '../../../../backend/src/domains/notify/notices.ts';
+import { NOTICES, type Notice } from '../../../../backend/src/contract.ts';
 
 const SAFETY_PAGE = 5;
 

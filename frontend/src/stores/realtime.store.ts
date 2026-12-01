@@ -1,6 +1,6 @@
 import { createStore, createSignal, type Getter } from 'azerothjs';
 
-import { FRAME_FLOORS } from '../../../backend/src/realtime/frames.ts';
+import { FRAME_FLOORS } from '../../../backend/src/contract.ts';
 import type { PresenceEntry, ServerFrame } from '../api.ts';
 import { createRandom, hashSeed } from '../lib/random.ts';
 import { runtime } from '../lib/runtime.ts';

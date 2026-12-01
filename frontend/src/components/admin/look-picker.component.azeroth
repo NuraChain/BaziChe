@@ -1,4 +1,4 @@
-import { LOOKS, SHOP_COLLECTIONS, lookOf } from '../../../../backend/src/domains/shop/catalogue.ts';
+import { LOOKS, SHOP_COLLECTIONS, lookOf } from '../../../../backend/src/contract.ts';
 import { collectionName, kindLabel } from '../../lib/shop.ts';
 import '../../locales/shop-catalogue.ts';
 import { useLocale } from '../../stores/locale.store.ts';

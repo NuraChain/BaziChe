@@ -1,7 +1,7 @@
-import { PAUSES } from '../../../../backend/src/domains/match/pauses.ts';
+import { PAUSES } from '../../../../backend/src/contract.ts';
 import { SIZE, SQUARE, coordinatesOf, spotOf, type Foot } from '../chess-layout.ts';
 import { boardOf, checkOf, passedOf, rookOf, step, type Felt, type Man, type Told } from '../chess-felt.ts';
-import { colourOf, kindOf, opponent, pieceOf, type Colour, type Kind, type Piece } from '../../../../backend/src/domains/match/chess/board.ts';
+import { colourOf, kindOf, opponent, pieceOf, type Colour, type Kind, type Piece } from '../../../../backend/src/contract.ts';
 import { cheerAt } from '../looks/celebrations.ts';
 import { enterAt, type Entrance } from '../looks/entrances.ts';
 import { CASTLES, CHECKS, FINALES, LANDING, MATE_SQUARES, type Sets } from '../looks/chess.ts';

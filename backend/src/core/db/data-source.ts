@@ -1,12 +1,12 @@
 import 'reflect-metadata';
-import './env-file.ts';
+import '../env-file.ts';
 
 import { randomUUID } from 'node:crypto';
 
 import { DataSource } from 'typeorm';
 
-import { entities } from './entities/index.ts';
-import { queueRunners } from './lib/one-at-a-time.ts';
+import { entities } from '../../entities/index.ts';
+import { queueRunners } from '../lib/one-at-a-time.ts';
 
 /**
  * The single DataSource export. `CommandUtils.loadDataSource` errors on zero or two, and the

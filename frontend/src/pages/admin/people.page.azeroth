@@ -1,7 +1,7 @@
 import { createResource, untrack, useHead } from 'azerothjs';
 
-import { PEOPLE_LISTS, type PeopleList } from '../../../../backend/src/domains/admin/roles.ts';
-import type { AdminPeople } from '../../../../backend/src/schemas.ts';
+import { PEOPLE_LISTS, type PeopleList } from '../../../../backend/src/contract.ts';
+import type { AdminPeople } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.azeroth';
 import PersonRow, { PEOPLE_COLUMNS, type AdminPersonRow } from '../../components/admin/person-row.component.azeroth';

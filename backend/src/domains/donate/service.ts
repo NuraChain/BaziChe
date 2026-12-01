@@ -2,12 +2,12 @@ import { HttpError } from '@azerothjs/http';
 import type { DataSource, EntityManager } from 'typeorm';
 import { getAddress, toHex, type Address, type Hex } from 'viem';
 
-import { tipIdOf, type TipCall, type TipsChain } from '../../chain/tips.ts';
+import { tipIdOf, type TipCall, type TipsChain } from '../../core/chain/tips.ts';
 import { Donation } from '../../entities/donation.entity.ts';
 import { DonationsOff } from '../../entities/donations-off.entity.ts';
 import { MatchPlayer } from '../../entities/match-player.entity.ts';
 import { Match } from '../../entities/match.entity.ts';
-import { cursorOf, keyOf, keysetAfter, olderThan } from '../../lib/keyset.ts';
+import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { DonationPaying, DonationPlayers, DonationView, Donations, DonationsState } from '../../schemas.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/audit.ts';
 import { donationVerdict, type DonationAfter, type Given } from '../reconcile/verdicts.ts';

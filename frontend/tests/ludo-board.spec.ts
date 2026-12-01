@@ -20,11 +20,11 @@ import type { Act, Batch } from '../src/game/stage/feed.ts';
 import { LIVE_OVER, createPresenter, type Sight } from '../src/game/stage/presenter.ts';
 import { createStage, type Stage } from '../src/game/stage/stage.ts';
 import type { Cue, SoundHandle } from '../src/game/sound.ts';
-import { ludoEngine } from '../../backend/src/domains/match/engines/ludo.ts';
-import { apply } from '../../backend/src/domains/match/ludo/engine.ts';
-import { FINISHED, RING_STEPS, YARD, cellAt, coloursFor, ringIndex, type LudoColour } from '../../backend/src/domains/match/ludo/board.ts';
-import type { EngineAction, LudoState } from '../../backend/src/domains/match/ludo/state.ts';
-import { PAUSES } from '../../backend/src/domains/match/pauses.ts';
+import { ludoEngine } from '../../backend/src/contract.ts';
+import { ludoApply as apply } from '../../backend/src/contract.ts';
+import { FINISHED, RING_STEPS, YARD, cellAt, coloursFor, ringIndex, type LudoColour } from '../../backend/src/contract.ts';
+import type { EngineAction, LudoState } from '../../backend/src/contract.ts';
+import { PAUSES } from '../../backend/src/contract.ts';
 
 interface Drawn
 {

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { BUNDLES, bundlePriceFor, lookOf } from '../../backend/src/domains/shop/catalogue.ts';
+import { BUNDLES, bundlePriceFor, lookOf } from '../../backend/src/contract.ts';
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import type { Eip1193Provider } from '../src/lib/wallet.ts';
@@ -11,7 +11,7 @@ import { useSession } from '../src/stores/session.store.ts';
 import { SETTLE_MS, useShop } from '../src/stores/shop.store.ts';
 import { useToasts } from '../src/stores/toasts.store.ts';
 import { useWallet } from '../src/stores/wallet.store.ts';
-import type { Account } from '../../backend/src/schemas.ts';
+import type { Account } from '../../backend/src/contract.ts';
 import { failShopOrder, NURA_SHOP, sellShopOrder, server } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';
 

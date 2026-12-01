@@ -1,6 +1,6 @@
 import { Link, createResource } from 'azerothjs';
 
-import type { AdminInvites } from '../../../../backend/src/schemas.ts';
+import type { AdminInvites } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import Icon from '../../icons/icon.component.azeroth';
 import { useAddress } from '../../lib/page-param.ts';

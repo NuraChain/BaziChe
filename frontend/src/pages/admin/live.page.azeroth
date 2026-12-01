@@ -1,6 +1,6 @@
 import { createResource, useHead } from 'azerothjs';
 
-import type { AdminLive } from '../../../../backend/src/schemas.ts';
+import type { AdminLive } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.azeroth';
 import LiveRow, { LIVE_COLUMNS, type AdminLiveRow } from '../../components/admin/live-row.component.azeroth';

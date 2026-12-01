@@ -1,7 +1,7 @@
 import { createResource, useHead } from 'azerothjs';
 
-import { CHECK_LISTS, type CheckList } from '../../../../backend/src/domains/reconcile/kinds.ts';
-import type { AdminCheck, AdminChecks } from '../../../../backend/src/schemas.ts';
+import { CHECK_LISTS, type CheckList } from '../../../../backend/src/contract.ts';
+import type { AdminCheck, AdminChecks } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.azeroth';
 import AdminHead from '../../components/admin/admin-head.component.azeroth';

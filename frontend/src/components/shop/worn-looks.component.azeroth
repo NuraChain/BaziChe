@@ -1,7 +1,7 @@
 import type { MatchPlayer } from '../../data/match.ts';
 import { openLook } from '../../lib/look-sheet.ts';
 import { itemName } from '../../lib/shop.ts';
-import { lookOf } from '../../../../backend/src/domains/shop/catalogue.ts';
+import { lookOf } from '../../../../backend/src/contract.ts';
 import '../../locales/shop-catalogue.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 

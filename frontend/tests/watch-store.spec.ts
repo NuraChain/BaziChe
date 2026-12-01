@@ -6,7 +6,7 @@ import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import { OPENING_MS, useBoard, type MatchEvent } from '../src/stores/match.store.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/stores/realtime.store.ts';
 import { useWatch } from '../src/stores/watch.store.ts';
-import { WATCH_TAIL } from '../../backend/src/domains/match/turns.ts';
+import { WATCH_TAIL } from '../../backend/src/contract.ts';
 import type { MatchView, MatchWatch } from '../src/api.ts';
 import { ApiError, client } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';

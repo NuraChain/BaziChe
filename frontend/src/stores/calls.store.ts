@@ -1,9 +1,9 @@
 import { createMemo, createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
 import { ApiError, client, type CallView, type CallsState, type VoiceChatState } from '../api.ts';
-import { CALL_REFUSALS, type CallRefusal } from '../../../backend/src/domains/call/refusals.ts';
-import { CALL_ROOM } from '../../../backend/src/domains/call/rules.ts';
-import { outranks } from '../../../backend/src/domains/group/roles.ts';
+import { CALL_REFUSALS, type CallRefusal } from '../../../backend/src/contract.ts';
+import { CALL_ROOM } from '../../../backend/src/contract.ts';
+import { groupOutranks as outranks } from '../../../backend/src/contract.ts';
 import { attempt } from '../lib/attempt.ts';
 import { createGuesses } from '../lib/guess.ts';
 import { joinVoice } from '../lib/join-voice.ts';

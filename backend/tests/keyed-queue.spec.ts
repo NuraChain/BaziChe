@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { keyedQueue } from '../src/lib/keyed-queue.ts';
+import { keyedQueue } from '../src/core/lib/keyed-queue.ts';
 
 const gate = () =>
 {

@@ -1,4 +1,4 @@
-import { CALL_ENDINGS, type CallEnding, type CallKind } from '../../../../backend/src/domains/call/rules.ts';
+import { CALL_ENDINGS, type CallEnding, type CallKind } from '../../../../backend/src/contract.ts';
 import type { MessageLine } from '../../data/chat.ts';
 import { isLineKey, namedParams } from '../../lib/lines.ts';
 import type { MessageKey } from '../../locales/en.ts';

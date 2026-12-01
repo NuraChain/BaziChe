@@ -1,6 +1,6 @@
 import type { EntityManager } from 'typeorm';
 
-import { rowsOf } from '../../lib/rows.ts';
+import { rowsOf } from '../../core/lib/rows.ts';
 import { systemNameOf, type SystemName } from './names.ts';
 import { STYLE_MOST, type Skill, type SystemConfig } from './rules.ts';
 

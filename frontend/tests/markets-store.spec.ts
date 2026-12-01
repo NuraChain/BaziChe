@@ -11,7 +11,7 @@ import { NUDGE_WINDOW_MS, useRealtime } from '../src/stores/realtime.store.ts';
 import { useSession } from '../src/stores/session.store.ts';
 import { useToasts } from '../src/stores/toasts.store.ts';
 import { useWallet } from '../src/stores/wallet.store.ts';
-import type { Account, MarketPositionView, MarketView } from '../../backend/src/schemas.ts';
+import type { Account, MarketPositionView, MarketView } from '../../backend/src/contract.ts';
 import { NURA_MARKETS, client, server, settleClaim, settlePosition } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';
 

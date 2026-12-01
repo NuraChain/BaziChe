@@ -4,7 +4,7 @@ import { getMetadataArgsStorage } from 'typeorm';
 import { describe, expect, it } from 'vitest';
 
 import '../src/entities/index.ts';
-import { GAME_SEEDS } from '../src/db/seed-reference.ts';
+import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { CLOCKS, CLOCK_DEFAULT, clockFor, clockOf, isClock } from '../src/domains/table/clocks.ts';
 import type { QuickClock } from '../src/domains/table/quick.ts';
 import { tableCreateInput, tableQuickInput, tableRules, tableSummary } from '../src/schemas.ts';

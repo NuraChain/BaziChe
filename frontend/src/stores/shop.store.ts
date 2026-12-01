@@ -9,7 +9,7 @@ import {
     type ShopOrderView,
     type ShopState
 } from '../api.ts';
-import { bundleOf, bundlePriceFor, type ShopSlot } from '../../../backend/src/domains/shop/catalogue.ts';
+import { bundleOf, bundlePriceFor, type ShopSlot } from '../../../backend/src/contract.ts';
 import { attempt } from '../lib/attempt.ts';
 import { createGuesses } from '../lib/guess.ts';
 import { newestRead } from '../lib/newest-read.ts';

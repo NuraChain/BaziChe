@@ -5,7 +5,7 @@ import { goneKey, type PlateTone } from './plate-tag.ts';
 import { INITIAL } from './seats.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { nextMissForfeits } from '../../../../backend/src/domains/match/turns.ts';
+import { nextMissForfeits } from '../../../../backend/src/contract.ts';
 import type { LudoSeat, MatchPlayer } from '../../data/match.ts';
 
 const PIPS = [0, 1, 2, 3];

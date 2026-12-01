@@ -1,5 +1,5 @@
-import { voiceAad } from '../../../backend/src/domains/chat/envelope.ts';
-import { VOICE_WAVE_BARS } from '../../../backend/src/domains/chat/voice.ts';
+import { voiceAad } from '../../../backend/src/contract.ts';
+import { VOICE_WAVE_BARS } from '../../../backend/src/contract.ts';
 import { fromBase64Url, toBase64Url } from './device-id.ts';
 
 /** What a recorder is asked to make, in order: Opus first, the smallest for a voice, then AAC. */

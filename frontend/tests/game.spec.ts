@@ -4,13 +4,13 @@ import { BLOCK, CELL, GOAL_REACH, GRID, HOME_SCALE, HOME_SLOTS, MARGIN, NEST, NE
 import { FINISHED, YARD, pathBetween } from '../src/game/board/path.ts';
 import { createRinger, createSound, createVoices, endCue, offsetOf, onBed, resetSound } from '../src/game/sound.ts';
 import { CUES, PACKS, SAMPLED, TABLE_PACKS, unpack, VOICE_PACKS, type Pack } from '../src/game/sound-files.ts';
-import { ENTRY, RING_CELLS, cellAt } from '../../backend/src/domains/match/ludo/board.ts';
+import { ENTRY, RING_CELLS, cellAt } from '../../backend/src/contract.ts';
 import { chairsOf, ludoOf, type LudoSeat } from '../src/data/match.ts';
 import { seatsFor } from '../src/components/games/seats.ts';
 import { aroundTable } from '../src/components/games/table-seats.ts';
 import type { MatchView } from '../src/api.ts';
 import { RANKS as CLIENT_RANKS, SUITS as CLIENT_SUITS, SUIT_ICON, arrangeHand, rankOf as clientRank, suitOf as clientSuit } from '../src/data/cards.ts';
-import { RANKS as SERVER_RANKS, SUITS as SERVER_SUITS, rankOf as serverRank, suitOf as serverSuit } from '../../backend/src/domains/match/cards/cards.ts';
+import { RANKS as SERVER_RANKS, SUITS as SERVER_SUITS, rankOf as serverRank, suitOf as serverSuit } from '../../backend/src/contract.ts';
 
 /**
  * The board, from the three angles a rendering test cannot reach.

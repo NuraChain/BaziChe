@@ -1,4 +1,4 @@
-import type { VoiceRefusal } from '../../../backend/src/domains/chat/voice.ts';
+import type { VoiceRefusal } from '../../../backend/src/contract.ts';
 
 /**
  * Why a voice file did not go up or come down: one of the server's words, `network` when no answer

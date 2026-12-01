@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
 import { replayOf } from '../src/game/chess-replay.ts';
-import { START, fenOf, squareNamed } from '../../backend/src/domains/match/chess/board.ts';
+import { CHESS_START as START, fenOf, squareNamed } from '../../backend/src/contract.ts';
 
 const sq = (name: string) => squareNamed(name)!;
 

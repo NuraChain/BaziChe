@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import '../src/entities/index.ts';
 
-import { GAME_SEEDS } from '../src/db/seed-reference.ts';
+import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { RUNGS } from '../src/domains/achieve/families.ts';
 import { FILE_AS } from '../src/domains/chat/files.ts';
 import type { Plan } from '../src/domains/match/judge.ts';

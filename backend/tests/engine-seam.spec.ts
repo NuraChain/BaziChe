@@ -220,7 +220,7 @@ describe('what a player asked for', () =>
 {
     it('is written to the ledger and read back for its verb alone, so the cards put face down stay there', () =>
     {
-        const readers = ['domains/match/service.ts', 'domains/match/record.ts', 'domains/match/levels.ts', 'domains/achieve/service.ts', 'db/schema.ts'];
+        const readers = ['domains/match/service.ts', 'domains/match/record.ts', 'domains/match/levels.ts', 'domains/achieve/service.ts', 'core/db/schema.ts'];
 
         for (const name of readers)
         {

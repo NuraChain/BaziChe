@@ -1,4 +1,4 @@
-import type { Colour } from '../../../../backend/src/domains/match/chess/board.ts';
+import type { Colour } from '../../../../backend/src/contract.ts';
 import type { Step } from '../vfx/engine.ts';
 import type { Collection } from './table.ts';
 

@@ -40,8 +40,8 @@ import { leaveLead, whyRefused } from '../../lib/open-table.ts';
 import { copyText } from '../../lib/clipboard.ts';
 import { joinVoice } from '../../lib/join-voice.ts';
 import { BOARDS, drawable, stakedOf, type BoardComponent, type Staked } from '../../components/games/boards.ts';
-import { turnMs } from '../../../../backend/src/domains/match/turns.ts';
-import { feeFor } from '../../../../backend/src/domains/stake/policy.ts';
+import { turnMs } from '../../../../backend/src/contract.ts';
+import { feeFor } from '../../../../backend/src/contract.ts';
 
 const RESULT_VISIBLE_MS = 10_000;
 

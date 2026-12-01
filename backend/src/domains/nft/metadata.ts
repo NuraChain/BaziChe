@@ -1,4 +1,4 @@
-import { tokenIdOf, tokenPathOf } from '../../chain/minting.ts';
+import { tokenIdOf, tokenPathOf } from '../../core/chain/minting.ts';
 import { RUNGS } from '../achieve/families.ts';
 import { COLLECTION_BLURBS, COLLECTION_NAMES, LOOKS, type ShopKind, type ShopLook } from '../shop/catalogue.ts';
 import type { Rung } from '../achieve/ladders.ts';

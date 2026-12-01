@@ -1,4 +1,4 @@
-import { normalizeName } from '../../../backend/src/lib/naming.ts';
+import { normalizeName } from '../../../backend/src/contract.ts';
 
 export type Inline =
     | { t: 'text'; v: string }

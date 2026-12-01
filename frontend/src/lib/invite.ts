@@ -1,4 +1,4 @@
-import { VISITOR_SHAPE, codeFrom } from '../../../backend/src/domains/invite/policy.ts';
+import { VISITOR_SHAPE, codeFrom } from '../../../backend/src/contract.ts';
 import { runtime } from './runtime.ts';
 import { forget, recallJson, rememberJson } from './storage.ts';
 

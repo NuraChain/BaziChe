@@ -2,7 +2,7 @@ import type { HttpError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 import { getAddress, isAddress, type Address } from 'viem';
 
-import { orderIdOf, type ShopAsked, type ShopChain } from '../../chain/shop.ts';
+import { orderIdOf, type ShopAsked, type ShopChain } from '../../core/chain/shop.ts';
 import { ShopOrder, User } from '../../entities/index.ts';
 import type { AdminShopMoney } from '../../schemas.ts';
 import { refundAsked } from '../shop/orders.ts';

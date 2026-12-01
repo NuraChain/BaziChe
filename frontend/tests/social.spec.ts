@@ -6,7 +6,7 @@ import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import { fold, namesOf, narrowed, rank, ranked } from '../src/services/search.service.ts';
 import { mutualCount } from '../src/services/social.service.ts';
 import { setChatSource, useChat } from '../src/stores/chat.store.ts';
-import { THREAD_PAGE } from '../../backend/src/domains/chat/pages.ts';
+import { THREAD_PAGE } from '../../backend/src/contract.ts';
 import { createApiSource, type ChatSource } from '../src/services/chat.source.ts';
 import { ApiError, client, server } from './fake-api.ts';
 import { useLocale } from '../src/stores/locale.store.ts';

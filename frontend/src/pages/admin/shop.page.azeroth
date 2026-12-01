@@ -1,7 +1,7 @@
 import { createResource, useHead } from 'azerothjs';
 
-import { SHOP_COLLECTIONS, bundleOf, lookOf, type ShopCollection } from '../../../../backend/src/domains/shop/catalogue.ts';
-import type { AdminShop } from '../../../../backend/src/schemas.ts';
+import { SHOP_COLLECTIONS, bundleOf, lookOf, type ShopCollection } from '../../../../backend/src/contract.ts';
+import type { AdminShop } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.azeroth';
 import AdminHead from '../../components/admin/admin-head.component.azeroth';

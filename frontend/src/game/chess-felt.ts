@@ -1,5 +1,5 @@
-import { EMPTY, colourOf, kindOf, opponent, pieceOf, type Colour, type Kind, type Piece } from '../../../backend/src/domains/match/chess/board.ts';
-import { attacked, kingOf } from '../../../backend/src/domains/match/chess/moves.ts';
+import { EMPTY, colourOf, kindOf, opponent, pieceOf, type Colour, type Kind, type Piece } from '../../../backend/src/contract.ts';
+import { attacked, kingOf } from '../../../backend/src/contract.ts';
 import type { MatchLog } from '../api.ts';
 import type { ChessBoard } from '../data/match.ts';
 

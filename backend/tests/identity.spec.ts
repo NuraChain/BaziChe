@@ -4,7 +4,7 @@ import { privateKeyToAccount } from 'viem/accounts';
 
 import { signInText, verifySignature } from '../src/domains/identity/signature.ts';
 import { candidatesFor, checkHandle, handleFromAddress, normalizeHandle } from '../src/domains/identity/handle.ts';
-import { hashToken, isAddress, mintNonce, mintToken, normalizeAddress } from '../src/lib/crypto.ts';
+import { hashToken, isAddress, mintNonce, mintToken, normalizeAddress } from '../src/core/lib/crypto.ts';
 import { callOf, closeChains, fakeChain, lookupGateway, offchainLookup, silentChain, type Answer, type Rpc } from './fake-chain.ts';
 
 /**

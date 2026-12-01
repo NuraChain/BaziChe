@@ -1,14 +1,14 @@
 import type { Hex } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 
-import { STAKE_FIELDS, commitOf, stakeDomain } from '../../backend/src/chain/vault.ts';
-import type { Engine, TableConfig } from '../../backend/src/domains/match/engine.ts';
-import { backgammonEngine } from '../../backend/src/domains/match/engines/backgammon.ts';
-import { hokmEngine } from '../../backend/src/domains/match/engines/hokm.ts';
-import { ludoEngine } from '../../backend/src/domains/match/engines/ludo.ts';
-import { pokerEngine } from '../../backend/src/domains/match/engines/poker.ts';
-import { OPENING, seedOf, stakeDraws, stakeMatchId } from '../../backend/src/domains/match/fair.ts';
-import { hmacSha256, keccak } from '../../backend/src/lib/crypto.ts';
+import { STAKE_FIELDS, commitOf, stakeDomain } from '../../backend/src/contract.ts';
+import type { Engine, TableConfig } from '../../backend/src/contract.ts';
+import { backgammonEngine } from '../../backend/src/contract.ts';
+import { hokmEngine } from '../../backend/src/contract.ts';
+import { ludoEngine } from '../../backend/src/contract.ts';
+import { pokerEngine } from '../../backend/src/contract.ts';
+import { OPENING, seedOf, stakeDraws, stakeMatchId } from '../../backend/src/contract.ts';
+import { hmacSha256, keccak } from '../../backend/src/contract.ts';
 import type { MatchPlay, MatchProof } from '../src/api.ts';
 
 export const PLAYERS = [

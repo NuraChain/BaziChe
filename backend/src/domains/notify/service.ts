@@ -1,8 +1,8 @@
 import { IsNull, type DataSource } from 'typeorm';
 
 import type { NotificationKind } from '../../entities/notification.entity.ts';
-import { cursorOf, instantOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../lib/keyset.ts';
-import { rowsOf } from '../../lib/rows.ts';
+import { cursorOf, instantOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
+import { rowsOf } from '../../core/lib/rows.ts';
 import { Mute } from '../../entities/mute.entity.ts';
 import { NOTICE_OF } from './notices.ts';
 import { Notification } from '../../entities/notification.entity.ts';

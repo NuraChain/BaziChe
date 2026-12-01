@@ -1,6 +1,6 @@
 import { encodeFunctionData, isAddress, parseAbi, type Address } from 'viem';
 
-import type { ChainCall, ChainProfile, PersonRecord } from '../schemas.ts';
+import type { ChainCall, ChainProfile, PersonRecord } from '../../schemas.ts';
 import { boundedClient, reached } from './rpc.ts';
 
 export const RECORD_KEY = 'games.nura.record';

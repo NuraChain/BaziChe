@@ -1,5 +1,5 @@
-import { lookOf } from '../../../../backend/src/domains/shop/catalogue.ts';
-import { REPRICE_LEAST, REPRICE_MOST, isRepricePercent, movedBy } from '../../../../backend/src/domains/shop/reprice.ts';
+import { lookOf } from '../../../../backend/src/contract.ts';
+import { REPRICE_LEAST, REPRICE_MOST, isRepricePercent, movedBy } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { nuraOf } from '../../lib/nura.ts';

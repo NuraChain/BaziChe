@@ -6,7 +6,7 @@ import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import { useParty } from '../../stores/party.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { INVITE_MS } from '../../../../backend/src/domains/party/rules.ts';
+import { INVITE_MS } from '../../../../backend/src/contract.ts';
 import GameIcon from '../games/game-icon.component.azeroth';
 import Avatar from '../ui/avatar.component.azeroth';
 import Button from '../ui/button.component.azeroth';

@@ -1,6 +1,6 @@
 import { untrack } from 'azerothjs';
 
-import { cellAt, type Cell } from '../../../../backend/src/domains/match/ludo/board.ts';
+import { cellAt, type Cell } from '../../../../backend/src/contract.ts';
 import { pathBetween } from '../../game/board/path.ts';
 import { CELL, DIE_SIZE, DROP, MARGIN, NEST, NEST_SPREAD, NEST_WELLS, YARD_AT, YARD_SIZE } from '../../game/layout.ts';
 import { dieDress } from '../../game/looks/dice.ts';

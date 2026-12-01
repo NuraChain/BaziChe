@@ -40,7 +40,7 @@ export function createServerLogger(config: ServerConfig)
 {
     return createLogger({
         level: config.env === 'production' ? 'warn' : 'debug',
-        sink: teeSink(terminalSink(), fileSink(new URL('../.logs/', import.meta.url))),
+        sink: teeSink(terminalSink(), fileSink(new URL('../../.logs/', import.meta.url))),
         redact: REDACT,
         fields: { service: 'baziche-server', env: config.env }
     });

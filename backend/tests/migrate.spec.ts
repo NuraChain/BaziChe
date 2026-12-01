@@ -2,11 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { destructive, keptFirst, meaningful, type Statement } from '../src/db/drift.ts';
-import { migrate, type MigrationTarget } from '../src/db/migrate.ts';
-import { MIGRATION_NAME, migrationSourceOf, registered } from '../src/db/migration-file.ts';
-import { MIGRATIONS } from '../src/db/migrations/index.ts';
-import { HAND_BUILT_INDEX_NAMES } from '../src/db/schema.ts';
+import { destructive, keptFirst, meaningful, type Statement } from '../src/core/db/drift.ts';
+import { migrate, type MigrationTarget } from '../src/core/db/migrate.ts';
+import { MIGRATION_NAME, migrationSourceOf, registered } from '../src/core/db/migration-file.ts';
+import { MIGRATIONS } from '../src/core/db/migrations/index.ts';
+import { HAND_BUILT_INDEX_NAMES } from '../src/core/db/schema.ts';
 
 /**
  * What a start does to the database, step by step, against a database that answers as told: built
@@ -249,7 +249,7 @@ describe('a migration\'s file', () =>
 
     it('is added to the list after the others, its import beside theirs', () =>
     {
-        const live = readFileSync(new URL('../src/db/migrations/index.ts', import.meta.url), 'utf8');
+        const live = readFileSync(new URL('../src/core/db/migrations/index.ts', import.meta.url), 'utf8');
         const empty = live.replace(/^import \{ \w+ \} from '\.\/\d{13}-\w+\.ts';\n/gm, '').replace(/= \[[^\]]*\];/, '= [];');
         const once = registered(empty, 'AddChannelTopic', 1730000000000);
         const twice = registered(once, 'DropOldColumn', 1730000000001);
@@ -270,7 +270,7 @@ describe('the migrations', () =>
 {
     it('are every file in the folder, each once, listed oldest first', () =>
     {
-        const files = readdirSync(new URL('../src/db/migrations/', import.meta.url)).filter((file) => file !== 'index.ts').sort();
+        const files = readdirSync(new URL('../src/core/db/migrations/', import.meta.url)).filter((file) => file !== 'index.ts').sort();
         const named = files.map((file) => /^(\d{13})-([A-Za-z0-9]+)\.ts$/.exec(file));
 
         expect(named.every((one) => one !== null), `a file in the folder is not <milliseconds>-<Name>.ts: ${ files.join(', ') }`).toBe(true);

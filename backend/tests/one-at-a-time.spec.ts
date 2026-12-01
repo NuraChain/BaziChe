@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { migrationSource } from '../src/db/migrate.ts';
-import { oneAtATime, queueRunners } from '../src/lib/one-at-a-time.ts';
+import { migrationSource } from '../src/core/db/migrate.ts';
+import { oneAtATime, queueRunners } from '../src/core/lib/one-at-a-time.ts';
 
 const runner = (): { query: (sql: string) => Promise<string>; peak: () => number; order: string[] } =>
 {

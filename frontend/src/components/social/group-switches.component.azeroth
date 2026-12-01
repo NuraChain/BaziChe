@@ -1,4 +1,4 @@
-import { SWITCHES, type GroupSwitch, type GroupSwitches } from '../../../../backend/src/domains/group/roles.ts';
+import { SWITCHES, type GroupSwitch, type GroupSwitches } from '../../../../backend/src/contract.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import Toggle from '../ui/switch.component.azeroth';
 

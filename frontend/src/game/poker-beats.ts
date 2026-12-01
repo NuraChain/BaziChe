@@ -1,4 +1,4 @@
-import { PAUSES } from '../../../backend/src/domains/match/pauses.ts';
+import { PAUSES } from '../../../backend/src/contract.ts';
 
 export const CHIP_FLY = 300;
 

@@ -1,5 +1,5 @@
-import { legalCards, trickWinner, worthKeeping } from '../../../../backend/src/domains/match/hokm/cards.ts';
-import { SUITS, suitOf } from '../../../../backend/src/domains/match/cards/cards.ts';
+import { legalCards, trickWinner, worthKeeping } from '../../../../backend/src/contract.ts';
+import { SUITS, suitOf } from '../../../../backend/src/contract.ts';
 import type { HokmBoard } from '../../data/match.ts';
 import type { Tip } from './tip.ts';
 

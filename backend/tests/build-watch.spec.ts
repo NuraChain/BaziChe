@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { watchBuild } from '../src/http/build-watch.ts';
+import { watchBuild } from '../src/core/http/build-watch.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 

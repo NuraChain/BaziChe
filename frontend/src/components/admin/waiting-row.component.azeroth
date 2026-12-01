@@ -1,5 +1,5 @@
-import { outranks } from '../../../../backend/src/domains/admin/roles.ts';
-import type { AdminTables } from '../../../../backend/src/schemas.ts';
+import { adminOutranks as outranks } from '../../../../backend/src/contract.ts';
+import type { AdminTables } from '../../../../backend/src/contract.ts';
 import { GAMES } from '../../data/games.ts';
 import Icon from '../../icons/icon.component.azeroth';
 import { nuraOf } from '../../lib/nura.ts';

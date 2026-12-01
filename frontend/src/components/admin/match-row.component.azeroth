@@ -1,5 +1,5 @@
-import { outranks, type StaffRole, type StuckKind } from '../../../../backend/src/domains/admin/roles.ts';
-import type { AdminMatches } from '../../../../backend/src/schemas.ts';
+import { adminOutranks as outranks, type StaffRole, type StuckKind } from '../../../../backend/src/contract.ts';
+import type { AdminMatches } from '../../../../backend/src/contract.ts';
 import { GAMES } from '../../data/games.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import type { MessageKey } from '../../locales/en.ts';

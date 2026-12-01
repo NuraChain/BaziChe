@@ -1,6 +1,6 @@
 import { createResource, untrack, useHead, useNavigate, useParams, type MountNode } from 'azerothjs';
 
-import { codeFrom } from '../../../backend/src/domains/invite/policy.ts';
+import { codeFrom } from '../../../backend/src/contract.ts';
 import '../icons/all.ts';
 import { ApiError, client } from '../api.ts';
 import OverlayHost from '../components/app/overlay-host.component.azeroth';

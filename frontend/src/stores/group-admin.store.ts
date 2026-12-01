@@ -1,6 +1,6 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
-import { GROUP_RIGHTS, type GroupRight, type GroupRole } from '../../../backend/src/domains/group/roles.ts';
+import { GROUP_RIGHTS, type GroupRight, type GroupRole } from '../../../backend/src/contract.ts';
 import { client, type GroupLinks, type GroupLog, type GroupMembers, type GroupReport, type GroupRequests } from '../api.ts';
 import { createGuesses } from '../lib/guess.ts';
 import { readingOf, type Reading } from '../lib/reading.ts';

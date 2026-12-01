@@ -1,7 +1,7 @@
 import { createStore, createSignal, untrack, type Getter } from 'azerothjs';
 
 import { client, type PersonSummary } from '../api.ts';
-import { NAMES_MAX } from '../../../backend/src/domains/social/names.ts';
+import { NAMES_MAX } from '../../../backend/src/contract.ts';
 
 export interface PeopleApi
 {

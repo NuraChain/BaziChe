@@ -1,8 +1,8 @@
 import type { DataSource } from 'typeorm';
-import { RUNGS } from '../domains/achieve/families.ts';
-import { BUNDLES, FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS } from '../domains/shop/catalogue.ts';
-import type { ClockId } from '../domains/table/clocks.ts';
-import type { Partners } from '../domains/table/teams.ts';
+import { RUNGS } from '../../domains/achieve/families.ts';
+import { BUNDLES, FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS } from '../../domains/shop/catalogue.ts';
+import type { ClockId } from '../../domains/table/clocks.ts';
+import type { Partners } from '../../domains/table/teams.ts';
 
 /**
  * The reference catalogue.

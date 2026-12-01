@@ -6,7 +6,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { App, json, pipeline, text } from '@azerothjs/http';
 
-import { accepts, gzipOnTheWay, ownTypes, precompressed } from '../src/http/compression.ts';
+import { accepts, gzipOnTheWay, ownTypes, precompressed } from '../src/core/http/compression.ts';
 
 let root = '';
 

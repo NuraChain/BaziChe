@@ -50,7 +50,7 @@ import {
     type Table as Men,
     type Transfer
 } from '../backgammon-men.ts';
-import { PAUSES } from '../../../../backend/src/domains/match/pauses.ts';
+import { PAUSES } from '../../../../backend/src/contract.ts';
 import { BORNE, ENTRIES, PAIR } from '../looks/backgammon.ts';
 import { celebrationOf, cheerAt } from '../looks/celebrations.ts';
 import { dieDress } from '../looks/dice.ts';

@@ -5,8 +5,8 @@ import { drawable } from '../components/games/boards.ts';
 import { GAMES, gameBySlug, type Game, type GameId } from '../data/games.ts';
 import { TABLE_RULES, defaultTable, type TableConfig, type TableRules } from '../data/tables.ts';
 import { runtime } from '../lib/runtime.ts';
-import { seatsByDefault } from '../../../backend/src/domains/table/quick.ts';
-import { teamsOf } from '../../../backend/src/domains/table/teams.ts';
+import { seatsByDefault } from '../../../backend/src/contract.ts';
+import { teamsOf } from '../../../backend/src/contract.ts';
 import { useRealtime } from './realtime.store.ts';
 import { useSettings } from './settings.store.ts';
 

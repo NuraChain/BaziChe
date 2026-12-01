@@ -1,5 +1,5 @@
-import type { MinterState } from '../../../backend/src/domains/admin/roles.ts';
-import type { AdminMinters } from '../../../backend/src/schemas.ts';
+import type { MinterState } from '../../../backend/src/contract.ts';
+import type { AdminMinters } from '../../../backend/src/contract.ts';
 import type { Tone } from '../components/ui/variants.ts';
 import type { MessageKey } from '../locales/en.ts';
 

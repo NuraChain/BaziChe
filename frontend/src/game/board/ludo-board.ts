@@ -1,4 +1,4 @@
-import { PAUSES } from '../../../../backend/src/domains/match/pauses.ts';
+import { PAUSES } from '../../../../backend/src/contract.ts';
 import { crossedSlop, primaryPress } from '../pointer.ts';
 import { BLOCK, CELL, DIE_SIZE, DROP, GRID, HOME_SCALE, MARGIN, PAWN_BOX, SHADOW_BOX, YARD_AT, YARD_SIZE, aimNear, stackSpot } from '../layout.ts';
 import { celebrationOf, cheerAt } from '../looks/celebrations.ts';

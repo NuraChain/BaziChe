@@ -1,4 +1,4 @@
-import { may, type Ability, type StaffRole } from '../../../backend/src/domains/admin/roles.ts';
+import { may, type Ability, type StaffRole } from '../../../backend/src/contract.ts';
 
 export const ADMIN_SECTIONS = ['overview', 'live', 'people', 'reports', 'support', 'play', 'shop', 'invites', 'system', 'notice', 'seasons', 'money', 'staff', 'log'] as const satisfies readonly Ability[];
 

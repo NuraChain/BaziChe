@@ -18,7 +18,7 @@ import {
     SIGN_IN_SHARE,
     signInLimit,
     signInRateLimit
-} from '../src/http/rate-limit.ts';
+} from '../src/core/http/rate-limit.ts';
 
 /**
  * The QA matrix caught this the hard way: a global limiter metered every static asset, so 600

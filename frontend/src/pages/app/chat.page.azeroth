@@ -8,7 +8,7 @@ import { searchedWords, searchLines } from '../../components/chat/search-lines.t
 import ThreadSearch from '../../components/chat/thread-search.component.azeroth';
 import PinBar from '../../components/chat/pin-bar.component.azeroth';
 import LazyVoiceChatHead from '../../components/call/lazy-voice-chat-head.component.azeroth';
-import { mayIn, mayOn } from '../../../../backend/src/domains/group/roles.ts';
+import { mayIn, mayOn } from '../../../../backend/src/contract.ts';
 import { openGallery } from '../../lib/gallery.ts';
 import { mutedWordsOf } from '../../lib/group-mute.ts';
 import { sendBlockOf } from '../../lib/seal-state.ts';

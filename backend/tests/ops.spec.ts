@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { createOps, FAILURES_KEPT, LOOP_TICK_MS, MINUTE_MS } from '../src/http/ops.ts';
+import { createOps, FAILURES_KEPT, LOOP_TICK_MS, MINUTE_MS } from '../src/core/http/ops.ts';
 
 const START = Date.parse('2026-10-22T10:00:00.000Z');
 

@@ -1,9 +1,9 @@
 import { createResource, untrack } from 'azerothjs';
 
-import { may } from '../../../../backend/src/domains/admin/roles.ts';
-import { isItemId } from '../../../../backend/src/domains/shop/catalogue.ts';
-import type { OrderState } from '../../../../backend/src/domains/shop/policy.ts';
-import type { AdminShopOrders } from '../../../../backend/src/schemas.ts';
+import { may } from '../../../../backend/src/contract.ts';
+import { isItemId } from '../../../../backend/src/contract.ts';
+import type { OrderState } from '../../../../backend/src/contract.ts';
+import type { AdminShopOrders } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { nuraOf } from '../../lib/nura.ts';

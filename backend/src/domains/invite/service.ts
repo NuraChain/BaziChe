@@ -4,7 +4,7 @@ import { HttpError } from '@azerothjs/http';
 import { IsNull, type DataSource, type EntityManager } from 'typeorm';
 
 import { EstablishedPlayer, InviteBoardOff, InviteCode, InviteVisit, Match, MatchPlayer, Referral, User } from '../../entities/index.ts';
-import { cursorOf, keyOf, keysetAfter, olderThan } from '../../lib/keyset.ts';
+import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import { PROFILE_LOOKS, chosenIn, worn } from '../shop/looks.ts';
 import { CODE_ALPHABET, CODE_LENGTH, ESTABLISHED_DAYS, ESTABLISHED_GAMES, MANY_A_DAY, QUICK_MINUTES, TOP_INVITERS, codeFrom, type InviteFlag } from './policy.ts';
 import { INVITE_REFUSALS, type InviteRefusal } from './refusals.ts';

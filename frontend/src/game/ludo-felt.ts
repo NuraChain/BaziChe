@@ -1,4 +1,4 @@
-import { FINISHED, YARD, cellAt, type LudoColour } from '../../../backend/src/domains/match/ludo/board.ts';
+import { FINISHED, YARD, cellAt, type LudoColour } from '../../../backend/src/contract.ts';
 import { HOME_SLOTS, NEST, NEST_SPREAD, NEST_WELLS } from './layout.ts';
 
 export type Fate = 'pending' | 'no-move' | 'three-sixes';

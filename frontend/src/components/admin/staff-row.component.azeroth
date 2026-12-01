@@ -1,5 +1,5 @@
-import type { StaffRole } from '../../../../backend/src/domains/admin/roles.ts';
-import type { StaffList } from '../../../../backend/src/schemas.ts';
+import type { StaffRole } from '../../../../backend/src/contract.ts';
+import type { StaffList } from '../../../../backend/src/contract.ts';
 import { ROLE_WORDS } from '../../lib/staff-words.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import Avatar from '../ui/avatar.component.azeroth';

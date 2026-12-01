@@ -1,5 +1,5 @@
-import type { ShopItemStatus } from '../../../../backend/src/domains/shop/policy.ts';
-import type { AdminShop } from '../../../../backend/src/schemas.ts';
+import type { ShopItemStatus } from '../../../../backend/src/contract.ts';
+import type { AdminShop } from '../../../../backend/src/contract.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import { itemName } from '../../lib/shop.ts';
 import type { MessageKey } from '../../locales/en.ts';

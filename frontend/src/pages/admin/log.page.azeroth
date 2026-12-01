@@ -1,7 +1,7 @@
 import { createResource, untrack, useHead } from 'azerothjs';
 
-import { ACTION_KINDS, type ActionKind } from '../../../../backend/src/domains/admin/roles.ts';
-import type { StaffLog } from '../../../../backend/src/schemas.ts';
+import { ACTION_KINDS, type ActionKind } from '../../../../backend/src/contract.ts';
+import type { StaffLog } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.azeroth';
 import LogEntry from '../../components/admin/log-entry.component.azeroth';

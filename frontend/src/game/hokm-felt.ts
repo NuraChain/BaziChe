@@ -1,4 +1,4 @@
-import { dealerOf } from '../../../backend/src/domains/match/hokm/scoring.ts';
+import { dealerOf } from '../../../backend/src/contract.ts';
 
 export type Phase = 'trump' | 'discard' | 'draw' | 'tricks';
 

@@ -1,4 +1,4 @@
-import { lookOf } from '../../../../backend/src/domains/shop/catalogue.ts';
+import { lookOf } from '../../../../backend/src/contract.ts';
 import Icon from '../../icons/icon.component.azeroth';
 import { nuraOf } from '../../lib/nura.ts';
 import { itemName } from '../../lib/shop.ts';

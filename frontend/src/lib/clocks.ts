@@ -1,4 +1,4 @@
-import { clockOf, type ClockId } from '../../../backend/src/domains/table/clocks.ts';
+import { clockOf, type ClockId } from '../../../backend/src/contract.ts';
 import type { useLocale } from '../stores/locale.store.ts';
 
 export type ClockPace = 'blitz' | 'rapid' | 'classical';

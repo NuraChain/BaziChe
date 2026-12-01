@@ -5,8 +5,8 @@ import { parseEnv } from 'node:util';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { DATABASE_OFFERED, NO_ENV, NUMBERS, addedLines, before, databaseUrlOf, machineValues, missingNames, namesIn, wantsPassword, wholeEnv, whyNot, withPassword } from '../../tools/setup.ts';
-import { DEV_ORIGIN, DEV_PORT } from '../src/dev-origin.ts';
-import { SECRET_LEAST, loadServerConfig, unsafeForProduction } from '../src/env.ts';
+import { DEV_ORIGIN, DEV_PORT } from '../src/core/dev-origin.ts';
+import { SECRET_LEAST, loadServerConfig, unsafeForProduction } from '../src/core/env.ts';
 
 const EXAMPLE = readFileSync(new URL('../../.env.example', import.meta.url), 'utf8');
 

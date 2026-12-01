@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Account } from '../../backend/src/schemas.ts';
+import type { Account } from '../../backend/src/contract.ts';
 import { sectionsFor } from '../src/lib/admin-sections.ts';
 import { manualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';

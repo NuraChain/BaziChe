@@ -1,7 +1,7 @@
 import ConfirmSheet from '../app/confirm-sheet.component.azeroth';
 import Button from '../ui/button.component.azeroth';
 import VoicePeer from '../voice/voice-peer.component.azeroth';
-import { outranks } from '../../../../backend/src/domains/group/roles.ts';
+import { groupOutranks as outranks } from '../../../../backend/src/contract.ts';
 import { useAccount } from '../../stores/account.store.ts';
 import { useCalls } from '../../stores/calls.store.ts';
 import { useLocale } from '../../stores/locale.store.ts';

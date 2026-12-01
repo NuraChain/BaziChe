@@ -6,7 +6,7 @@ import Toggle from '../ui/switch.component.azeroth';
 import Chip from '../ui/chip.component.azeroth';
 import Segmented from '../ui/segmented.component.azeroth';
 import SheetHeader from '../ui/sheet-header.component.azeroth';
-import { STAKE_LADDER } from '../../../../backend/src/domains/stake/policy.ts';
+import { STAKE_LADDER } from '../../../../backend/src/contract.ts';
 import type { GameId } from '../../data/games.ts';
 import { formatsOf, type TableMode } from '../../data/tables.ts';
 import { faceOf, paceOf } from '../../lib/clocks.ts';

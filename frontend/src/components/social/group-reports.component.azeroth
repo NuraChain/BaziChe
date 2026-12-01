@@ -1,4 +1,4 @@
-import { mayIn, type GroupAct } from '../../../../backend/src/domains/group/roles.ts';
+import { mayIn, type GroupAct } from '../../../../backend/src/contract.ts';
 import type { GroupReport, GroupSummary } from '../../api.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { whyFailed } from '../../lib/failure.ts';

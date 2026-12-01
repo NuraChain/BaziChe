@@ -1,5 +1,5 @@
-import type { CheckFamily, CheckKind, CheckResolution } from '../../../backend/src/domains/reconcile/kinds.ts';
-import type { AdminCheck } from '../../../backend/src/schemas.ts';
+import type { CheckFamily, CheckKind, CheckResolution } from '../../../backend/src/contract.ts';
+import type { AdminCheck } from '../../../backend/src/contract.ts';
 import type { SaidPart } from '../components/admin/said.component.azeroth';
 import { GAMES } from '../data/games.ts';
 import type { IconName } from '../icons/all.ts';

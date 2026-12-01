@@ -1,4 +1,4 @@
-import type { ShopCollection } from '../../../../backend/src/domains/shop/catalogue.ts';
+import type { ShopCollection } from '../../../../backend/src/contract.ts';
 
 /** Three stops of one material, from where the light falls to where it does not. */
 export type Ramp = readonly [lit: string, mid: string, dark: string];

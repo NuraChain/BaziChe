@@ -9,10 +9,10 @@ import { FILE_REFUSALS, FILE_SEALED_MOST } from './domains/chat/files.ts';
 import { VOICE_FILE_MOST, VOICE_REFUSALS } from './domains/chat/voice.ts';
 import { avatarFile } from './domains/identity/avatar.ts';
 import { achievementMedal, achievementMetadata, lookMetadata } from './domains/nft/metadata.ts';
-import { sameSiteWrites } from './http/origin.ts';
-import { wellFormed } from './http/well-formed.ts';
+import { sameSiteWrites } from './core/http/origin.ts';
+import { wellFormed } from './core/http/well-formed.ts';
 import type { Ports } from './ports.ts';
-import type { ServerConfig } from './env.ts';
+import type { ServerConfig } from './core/env.ts';
 import { buildPorts } from './services.ts';
 
 export interface AppDeps

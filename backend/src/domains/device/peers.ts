@@ -1,6 +1,6 @@
 import type { DataSource } from 'typeorm';
 
-import { rowsOf } from '../../lib/rows.ts';
+import { rowsOf } from '../../core/lib/rows.ts';
 
 /**
  * The devices of the people in a conversation, as a PEER may see them.

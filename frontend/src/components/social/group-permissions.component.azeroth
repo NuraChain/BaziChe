@@ -1,6 +1,6 @@
 import { untrack } from 'azerothjs';
 
-import type { GroupSwitch, GroupSwitches } from '../../../../backend/src/domains/group/roles.ts';
+import type { GroupSwitch, GroupSwitches } from '../../../../backend/src/contract.ts';
 import type { GroupSummary } from '../../api.ts';
 import { whyGroup } from '../../lib/group-refusal.ts';
 import { createGuesses, type Guess } from '../../lib/guess.ts';

@@ -1,7 +1,7 @@
 import { NotFoundError } from '@azerothjs/http';
 import { feature, reply } from '@azerothjs/http/api';
 
-import { clearSessionCookie, offChain, readSessionToken, requireSession, sessionCookie } from './http/auth.ts';
+import { clearSessionCookie, offChain, readSessionToken, requireSession, sessionCookie } from './core/http/auth.ts';
 import type { Ports } from './ports.ts';
 import {
     supportCreate, supportReply, supportRef, supportThreadQuery, supportThread, supportListQuery, supportList,

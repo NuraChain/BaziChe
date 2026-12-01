@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setFlagsFromString } from 'node:v8';
 import { runInNewContext } from 'node:vm';
 
-import { createHub, EDGES_TTL_MS, LINGER_MS, PULSE_MS, SEEN_MS, TICK_MS, type Connection, type Edges, type Hub, type Wire } from '../src/realtime/hub.ts';
-import { SEE_MOST } from '../src/realtime/frames.ts';
+import { createHub, EDGES_TTL_MS, LINGER_MS, PULSE_MS, SEEN_MS, TICK_MS, type Connection, type Edges, type Hub, type Wire } from '../src/core/realtime/hub.ts';
+import { SEE_MOST } from '../src/core/realtime/frames.ts';
 import type { Party } from '../src/domains/social/policy.ts';
-import type { Principal } from '../src/http/auth.ts';
-import type { ServerFrame } from '../src/realtime/frames.ts';
+import type { Principal } from '../src/core/http/auth.ts';
+import type { ServerFrame } from '../src/core/realtime/frames.ts';
 import type { Pulse } from '../src/schemas.ts';
 
 /**

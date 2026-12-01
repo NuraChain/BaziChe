@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { messageAad, type MessageAad } from '../../backend/src/domains/chat/envelope.ts';
+import { messageAad, type MessageAad } from '../../backend/src/contract.ts';
 import {
     checkConfirmation,
     commitmentOf,

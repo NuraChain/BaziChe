@@ -1,4 +1,4 @@
-import type { ClientFrame, PresenceEntry, ServerFrame } from '../../backend/src/realtime/frames.ts';
+import type { ClientFrame, PresenceEntry, ServerFrame } from '../../backend/src/contract.ts';
 import type { RealtimeHandlers, RealtimeSource } from '../src/services/realtime.source.ts';
 
 /**

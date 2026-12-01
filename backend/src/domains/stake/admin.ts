@@ -2,7 +2,7 @@ import type { HttpError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 import { getAddress, isAddress, type Address } from 'viem';
 
-import type { Asked, Vault } from '../../chain/vault.ts';
+import type { Asked, Vault } from '../../core/chain/vault.ts';
 import { Escrow } from '../../entities/escrow.entity.ts';
 import type { AdminVault } from '../../schemas.ts';
 import { tableRefusal } from '../table/service.ts';

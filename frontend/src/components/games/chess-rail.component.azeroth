@@ -4,7 +4,7 @@ import TablePlate from './table-plate.component.azeroth';
 import TurnClock from './turn-clock.component.azeroth';
 import IconButton from '../ui/icon-button.component.azeroth';
 import { useLocale } from '../../stores/locale.store.ts';
-import type { Colour } from '../../../../backend/src/domains/match/chess/board.ts';
+import type { Colour } from '../../../../backend/src/contract.ts';
 import type { Tip } from '../../game/helpers/tip.ts';
 import type { PlateTone } from './plate-tag.ts';
 import type { MatchPlayer } from '../../data/match.ts';

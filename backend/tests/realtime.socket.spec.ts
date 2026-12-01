@@ -9,12 +9,12 @@ import { readFileSync } from 'node:fs';
 import { ForbiddenError } from '@azerothjs/http';
 import { FrameParser, OPCODE, serializeFrame } from '@azerothjs/ws';
 
-import { attachRealtime } from '../src/realtime/gateway.ts';
-import { createHub } from '../src/realtime/hub.ts';
-import type { ServerConfig } from '../src/env.ts';
+import { attachRealtime } from '../src/core/realtime/gateway.ts';
+import { createHub } from '../src/core/realtime/hub.ts';
+import type { ServerConfig } from '../src/core/env.ts';
 import type { Ports } from '../src/ports.ts';
-import type { Principal } from '../src/http/auth.ts';
-import { SEE_MOST, type ServerFrame } from '../src/realtime/frames.ts';
+import type { Principal } from '../src/core/http/auth.ts';
+import { SEE_MOST, type ServerFrame } from '../src/core/realtime/frames.ts';
 
 /**
  * The handful of claims that need an actual socket.
@@ -564,7 +564,7 @@ it('assigns its handlers before it can possibly yield', () =>
     // from a hand-rolled client is timing-dependent and was not worth the flake; the thing
     // that actually protects the invariant is that the function cannot yield, and that is a
     // property of the text. A test that is deterministic beats one that is atmospheric.
-    const source = readFileSync(new URL('../src/realtime/gateway.ts', import.meta.url), 'utf8');
+    const source = readFileSync(new URL('../src/core/realtime/gateway.ts', import.meta.url), 'utf8');
     const body = source.slice(source.indexOf('onConnection: (socket, request) =>'));
     const opened = body.indexOf('{');
 

@@ -4,7 +4,7 @@ import { getMetadataArgsStorage } from 'typeorm';
 import { describe, expect, it } from 'vitest';
 
 import '../src/entities/index.ts';
-import { GAME_SEEDS } from '../src/db/seed-reference.ts';
+import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import {
     BUNDLES, BUNDLE_OFF_BPS, CELEBRATION_SLOT, COLLECTION_BLURBS, COLLECTION_NAMES, FEATURED_FIRST, GAME_SLOTS, LEGENDARY_COLLECTIONS, LEGENDARY_TIER_OF, LOOKS, NURA,
     PROFILE_SLOTS, SHOP_COLLECTIONS, SHOP_KINDS, SHOP_SLOTS, SHOP_TIERS, TIER_OF, TIER_PRICE, bundleOf, bundlePriceFor, fitsSlot, isItemId, isSlot, lookOf, tableSlotsOf,

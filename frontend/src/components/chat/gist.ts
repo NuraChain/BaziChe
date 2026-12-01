@@ -1,4 +1,4 @@
-import type { AlbumMark } from '../../../../backend/src/domains/chat/files.ts';
+import type { AlbumMark } from '../../../../backend/src/contract.ts';
 import type { Message } from '../../data/chat.ts';
 import { plainOf } from '../../lib/markdown.ts';
 import type { LocaleApi } from '../../stores/locale.store.ts';

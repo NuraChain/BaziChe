@@ -1,6 +1,6 @@
 import { untrack, useHead } from 'azerothjs';
 
-import { CELEBRATION_SLOT, GAME_SLOTS, PROFILE_SLOTS, SHOP_SLOTS, type ShopSlot } from '../../../../backend/src/domains/shop/catalogue.ts';
+import { CELEBRATION_SLOT, GAME_SLOTS, PROFILE_SLOTS, SHOP_SLOTS, type ShopSlot } from '../../../../backend/src/contract.ts';
 import Page from '../../components/app/page.component.azeroth';
 import PageHeader from '../../components/app/page-header.component.azeroth';
 import NftMark from '../../components/shop/nft-mark.component.azeroth';

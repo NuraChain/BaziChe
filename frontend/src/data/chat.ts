@@ -1,4 +1,4 @@
-import type { AlbumMark } from '../../../backend/src/domains/chat/files.ts';
+import type { AlbumMark } from '../../../backend/src/contract.ts';
 import type { GameId } from './games.ts';
 
 /**

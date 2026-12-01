@@ -1,4 +1,4 @@
-import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from '../../../../backend/src/domains/system/rules.ts';
+import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from '../../../../backend/src/contract.ts';
 import { GAMES } from '../../data/games.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { SKILL_WORDS, whyStaffRefused } from '../../lib/staff-words.ts';

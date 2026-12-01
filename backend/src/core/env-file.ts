@@ -12,7 +12,7 @@ export function adopt(text: string, into: NodeJS.ProcessEnv)
     }
 }
 
-const file = new URL('../.env', import.meta.url);
+const file = new URL('../../.env', import.meta.url);
 
 if (existsSync(file))
 {

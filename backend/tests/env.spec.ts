@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { DEV_ORIGIN } from '../src/dev-origin.ts';
-import { adopt } from '../src/env-file.ts';
-import { loadServerConfig } from '../src/env.ts';
+import { DEV_ORIGIN } from '../src/core/dev-origin.ts';
+import { adopt } from '../src/core/env-file.ts';
+import { loadServerConfig } from '../src/core/env.ts';
 
 const NAMES = [
     'NODE_ENV', 'HOST', 'PORT', 'DATABASE_URL', 'DATABASE_POOL_MAX', 'SESSION_SECRET', 'PUBLIC_ORIGIN', 'NURA_CHAIN_ID',

@@ -1,5 +1,5 @@
 import type { SupportCreate, SupportList, SupportListQuery, SupportReply, SupportThread } from './schemas.ts';
-import type { Principal } from './http/auth.ts';
+import type { Principal } from './core/http/auth.ts';
 import type {
     AchievementLadder,
     DonationPaying,

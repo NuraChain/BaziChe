@@ -1,7 +1,7 @@
 import type { HttpError } from '@azerothjs/http';
 import { getAddress, isAddress, type Address } from 'viem';
 
-import type { MarketsAsked, MarketsChain } from '../../chain/markets.ts';
+import type { MarketsAsked, MarketsChain } from '../../core/chain/markets.ts';
 import type { AdminMarkets } from '../../schemas.ts';
 import { wireCall } from '../stake/service.ts';
 import { staffRefusal } from './staff.ts';

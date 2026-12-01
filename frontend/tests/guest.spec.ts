@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { privateKeyToAccount } from 'viem/accounts';
 
-import { signInText, verifySignature } from '../../backend/src/domains/identity/signature.ts';
+import { signInText, verifySignature } from '../../backend/src/contract.ts';
 import {
     GuestFileError,
     forgetGuest,

@@ -1,7 +1,7 @@
 import { Link, createResource } from 'azerothjs';
 
-import { sideOf } from '../../../../backend/src/domains/match/sides.ts';
-import { feeFor, potOf, shareOf } from '../../../../backend/src/domains/stake/policy.ts';
+import { sideOf } from '../../../../backend/src/contract.ts';
+import { feeFor, potOf, shareOf } from '../../../../backend/src/contract.ts';
 import type { TableSummary } from '../../api.ts';
 import { client } from '../../api.ts';
 import { HEIGHT, WIDTH } from '../../game/backgammon-layout.ts';

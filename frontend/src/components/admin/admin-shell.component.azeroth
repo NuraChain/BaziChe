@@ -1,6 +1,6 @@
 import { ErrorBoundary, Link, Outlet, untrack, useHead, useRoute, type MountNode } from 'azerothjs';
 
-import { may } from '../../../../backend/src/domains/admin/roles.ts';
+import { may } from '../../../../backend/src/contract.ts';
 
 import '../../icons/all.ts';
 import '../../locales/app-catalogue.ts';

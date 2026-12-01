@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { DataSource } from 'typeorm';
 
 import { buildApp } from '../src/app.ts';
-import type { Principal } from '../src/http/auth.ts';
-import type { ServerConfig } from '../src/env.ts';
+import type { Principal } from '../src/core/http/auth.ts';
+import type { ServerConfig } from '../src/core/env.ts';
 import type { Ports } from '../src/ports.ts';
 
 /**

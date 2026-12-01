@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ALERT_ABILITY, ALERT_KINDS, LIMITS, closeCodeOf, crossings, familyOf, judge, type Measures } from '../src/ops/measures.ts';
+import { ALERT_ABILITY, ALERT_KINDS, LIMITS, closeCodeOf, crossings, familyOf, judge, type Measures } from '../src/core/ops/measures.ts';
 
 const calm: Measures = {
     refused: 0,

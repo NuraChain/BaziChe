@@ -1,6 +1,6 @@
 import { createResource, Link } from 'azerothjs';
 
-import { may } from '../../../../backend/src/domains/admin/roles.ts';
+import { may } from '../../../../backend/src/contract.ts';
 import { client, type WalletCall } from '../../api.ts';
 import { bpsOf, nuraOf, parseNura } from '../../lib/nura.ts';
 import { ownerSends } from '../../lib/owner-call.ts';

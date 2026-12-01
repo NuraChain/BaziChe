@@ -1,4 +1,4 @@
-import { may } from '../../../../backend/src/domains/admin/roles.ts';
+import { may } from '../../../../backend/src/contract.ts';
 import Icon from '../../icons/icon.component.azeroth';
 import type { IconName } from '../../icons/registry.ts';
 import { useLocale } from '../../stores/locale.store.ts';

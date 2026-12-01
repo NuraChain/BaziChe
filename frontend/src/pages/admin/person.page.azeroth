@@ -1,7 +1,7 @@
 import { createResource, Link, untrack, useHead, useParams } from 'azerothjs';
 
-import { may, outranks, type ClearPart } from '../../../../backend/src/domains/admin/roles.ts';
-import type { AdminPerson, AdminPersonInvites } from '../../../../backend/src/schemas.ts';
+import { may, adminOutranks as outranks, type ClearPart } from '../../../../backend/src/contract.ts';
+import type { AdminPerson, AdminPersonInvites } from '../../../../backend/src/contract.ts';
 import { ApiError, client } from '../../api.ts';
 import type { GiveAsk } from '../../components/admin/give-look-sheet.component.azeroth';
 import LogEntry from '../../components/admin/log-entry.component.azeroth';

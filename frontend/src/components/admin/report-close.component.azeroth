@@ -1,4 +1,4 @@
-import type { ReportOutcome, ReportStatus } from '../../../../backend/src/domains/admin/roles.ts';
+import type { ReportOutcome, ReportStatus } from '../../../../backend/src/contract.ts';
 import { focusFirstInvalid } from '../../lib/form.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import Button from '../ui/button.component.azeroth';

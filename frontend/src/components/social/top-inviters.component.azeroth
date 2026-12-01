@@ -1,6 +1,6 @@
 import { Link } from 'azerothjs';
 
-import { TOP_INVITERS } from '../../../../backend/src/domains/invite/policy.ts';
+import { TOP_INVITERS } from '../../../../backend/src/contract.ts';
 import type { InviteBoard } from '../../api.ts';
 import { aboutPerson } from '../../lib/person-menu.ts';
 import { useLocale } from '../../stores/locale.store.ts';

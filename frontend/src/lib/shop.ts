@@ -1,24 +1,7 @@
 import { ApiError, type ShopState } from '../api.ts';
-import {
-    BUNDLES,
-    COLLECTION_NAMES,
-    GAME_SLOTS,
-    LOOKS,
-    PROFILE_SLOTS,
-    SHOP_COLLECTIONS,
-    SHOP_KINDS,
-    SHOP_SLOTS,
-    CELEBRATION_SLOT,
-    bundleOf,
-    lookOf,
-    type LookId,
-    type ShopCollection,
-    type ShopGame,
-    type ShopKind,
-    type ShopSlot
-} from '../../../backend/src/domains/shop/catalogue.ts';
-import type { OrderState } from '../../../backend/src/domains/shop/policy.ts';
-import { isShopRefusal } from '../../../backend/src/domains/shop/refusals.ts';
+import { BUNDLES, COLLECTION_NAMES, GAME_SLOTS, LOOKS, PROFILE_SLOTS, SHOP_COLLECTIONS, SHOP_KINDS, SHOP_SLOTS, CELEBRATION_SLOT, bundleOf, lookOf, type LookId, type ShopCollection, type ShopGame, type ShopKind, type ShopSlot } from '../../../backend/src/contract.ts';
+import type { OrderState } from '../../../backend/src/contract.ts';
+import { isShopRefusal } from '../../../backend/src/contract.ts';
 import type { Tone } from '../components/ui/variants.ts';
 import type { MessageKey } from '../locales/en.ts';
 import type { LocaleApi } from '../stores/locale.store.ts';

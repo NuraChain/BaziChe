@@ -16,7 +16,7 @@ import { useGroups } from './groups.store.ts';
 import { useLocale } from './locale.store.ts';
 import { usePeople } from './people.store.ts';
 import { useSocial } from './social.store.ts';
-import { SEARCH_FROM } from '../../../backend/src/domains/social/names.ts';
+import { SEARCH_FROM } from '../../../backend/src/contract.ts';
 
 export type SearchScope = 'all' | 'people' | 'games' | 'groups' | 'chats';
 

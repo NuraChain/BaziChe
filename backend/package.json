@@ -18,9 +18,9 @@
     "test:shuffle": "vitest run --sequence.shuffle",
     "test:changed": "vitest run --changed origin/main --passWithNoTests",
     "test:ws": "vitest run --config vitest.socket.config.ts",
-    "schema:sync": "npm run build && node ../.dist-backend/db/sync-cli.js",
-    "migrate": "npm run build && node ../.dist-backend/db/migrate-cli.js",
-    "migration:new": "npm run build && node ../.dist-backend/db/migration-new-cli.js"
+    "schema:sync": "npm run build && node ../.dist-backend/core/db/sync-cli.js",
+    "migrate": "npm run build && node ../.dist-backend/core/db/migrate-cli.js",
+    "migration:new": "npm run build && node ../.dist-backend/core/db/migration-new-cli.js"
   },
   "dependencies": {
     "@azerothjs/http": "2.1.0",

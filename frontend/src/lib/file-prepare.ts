@@ -1,10 +1,4 @@
-import {
-    FILE_MOST,
-    FILE_NAME_MOST,
-    FILE_PHOTO_MOST,
-    FILE_PHOTO_SIDE,
-    FILE_THUMB_MOST
-} from '../../../backend/src/domains/chat/files.ts';
+import { FILE_MOST, FILE_NAME_MOST, FILE_PHOTO_MOST, FILE_PHOTO_SIDE, FILE_THUMB_MOST } from '../../../backend/src/contract.ts';
 import type { FileDraft } from '../data/chat.ts';
 import { toBase64Url } from './device-id.ts';
 import { bareGif } from './gif.ts';

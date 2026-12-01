@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
-import { FRAME_FLOORS, type ServerFrame } from '../../backend/src/realtime/frames.ts';
+import { FRAME_FLOORS, type ServerFrame } from '../../backend/src/contract.ts';
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { VOICE_FILE_MOST, VOICE_MOST_MS, VOICE_WAVE_BARS } from '../../backend/src/domains/chat/voice.ts';
+import { VOICE_FILE_MOST, VOICE_MOST_MS, VOICE_WAVE_BARS } from '../../backend/src/contract.ts';
 import { decodeText, decodeVoice, encodeVoice, type VoiceBody } from '../src/lib/body.ts';
 import { decodeWave, encodeWave, openAudio, recordingType, sealAudio, seekable, sniffAudio, waveOf, waveOfLevels } from '../src/lib/voice-note.ts';
 import { blockFlags, durationAt, webm } from './webm.ts';

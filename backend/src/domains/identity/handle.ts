@@ -1,4 +1,4 @@
-import { candidateFor, normalizeName } from '../../lib/naming.ts';
+import { candidateFor, normalizeName } from '../../core/lib/naming.ts';
 
 /**
  * Handles: what they may look like, and how one is claimed without a race.

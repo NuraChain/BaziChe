@@ -1,6 +1,6 @@
 import { createResource, Link, useNavigate } from 'azerothjs';
 
-import { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES, type SupportStatus } from '../../../../backend/src/domains/support/rules.ts';
+import { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES, type SupportStatus } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import Button from '../ui/button.component.azeroth';

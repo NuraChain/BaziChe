@@ -1,6 +1,6 @@
-import type { Category } from '../../../backend/src/domains/match/poker/evaluator.ts';
-import { leftOf, split, standing } from '../../../backend/src/domains/match/poker/pots.ts';
-import { HANDS_PER_LEVEL, STACK, type Street } from '../../../backend/src/domains/match/poker/state.ts';
+import type { Category } from '../../../backend/src/contract.ts';
+import { leftOf, split, standing } from '../../../backend/src/contract.ts';
+import { HANDS_PER_LEVEL, STACK, type Street } from '../../../backend/src/contract.ts';
 
 export interface Chair
 {

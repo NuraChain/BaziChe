@@ -7,8 +7,8 @@ import type { DataSource } from 'typeorm';
 import { NotFoundError } from '@azerothjs/http';
 
 import { buildApp, requestLog } from '../src/app.ts';
-import { tokenIdOf, tokenPathOf } from '../src/chain/minting.ts';
-import { Unanswered, reached } from '../src/chain/rpc.ts';
+import { tokenIdOf, tokenPathOf } from '../src/core/chain/minting.ts';
+import { Unanswered, reached } from '../src/core/chain/rpc.ts';
 import { RUNGS } from '../src/domains/achieve/families.ts';
 import { VOICE_FILE_MOST } from '../src/domains/chat/voice.ts';
 import { CALL_REFUSALS, type CallRefusal } from '../src/domains/call/refusals.ts';
@@ -17,7 +17,7 @@ import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
 import { partyRefusal, partyRefused } from '../src/domains/party/refusal.ts';
 import { PARTY_REFUSALS, type PartyRefusal } from '../src/domains/party/rules.ts';
 import { tableRefusal } from '../src/domains/table/service.ts';
-import type { ServerConfig } from '../src/env.ts';
+import type { ServerConfig } from '../src/core/env.ts';
 import type { Ports } from '../src/ports.ts';
 import type { MatchProof } from '../src/schemas.ts';
 

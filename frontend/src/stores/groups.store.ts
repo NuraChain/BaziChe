@@ -1,6 +1,6 @@
 import { createStore, createResource, createSignal, untrack, type Getter } from 'azerothjs';
 
-import type { GroupSwitches } from '../../../backend/src/domains/group/roles.ts';
+import type { GroupSwitches } from '../../../backend/src/contract.ts';
 import { ApiError, client, type GroupLinkFace, type GroupPrivacy, type GroupSummary } from '../api.ts';
 import type { Person } from '../data/person.ts';
 import { readingOf, type Reading } from '../lib/reading.ts';

@@ -1,4 +1,4 @@
-import type { ShopCollection } from '../../../../backend/src/domains/shop/catalogue.ts';
+import type { ShopCollection } from '../../../../backend/src/contract.ts';
 
 /**
  * The collections a frame is drawn for (`public/frames/<collection>.svg`), named here so a picture

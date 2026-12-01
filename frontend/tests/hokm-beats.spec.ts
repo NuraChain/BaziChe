@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { BANNER_LEAST, CARRY, COLLECT_GAP, DRAW_GAP, LIFT, NAMING, ROUND, SHUFFLE, TURN, TURN_GAP, collectLength, dealGap, dealLength, dealtIn, gatherLength, gatherOrder, openLength, openingPackets, restPackets, spanOf } from '../src/game/hokm-beats.ts';
 import type { Told } from '../src/game/hokm-felt.ts';
 import { TIMING } from '../src/game/motion.ts';
-import { PAUSES } from '../../backend/src/domains/match/pauses.ts';
+import { PAUSES } from '../../backend/src/contract.ts';
 
 const card = (seat: number, at: number): Told => ({ e: 'card', seat, card: at });
 

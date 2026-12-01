@@ -1,4 +1,4 @@
-import { checkHandle, normalizeHandle, type HandleRefusal } from '../../../../backend/src/domains/identity/handle.ts';
+import { checkHandle, normalizeHandle, type HandleRefusal } from '../../../../backend/src/contract.ts';
 import { ApiError } from '../../api.ts';
 import { NURA_CHAIN } from '../../data/chain.ts';
 import { whyFailed } from '../../lib/failure.ts';

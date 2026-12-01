@@ -11,8 +11,8 @@ import { LAYER } from '../src/game/stage/layers.ts';
 import type { Sight } from '../src/game/stage/presenter.ts';
 import { createStage, type Stage } from '../src/game/stage/stage.ts';
 import type { Cue, SoundHandle } from '../src/game/sound.ts';
-import { parseFen, squareNamed } from '../../backend/src/domains/match/chess/board.ts';
-import { PAUSES } from '../../backend/src/domains/match/pauses.ts';
+import { parseFen, squareNamed } from '../../backend/src/contract.ts';
+import { PAUSES } from '../../backend/src/contract.ts';
 
 interface Drawn
 {

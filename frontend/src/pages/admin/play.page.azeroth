@@ -1,6 +1,6 @@
 import { createResource, useHead } from 'azerothjs';
 
-import type { AdminPlay } from '../../../../backend/src/schemas.ts';
+import type { AdminPlay } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import GameSwitch, { GAME_COLUMNS } from '../../components/admin/game-switch.component.azeroth';
 import PlayMatches from '../../components/admin/play-matches.component.azeroth';

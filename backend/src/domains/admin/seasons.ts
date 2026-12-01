@@ -1,7 +1,7 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
 import { Season, User } from '../../entities/index.ts';
-import { affectedBy } from '../../lib/rows.ts';
+import { affectedBy } from '../../core/lib/rows.ts';
 import type { AdminSeasons, SeasonView } from '../../schemas.ts';
 import { RATING_HOME, SEASON_DAYS, SEASON_KEEPS } from './roles.ts';
 import { record, staffRefusal, type Actor } from './staff.ts';

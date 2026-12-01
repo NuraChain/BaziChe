@@ -1,7 +1,7 @@
 import { useNavigate } from 'azerothjs';
 
 import type { ChannelSummary } from '../../api.ts';
-import { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST } from '../../../../backend/src/domains/channel/rules.ts';
+import { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST } from '../../../../backend/src/contract.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { shrinkPicture } from '../../lib/picture.ts';
 import { useAccount } from '../../stores/account.store.ts';

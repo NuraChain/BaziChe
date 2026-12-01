@@ -7,7 +7,7 @@ import { keccak256, toHex, type Hex } from 'viem';
 
 import { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from '../src/domains/match/fair.ts';
 import { ENGINES } from '../src/domains/match/service.ts';
-import { hmacSha256, keccak } from '../src/lib/crypto.ts';
+import { hmacSha256, keccak } from '../src/core/lib/crypto.ts';
 
 const SECRETS = [`0x${ '11'.repeat(32) }`, `0x${ '22'.repeat(32) }`];
 

@@ -1,6 +1,6 @@
 import type { DataSource } from 'typeorm';
 
-import { rowsOf } from '../../lib/rows.ts';
+import { rowsOf } from '../../core/lib/rows.ts';
 import type { MatchLog } from '../../schemas.ts';
 import { turnMs } from '../match/turns.ts';
 import { variantOf } from '../match/sides.ts';

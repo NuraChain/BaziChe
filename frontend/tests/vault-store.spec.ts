@@ -8,7 +8,7 @@ import { NUDGE_WINDOW_MS, useRealtime } from '../src/stores/realtime.store.ts';
 import { useSession } from '../src/stores/session.store.ts';
 import { useVault } from '../src/stores/vault.store.ts';
 import { useWallet } from '../src/stores/wallet.store.ts';
-import type { Account } from '../../backend/src/schemas.ts';
+import type { Account } from '../../backend/src/contract.ts';
 import { client, NURA_VAULT, nuraState, server } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';
 

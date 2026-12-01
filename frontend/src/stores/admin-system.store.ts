@@ -1,7 +1,7 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
-import type { Skill } from '../../../backend/src/domains/system/rules.ts';
-import type { AdminSystem, AdminSystemPlayer } from '../../../backend/src/schemas.ts';
+import type { Skill } from '../../../backend/src/contract.ts';
+import type { AdminSystem, AdminSystemPlayer } from '../../../backend/src/contract.ts';
 import { client } from '../api.ts';
 import { useAccount } from './account.store.ts';
 

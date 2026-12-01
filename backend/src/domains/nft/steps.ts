@@ -1,6 +1,6 @@
 import type { Address, Hex } from 'viem';
 
-import type { NftChain, Sent } from '../../chain/minting.ts';
+import type { NftChain, Sent } from '../../core/chain/minting.ts';
 import { NFT_ATTEMPTS_MOST, NFT_LOST_AFTER_MS, type NftCollection, type NftState } from './rules.ts';
 
 /**

@@ -1,6 +1,6 @@
 import { untrack } from 'azerothjs';
 
-import { SEARCH_FROM, searchNeedle } from '../../../../backend/src/domains/social/names.ts';
+import { SEARCH_FROM, searchNeedle } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import Icon from '../../icons/icon.component.azeroth';
 import { attempt } from '../../lib/attempt.ts';

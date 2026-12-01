@@ -2,7 +2,7 @@ import { HttpError } from '@azerothjs/http';
 import { In, type DataSource } from 'typeorm';
 import { encodeFunctionData, getAddress, isAddressEqual, type Address, type Hex } from 'viem';
 
-import { NFT_ABI, type NftChain, type NftContract, type NftStanding, type NftTransaction } from '../../chain/minting.ts';
+import { NFT_ABI, type NftChain, type NftContract, type NftStanding, type NftTransaction } from '../../core/chain/minting.ts';
 import { MinterChange } from '../../entities/index.ts';
 import type { AdminMinters, AdminMinterAsked } from '../../schemas.ts';
 import { wireCall } from '../stake/service.ts';

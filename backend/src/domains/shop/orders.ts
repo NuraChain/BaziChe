@@ -1,7 +1,7 @@
 import { In, type DataSource, type EntityManager } from 'typeorm';
 import { getAddress, toHex, zeroAddress, type Address, type Hex } from 'viem';
 
-import { itemOf, orderIdOf, type Quote, type ShopAsked, type ShopCall, type ShopChain } from '../../chain/shop.ts';
+import { itemOf, orderIdOf, type Quote, type ShopAsked, type ShopCall, type ShopChain } from '../../core/chain/shop.ts';
 import { Friendship } from '../../entities/friendship.entity.ts';
 import { EquippedItem } from '../../entities/equipped-item.entity.ts';
 import { OwnedItem } from '../../entities/owned-item.entity.ts';
@@ -9,7 +9,7 @@ import { ShopCollection } from '../../entities/shop-collection.entity.ts';
 import { ShopItem } from '../../entities/shop-item.entity.ts';
 import { ShopOrder } from '../../entities/shop-order.entity.ts';
 import { User } from '../../entities/user.entity.ts';
-import { cursorOf, keyOf, keysetAfter, olderThan } from '../../lib/keyset.ts';
+import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { ShopOrderView, ShopPaying, ShopPurchase, ShopState } from '../../schemas.ts';
 import { inviterWalletOf } from '../invite/inviter.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/audit.ts';

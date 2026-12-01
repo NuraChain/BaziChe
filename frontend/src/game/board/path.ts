@@ -1,4 +1,4 @@
-import { FINISHED, RING_STEPS, YARD, cellAt, type Cell, type LudoColour } from '../../../../backend/src/domains/match/ludo/board.ts';
+import { FINISHED, RING_STEPS, YARD, cellAt, type Cell, type LudoColour } from '../../../../backend/src/contract.ts';
 
 /**
  * The squares a token walks through on its way somewhere.

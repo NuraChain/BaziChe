@@ -12,8 +12,8 @@ import { LAYER } from '../src/game/stage/layers.ts';
 import type { Sight } from '../src/game/stage/presenter.ts';
 import { createStage, type Stage } from '../src/game/stage/stage.ts';
 import type { Cue, SoundHandle, endCue } from '../src/game/sound.ts';
-import { START } from '../../backend/src/domains/match/backgammon/board.ts';
-import { PAUSES } from '../../backend/src/domains/match/pauses.ts';
+import { BACKGAMMON_START as START } from '../../backend/src/contract.ts';
+import { PAUSES } from '../../backend/src/contract.ts';
 
 interface Drawn
 {

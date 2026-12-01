@@ -1,8 +1,8 @@
 import 'reflect-metadata';
 import { randomUUID } from 'node:crypto';
 import { DataSource } from 'typeorm';
-import { syncSchema } from '../src/db/schema.ts';
-import { seedReference } from '../src/db/seed-reference.ts';
+import { syncSchema } from '../src/core/db/schema.ts';
+import { seedReference } from '../src/core/db/seed-reference.ts';
 import { createSocialService } from '../src/domains/social/service.ts';
 import { createTableService } from '../src/domains/table/service.ts';
 import { entities } from '../src/entities/index.ts';

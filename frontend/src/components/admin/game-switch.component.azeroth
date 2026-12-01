@@ -1,4 +1,4 @@
-import type { AdminPlay } from '../../../../backend/src/schemas.ts';
+import type { AdminPlay } from '../../../../backend/src/contract.ts';
 import { GAMES } from '../../data/games.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useLocale } from '../../stores/locale.store.ts';

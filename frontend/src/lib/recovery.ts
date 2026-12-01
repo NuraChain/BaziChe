@@ -1,5 +1,5 @@
-import { label } from '../../../backend/src/domains/chat/envelope.ts';
-import { recoveryChallenge, RECOVERY_PROTOCOL } from '../../../backend/src/domains/device/recovery.ts';
+import { label } from '../../../backend/src/contract.ts';
+import { recoveryChallenge, RECOVERY_PROTOCOL } from '../../../backend/src/contract.ts';
 import { fromBase64Url, toBase64Url } from './device-id.ts';
 
 /**

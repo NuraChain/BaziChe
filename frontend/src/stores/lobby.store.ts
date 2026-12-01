@@ -9,8 +9,8 @@ import { runtime } from '../lib/runtime.ts';
 import { useAccount } from './account.store.ts';
 import { useCatalogue } from './catalogue.store.ts';
 import { useRealtime } from './realtime.store.ts';
-import { teamsOf } from '../../../backend/src/domains/table/teams.ts';
-import { scopeFor } from '../../../backend/src/domains/table/voices.ts';
+import { teamsOf } from '../../../backend/src/contract.ts';
+import { scopeFor } from '../../../backend/src/contract.ts';
 
 export interface PaidSearch
 {

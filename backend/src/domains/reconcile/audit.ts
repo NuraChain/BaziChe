@@ -1,4 +1,4 @@
-import { cursorFor, type Keyed } from '../../lib/keyset.ts';
+import { cursorFor, type Keyed } from '../../core/lib/keyset.ts';
 import type { CheckKind } from './kinds.ts';
 
 /** What one side says, in words the admin translates: a state, an amount, an address, seats, a time. */

@@ -2,11 +2,11 @@ import { describe, it, expect } from 'vitest';
 
 import { coachOf, SHORT_MS } from '../src/game/helpers/chess.ts';
 import { seeded } from '../src/game/stage/curves.ts';
-import { kindOf, parseFen } from '../../backend/src/domains/match/chess/board.ts';
-import { inCheck, legalMoves } from '../../backend/src/domains/match/chess/moves.ts';
-import type { ChessState } from '../../backend/src/domains/match/chess/state.ts';
-import { chessEngine } from '../../backend/src/domains/match/engines/chess.ts';
-import type { Draws } from '../../backend/src/domains/match/engine.ts';
+import { kindOf, parseFen } from '../../backend/src/contract.ts';
+import { inCheck, chessLegalMoves as legalMoves } from '../../backend/src/contract.ts';
+import type { ChessState } from '../../backend/src/contract.ts';
+import { chessEngine } from '../../backend/src/contract.ts';
+import type { Draws } from '../../backend/src/contract.ts';
 import { en } from '../src/locales/en/index.ts';
 import { fa } from '../src/locales/fa/index.ts';
 

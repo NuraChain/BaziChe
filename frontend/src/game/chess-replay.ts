@@ -1,6 +1,6 @@
-import { START, type Position } from '../../../backend/src/domains/match/chess/board.ts';
-import { legalMoves, play, type Move } from '../../../backend/src/domains/match/chess/moves.ts';
-import { sanOf } from '../../../backend/src/domains/match/chess/san.ts';
+import { CHESS_START as START, type Position } from '../../../backend/src/contract.ts';
+import { chessLegalMoves as legalMoves, play, type Move } from '../../../backend/src/contract.ts';
+import { sanOf } from '../../../backend/src/contract.ts';
 
 export interface Replayed
 {

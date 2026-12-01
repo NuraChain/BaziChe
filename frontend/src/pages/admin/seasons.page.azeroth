@@ -1,7 +1,7 @@
 import { Link, createResource, useHead } from 'azerothjs';
 
-import { SEASON_NAME_MOST } from '../../../../backend/src/domains/admin/roles.ts';
-import type { SeasonView } from '../../../../backend/src/schemas.ts';
+import { SEASON_NAME_MOST } from '../../../../backend/src/contract.ts';
+import type { SeasonView } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.azeroth';
 import AdminHead from '../../components/admin/admin-head.component.azeroth';

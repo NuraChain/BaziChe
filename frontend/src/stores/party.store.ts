@@ -5,7 +5,7 @@ import { attempt } from '../lib/attempt.ts';
 import { playWith, playingWith } from '../lib/play-with.ts';
 import { runtime } from '../lib/runtime.ts';
 import type { MessageKey } from '../locales/en.ts';
-import { isPartyRefusal } from '../../../backend/src/domains/party/rules.ts';
+import { isPartyRefusal } from '../../../backend/src/contract.ts';
 import { useAccount } from './account.store.ts';
 import { useLocale } from './locale.store.ts';
 import { usePeople } from './people.store.ts';

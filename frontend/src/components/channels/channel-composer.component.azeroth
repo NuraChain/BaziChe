@@ -1,4 +1,4 @@
-import { CHANNEL_TEXT_MOST } from '../../../../backend/src/domains/channel/rules.ts';
+import { CHANNEL_TEXT_MOST } from '../../../../backend/src/contract.ts';
 import type { FileDraft } from '../../data/chat.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { useChannels } from '../../stores/channels.store.ts';

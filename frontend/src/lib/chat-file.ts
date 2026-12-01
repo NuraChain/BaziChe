@@ -1,5 +1,5 @@
-import { fileAad } from '../../../backend/src/domains/chat/envelope.ts';
-import type { SentFile } from '../../../backend/src/domains/chat/files.ts';
+import { fileAad } from '../../../backend/src/contract.ts';
+import type { SentFile } from '../../../backend/src/contract.ts';
 import { fromBase64Url, toBase64Url } from './device-id.ts';
 import { judgeFile } from './file-kind.ts';
 

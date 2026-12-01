@@ -4,9 +4,9 @@ import type { DataSource } from 'typeorm';
 import { pipeline } from '@azerothjs/http';
 
 import { buildApp } from '../src/app.ts';
-import type { ServerConfig } from '../src/env.ts';
-import { metricsAt } from '../src/http/metrics.ts';
-import { PROMETHEUS_TYPE } from '../src/ops/prometheus.ts';
+import type { ServerConfig } from '../src/core/env.ts';
+import { metricsAt } from '../src/core/http/metrics.ts';
+import { PROMETHEUS_TYPE } from '../src/core/ops/prometheus.ts';
 
 const TOKEN = 'a-token-for-the-monitor-outside-0123456789';
 

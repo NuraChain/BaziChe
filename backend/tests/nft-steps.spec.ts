@@ -1,8 +1,8 @@
 import type { Address, Hex } from 'viem';
 import { describe, expect, it } from 'vitest';
 
-import { tokenIdOf, type NftChain, type Sent } from '../src/chain/minting.ts';
-import type { Mined } from '../src/chain/vault.ts';
+import { tokenIdOf, type NftChain, type Sent } from '../src/core/chain/minting.ts';
+import type { Mined } from '../src/core/chain/vault.ts';
 import { NFT_ATTEMPTS_MOST, NFT_LOST_AFTER_MS } from '../src/domains/nft/rules.ts';
 import { awardAchievement, burnLook, MinterNotGranted, mintLooks, settleSent, type TokenRow } from '../src/domains/nft/steps.ts';
 

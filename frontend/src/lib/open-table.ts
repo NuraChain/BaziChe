@@ -3,7 +3,7 @@ import { inPlay } from '../data/match.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { useLocale } from '../stores/locale.store.ts';
 import { useToasts } from '../stores/toasts.store.ts';
-import { isTableRefusal } from '../../../backend/src/domains/table/refusals.ts';
+import { isTableRefusal } from '../../../backend/src/contract.ts';
 import { whyFailed } from './failure.ts';
 
 /**

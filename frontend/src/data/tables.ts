@@ -1,9 +1,9 @@
-import type { TableLinkAudience } from '../../../backend/src/schemas.ts';
+import type { TableLinkAudience } from '../../../backend/src/contract.ts';
 import type { GameId } from './games.ts';
 import { SEATS } from './seats.ts';
-import { CLOCK_DEFAULT, type ClockId } from '../../../backend/src/domains/table/clocks.ts';
-import { teamsOf, type Partners } from '../../../backend/src/domains/table/teams.ts';
-import type { VoiceScope } from '../../../backend/src/domains/table/voices.ts';
+import { CLOCK_DEFAULT, type ClockId } from '../../../backend/src/contract.ts';
+import { teamsOf, type Partners } from '../../../backend/src/contract.ts';
+import type { VoiceScope } from '../../../backend/src/contract.ts';
 
 export type TableMode = 'live' | 'turns';
 

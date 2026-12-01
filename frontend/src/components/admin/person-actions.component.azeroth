@@ -1,4 +1,4 @@
-import type { ClearPart } from '../../../../backend/src/domains/admin/roles.ts';
+import type { ClearPart } from '../../../../backend/src/contract.ts';
 import Icon from '../../icons/icon.component.azeroth';
 import type { IconName } from '../../icons/all.ts';
 import type { MessageKey } from '../../locales/en.ts';

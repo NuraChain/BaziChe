@@ -1,8 +1,8 @@
 import { createResource, Link, untrack, useHead } from 'azerothjs';
 
-import { may } from '../../../../backend/src/domains/admin/roles.ts';
-import { ALERT_ABILITY, MOVES, QUEUES, REFUSALS, WORKERS, type AlertKind, type Queue, type Worker } from '../../../../backend/src/ops/measures.ts';
-import type { AdminOverview } from '../../../../backend/src/schemas.ts';
+import { may } from '../../../../backend/src/contract.ts';
+import { ALERT_ABILITY, MOVES, QUEUES, OPS_REFUSALS as REFUSALS, WORKERS, type AlertKind, type Queue, type Worker } from '../../../../backend/src/contract.ts';
+import type { AdminOverview } from '../../../../backend/src/contract.ts';
 import AdminHead from '../../components/admin/admin-head.component.azeroth';
 import When from '../../components/admin/when.component.azeroth';
 import GameIcon from '../../components/games/game-icon.component.azeroth';

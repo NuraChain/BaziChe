@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { LIMITS, SAMPLE_MS, type AlertLevel } from '../src/ops/measures.ts';
-import { createMonitor, type FamilyCount, type Sampled } from '../src/ops/monitor.ts';
-import { rendered } from '../src/ops/prometheus.ts';
-import { HOUR_MINUTES, MINUTE_MS } from '../src/ops/rings.ts';
+import { LIMITS, SAMPLE_MS, type AlertLevel } from '../src/core/ops/measures.ts';
+import { createMonitor, type FamilyCount, type Sampled } from '../src/core/ops/monitor.ts';
+import { rendered } from '../src/core/ops/prometheus.ts';
+import { HOUR_MINUTES, MINUTE_MS } from '../src/core/ops/rings.ts';
 
 const START = Date.parse('2026-10-28T22:00:00.000Z');
 

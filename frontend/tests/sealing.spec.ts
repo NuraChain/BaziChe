@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterAll, afterEach } from 'vitest';
 
-import { recipientList } from '../../backend/src/domains/chat/envelope.ts';
+import { recipientList } from '../../backend/src/contract.ts';
 import { setKeyStore } from '../src/lib/device-keys.ts';
 import { currentEpoch, forgetSigners } from '../src/lib/sealing.ts';
 import { forgetArchive } from '../src/services/chat.source.ts';

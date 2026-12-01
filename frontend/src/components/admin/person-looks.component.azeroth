@@ -1,4 +1,4 @@
-import { OWNED_VIA, type OwnedVia } from '../../../../backend/src/domains/shop/policy.ts';
+import { OWNED_VIA, type OwnedVia } from '../../../../backend/src/contract.ts';
 import { pagingFor, visible } from '../../lib/pagination.ts';
 import { useAddress, usePageParams } from '../../lib/page-param.ts';
 import { itemName } from '../../lib/shop.ts';

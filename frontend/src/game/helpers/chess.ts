@@ -1,5 +1,5 @@
-import { inCheck, legalMoves } from '../../../../backend/src/domains/match/chess/moves.ts';
-import { kindOf, type Position } from '../../../../backend/src/domains/match/chess/board.ts';
+import { inCheck, chessLegalMoves as legalMoves } from '../../../../backend/src/contract.ts';
+import { kindOf, type Position } from '../../../../backend/src/contract.ts';
 import type { ChessBoard } from '../../data/match.ts';
 import type { Tip } from './tip.ts';
 

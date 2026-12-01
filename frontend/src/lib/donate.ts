@@ -1,5 +1,5 @@
 import { ApiError } from '../api.ts';
-import { isDonateRefusal } from '../../../backend/src/domains/donate/refusals.ts';
+import { isDonateRefusal } from '../../../backend/src/contract.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { whyFailed } from './failure.ts';
 

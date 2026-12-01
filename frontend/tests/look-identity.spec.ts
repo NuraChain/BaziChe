@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { LEGENDARY_COLLECTIONS, SHOP_COLLECTIONS } from '../../backend/src/domains/shop/catalogue.ts';
+import { LEGENDARY_COLLECTIONS, SHOP_COLLECTIONS } from '../../backend/src/contract.ts';
 import { AURAS, REVEALS } from '../src/game/looks/aura.ts';
 import { BORNE, ENTRIES } from '../src/game/looks/backgammon.ts';
 import { CASTLES, CHECKS, FINALES } from '../src/game/looks/chess.ts';

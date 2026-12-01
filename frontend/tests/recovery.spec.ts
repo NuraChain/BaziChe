@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { recoveryChallenge } from '../../backend/src/domains/device/recovery.ts';
+import { recoveryChallenge } from '../../backend/src/contract.ts';
 import { fromBase64Url, toBase64Url } from '../src/lib/device-id.ts';
 import {
     checkValueOf,

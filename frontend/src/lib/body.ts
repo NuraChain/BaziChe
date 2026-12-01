@@ -1,5 +1,5 @@
-import { albumMarkOf, FILE_CAPTION_MOST, sentFileOf, type AlbumMark, type SentFile } from '../../../backend/src/domains/chat/files.ts';
-import { VOICE_FILE_MOST, VOICE_MOST_MS, VOICE_WAVE_BARS } from '../../../backend/src/domains/chat/voice.ts';
+import { albumMarkOf, FILE_CAPTION_MOST, sentFileOf, type AlbumMark, type SentFile } from '../../../backend/src/contract.ts';
+import { VOICE_FILE_MOST, VOICE_MOST_MS, VOICE_WAVE_BARS } from '../../../backend/src/contract.ts';
 
 export interface TextBody
 {

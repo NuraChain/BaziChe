@@ -1,5 +1,5 @@
-import { BAR, OFF, allHome, facing, keyOf, type Hop, type Side } from '../../../../backend/src/domains/match/backgammon/board.ts';
-import { canStep, diceOf, forcedDie, landing, longest, stage } from '../../../../backend/src/domains/match/backgammon/moves.ts';
+import { BAR, OFF, allHome, facing, keyOf, type Hop, type Side } from '../../../../backend/src/contract.ts';
+import { canStep, diceOf, forcedDie, landing, longest, stage } from '../../../../backend/src/contract.ts';
 import type { Tip } from './tip.ts';
 
 export type Outcome = 'hit' | 'enter' | 'enterHit' | 'off';

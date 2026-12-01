@@ -1,5 +1,5 @@
-import { rankOf } from '../../../../backend/src/domains/match/cards/cards.ts';
-import { evaluate, type Category } from '../../../../backend/src/domains/match/poker/evaluator.ts';
+import { rankOf } from '../../../../backend/src/contract.ts';
+import { evaluate, type Category } from '../../../../backend/src/contract.ts';
 import type { PokerBoard } from '../../data/match.ts';
 import type { Tip } from './tip.ts';
 

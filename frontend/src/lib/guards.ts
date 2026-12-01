@@ -1,6 +1,6 @@
 import { redirect, type GuardContext, type GuardVerdict } from 'azerothjs';
 
-import type { Ability } from '../../../backend/src/domains/admin/roles.ts';
+import type { Ability } from '../../../backend/src/contract.ts';
 
 export function safeNext(candidate: string | string[] | undefined)
 {
@@ -44,7 +44,7 @@ async function staffRules()
 {
     const [{ useSession }, { may }, { sectionsFor }] = await Promise.all([
         import('../stores/session.store.ts'),
-        import('../../../backend/src/domains/admin/roles.ts'),
+        import('../../../backend/src/contract.ts'),
         import('./admin-sections.ts')
     ]);
     const session = useSession();

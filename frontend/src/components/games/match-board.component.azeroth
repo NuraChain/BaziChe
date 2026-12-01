@@ -28,8 +28,8 @@ import { coachOf, goalsOf, pieceFor } from '../../game/helpers/ludo.ts';
 import type { Tip } from '../../game/helpers/tip.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { TOKENS_PER_PLAYER } from '../../../../backend/src/domains/match/ludo/board.ts';
-import { partnerOf, variantOf } from '../../../../backend/src/domains/match/sides.ts';
+import { TOKENS_PER_PLAYER } from '../../../../backend/src/contract.ts';
+import { partnerOf, variantOf } from '../../../../backend/src/contract.ts';
 
 const STAGE = `--cell-cq: ${ (CELL * 100).toFixed(4) }cqi; --margin-cq: ${ (MARGIN * 100).toFixed(4) }cqi; border-radius: ${ (FRAME_ROUND * 100).toFixed(3) }%`;
 

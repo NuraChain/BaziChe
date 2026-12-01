@@ -10,7 +10,7 @@ import type { ChessRefusal } from '../src/domains/match/chess/state.ts';
 import type { HokmRefusal } from '../src/domains/match/hokm/state.ts';
 import type { PokerRefusal } from '../src/domains/match/poker/state.ts';
 import type { RefusalReason } from '../src/domains/match/ludo/state.ts';
-import { GAME_SEEDS } from '../src/db/seed-reference.ts';
+import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { teamsOf } from '../src/domains/table/teams.ts';
 import { matchBoard, matchLog, matchPlay } from '../src/schemas.ts';
 

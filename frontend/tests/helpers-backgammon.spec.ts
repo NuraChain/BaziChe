@@ -1,16 +1,16 @@
 import { describe, it, expect, vi } from 'vitest';
 
 import { coachOf, hits, outcomeOf, reachOf, type Moment, type Outcome } from '../src/game/helpers/backgammon.ts';
-import { START, type Hop, type Side } from '../../backend/src/domains/match/backgammon/board.ts';
-import type * as moves from '../../backend/src/domains/match/backgammon/moves.ts';
-import { forcedDie, stage } from '../../backend/src/domains/match/backgammon/moves.ts';
+import { BACKGAMMON_START as START, type Hop, type Side } from '../../backend/src/contract.ts';
+import type * as contract from '../../backend/src/contract.ts';
+import { forcedDie, stage } from '../../backend/src/contract.ts';
 import type { Tip } from '../src/game/helpers/tip.ts';
 import { en } from '../src/locales/en/index.ts';
 import { fa } from '../src/locales/fa/index.ts';
 
-vi.mock('../../backend/src/domains/match/backgammon/moves.ts', async (importOriginal) =>
+vi.mock('../../backend/src/contract.ts', async (importOriginal) =>
 {
-    const actual: typeof moves = await importOriginal();
+    const actual: typeof contract = await importOriginal();
 
     return { ...actual, forcedDie: vi.fn(actual.forcedDie) };
 });

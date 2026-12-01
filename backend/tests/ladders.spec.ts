@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { GAME_SEEDS } from '../src/db/seed-reference.ts';
+import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { GAME_FAMILIES, GLOBAL_FAMILIES, RUNGS, familiesOf } from '../src/domains/achieve/families.ts';
 import { dense, linear, measure, reached, rungId, tierAt, type GlobalFacts, type LadderFacts } from '../src/domains/achieve/ladders.ts';
 import type { Draws, Engine } from '../src/domains/match/engine.ts';

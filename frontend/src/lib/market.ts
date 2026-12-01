@@ -1,5 +1,5 @@
 import { ApiError } from '../api.ts';
-import { isMarketRefusal } from '../../../backend/src/domains/market/refusals.ts';
+import { isMarketRefusal } from '../../../backend/src/contract.ts';
 import type { MarketChoice, MarketPositionView } from '../api.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { whyFailed } from './failure.ts';

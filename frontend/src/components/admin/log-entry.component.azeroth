@@ -1,6 +1,6 @@
 import { Link } from 'azerothjs';
 
-import type { ActionKind } from '../../../../backend/src/domains/admin/roles.ts';
+import type { ActionKind } from '../../../../backend/src/contract.ts';
 import Icon from '../../icons/icon.component.azeroth';
 import type { IconName } from '../../icons/all.ts';
 import { logParts, ROLE_WORDS, type LogRow } from '../../lib/staff-words.ts';

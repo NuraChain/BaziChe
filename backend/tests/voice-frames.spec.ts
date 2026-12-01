@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseClientFrame, SIGNAL_DATA_MAX, SOUND_DATA_MAX, SOUND_TO_MOST } from '../src/realtime/frames.ts';
+import { parseClientFrame, SIGNAL_DATA_MAX, SOUND_DATA_MAX, SOUND_TO_MOST } from '../src/core/realtime/frames.ts';
 
 describe('the voice frames', () =>
 {

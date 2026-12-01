@@ -23,7 +23,7 @@ import {
     type Eip1193Provider,
     type WalletFailure
 } from '../lib/wallet.ts';
-import { namesDevice } from '../../../backend/src/domains/device/resource.ts';
+import { namesDevice } from '../../../backend/src/contract.ts';
 import { client, ApiError, type Account } from '../api.ts';
 import { useDevice } from './device.store.ts';
 import { useLocale } from './locale.store.ts';

@@ -1,7 +1,7 @@
 import { createEffect, createRoot, createStore, untrack } from 'azerothjs';
 
 import type { NotificationKind } from '../api.ts';
-import type { Notice } from '../../../backend/src/domains/notify/notices.ts';
+import type { Notice } from '../../../backend/src/contract.ts';
 import type { GameId } from '../data/games.ts';
 import type { SoundHandle } from '../game/sound.ts';
 import { CUE_KEYS, REQUEST_TAG, chatTag, keepWords, rowTag, wordsOf } from '../lib/notice-words.ts';

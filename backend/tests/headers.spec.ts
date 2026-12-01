@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { App, json, pipeline } from '@azerothjs/http';
 
-import { HSTS_SECONDS, headersFor } from '../src/http/headers.ts';
+import { HSTS_SECONDS, headersFor } from '../src/core/http/headers.ts';
 
 const served = (production: boolean) => pipeline(new App().get('/x', () => json({ ok: true })), headersFor(production));
 

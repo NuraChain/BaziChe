@@ -9,7 +9,7 @@ import { manifestOf } from '@azerothjs/http/api';
 
 import { buildApi } from '../src/api.ts';
 import { buildApp } from '../src/app.ts';
-import type { ServerConfig } from '../src/env.ts';
+import type { ServerConfig } from '../src/core/env.ts';
 import type { Ports } from '../src/ports.ts';
 import {
     answerInput, conversationRef, groupCreateInput, matchPlayInput, muteInput, namesQuery, peopleQuery, personRef,

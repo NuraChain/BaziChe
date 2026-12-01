@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import type { IncomingMessage } from 'node:http';
 
-import { isSameOrigin } from '../src/http/origin.ts';
-import { admit } from '../src/realtime/admit.ts';
-import { addressKey, createHandshakeLimit } from '../src/realtime/handshake-limit.ts';
-import { FRAME_BUDGETS, FRAME_FLOORS, SEE_MOST, hello, nudge, parseClientFrame, presence, pulse, REALTIME_WIRE, typing } from '../src/realtime/frames.ts';
+import { isSameOrigin } from '../src/core/http/origin.ts';
+import { admit } from '../src/core/realtime/admit.ts';
+import { addressKey, createHandshakeLimit } from '../src/core/realtime/handshake-limit.ts';
+import { FRAME_BUDGETS, FRAME_FLOORS, SEE_MOST, hello, nudge, parseClientFrame, presence, pulse, REALTIME_WIRE, typing } from '../src/core/realtime/frames.ts';
 
 /**
  * The realtime layer's pure half: what a frame may say, and who gets to open a socket at all.
@@ -319,7 +319,7 @@ describe('client frames', () =>
      */
     it('holds every kind a page sends to a floor or to a budget, never to the gateway\'s own guess', () =>
     {
-        const source = readFileSync(new URL('../src/realtime/frames.ts', import.meta.url), 'utf8');
+        const source = readFileSync(new URL('../src/core/realtime/frames.ts', import.meta.url), 'utf8');
         const from = source.indexOf('const SHAPES');
         const kinds = [...source.slice(from, source.indexOf('});', from)).matchAll(/^\s+(\w+): new Set\(/gm)].map((match) => match[1]);
 

@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { beatsOf, feltOf, homeAt, keyOf, nestAt, placeOf, sameAs, shownOf, step, type Beat, type Fate, type Shown, type Told } from '../src/game/ludo-felt.ts';
 import { HOME_SLOTS, NEST_WELLS } from '../src/game/layout.ts';
 import type { LudoBoard } from '../src/data/match.ts';
-import { ludoEngine } from '../../backend/src/domains/match/engines/ludo.ts';
-import { apply, create } from '../../backend/src/domains/match/ludo/engine.ts';
-import { FINISHED, YARD, cellAt, coloursFor, type LudoColour } from '../../backend/src/domains/match/ludo/board.ts';
-import { sideOf } from '../../backend/src/domains/match/sides.ts';
-import type { EngineAction, LudoState } from '../../backend/src/domains/match/ludo/state.ts';
+import { ludoEngine } from '../../backend/src/contract.ts';
+import { ludoApply as apply, ludoCreate as create } from '../../backend/src/contract.ts';
+import { FINISHED, YARD, cellAt, coloursFor, type LudoColour } from '../../backend/src/contract.ts';
+import { sideOf } from '../../backend/src/contract.ts';
+import type { EngineAction, LudoState } from '../../backend/src/contract.ts';
 
 interface Act
 {

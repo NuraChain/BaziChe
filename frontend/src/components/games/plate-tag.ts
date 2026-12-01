@@ -1,4 +1,4 @@
-import { nextMissForfeits } from '../../../../backend/src/domains/match/turns.ts';
+import { nextMissForfeits } from '../../../../backend/src/contract.ts';
 import type { MatchPlayer } from '../../data/match.ts';
 import type { useLocale } from '../../stores/locale.store.ts';
 

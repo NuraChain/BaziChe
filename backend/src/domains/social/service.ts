@@ -1,7 +1,7 @@
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from '@azerothjs/http';
 import { In, IsNull, type DataSource } from 'typeorm';
 
-import { affectedBy, firstRow, rowsOf } from '../../lib/rows.ts';
+import { affectedBy, firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { Block } from '../../entities/block.entity.ts';
 import { User } from '../../entities/user.entity.ts';
 import { FriendRequest } from '../../entities/friend-request.entity.ts';

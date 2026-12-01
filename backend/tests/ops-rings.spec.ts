@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { DELAY_MOST_MS, MINUTE_MS, delayWindow, grainOf, minuteCounts, nearestRank } from '../src/ops/rings.ts';
+import { DELAY_MOST_MS, MINUTE_MS, delayWindow, grainOf, minuteCounts, nearestRank } from '../src/core/ops/rings.ts';
 
 const clock = (start = 1_800_000_000_000) =>
 {

@@ -1,4 +1,4 @@
-import type { FileRefusal } from '../../../backend/src/domains/chat/files.ts';
+import type { FileRefusal } from '../../../backend/src/contract.ts';
 
 /**
  * Why a photo, a video or a file did not go up or come down: one of the server's words, `network`

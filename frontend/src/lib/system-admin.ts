@@ -1,5 +1,5 @@
-import { POOL_LEAST, POOL_MOST, WAIT_LEAST, WAIT_MOST, isSkill, type Skill } from '../../../backend/src/domains/system/rules.ts';
-import type { AdminSystem } from '../../../backend/src/schemas.ts';
+import { POOL_LEAST, POOL_MOST, WAIT_LEAST, WAIT_MOST, isSkill, type Skill } from '../../../backend/src/contract.ts';
+import type { AdminSystem } from '../../../backend/src/contract.ts';
 import { wholeNuraOf } from './nura.ts';
 
 /** The settings form as the owner types it: the numbers stay text until the set is sent. */

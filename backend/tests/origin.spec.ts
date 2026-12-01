@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { sameSiteWrites } from '../src/http/origin.ts';
+import { sameSiteWrites } from '../src/core/http/origin.ts';
 
 const ORIGIN = 'https://play.example.com';
 

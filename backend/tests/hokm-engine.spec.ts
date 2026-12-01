@@ -4,7 +4,7 @@ import { cardOf, rankOf, suitOf } from '../src/domains/match/cards/cards.ts';
 import { autoCard, deckFor, putAway, worthKeeping } from '../src/domains/match/hokm/cards.ts';
 import { hokmEngine } from '../src/domains/match/engines/hokm.ts';
 import { SEATS, apply, autoplay, create, dealerSeat, legalMoves } from '../src/domains/match/hokm/engine.ts';
-import { GAME_SEEDS } from '../src/db/seed-reference.ts';
+import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { trickCount } from '../src/domains/match/hokm/scoring.ts';
 import { sideCount, sideOf, type HokmAction, type HokmEvent, type HokmState } from '../src/domains/match/hokm/state.ts';
 

@@ -1,6 +1,6 @@
 import { untrack } from 'azerothjs';
 
-import { SUSPEND_CATEGORIES, type SuspendCategory, type SuspendDays } from '../../../../backend/src/domains/admin/roles.ts';
+import { SUSPEND_CATEGORIES, type SuspendCategory, type SuspendDays } from '../../../../backend/src/contract.ts';
 import { focusFirstInvalid } from '../../lib/form.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { CATEGORY_WORDS, TERM_WORDS } from '../../lib/staff-words.ts';

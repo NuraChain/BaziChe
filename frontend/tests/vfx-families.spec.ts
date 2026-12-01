@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PAUSES } from '../../backend/src/domains/match/pauses.ts';
-import { SHOP_COLLECTIONS } from '../../backend/src/domains/shop/catalogue.ts';
+import { PAUSES } from '../../backend/src/contract.ts';
+import { SHOP_COLLECTIONS } from '../../backend/src/contract.ts';
 import { BORNE, ENTRIES } from '../src/game/looks/backgammon.ts';
 import { cheerAt } from '../src/game/looks/celebrations.ts';
 import { ENTER_MOST, enterAt } from '../src/game/looks/entrances.ts';

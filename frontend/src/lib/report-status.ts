@@ -1,4 +1,4 @@
-import type { ReportStatus } from '../../../backend/src/domains/admin/roles.ts';
+import type { ReportStatus } from '../../../backend/src/contract.ts';
 import type { Tone } from '../components/ui/variants.ts';
 
 /** One colour for a report's status wherever it is drawn: to whoever filed it and to the staff. */

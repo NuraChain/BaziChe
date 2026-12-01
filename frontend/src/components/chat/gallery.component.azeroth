@@ -2,7 +2,7 @@ import { untrack } from 'azerothjs';
 
 import type { Message } from '../../data/chat.ts';
 import Icon from '../../icons/icon.component.azeroth';
-import type { MediaKind } from '../../../../backend/src/domains/chat/pages.ts';
+import type { MediaKind } from '../../../../backend/src/contract.ts';
 import { openViewer } from '../../lib/media-viewer.ts';
 import { fold } from '../../services/search.service.ts';
 import { useChat } from '../../stores/chat.store.ts';

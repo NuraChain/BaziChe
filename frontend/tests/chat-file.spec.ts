@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { FILE_CAPTION_MOST, FILE_MOST, FILE_NAME_MOST, FILE_PHOTO_MOST, FILE_THUMB_MOST } from '../../backend/src/domains/chat/files.ts';
+import { FILE_CAPTION_MOST, FILE_MOST, FILE_NAME_MOST, FILE_PHOTO_MOST, FILE_THUMB_MOST } from '../../backend/src/contract.ts';
 import { decodeDisclosed, decodeFile, encodeFile, type FileBody } from '../src/lib/body.ts';
 import { openFile, sealFile, sniffShown } from '../src/lib/chat-file.ts';
 

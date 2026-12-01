@@ -2,7 +2,7 @@ import type { DataSource, EntityManager, ObjectLiteral, SelectQueryBuilder } fro
 import { HttpError } from '@azerothjs/http';
 
 import { StaffAction, StaffMember, User } from '../../entities/index.ts';
-import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../lib/keyset.ts';
+import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import type { StaffList, StaffLog } from '../../schemas.ts';
 import { STAFF_REFUSALS, type StaffRefusal } from './refusals.ts';
 import { LOG_PAGE, outranks, type ActionKind, type GrantedRole, type StaffRole } from './roles.ts';

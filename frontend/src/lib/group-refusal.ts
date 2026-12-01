@@ -1,4 +1,4 @@
-import { GROUP_REFUSALS, type GroupRefusal } from '../../../backend/src/domains/group/refusals.ts';
+import { GROUP_REFUSALS, type GroupRefusal } from '../../../backend/src/contract.ts';
 import { ApiError } from '../api.ts';
 import { whyFailed } from './failure.ts';
 

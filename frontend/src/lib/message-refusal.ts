@@ -1,4 +1,4 @@
-import { isMessageRefusal } from '../../../backend/src/domains/chat/refusals.ts';
+import { isMessageRefusal } from '../../../backend/src/contract.ts';
 import { ApiError } from '../api.ts';
 import type { MessageKey } from '../locales/en.ts';
 

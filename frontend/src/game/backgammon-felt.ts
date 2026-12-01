@@ -1,4 +1,4 @@
-import { START, pips } from '../../../backend/src/domains/match/backgammon/board.ts';
+import { BACKGAMMON_START as START, pips } from '../../../backend/src/contract.ts';
 import { countsOf, fromCounts, moved, same, settle, type Move, type Moved, type Side, type Table, type Transfer } from './backgammon-men.ts';
 import { hashOf } from './stage/curves.ts';
 

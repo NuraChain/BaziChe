@@ -1,8 +1,8 @@
 import { BadRequestError, ConflictError, NotFoundError, UnauthorizedError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 
-import { mintNonce, normalizeAddress } from '../../lib/crypto.ts';
-import { firstRow, rowsOf } from '../../lib/rows.ts';
+import { mintNonce, normalizeAddress } from '../../core/lib/crypto.ts';
+import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { Device, type Attestation } from '../../entities/device.entity.ts';
 import { Session } from '../../entities/session.entity.ts';
 import { SiweNonce } from '../../entities/siwe-nonce.entity.ts';

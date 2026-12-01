@@ -1,7 +1,7 @@
 import { secp256k1 } from '@noble/curves/secp256k1.js';
 import { keccak_256 } from '@noble/hashes/sha3.js';
 
-import { bytesOf, hexOf } from '../../../backend/src/domains/match/fair.ts';
+import { bytesOf, hexOf } from '../../../backend/src/contract.ts';
 import { fromBase64Url, toBase64Url } from './device-id.ts';
 import { forget, remember } from './storage.ts';
 import type { Eip1193Provider } from './wallet.ts';

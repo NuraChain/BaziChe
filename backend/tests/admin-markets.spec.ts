@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { errorResponse } from '@azerothjs/http';
 
-import type { MarketsAsked, MarketsChain } from '../src/chain/markets.ts';
+import type { MarketsAsked, MarketsChain } from '../src/core/chain/markets.ts';
 import { createMarketsMoney } from '../src/domains/admin/markets-money.ts';
 
 /**

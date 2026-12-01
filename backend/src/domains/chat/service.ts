@@ -28,8 +28,8 @@ import {
     type VoiceRefusal
 } from './voice.ts';
 
-import { cursorFor, cursorOf, instantOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../lib/keyset.ts';
-import { firstRow, rowsOf } from '../../lib/rows.ts';
+import { cursorFor, cursorOf, instantOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
+import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { ChatFile } from '../../entities/chat-file.entity.ts';
 import { ConversationMember } from '../../entities/conversation-member.entity.ts';
 import { ConversationPin } from '../../entities/conversation-pin.entity.ts';

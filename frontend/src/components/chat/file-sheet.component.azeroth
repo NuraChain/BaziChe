@@ -1,6 +1,6 @@
 import type { FileDraft } from '../../data/chat.ts';
 import Icon from '../../icons/icon.component.azeroth';
-import { FILE_ALBUM_LEAST, FILE_ALBUM_MOST, FILE_CAPTION_MOST, FILE_MOST } from '../../../../backend/src/domains/chat/files.ts';
+import { FILE_ALBUM_LEAST, FILE_ALBUM_MOST, FILE_CAPTION_MOST, FILE_MOST } from '../../../../backend/src/contract.ts';
 import { judgeFile, type FileRefusal } from '../../lib/file-kind.ts';
 import { mostOf, overUnread, prepare, showable, tooLarge } from '../../lib/file-prepare.ts';
 import { createLongPress } from '../../lib/press.ts';

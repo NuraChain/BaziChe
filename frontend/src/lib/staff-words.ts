@@ -1,11 +1,11 @@
 import { ApiError } from '../api.ts';
-import { isStaffRefusal } from '../../../backend/src/domains/admin/refusals.ts';
-import { STAFF_ROLES, type ReportStatus, type StaffRole } from '../../../backend/src/domains/admin/roles.ts';
-import type { InviteFlag } from '../../../backend/src/domains/invite/policy.ts';
-import { SHOP_COLLECTIONS } from '../../../backend/src/domains/shop/catalogue.ts';
-import { isSkill, type Skill } from '../../../backend/src/domains/system/rules.ts';
-import { normalizeName } from '../../../backend/src/lib/naming.ts';
-import type { StaffLog } from '../../../backend/src/schemas.ts';
+import { isStaffRefusal } from '../../../backend/src/contract.ts';
+import { STAFF_ROLES, type ReportStatus, type StaffRole } from '../../../backend/src/contract.ts';
+import type { InviteFlag } from '../../../backend/src/contract.ts';
+import { SHOP_COLLECTIONS } from '../../../backend/src/contract.ts';
+import { isSkill, type Skill } from '../../../backend/src/contract.ts';
+import { normalizeName } from '../../../backend/src/contract.ts';
+import type { StaffLog } from '../../../backend/src/contract.ts';
 import { GAMES } from '../data/games.ts';
 import type { MessageKey } from '../locales/en.ts';
 import type { LocaleApi } from '../stores/locale.store.ts';

@@ -5,7 +5,7 @@ import {
     MUCK_GAP, POT_FLY, POT_GAP, POT_LEAST, POT_SPAN, RACK, RUN_OUT, RUN_OUT_LEAST, SHOW_LEAST, TURN, WIN_AFTER, collectGap, dealGap, dealLength, heldBefore, slides, spanOf,
     streetLength, tabling
 } from '../src/game/poker-beats.ts';
-import { PAUSES } from '../../backend/src/domains/match/pauses.ts';
+import { PAUSES } from '../../backend/src/contract.ts';
 
 describe('how long a poker table takes to show what it is told', () =>
 {

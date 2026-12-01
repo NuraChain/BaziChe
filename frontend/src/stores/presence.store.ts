@@ -1,6 +1,6 @@
 import { createStore, getOwner, onCleanup } from 'azerothjs';
 
-import { SEE_MOST } from '../../../backend/src/realtime/frames.ts';
+import { SEE_MOST } from '../../../backend/src/contract.ts';
 import type { PresenceEntry } from '../api.ts';
 import { runtime } from '../lib/runtime.ts';
 import { useRealtime } from './realtime.store.ts';

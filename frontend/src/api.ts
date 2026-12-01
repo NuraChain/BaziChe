@@ -1,6 +1,6 @@
 import { createClient, readManifest, type Manifest } from '@azerothjs/http/api/shared';
 
-import type { Api } from '../../backend/src/api.ts';
+import type { Api } from '../../backend/src/contract.ts';
 import { sent } from './lib/read-again.ts';
 
 export type {
@@ -108,14 +108,14 @@ export type {
     VaultState,
     VoiceChatState,
     WalletCall
-} from '../../backend/src/schemas.ts';
+} from '../../backend/src/contract.ts';
 
 export type {
     ClientFrame,
     PresenceEntry,
     PresenceState,
     ServerFrame
-} from '../../backend/src/realtime/frames.ts';
+} from '../../backend/src/contract.ts';
 
 export { ApiError, applyFieldErrors } from '@azerothjs/http/api/shared';
 

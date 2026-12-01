@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { affectedBy, firstRow, rowsOf } from '../src/lib/rows.ts';
+import { affectedBy, firstRow, rowsOf } from '../src/core/lib/rows.ts';
 
 /**
  * TypeORM's raw `query()` returns two different shapes, and the difference is silent.

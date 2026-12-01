@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { markOf, unlinked, type NftMark } from '../src/domains/nft/read.ts';
+import { markOf, unlinked, type NftMark } from '../src/api/nfts/nfts.read.ts';
 
 /**
  * What a page says of a token: on the owner's own collection, the transaction that minted it; on a

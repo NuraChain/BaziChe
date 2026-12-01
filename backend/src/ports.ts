@@ -75,7 +75,6 @@ import type {
     TablePrivacy,
     TableSummary,
     MatchView,
-    NftPage,
     PartyState,
     CallView,
     CallsState,
@@ -89,6 +88,7 @@ import type {
     StaffList,
     StaffLog
 } from './schemas.ts';
+import type { NftPage } from './api/nfts/nfts.types.ts';
 import type { SocialPort } from './api/friends/friends.types.ts';
 import type {
     PersonSummary

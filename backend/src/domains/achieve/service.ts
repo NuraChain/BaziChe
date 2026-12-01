@@ -5,7 +5,7 @@ import type { AchievementFamily, AchievementLadder, AchievementSummary, EarnedAc
 import { GAME_FAMILIES, RUNGS, familiesOf } from './families.ts';
 import { measure, reached, rungId, scopeOf, type Family, type GlobalFacts, type LadderFacts, type Pace, type Rung } from './ladders.ts';
 import { levelOf } from '../../engines/shared/levels.ts';
-import { markOf, nftsOf, unlinked, type NftMark } from '../nft/read.ts';
+import { markOf, nftsOf, unlinked, type NftMark } from '../../api/nfts/nfts.read.ts';
 import { PROFILE_LOOKS, chosenIn, worn, type ProfileLooks } from '../shop/looks.ts';
 import { runningSeason } from '../admin/seasons.ts';
 import { hasSystemSeat, isSystem, notSystem } from '../system/sql.ts';

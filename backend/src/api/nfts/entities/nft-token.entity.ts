@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
-import type { NftCollection, NftState } from '../domains/nft/rules.ts';
-import { User } from '../api/auth/entities/user.entity.ts';
+import type { NftCollection, NftState } from '../nfts.rules.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
 /**
  * One token on NuraChain that mirrors something a person owns here, or is owed to: a look in
@@ -13,7 +13,7 @@ import { User } from '../api/auth/entities/user.entity.ts';
  * wallet it was minted into is kept here, since a burn goes to that address whatever the owner has
  * linked since.
  *
- * The worker reconciles it (`domains/nft/service.ts`): owned with no live row, a row is written
+ * The worker reconciles it (`api/nfts/nfts.service.ts`): owned with no live row, a row is written
  * `minting`; minted with nothing owned, it turns `burning`. One live row per owner and key, by the
  * partial unique index.
  */

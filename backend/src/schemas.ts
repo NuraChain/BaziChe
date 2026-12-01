@@ -22,6 +22,7 @@ import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from './domains/
 import { string, SAYS_SOMETHING, said, localizedText, walletCall, WEI } from './core/lib/wire.ts';
 import { matchBoard, matchLog, matchPlay } from './engines/engines.schema.ts';
 import { personSummary, reportCategory } from './api/friends/friends.schema.ts';
+import { nftMark } from './api/nfts/nfts.schema.ts';
 
 export const gameStatus = enumOf(['available', 'coming-soon', 'disabled']);
 
@@ -74,15 +75,6 @@ export type AchievementTier = Infer<typeof achievementTier>;
 export const achievementRarity = enumOf(RARITY_IDS);
 
 export type AchievementRarity = Infer<typeof achievementRarity>;
-
-/**
- * What a page says of something its owner holds on NuraChain as a soulbound token: on its way, or
- * there, with the transaction that minted it for the explorer's link (docs/design/2026-11-02-nft-design.md).
- */
-export const nftMark = object({
-    state: enumOf(['minting', 'minted']),
-    hash: string().optional()
-});
 
 export const earnedAchievement = object({
     id: string(),
@@ -984,28 +976,6 @@ export const marketClaimSentInput = object({
     hash: string({ pattern: /^0x[0-9a-fA-F]{64}$/ }),
     positions: array(string({ max: 64 }), { min: 1, max: 50 })
 });
-
-export const nftItem = object({
-    contract: string(),
-    tokenId: string(),
-    standard: enumOf(['erc721', 'erc1155']),
-    amount: string(),
-    collection: string(),
-    name: string(),
-    image: string()
-});
-
-export type NftItem = Infer<typeof nftItem>;
-
-export const nftPage = object({
-    configured: boolean(),
-    total: number(),
-    items: array(nftItem)
-});
-
-export type NftPage = Infer<typeof nftPage>;
-
-export const nftQuery = object({ offset: string({ max: 6 }).optional(), limit: string({ max: 3 }).optional() });
 
 /**
  * One row of a game's leaderboard: a person, their rating and what it was earned on.

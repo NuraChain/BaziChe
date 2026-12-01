@@ -12,7 +12,7 @@ import { threadSize } from './domains/chat/pages.ts';
 import { createPeerDevices, type PeerDeviceRow } from './api/devices/devices.peers.ts';
 import { createDeviceService } from './api/devices/devices.service.ts';
 import { createChannelService } from './domains/channel/service.ts';
-import { createNftService, type NftSweep } from './domains/nft/service.ts';
+import { createNftService, type NftSweep } from './api/nfts/nfts.service.ts';
 import { createGroupService, refused as refusedInGroup, switchesOf, type GroupRow, type LinkRow, type ReportCopyRow } from './domains/group/service.ts';
 import { saidOf } from './domains/group/reports.ts';
 import { LINK_HOURS, LINK_USES, MUTE_HOURS, mayIn } from './domains/group/roles.ts';

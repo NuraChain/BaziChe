@@ -1,7 +1,7 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
 import { rowsOf } from '../../core/lib/rows.ts';
-import type { NftCollection, NftState } from './rules.ts';
+import type { NftCollection, NftState } from './nfts.rules.ts';
 
 /** What a page says of one thing a person owns on the chain: on its way, or there, with the transaction that put it there. */
 export interface NftMark

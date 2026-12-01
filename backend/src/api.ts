@@ -144,8 +144,6 @@ import {
     profileSponsorAsk,
     profileSponsored,
     profileSponsorInput,
-    nftPage,
-    nftQuery,
     gameList,
     groupAddable,
     groupAnswerInput,
@@ -219,6 +217,8 @@ import {
     voiceChatState,
     partyState
 } from './schemas.ts';
+import { nftQuery } from './api/nfts/nfts.schema.ts';
+import { nftPage } from './api/nfts/nfts.schema.ts';
 import { personRef } from './api/friends/friends.schema.ts';
 import { conversationSigners } from './api/devices/devices.schema.ts';
 import { conversationDevices } from './api/devices/devices.schema.ts';

@@ -1,8 +1,8 @@
 import { tokenIdOf, tokenPathOf } from '../../core/chain/minting.ts';
-import { RUNGS } from '../achieve/families.ts';
-import { COLLECTION_BLURBS, COLLECTION_NAMES, LOOKS, type ShopKind, type ShopLook } from '../shop/catalogue.ts';
-import type { Rung } from '../achieve/ladders.ts';
-import { LEGENDARY } from './service.ts';
+import { RUNGS } from '../../domains/achieve/families.ts';
+import { COLLECTION_BLURBS, COLLECTION_NAMES, LOOKS, type ShopKind, type ShopLook } from '../../domains/shop/catalogue.ts';
+import type { Rung } from '../../domains/achieve/ladders.ts';
+import { LEGENDARY } from './nfts.service.ts';
 
 /**
  * What a wallet or an explorer shows of a token: ERC-1155 metadata JSON under the contracts' `{id}`

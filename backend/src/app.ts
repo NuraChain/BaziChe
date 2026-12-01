@@ -8,7 +8,7 @@ import { buildApi } from './api.ts';
 import { FILE_REFUSALS, FILE_SEALED_MOST } from './domains/chat/files.ts';
 import { VOICE_FILE_MOST, VOICE_REFUSALS } from './domains/chat/voice.ts';
 import { avatarFile } from './domains/identity/avatar.ts';
-import { achievementMedal, achievementMetadata, lookMetadata } from './domains/nft/metadata.ts';
+import { achievementMedal, achievementMetadata, lookMetadata } from './api/nfts/nfts.metadata.ts';
 import { sameSiteWrites } from './core/http/origin.ts';
 import { wellFormed } from './core/http/well-formed.ts';
 import type { Ports } from './ports.ts';

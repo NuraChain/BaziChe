@@ -15,8 +15,8 @@ import { seatsAPerson } from '../../matches/matches.service.ts';
 import { adminSystem } from '../../admin/admin.schema.ts';
 import { gamesAfter, gamesText, playerOf, settingsOf, settingsText, strategiesOf, systemViewOf, unknownGames, type PlayerRow } from '../system.admin.ts';
 import { systemRefusal } from '../system.guard.ts';
-import { looksStaff, systemNameOf } from '../system.names.ts';
-import { poolStep, styleOf, systemUserOf } from '../system.pool.ts';
+import { looksStaff, systemNameOf } from '../internal/system.names.ts';
+import { poolStep, styleOf, systemUserOf } from '../internal/system.pool.ts';
 import { SKILLS, SYSTEM_DEFAULTS, gameOn, noAiFigures, systemConfigOf, systemConfigText } from '../system.rules.ts';
 
 /** xorshift32, in [0, 1). */

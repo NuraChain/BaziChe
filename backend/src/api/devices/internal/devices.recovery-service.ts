@@ -2,13 +2,13 @@ import { BadRequestError, ForbiddenError, NotFoundError, UnauthorizedError } fro
 import { webcrypto } from 'node:crypto';
 import { IsNull, type DataSource } from 'typeorm';
 
-import { firstRow } from '../../core/lib/rows.ts';
-import { Device } from './entities/device.entity.ts';
-import { EpochArchive } from '../chat/index.ts';
-import { RecoveryNonce } from './entities/recovery-nonce.entity.ts';
-import { RecoveryVault } from './entities/recovery-vault.entity.ts';
-import { mintToken } from '../../core/lib/crypto.ts';
-import { recoveryChallenge } from './devices.recovery.ts';
+import { firstRow } from '../../../core/lib/rows.ts';
+import { Device } from '../entities/device.entity.ts';
+import { EpochArchive } from '../../chat/index.ts';
+import { RecoveryNonce } from '../entities/recovery-nonce.entity.ts';
+import { RecoveryVault } from '../entities/recovery-vault.entity.ts';
+import { mintToken } from '../../../core/lib/crypto.ts';
+import { recoveryChallenge } from '../devices.recovery.ts';
 
 /**
  * The recovery vault, from the side that holds none of the secrets.

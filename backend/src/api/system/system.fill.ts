@@ -2,7 +2,7 @@ import type { DataSource, EntityManager } from 'typeorm';
 
 import { rowsOf } from '../../core/lib/rows.ts';
 import { lockTable, seatAt, standUp } from '../tables/index.ts';
-import { takeIdle } from './system.pool.ts';
+import { takeIdle } from './internal/system.pool.ts';
 import { gameOn, systemConfigOf, type SystemConfig } from './system.rules.ts';
 import { isSystem, notSystem } from './system.sql.ts';
 

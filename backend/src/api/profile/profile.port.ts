@@ -8,7 +8,7 @@ import type { createSocialService } from '../friends/index.ts';
 import type { createAchieveService } from './achievements/achievements.service.ts';
 import { avatarHashOf } from './profile.avatar.ts';
 import { createChainProfiles, recordValue } from './profile.chain.ts';
-import { createProfileSponsorship } from './profile.sponsor.ts';
+import { createProfileSponsorship } from './internal/profile.sponsor.ts';
 import type { ChainPort } from './profile.types.ts';
 
 /** What createChainPort is given by the composition root. */

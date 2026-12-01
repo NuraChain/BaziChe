@@ -7,7 +7,7 @@ import type { ConversationDevices } from '../devices/devices.contract.ts';
 import type { createSocialService } from '../friends/index.ts';
 import type { GroupRow, createGroupService } from '../groups/index.ts';
 import type { createNotifyService } from '../notifications/index.ts';
-import { createEpochService } from './chat.epochs.ts';
+import { createEpochService } from './internal/chat.epochs.ts';
 import { threadSize } from './chat.pages.ts';
 import type { ConversationRow, MessageRow, createChatService } from './chat.service.ts';
 import type { ChatMessage, ChatPort, ChatRelation, ConversationSummary } from './chat.types.ts';

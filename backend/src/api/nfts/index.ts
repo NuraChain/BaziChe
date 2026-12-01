@@ -6,15 +6,6 @@ export * from './nfts.contract.ts';
 export { achievementMedal, achievementMetadata, lookMetadata, type NftMetadata } from './nfts.metadata.ts';
 export { markOf, type NftMark, nftsOf, unlinked } from './nfts.read.ts';
 export { createNftService, LEGENDARY, type NftService, type NftSweep } from './nfts.service.ts';
-export {
-    awardAchievement,
-    burnLook,
-    type Change,
-    MinterNotGranted,
-    mintLooks,
-    settleSent,
-    type TokenRow
-} from './nfts.steps.ts';
 export { MinterChange, NftToken };
 
 /** The module's entities, for the data source. */

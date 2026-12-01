@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { mayReceive } from '../../donations/donations.service.ts';
 import { movesOf, planOf, type SeatFacts } from '../../../engines/shared/judge.ts';
 import { ownMatches, ownOf } from '../../profile/achievements/achievements.service.ts';
-import { apartOf, playedOf, streakOf, talliesApartOf } from '../../matches/matches.record.ts';
+import { apartOf, playedOf, streakOf, talliesApartOf } from '../../matches/internal/matches.record.ts';
 
 const seat = (facts: Partial<SeatFacts> & { seat: number; place: number }): SeatFacts => ({
     side: facts.seat,

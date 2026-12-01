@@ -43,7 +43,7 @@ const read = (name: string) => sourceText(name)
  * have had to be added to rather than plugged in. `service.ts` is deliberately absent: it names
  * `ludoEngine` once, as the default engine list, which is composition rather than coupling.
  */
-const SHARED = ['core/compose.ts', 'api/matches/matches.record.ts', 'engines/shared/judge.ts'];
+const SHARED = ['core/compose.ts', 'api/matches/internal/matches.record.ts', 'engines/shared/judge.ts'];
 
 const importsOf = (name: string) => [...read(name).matchAll(/from '([^']+)'/g)].map(([, specifier]) => specifier);
 
@@ -219,7 +219,7 @@ describe('what a player asked for', () =>
 {
     it('is written to the ledger and read back for its verb alone, so the cards put face down stay there', () =>
     {
-        const readers = ['api/matches/matches.service.ts', 'api/matches/matches.record.ts', 'engines/shared/levels.ts', 'api/profile/achievements/achievements.service.ts', 'core/db/schema.ts'];
+        const readers = ['api/matches/matches.service.ts', 'api/matches/internal/matches.record.ts', 'engines/shared/levels.ts', 'api/profile/achievements/achievements.service.ts', 'core/db/schema.ts'];
 
         for (const name of readers)
         {

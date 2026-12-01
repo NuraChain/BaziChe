@@ -1,6 +1,6 @@
 import type { PartyPort } from '../tables.types.ts';
 import type { PartyWhy, createParties } from './party.parties.ts';
-import { partyRefused } from './party.refusals.ts';
+import { partyRefused } from './internal/party.refusals.ts';
 
 /** What createPartyPort is given by the composition root. */
 export interface PartyPortDeps

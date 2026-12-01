@@ -14,7 +14,7 @@ import { VOICE_FILE_MOST } from '../src/api/chat/chat.voice.ts';
 import { CALL_REFUSALS, type CallRefusal } from '../src/api/calls/calls.refusals.ts';
 import { callRefusal } from '../src/api/calls/calls.service.ts';
 import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
-import { partyRefusal, partyRefused } from '../src/api/tables/party/party.refusals.ts';
+import { partyRefusal, partyRefused } from '../src/api/tables/party/internal/party.refusals.ts';
 import { PARTY_REFUSALS, type PartyRefusal } from '../src/api/tables/party/party.rules.ts';
 import { tableRefusal } from '../src/api/tables/tables.service.ts';
 import type { ServerConfig } from '../src/core/env.ts';

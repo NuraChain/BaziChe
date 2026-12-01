@@ -1,7 +1,7 @@
 import type { Address, Hex } from 'viem';
 
-import type { NftChain, Sent } from '../../core/chain/minting.ts';
-import { NFT_ATTEMPTS_MOST, NFT_LOST_AFTER_MS, type NftCollection, type NftState } from './nfts.rules.ts';
+import type { NftChain, Sent } from '../../../core/chain/minting.ts';
+import { NFT_ATTEMPTS_MOST, NFT_LOST_AFTER_MS, type NftCollection, type NftState } from '../nfts.rules.ts';
 
 /**
  * What the NFT worker does with each token, given what the chain says, and nothing about where the

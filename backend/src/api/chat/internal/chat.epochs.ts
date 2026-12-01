@@ -2,11 +2,11 @@ import { BadRequestError, ForbiddenError, NotFoundError } from '@azerothjs/http'
 import { webcrypto } from 'node:crypto';
 import { In, IsNull, type DataSource } from 'typeorm';
 
-import { firstRow, rowsOf } from '../../core/lib/rows.ts';
-import { ConversationEpoch } from './entities/conversation-epoch.entity.ts';
-import { Device } from '../devices/index.ts';
-import { EpochKey } from './entities/epoch-key.entity.ts';
-import { epochCommitment, recipientList } from './chat.envelope.ts';
+import { firstRow, rowsOf } from '../../../core/lib/rows.ts';
+import { ConversationEpoch } from '../entities/conversation-epoch.entity.ts';
+import { Device } from '../../devices/index.ts';
+import { EpochKey } from '../entities/epoch-key.entity.ts';
+import { epochCommitment, recipientList } from '../chat.envelope.ts';
 
 /** The largest value the `epoch` column can hold. Beyond it the next mint raises 22003, not 23505. */
 const MAX_EPOCH = 2_147_483_646;

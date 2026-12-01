@@ -5,7 +5,7 @@ import { tokenIdOf, type NftChain } from '../../core/chain/minting.ts';
 import { rowsOf } from '../../core/lib/rows.ts';
 import { RUNGS } from '../profile/profile.contract.ts';
 import { NFT_BATCH_MOST, NFT_SENDS_PER_PASS, type NftCollection, type NftState } from './nfts.rules.ts';
-import { awardAchievement, burnLook, mintLooks, settleSent, type Change, type TokenRow } from './nfts.steps.ts';
+import { awardAchievement, burnLook, mintLooks, settleSent, type Change, type TokenRow } from './internal/nfts.steps.ts';
 import { notSystem } from '../system/system.contract.ts';
 
 /** The achievements minted: the legendary rungs, the top tenth of every ladder (`rarityAt`). */

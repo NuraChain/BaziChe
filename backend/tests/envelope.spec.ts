@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { envelopeOf } from '../src/api/matches/matches.envelope.ts';
+import { envelopeOf } from '../src/api/matches/internal/matches.envelope.ts';
 import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
 import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
 import { pokerEngine } from '../src/engines/poker/poker.engine.ts';

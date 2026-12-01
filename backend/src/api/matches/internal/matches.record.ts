@@ -1,16 +1,16 @@
 import { In, IsNull, Not, type EntityManager } from 'typeorm';
 
-import { Table } from '../tables/index.ts';
-import { Match } from './entities/match.entity.ts';
-import { MatchAction } from './entities/match-action.entity.ts';
-import { MatchPlayer } from './entities/match-player.entity.ts';
-import { PlayerStats } from './entities/player-stats.entity.ts';
-import type { AchieveService } from '../profile/index.ts';
-import { isSystem } from '../system/system.contract.ts';
-import type { Ending, Engine } from '../../engines/shared/engine.ts';
-import { movesOf, planOf, type Verdict } from '../../engines/shared/judge.ts';
-import { XP_FINISH, xpFor } from '../../engines/shared/levels.ts';
-import { START } from '../../engines/shared/rating.ts';
+import { Table } from '../../tables/index.ts';
+import { Match } from '../entities/match.entity.ts';
+import { MatchAction } from '../entities/match-action.entity.ts';
+import { MatchPlayer } from '../entities/match-player.entity.ts';
+import { PlayerStats } from '../entities/player-stats.entity.ts';
+import type { AchieveService } from '../../profile/index.ts';
+import { isSystem } from '../../system/system.contract.ts';
+import type { Ending, Engine } from '../../../engines/shared/engine.ts';
+import { movesOf, planOf, type Verdict } from '../../../engines/shared/judge.ts';
+import { XP_FINISH, xpFor } from '../../../engines/shared/levels.ts';
+import { START } from '../../../engines/shared/rating.ts';
 
 interface Ledger
 {

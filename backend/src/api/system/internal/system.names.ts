@@ -1,4 +1,4 @@
-import { checkHandle, normalizeHandle } from '../profile/profile.contract.ts';
+import { checkHandle, normalizeHandle } from '../../profile/profile.contract.ts';
 
 /**
  * Names for system players, in the shapes real players choose here: a first name common on a

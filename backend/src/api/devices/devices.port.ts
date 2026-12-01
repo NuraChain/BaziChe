@@ -1,6 +1,6 @@
 import type { DataSource } from 'typeorm';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import { createRecoveryService } from './devices.recovery-service.ts';
+import { createRecoveryService } from './internal/devices.recovery-service.ts';
 import type { DeviceRow, createDeviceService } from './devices.service.ts';
 import type { Device, DevicePort } from './devices.types.ts';
 

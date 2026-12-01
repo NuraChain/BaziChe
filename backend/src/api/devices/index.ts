@@ -7,7 +7,6 @@ export * from './devices.contract.ts';
 export { DEVICE_ID_LENGTH, deviceIdFrom, deviceIdMatches, isDeviceId } from './devices.id.ts';
 export { createPeerDevices, type PeerDeviceRow, type SignerRow } from './devices.peers.ts';
 export { createDevicePort, type DevicePortDeps } from './devices.port.ts';
-export { type ArchiveRow, createRecoveryService, type VaultInput, type VaultRow } from './devices.recovery-service.ts';
 export {
     type AttestationProof,
     createDeviceService,

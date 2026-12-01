@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { tokenIdOf, type NftChain, type Sent } from '../../../core/chain/minting.ts';
 import type { Mined } from '../../../core/chain/vault.ts';
 import { NFT_ATTEMPTS_MOST, NFT_LOST_AFTER_MS } from '../nfts.rules.ts';
-import { awardAchievement, burnLook, MinterNotGranted, mintLooks, settleSent, type TokenRow } from '../nfts.steps.ts';
+import { awardAchievement, burnLook, MinterNotGranted, mintLooks, settleSent, type TokenRow } from '../internal/nfts.steps.ts';
 
 /**
  * What the NFT worker does with each token, against a chain that answers as told: read before

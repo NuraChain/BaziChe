@@ -1,7 +1,7 @@
-import type { MatchView } from './matches.types.ts';
-import type { Engine } from '../../engines/shared/engine.ts';
-import type { MatchSeatRow } from './matches.service.ts';
-import type { Format } from '../../engines/shared/sides.ts';
+import type { MatchView } from '../matches.types.ts';
+import type { Engine } from '../../../engines/shared/engine.ts';
+import type { MatchSeatRow } from '../matches.service.ts';
+import type { Format } from '../../../engines/shared/sides.ts';
 
 type SeatRow = Pick<MatchSeatRow, 'seat' | 'who' | 'timeouts' | 'result' | 'exit' | 'rating_before' | 'rating_after'> & Partial<Pick<MatchSeatRow, 'look' | 'ai'>>;
 

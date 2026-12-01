@@ -1,8 +1,8 @@
 import { HttpError } from '@azerothjs/http';
 
-import { noInvitee } from '../tables.service.ts';
-import type { PartyWhy } from './party.parties.ts';
-import { PARTY_REFUSALS, type PartyRefusal } from './party.rules.ts';
+import { noInvitee } from '../../tables.service.ts';
+import type { PartyWhy } from '../party.parties.ts';
+import { PARTY_REFUSALS, type PartyRefusal } from '../party.rules.ts';
 
 const SAYS: Record<PartyRefusal, string> = {
     'party-missing': 'No team-up there.',

@@ -11,7 +11,6 @@ import { VoiceNote } from './entities/voice-note.entity.ts';
 import { VoicePlay } from './entities/voice-play.entity.ts';
 
 export * from './chat.contract.ts';
-export { createEpochService, type EpochRow, type MintInput, type WrappedRow } from './chat.epochs.ts';
 export { createFranking, discloses, type Franking } from './chat.franking.ts';
 export { type ChatPortDeps, createChatPort } from './chat.port.ts';
 export { chatFrames } from './chat.realtime.ts';

@@ -2,8 +2,8 @@ import { HttpError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 import { getAddress, type Address, type Hex } from 'viem';
 
-import { isSignature, type ForwardRequest, type ProfileSponsor } from '../../core/chain/sponsor.ts';
-import type { ProfileSponsorAsk } from './profile.types.ts';
+import { isSignature, type ForwardRequest, type ProfileSponsor } from '../../../core/chain/sponsor.ts';
+import type { ProfileSponsorAsk } from '../profile.types.ts';
 
 /** The writes to their profile the server pays for one account in a day (UTC). */
 export const SPONSORED_A_DAY = 3;

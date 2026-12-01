@@ -6,7 +6,7 @@ import { HttpError, ValidationError, errorResponse } from '@azerothjs/http';
 
 import { REFUSALS } from '../../matches/matches.refusals.ts';
 import { createParties, type Parties } from '../party/party.parties.ts';
-import { partyRefusal, partyRefused } from '../party/party.refusals.ts';
+import { partyRefusal, partyRefused } from '../party/internal/party.refusals.ts';
 import { createRegistry, type Registry } from '../party/party.registry.ts';
 import { COOLDOWN_MS, ENDED_MS, IDLE_MS, INVITE_MS, PARTY_ENDS, PARTY_REFUSALS, PARTY_STAGES, isPartyRefusal, type PartyRefusal } from '../party/party.rules.ts';
 import { mayMessage, type Party as Account, type Relation } from '../../friends/friends.policy.ts';
@@ -835,7 +835,7 @@ describe('a party refusal', () =>
 
         expect(WORDS.filter((word) => !answering.includes(`refused('${ word }')`))).toEqual([]);
 
-        for (const path of [['api', 'tables', 'party', 'party.refusals.ts'], ['core/compose.ts'], ['api.ts']])
+        for (const path of [['api', 'tables', 'party', 'internal', 'party.refusals.ts'], ['core/compose.ts'], ['api.ts']])
         {
             expect(sourceOf(...path).match(/\bcode:\s*['"`][^'"`]*['"`]/g) ?? [], path.join('/')).toEqual([]);
         }

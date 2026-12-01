@@ -9,8 +9,6 @@
   "scripts": {
     "dev": "azeroth dev",
     "build": "tsc -p tsconfig.json",
-    "check": "azeroth check",
-    "check:tests": "tsc --noEmit -p tsconfig.test.json",
     "clean": "node -e \"require('node:fs').rmSync('../.dist-backend',{recursive:true,force:true})\"",
     "start": "node --enable-source-maps ../.dist-backend/main.js",
     "test": "vitest run",

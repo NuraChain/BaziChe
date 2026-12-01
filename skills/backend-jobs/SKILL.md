@@ -12,9 +12,10 @@ NFTs, reconciliation, the monitor's sample, expiry and housekeeping. They start 
 
 ## Where the work goes
 
-- The work itself is a method on `Services.jobs` in `backend/src/core/compose.ts` (the interface near the top,
-  the implementation in the `jobs: {...}` block of the object `buildPorts` returns; grep for `jobs: {`, the file
-  is over 1000 lines).
+- The work itself is a method on `Services.jobs`: declared in the `Services` interface in
+  `backend/src/core/compose.ts`, named in the `jobs: {...}` block of the object `buildPorts` returns there, and
+  written in the piece of `core/compose/` it belongs to (`sweeps.ts` for tables and matches, `calls.ts`,
+  `money.ts` for the chain's work) or in its module's service.
 - **Never on `Ports`.** `Ports` is what the API sees, and the browser's typecheck follows it.
 - A pass takes a time budget (`sweepStakes(4_000)`) and returns counts and faults; it does not log. Logging and
   the monitor are `start/jobs.ts`'s.

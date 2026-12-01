@@ -37,7 +37,7 @@ randomness) and `ai/` (the agents' runtime).
   state) or `hidden` (it sees only its seat's view and log). `AI_ENGINES` is the AI side's own engine list, so
   the worker never loads the database.
 - `engines/ai/agents.ts`: `AGENTS`. They run in a worker thread (`worker.ts`, `brain.ts`, `runtime.ts`), wired in
-  `core/compose.ts`; `api/matches/matches.ai-source.ts` feeds them.
+  `core/compose/games.ts`; `api/matches/matches.ai-source.ts` feeds them.
 
 ## How matches use them
 

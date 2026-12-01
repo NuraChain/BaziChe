@@ -7,7 +7,7 @@ server: API, realtime, game engines, database) and `frontend/` (the app). This f
 
 TypeScript on AzerothJS (`@azerothjs/http`, `@azerothjs/ws`), TypeORM on PostgreSQL, vitest. A modular
 monolith in `backend/src`: features in `api/<module>/`, game rules in `engines/`, shared infrastructure in
-`core/` (`core/compose.ts` wires everything), the start in `main.ts` and `start/`, development-only code in
+`core/` (`core/compose.ts` wires everything, from the pieces in `core/compose/`), the start in `main.ts` and `start/`, development-only code in
 `dev/`. Before changing an area, load its skill from the table below.
 
 ### Commands (from the repo root)
@@ -33,7 +33,6 @@ monolith in `backend/src`: features in `api/<module>/`, game rules in `engines/`
 - The reverse proxy owns TLS, HSTS, security headers, compression and per-address limits; don't add them to the server.
 - Postgres specs are opt-in (`ARCADE_TEST_POSTGRES`) and make their own throwaway databases; never point them
   at one that holds data.
-- Never read `backend/src/core/compose.ts` (over 1000 lines) whole: grep it or read the range you need.
 - Style: 4 spaces, LF, single quotes, Allman braces, named exports, `.ts` on relative imports, doc comments
   that say why.
 - Commits: one per concern, no `Co-Authored-By` line.

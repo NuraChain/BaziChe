@@ -32,7 +32,7 @@ is `api/chat/`.
 - Schemas, types and routes import `../<other>/<other>.contract.ts`, so the browser's typecheck never meets a
   decorated entity.
 - Nobody outside a module imports its `internal/` (one spec does: `api/tables/tests/party-policy.spec.ts`).
-- Under `core/`, only `core/compose.ts` and `core/db/entities.ts` import modules.
+- Under `core/`, only `core/compose.ts`, the pieces in `core/compose/`, and `core/db/entities.ts` import modules.
 - `backend/src/contract.ts` is the ONE backend file the frontend imports (368 imports). Everything in it, and in
   every `*.contract.ts`, must be a type or a pure value: no database, network or Node.
 
@@ -51,7 +51,10 @@ is `api/chat/`.
 2. `backend/src/api.ts`: an entry in `type Ports`, and `...xRoutes(ports, session)` in `buildApi` (the spread
    order is the manifest's order).
 3. `backend/src/core/compose.ts`: import `createXPort` from `../api/x/index.ts` and add `x: createXPort({...})` to
-   the object `buildPorts` returns. Grep it; it is over 1000 lines.
+   the object `buildPorts` returns. What it is handed comes from the pieces in `core/compose/`: the domain
+   services (`services.ts`), notifications and doorbells (`bells.ts`), matches and parties (`games.ts`), calls
+   (`calls.ts`), the chain's work (`money.ts`), the sweeps (`sweeps.ts`). A new service shared by several
+   modules goes in the piece it belongs to, and is returned from it.
 4. Its entities in `core/db/entities.ts`.
 5. A `// api/x` section in `contract.ts` (alphabetical).
 

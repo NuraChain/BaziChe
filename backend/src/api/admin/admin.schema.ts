@@ -442,7 +442,7 @@ export const adminChecksQuery = object({ list: enumOf(CHECK_LISTS).optional(), c
 /**
  * One disagreement between a money record and what NuraChain holds for it. `db` and `chain` are
  * what each side said when it was last seen, `about` what the page says about the record, each a
- * few words the admin translates (`domains/reconcile/`).
+ * few words the admin translates (`api/reconcile/`).
  */
 export const adminCheck = object({
     id: string(),

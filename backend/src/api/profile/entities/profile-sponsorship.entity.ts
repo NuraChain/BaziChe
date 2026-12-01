@@ -3,7 +3,7 @@ import { User } from '../../auth/index.ts';
 
 /**
  * How many writes to an account's Nura Profile the server paid the gas for on one day (UTC): what
- * holds the limit for each account and the one for everybody together (`domains/profile/sponsor.ts`).
+ * holds the limit for each account and the one for everybody together (`api/profile/internal/profile.sponsor.ts`).
  */
 @Check('profile_sponsorships_count_positive', `count > 0`)
 @Index('profile_sponsorships_day', ['day'])

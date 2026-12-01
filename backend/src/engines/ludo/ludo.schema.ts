@@ -23,7 +23,7 @@ export const matchToken = object({
  * and a backgammon dice pair have nowhere to go in that shape, and a card game would have had to
  * send an empty token array that means nothing.
  *
- * A discriminated union rather than an opaque blob, because `schemas.ts` is where a wire shape is
+ * A discriminated union rather than an opaque blob, because a schema file is where a wire shape is
  * decided exactly once and the browser infers its type from this declaration. A game joins by
  * adding a member here and a `view` to its engine; nothing else in the shared path changes.
  *

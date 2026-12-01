@@ -92,7 +92,7 @@ export const isSignature = (text: string): text is Hex => SIGNATURE.test(text);
  * the forwarder the profile proxy trusts, and this key sends it, so the registry sees them as its
  * sender and the gas comes from here.
  *
- * Nothing here decides who is paid for: `domains/profile/sponsor.ts` builds the request from the
+ * Nothing here decides who is paid for: `api/profile/internal/profile.sponsor.ts` builds the request from the
  * person's own profile and holds the limits. This only refuses what the chain would.
  */
 export function createProfileSponsor(settings: SponsorSettings): ProfileSponsor

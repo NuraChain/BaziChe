@@ -44,7 +44,7 @@ export interface MatchPort
      * revision check are identical whatever is being asked for.
      *
      * `/roll` and `/move` were ludo's, and three more games would have been nine more routes over
-     * one body of shared work. The play is a per-game shape declared in `schemas.ts`, and the
+     * one body of shared work. The play is a per-game shape declared in its engine's `<game>.schema.ts`, and the
      * engine is what reads it - a play addressed to a game this server does not run, or one that
      * does not add up, is refused the same way, because both mean the same to whoever sent it.
      */

@@ -13,7 +13,7 @@ import type { Partners } from '../tables/tables.contract.ts';
 
 /**
  * Row shapes. Deliberately snake_case and local to this file: the database's names are the
- * database's business, and `schemas.ts` - which the browser reads - must never learn them.
+ * database's business, and `games.schema.ts` - which the browser reads - must never learn them.
  */
 interface GameRow
 {

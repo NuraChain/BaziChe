@@ -26,17 +26,16 @@ accounts, and with another in a second browser profile you can play against your
 
 ## The checks
 
-While you work, the quick ones:
+While you work, the quick one:
 
 ```sh
-npm run check          # typechecks both workspaces side by side, keeping what it can
 npm run test:changed   # only the specs that what is not yet pushed can change
 ```
 
 Every change passes these before it is pushed:
 
 ```sh
-npm run check:full     # the same checks with nothing kept, then the server's specs
+npm run check:full     # typechecks both workspaces, then the server's specs
 npm test               # every unit spec, with no database
 npm run test:shuffle   # the same in random order, which finds specs that lean on each other
 ```

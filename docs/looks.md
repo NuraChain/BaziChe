@@ -19,7 +19,7 @@ purchase works is the shop's design (`docs/design/2026-10-27-shop-design.md`); t
 | Its rules in the stylesheet | `frontend/src/styles/app.css` | the sheet specs in the server suite (*The stylesheet*, below) |
 
 No manifest gathers them. Each part lives with what reads it, and a collection with a part missing
-fails `npm run check` or a spec that names it (decided in LG2: a manifest nothing reads is a
+fails `npm run check:full` or a spec that names it (decided in LG2: a manifest nothing reads is a
 declaration with no caller).
 
 ## The palette
@@ -47,7 +47,7 @@ gives (`DIE_PROPERTIES` in `dice.ts`), and chips from the tones of the shop's ow
 ## The motion
 
 Each table is a `satisfies Record<…>` over the collections, so a collection missing from one fails
-`npm run check`; `look-identity.spec.ts` holds that each collection's moments are its own and play
+`npm run check:full`; `look-identity.spec.ts` holds that each collection's moments are its own and play
 in its light. The recipes themselves are the engine's (`docs/vfx.md`).
 
 | Table | Module | What it plays |
@@ -151,7 +151,7 @@ are made by code here and are CC0.
    CHECK names a collection.
 2. `frames.ts`: its id in `FRAMES`.
 3. `palette.ts`: its palette, held by hand to the rules of *The palette*.
-4. Its light and every moment: an entry in each table of *The motion*; `npm run check` lists each
+4. Its light and every moment: an entry in each table of *The motion*; `npm run check:full` lists each
    one missing.
 5. On the legendary line, its shape language: `tools/art/legendary/<collection>.mjs` in
    `LEGENDARY`, its `pattern` the one its palette names.

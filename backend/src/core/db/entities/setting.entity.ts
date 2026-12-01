@@ -1,5 +1,5 @@
 import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../../api/auth/entities/user.entity.ts';
 
 /**
  * One value for the whole site, by name: set by the staff, or made by the server for itself, as

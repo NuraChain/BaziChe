@@ -53,7 +53,7 @@ import { TableSeat } from '../api/tables/entities/table-seat.entity.ts';
 import { Table } from '../api/tables/entities/table.entity.ts';
 import { Mute } from '../api/friends/entities/mute.entity.ts';
 import { Notice } from '../api/admin/entities/notice.entity.ts';
-import { Setting } from './setting.entity.ts';
+import { Setting } from '../core/db/entities/setting.entity.ts';
 import { Notification } from '../api/notifications/entities/notification.entity.ts';
 import { OwnedItem } from '../api/shop/entities/owned-item.entity.ts';
 import { PaidAccount } from '../api/vault/entities/paid-account.entity.ts';

@@ -1,6 +1,6 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Setting } from '../../entities/setting.entity.ts';
+import { Setting } from '../../core/db/entities/setting.entity.ts';
 import { STAKE_STEP_WEI, weiOf } from './vault.policy.ts';
 
 const RATE_KEY = 'usd-rate';

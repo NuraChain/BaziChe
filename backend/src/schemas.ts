@@ -22,25 +22,6 @@ import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from './domains/
 import { string, SAYS_SOMETHING, said, localizedText, walletCall, WEI } from './core/lib/wire.ts';
 import { matchBoard, matchLog, matchPlay } from './engines/engines.schema.ts';
 
-/**
- * The wire shape, declared once.
- *
- * CLIENT-SAFE: this file may import `@azerothjs/schema` and nothing else. The browser's
- * `frontend/src/api.ts` re-exports the types below, so anything reachable from here lands in
- * the web typecheck program - which has no `experimentalDecorators` and would reject an entity.
- *
- * A new field starts here. The server validates against it on the way out and the browser's
- * type is inferred from the same declaration, so the two halves cannot disagree.
- */
-
-export const serverInfo = object({
-    /** The end-to-end wire version the client must speak. Bump it and old clients stop. */
-    wire: string(),
-    env: string()
-});
-
-export type ServerInfo = Infer<typeof serverInfo>;
-
 export const gameStatus = enumOf(['available', 'coming-soon', 'disabled']);
 
 export const tableRules = object({
@@ -281,13 +262,6 @@ export type SiteNotice = Infer<typeof siteNotice>;
 export const liveCounts = object({ games: array(gameLive), notice: siteNotice.optional() });
 
 export type LiveCounts = Infer<typeof liveCounts>;
-
-export interface Pulse
-{
-    games: LiveCounts['games'];
-    watching: string;
-    notice?: SiteNotice;
-}
 
 /* -------------------------------------------------------------------------- identity */
 

@@ -105,12 +105,13 @@ import type {
     Notification,
     PersonSummary,
     MatchView,
-    Pulse,
     TableSummary
 } from './schemas.ts';
+import type { Pulse } from './api/meta/meta.types.ts';
 import type { MatchPlay } from './engines/engines.schema.ts';
 import { matchView } from './schemas.ts';
 import { createSupportPort } from './api/support/support.port.ts';
+import { createMetaPort } from './api/meta/meta.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -2442,9 +2443,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             return { games: counts.games, watching, ...(counts.notice === undefined ? {} : { notice: counts.notice }) };
         },
 
-        meta: {
-            info: () => ({ wire: 'nura-e2ee/v1', env: config.env })
-        },
+        meta: createMetaPort({ config }),
 
         catalogue: { ...catalogue, live: liveNow },
 

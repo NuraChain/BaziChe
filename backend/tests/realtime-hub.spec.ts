@@ -7,7 +7,7 @@ import { SEE_MOST } from '../src/core/realtime/frames.ts';
 import type { Party } from '../src/domains/social/policy.ts';
 import type { Principal } from '../src/core/http/auth.ts';
 import type { ServerFrame } from '../src/core/realtime/frames.ts';
-import type { Pulse } from '../src/schemas.ts';
+import type { Pulse } from '../src/api/meta/meta.types.ts';
 
 /**
  * The hub, against a structural fake.

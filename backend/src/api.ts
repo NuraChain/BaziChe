@@ -238,7 +238,6 @@ import {
     readyInput,
     seatResult,
     sendInput,
-    serverInfo,
     tableCreateInput,
     tableList,
     tableQuickInput,
@@ -276,6 +275,7 @@ import { langQuery } from './core/lib/wire.ts';
 import { walletCall } from './core/lib/wire.ts';
 import { NAMES_MAX, PEOPLE_FOUND_MAX } from './domains/social/names.ts';
 import { supportRoutes } from './api/support/support.routes.ts';
+import { metaRoutes } from './api/meta/meta.routes.ts';
 
 /**
  * The whole API, declared once.
@@ -321,13 +321,7 @@ export function buildApi(ports: Ports)
     const session = requireSession((request) => ports.identity.principal(request));
 
     return {
-        meta: feature('/meta', (routes) => ({
-            /**
-             * What the client needs before it can decide anything: the wire version it must
-             * speak. Deliberately unguarded and deliberately tiny.
-             */
-            info: routes.get('/', { output: serverInfo }, () => ports.meta.info())
-        })),
+        ...metaRoutes(ports),
 
         catalogue: feature('/catalogue', (routes) => ({
             /**

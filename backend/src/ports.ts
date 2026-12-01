@@ -86,7 +86,6 @@ import type {
     MediaPage,
     MessagePage,
     NotificationPage,
-    ServerInfo,
     SocialGraph,
     LeaderboardWindow,
     TableLinkAudience,
@@ -107,6 +106,7 @@ import type {
     StaffList,
     StaffLog
 } from './schemas.ts';
+import type { MetaPort } from './api/meta/meta.types.ts';
 import type { MatchPlay } from './engines/engines.schema.ts';
 import type { WalletCall } from './core/lib/wire.ts';
 import type { Infer } from '@azerothjs/schema';
@@ -116,30 +116,6 @@ import type { BreakDays } from './domains/stake/policy.ts';
 import type { ShopSlot } from './domains/shop/catalogue.ts';
 import type { QuickAsk } from './domains/table/quick.ts';
 import type { VoiceScope } from './domains/table/voices.ts';
-
-/**
- * What the route declarations are allowed to know about the rest of the server.
- *
- * This file, `./api.ts` and `./schemas.ts` are the CLIENT-SAFE triangle: the browser's
- * `frontend/src/api.ts` does `import type { Api } from '../../backend/src/api.ts'` to get its
- * typed client, which pulls this whole import graph into the WEB typecheck program.
- *
- * That program is `frontend/tsconfig.json`, which has no `experimentalDecorators`. An entity
- * reached from here - even transitively, even as a type - would be parsed as an ES decorator
- * rather than a legacy one and fail `azeroth check` with an error pointing at the server.
- *
- * So handlers are injected rather than imported. Interfaces only below; every implementation
- * lives behind `buildPorts()` in `./services.ts`, which is server-only and free to touch
- * entities, the DataSource and anything else.
- *
- * `http/auth.ts` is on the safe side of the line too: it imports `@azerothjs/http` and one
- * entity TYPE ALIAS, never an entity class.
- */
-
-export interface MetaPort
-{
-    info(): ServerInfo;
-}
 
 export interface CataloguePort
 {

@@ -4,7 +4,8 @@ import { maySeeOnline, type Party, type Relation } from '../../domains/social/po
 import { CALL_ROOM } from '../../domains/call/rules.ts';
 import type { Principal } from '../http/auth.ts';
 import { keyedQueue } from '../lib/keyed-queue.ts';
-import type { MatchEvent, MatchView, Pulse } from '../../schemas.ts';
+import type { MatchEvent, MatchView } from '../../schemas.ts';
+import type { Pulse } from '../../api/meta/meta.types.ts';
 import { SEE_MOST, game, hello, nudge, presence, pulse, signal, sound, typing, voice, watched, type Codec, type PresenceEntry, type PresenceState, type ServerFrame, type SignalKind, type VoicePeer } from './frames.ts';
 
 /**

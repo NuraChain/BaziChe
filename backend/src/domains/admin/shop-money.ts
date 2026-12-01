@@ -5,7 +5,7 @@ import { getAddress, isAddress, type Address } from 'viem';
 import { orderIdOf, type ShopAsked, type ShopChain } from '../../core/chain/shop.ts';
 import { ShopOrder, User } from '../../entities/index.ts';
 import type { AdminShopMoney } from '../../schemas.ts';
-import { refundAsked } from '../shop/orders.ts';
+import { refundAsked } from '../../api/shop/shop.orders.ts';
 import { weiOf } from '../stake/policy.ts';
 import { wireCall } from '../stake/service.ts';
 import { record, staffRefusal, type Actor } from './staff.ts';

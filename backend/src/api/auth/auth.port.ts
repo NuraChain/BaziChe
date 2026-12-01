@@ -9,7 +9,7 @@ import { namesDevice } from '../devices/devices.resource.ts';
 import type { createDeviceService } from '../devices/devices.service.ts';
 import type { createInviteService } from '../../domains/invite/service.ts';
 import type { createNotifyService } from '../notifications/notifications.service.ts';
-import { worn, type ProfileLooks } from '../../domains/shop/looks.ts';
+import { worn, type ProfileLooks } from '../shop/shop.looks.ts';
 import type { createIdentityService } from './auth.service.ts';
 import type { Account, IdentityPort } from './auth.types.ts';
 

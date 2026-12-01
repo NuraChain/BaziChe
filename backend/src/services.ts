@@ -58,8 +58,8 @@ import { createAiSource } from './domains/match/ai-source.ts';
 import { createMarketsMoney } from './domains/admin/markets-money.ts';
 import { createMintersAdmin } from './domains/admin/minters.ts';
 import { createShopMoney } from './domains/admin/shop-money.ts';
-import { worn } from './domains/shop/looks.ts';
-import { createOrderService, type ShopSweep } from './domains/shop/orders.ts';
+import { worn } from './api/shop/shop.looks.ts';
+import { createOrderService, type ShopSweep } from './api/shop/shop.orders.ts';
 import { donationLineOf } from './domains/donate/line.ts';
 import { createDonationService, type DonateSweep } from './domains/donate/service.ts';
 import { createMarketService, type MarketSweep } from './domains/market/service.ts';
@@ -67,7 +67,7 @@ import type { Auditor } from './domains/reconcile/audit.ts';
 import type { CheckFamily, Holder } from './domains/reconcile/kinds.ts';
 import { createReconciler, type ReconcileSweep } from './domains/reconcile/service.ts';
 import type { Books } from './core/chain/rpc.ts';
-import { createShopService } from './domains/shop/service.ts';
+import { createShopService } from './api/shop/shop.service.ts';
 import { createReportsService } from './domains/admin/reports.ts';
 import { createStaffService, record, staffRefusal } from './domains/admin/staff.ts';
 import { rateOf, setUsdRate, usdRate } from './domains/stake/rate.ts';
@@ -102,6 +102,7 @@ import { createGroupPort } from './api/groups/groups.port.ts';
 import { createChannelPort } from './api/channels/channels.port.ts';
 import { createChatPort } from './api/chat/chat.port.ts';
 import { createCallPort } from './api/calls/calls.port.ts';
+import { createShopPort } from './api/shop/shop.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -1672,34 +1673,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             visit: (code, visitor, viewer) => invites.visit(code, visitor, viewer)
         },
 
-        shop: {
-            collection: (me) => shop.collection(me),
-
-            async choose(me, slot, item)
-            {
-                const chosen = await shop.choose(me, slot, item);
-
-                live?.selfChanged(me, 'shop');
-
-                // A look on the profile is drawn wherever the person is, so everybody who draws them hears of it.
-                if (slot.startsWith('profile.'))
-                {
-                    await courtesy('profile look', () => ringProfile(me));
-                }
-
-                return chosen;
-            },
-
-            state: (me) => orders.state(me),
-            balance: (me) => orders.balance(me),
-            order: (me, item, recipient) => orders.order(me, item, recipient),
-            purchase: (me, item, recipient) => orders.purchase(me, item, recipient),
-            orders: (me, cursor) => orders.orders(me, cursor),
-            one: (me, id) => orders.one(me, id),
-            sent: (me, id, hash) => orders.sent(me, id, hash),
-            earnings: (me) => orders.earnings(me),
-            claim: (me) => orders.claim(me)
-        },
+        shop: createShopPort({ shop, live, courtesy, ringProfile, orders }),
 
         donate: {
             state: (me) => donations.state(me),

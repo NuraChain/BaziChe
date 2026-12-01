@@ -14,7 +14,7 @@ import { User } from './entities/user.entity.ts';
 import { AVATAR_MAX_BYTES, avatarHashOf, avatarUrl, sniffAvatar } from '../profile/profile.avatar.ts';
 import { candidatesFor, checkHandle, handleFromAddress, normalizeHandle } from '../profile/profile.handle.ts';
 import { signInText, verifySignature } from './auth.signature.ts';
-import { PROFILE_LOOKS, chosenIn, type ProfileLooks } from '../../domains/shop/looks.ts';
+import { PROFILE_LOOKS, chosenIn, type ProfileLooks } from '../shop/shop.looks.ts';
 import { systemRefusal, type Held } from '../../domains/system/guard.ts';
 import { isSystem } from '../../domains/system/sql.ts';
 

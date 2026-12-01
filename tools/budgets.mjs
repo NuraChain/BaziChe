@@ -29,7 +29,7 @@ import { gzipSync } from 'node:zlib';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { BUNDLES, LOOKS, SHOP_COLLECTIONS } from '../backend/src/domains/shop/catalogue.ts';
+import { BUNDLES, LOOKS, SHOP_COLLECTIONS } from '../backend/src/api/shop/shop.catalogue.ts';
 import { SEAT_RAMPS } from '../frontend/src/game/looks/palette.ts';
 import { MOMENTS } from '../frontend/src/game/sound-files.ts';
 import { KINDS } from './art/chess-set.mjs';

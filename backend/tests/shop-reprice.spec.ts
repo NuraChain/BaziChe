@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { BUNDLES, LOOKS, NURA } from '../src/domains/shop/catalogue.ts';
-import { isRepricePercent, movedBy, repriced, type Priced } from '../src/domains/shop/reprice.ts';
+import { BUNDLES, LOOKS, NURA } from '../src/api/shop/shop.catalogue.ts';
+import { isRepricePercent, movedBy, repriced, type Priced } from '../src/api/shop/shop.reprice.ts';
 
 /**
  * Every price in the shop moved by one percentage: each look to a whole NURA and never under one,

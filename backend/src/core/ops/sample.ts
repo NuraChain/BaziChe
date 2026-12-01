@@ -6,7 +6,7 @@ import { Donation } from '../../entities/donation.entity.ts';
 import { Escrow } from '../../entities/escrow.entity.ts';
 import { MarketPosition } from '../../entities/market-position.entity.ts';
 import { Market } from '../../entities/market.entity.ts';
-import { ShopOrder } from '../../entities/shop-order.entity.ts';
+import { ShopOrder } from '../../api/shop/entities/shop-order.entity.ts';
 import type { Queue } from './measures.ts';
 import type { Sampled } from './monitor.ts';
 

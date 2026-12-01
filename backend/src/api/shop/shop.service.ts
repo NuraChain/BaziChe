@@ -1,13 +1,13 @@
 import { HttpError } from '@azerothjs/http';
 import { In, type DataSource, type EntityManager } from 'typeorm';
 
-import { EquippedItem } from '../../entities/equipped-item.entity.ts';
-import { OwnedItem } from '../../entities/owned-item.entity.ts';
-import type { ShopCollectionView } from '../../schemas.ts';
-import { markOf, nftsOf } from '../../api/nfts/nfts.read.ts';
-import { SHOP_SLOTS, fitsSlot, isSlot, tableSlotsOf } from './catalogue.ts';
-import type { OwnedVia } from './policy.ts';
-import { SHOP_REFUSALS, type ShopRefusal } from './refusals.ts';
+import { EquippedItem } from './entities/equipped-item.entity.ts';
+import { OwnedItem } from './entities/owned-item.entity.ts';
+import type { ShopCollectionView } from './shop.types.ts';
+import { markOf, nftsOf } from '../nfts/nfts.read.ts';
+import { SHOP_SLOTS, fitsSlot, isSlot, tableSlotsOf } from './shop.catalogue.ts';
+import type { OwnedVia } from './shop.policy.ts';
+import { SHOP_REFUSALS, type ShopRefusal } from './shop.refusals.ts';
 
 export const shopRefusal = (word: ShopRefusal, message: string, details?: Record<string, string>) =>
     new HttpError(SHOP_REFUSALS[word], message, { code: word, ...(details === undefined ? {} : { details }) });

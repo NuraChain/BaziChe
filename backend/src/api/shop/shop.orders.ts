@@ -2,22 +2,22 @@ import { In, type DataSource, type EntityManager } from 'typeorm';
 import { getAddress, toHex, zeroAddress, type Address, type Hex } from 'viem';
 
 import { itemOf, orderIdOf, type Quote, type ShopAsked, type ShopCall, type ShopChain } from '../../core/chain/shop.ts';
-import { Friendship } from '../../api/friends/entities/friendship.entity.ts';
-import { EquippedItem } from '../../entities/equipped-item.entity.ts';
-import { OwnedItem } from '../../entities/owned-item.entity.ts';
-import { ShopCollection } from '../../entities/shop-collection.entity.ts';
-import { ShopItem } from '../../entities/shop-item.entity.ts';
-import { ShopOrder } from '../../entities/shop-order.entity.ts';
-import { User } from '../../api/auth/entities/user.entity.ts';
+import { Friendship } from '../friends/entities/friendship.entity.ts';
+import { EquippedItem } from './entities/equipped-item.entity.ts';
+import { OwnedItem } from './entities/owned-item.entity.ts';
+import { ShopCollection } from './entities/shop-collection.entity.ts';
+import { ShopItem } from './entities/shop-item.entity.ts';
+import { ShopOrder } from './entities/shop-order.entity.ts';
+import { User } from '../auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
-import type { ShopOrderView, ShopPaying, ShopPurchase, ShopState } from '../../schemas.ts';
-import { inviterWalletOf } from '../invite/inviter.ts';
-import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/audit.ts';
-import { orderVerdict, type OrderAfter, type Sold } from '../reconcile/verdicts.ts';
-import { FEATURED_FIRST, SHOP_COLLECTIONS, bundleOf, bundlePriceFor, isItemId } from './catalogue.ts';
-import type { OrderState, ShopItemStatus, ShopMay } from './policy.ts';
-import { shopRefusal } from './service.ts';
-import { notSystem } from '../system/sql.ts';
+import type { ShopOrderView, ShopPaying, ShopPurchase, ShopState } from './shop.types.ts';
+import { inviterWalletOf } from '../../domains/invite/inviter.ts';
+import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../../domains/reconcile/audit.ts';
+import { orderVerdict, type OrderAfter, type Sold } from '../../domains/reconcile/verdicts.ts';
+import { FEATURED_FIRST, SHOP_COLLECTIONS, bundleOf, bundlePriceFor, isItemId } from './shop.catalogue.ts';
+import type { OrderState, ShopItemStatus, ShopMay } from './shop.policy.ts';
+import { shopRefusal } from './shop.service.ts';
+import { notSystem } from '../../domains/system/sql.ts';
 
 /** How long a quote is good for: the shop takes it until then and never after. */
 const QUOTE_LIFE = `interval '30 minutes'`;

@@ -13,7 +13,7 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { SHOP_COLLECTIONS } from '../../backend/src/domains/shop/catalogue.ts';
+import { SHOP_COLLECTIONS } from '../../backend/src/api/shop/shop.catalogue.ts';
 import { PALETTES } from '../../frontend/src/game/looks/palette.ts';
 import { lineOf } from './legendary/index.mjs';
 import { linear, motif, octagram, r2, sparkle, starOf } from './look-parts.mjs';

@@ -1,9 +1,9 @@
 import { Check, Column, Entity, PrimaryColumn } from 'typeorm';
 
-import type { ShopItemStatus } from '../domains/shop/policy.ts';
+import type { ShopItemStatus } from '../shop.policy.ts';
 
 /**
- * What the shop asks for one look or bundle of `domains/shop/catalogue.ts`, and whether it sells
+ * What the shop asks for one look or bundle of `api/shop/shop.catalogue.ts`, and whether it sells
  * it. The catalogue names everything that exists; this row is the staff's: the seed writes a
  * price and a status once, and never again.
  */

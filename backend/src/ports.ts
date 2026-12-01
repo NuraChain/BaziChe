@@ -52,14 +52,10 @@ import type {
     TableSummary,
     MatchView,
     PartyState,
-    ShopCollectionView,
-    ShopOrderView,
-    ShopPaying,
-    ShopPurchase,
-    ShopState,
     StaffList,
     StaffLog
 } from './schemas.ts';
+import type { ShopPort } from './api/shop/shop.types.ts';
 import type { CallPort } from './api/calls/calls.types.ts';
 import type { ChatPort } from './api/chat/chat.types.ts';
 import type { ChannelPort } from './api/channels/channels.types.ts';
@@ -80,9 +76,8 @@ import type { MatchPlay } from './engines/engines.schema.ts';
 import type { WalletCall } from './core/lib/wire.ts';
 import type { Infer } from '@azerothjs/schema';
 import type { AdminSystem, AdminSystemPlayer, AdminSystemPlayers, adminSystemGames, adminSystemPlayersQuery, adminSystemRetire, adminSystemSettings, adminSystemSwitch } from './schemas.ts';
-import type { AdminRate, adminRateInput, adminMinterInput, adminMinterSentInput, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, shopBalance, shopEarnings, shopOrders, staffInput, staffLogQuery } from './schemas.ts';
+import type { AdminRate, adminRateInput, adminMinterInput, adminMinterSentInput, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, staffInput, staffLogQuery } from './schemas.ts';
 import type { BreakDays } from './domains/stake/policy.ts';
-import type { ShopSlot } from './domains/shop/catalogue.ts';
 import type { QuickAsk } from './domains/table/quick.ts';
 import type { VoiceScope } from './domains/table/voices.ts';
 
@@ -284,45 +279,6 @@ export interface InvitePort
 
     /** A device that opened a link, counted once a day and never for the code's own owner. */
     visit(code: string, visitor: string, viewer: string | null): Promise<void>;
-}
-
-export interface ShopPort
-{
-    /** Everything the reader owns and what they chose for each slot. */
-    collection(me: string): Promise<ShopCollectionView>;
-
-    /** Chooses an owned look for a slot, or Classic with no look; answers the collection as it now stands. */
-    choose(me: string, slot: ShopSlot, item: string | null): Promise<ShopCollectionView>;
-
-    /** Whether the shop is open here, what is on sale at what price, the featured collection and whether the reader may buy. */
-    state(me: string): Promise<ShopState>;
-
-    /** The NURA in the reader's wallet. */
-    balance(me: string): Promise<Infer<typeof shopBalance>>;
-
-    /**
-     * An order for a look or a bundle, for the reader or a friend by handle, and the purchase their
-     * wallet sends to pay it: the order they already hold for it while it has time left, or a new one.
-     */
-    order(me: string, item: string, recipient: string | undefined): Promise<ShopPaying>;
-
-    /** What Buy does: the free buyer's own look given at once, anybody else's purchase an order to pay. */
-    purchase(me: string, item: string, recipient: string | undefined): Promise<ShopPurchase>;
-
-    /** The reader's orders, newest first, fifty a page. */
-    orders(me: string, cursor: string | null): Promise<Infer<typeof shopOrders>>;
-
-    /** One of the reader's orders; anything else is `shop-order`. */
-    one(me: string, id: string): Promise<ShopOrderView>;
-
-    /** The transaction the reader's wallet sent for an order. */
-    sent(me: string, id: string, hash: string): Promise<ShopOrderView>;
-
-    /** What the shop owes the reader for the people they brought in. */
-    earnings(me: string): Promise<Infer<typeof shopEarnings>>;
-
-    /** The claim of those earnings, for the reader's wallet to send. */
-    claim(me: string): Promise<WalletCall>;
 }
 
 /** Somebody watching a game giving NURA to a player of it. */

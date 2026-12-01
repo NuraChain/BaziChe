@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { SHOP_COLLECTIONS } from '../../backend/src/domains/shop/catalogue.ts';
+import { SHOP_COLLECTIONS } from '../../backend/src/api/shop/shop.catalogue.ts';
 import { MOMENTS } from '../../frontend/src/game/sound-files.ts';
 import { seeded } from './voices/dsp.mjs';
 import { VOICES } from './voices/index.mjs';

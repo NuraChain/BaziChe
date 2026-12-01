@@ -8,8 +8,8 @@ import { describe, expect, it } from 'vitest';
 import { HttpError, ValidationError } from '@azerothjs/http';
 
 import { REFUSALS } from '../src/domains/match/refusals.ts';
-import { SHOP_REFUSALS, isShopRefusal, type ShopRefusal } from '../src/domains/shop/refusals.ts';
-import { shopRefusal } from '../src/domains/shop/service.ts';
+import { SHOP_REFUSALS, isShopRefusal, type ShopRefusal } from '../src/api/shop/shop.refusals.ts';
+import { shopRefusal } from '../src/api/shop/shop.service.ts';
 import { TABLE_REFUSALS } from '../src/domains/table/refusals.ts';
 
 const WORDS = Object.keys(SHOP_REFUSALS) as ShopRefusal[];
@@ -20,7 +20,7 @@ const FRAMEWORK = [400, 401, 403, 404, 405, 409, 413, 415, 422, 429, 499, 500, 5
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-const THROWERS = ['domains/shop/service.ts', 'domains/shop/orders.ts'];
+const THROWERS = ['api/shop/shop.service.ts', 'api/shop/shop.orders.ts'];
 
 const sourceOf = (path: string) => readFileSync(join(HERE, '..', 'src', path), 'utf8');
 

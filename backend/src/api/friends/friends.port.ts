@@ -4,7 +4,7 @@ import { discloses, type createFranking } from '../chat/chat.franking.ts';
 import type { createChatService } from '../chat/chat.service.ts';
 import type { createGroupService } from '../groups/groups.service.ts';
 import type { createParties } from '../../domains/party/parties.ts';
-import { worn } from '../../domains/shop/looks.ts';
+import { worn } from '../shop/shop.looks.ts';
 import type { Notification } from '../notifications/notifications.types.ts';
 import type { maySeeOnline } from './friends.policy.ts';
 import type { PersonRow, createSocialService } from './friends.service.ts';

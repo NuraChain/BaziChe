@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { ShopItem } from './shop-item.entity.ts';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
-import type { OrderState } from '../domains/shop/policy.ts';
+import type { OrderState } from '../shop.policy.ts';
 
 /**
  * One order: a look or a bundle priced for one buyer and one recipient (the buyer, or a friend),

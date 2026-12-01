@@ -9,9 +9,9 @@ import {
     BUNDLES, BUNDLE_OFF_BPS, CELEBRATION_SLOT, COLLECTION_BLURBS, COLLECTION_NAMES, FEATURED_FIRST, GAME_SLOTS, LEGENDARY_COLLECTIONS, LEGENDARY_TIER_OF, LOOKS, NURA,
     PROFILE_SLOTS, SHOP_COLLECTIONS, SHOP_KINDS, SHOP_SLOTS, SHOP_TIERS, TIER_OF, TIER_PRICE, bundleOf, bundlePriceFor, fitsSlot, isItemId, isSlot, lookOf, tableSlotsOf,
     tierOf
-} from '../src/domains/shop/catalogue.ts';
-import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from '../src/domains/shop/policy.ts';
-import { tableLook } from '../src/schemas.ts';
+} from '../src/api/shop/shop.catalogue.ts';
+import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from '../src/api/shop/shop.policy.ts';
+import { tableLook } from '../src/api/shop/shop.schema.ts';
 
 const expressionOf = (name: string) => getMetadataArgsStorage().checks.find((one) => one.name === name)?.expression ?? '';
 

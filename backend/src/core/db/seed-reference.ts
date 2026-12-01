@@ -1,6 +1,6 @@
 import type { DataSource } from 'typeorm';
 import { RUNGS } from '../../api/profile/achievements/achievements.families.ts';
-import { BUNDLES, FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS } from '../../domains/shop/catalogue.ts';
+import { BUNDLES, FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS } from '../../api/shop/shop.catalogue.ts';
 import type { ClockId } from '../../domains/table/clocks.ts';
 import type { Partners } from '../../domains/table/teams.ts';
 
@@ -160,7 +160,7 @@ export const GAME_SEEDS: GameSeed[] = [
  * Every other column is definition and is brought back in line on every boot.
  *
  * The shop is the same rule twice over: a look's price, its sale and its status are the staff's
- * (Admin › Shop), so the seed writes each look and bundle of `domains/shop/catalogue.ts` once,
+ * (Admin › Shop), so the seed writes each look and bundle of `api/shop/shop.catalogue.ts` once,
  * at its tier's price and on sale, and never touches it again; and it features the first
  * collection only on the day the collections are first written.
  */

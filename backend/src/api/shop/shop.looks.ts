@@ -1,4 +1,4 @@
-import type { ShopSlot } from './catalogue.ts';
+import type { ShopSlot } from './shop.catalogue.ts';
 
 /** The looks somebody wears away from a table, by the column a read names each one. */
 export const PROFILE_LOOKS = {

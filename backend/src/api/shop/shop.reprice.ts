@@ -1,4 +1,4 @@
-import { BUNDLES, BUNDLE_OFF_BPS, NURA, lookOf } from './catalogue.ts';
+import { BUNDLES, BUNDLE_OFF_BPS, NURA, lookOf } from './shop.catalogue.ts';
 
 /** The furthest one change may move every price: down by nine tenths, up to six times. */
 export const REPRICE_LEAST = -90;

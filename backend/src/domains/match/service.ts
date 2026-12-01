@@ -37,7 +37,7 @@ import type { MatchLog } from '../../engines/engines.schema.ts';
 import type { MatchHistory } from '../../api/profile/profile.types.ts';
 import type { Draws, Engine, ForfeitReason, Moment, TableConfig } from '../../engines/shared/engine.ts';
 import type { MatchPlay } from '../../engines/engines.schema.ts';
-import type { LooksReader, TableLook } from '../shop/service.ts';
+import type { LooksReader, TableLook } from '../../api/shop/shop.service.ts';
 
 /** One page of somebody's history. Big enough to be worth a request, small enough to render. */
 const HISTORY_PAGE = 20;

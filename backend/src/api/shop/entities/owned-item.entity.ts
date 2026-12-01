@@ -1,9 +1,9 @@
 import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { ShopItem } from './shop-item.entity.ts';
 import { ShopOrder } from './shop-order.entity.ts';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
-import type { OwnedVia } from '../domains/shop/policy.ts';
+import type { OwnedVia } from '../shop.policy.ts';
 
 /** A look somebody owns, for good. A bundle is never owned: its looks are. */
 @Check('owned_items_look', `item_id not like 'bundle.%'`)

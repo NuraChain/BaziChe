@@ -3,10 +3,10 @@ import type { DataSource, EntityManager } from 'typeorm';
 import { EquippedItem, OwnedItem, ShopCollection, ShopItem, ShopOrder, User } from '../../entities/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import type { AdminShop, AdminShopOrders } from '../../schemas.ts';
-import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, bundleOf, lookOf, type ShopCollection as Collection } from '../shop/catalogue.ts';
-import { refundAsked } from '../shop/orders.ts';
-import { isRepricePercent, repriced, type Priced } from '../shop/reprice.ts';
-import type { OrderState, OwnedVia, ShopItemStatus } from '../shop/policy.ts';
+import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, bundleOf, lookOf, type ShopCollection as Collection } from '../../api/shop/shop.catalogue.ts';
+import { refundAsked } from '../../api/shop/shop.orders.ts';
+import { isRepricePercent, repriced, type Priced } from '../../api/shop/shop.reprice.ts';
+import type { OrderState, OwnedVia, ShopItemStatus } from '../../api/shop/shop.policy.ts';
 import { SHOP_ORDERS_PAGE, type SaleHours } from './roles.ts';
 import { record, staffRefusal, type Actor } from './staff.ts';
 

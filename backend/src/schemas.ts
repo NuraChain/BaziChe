@@ -1,11 +1,11 @@
 import { array, boolean, enumOf, literal, number, object, record, union, type Infer } from '@azerothjs/schema';
 import { ACTION_KINDS, CLEAR_PARTS, GRANTED_ROLES, MATCH_LISTS, MINTER_CONTRACT_STATES, MINTER_OPERATIONS, MINTER_STATES, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, REPORT_LISTS, REPORT_OUTCOMES, REPORT_STATUSES, SALE_HOURS, STAFF_ROLES, STUCK_KINDS, SUSPEND_CATEGORIES, SUSPEND_DAYS, SEASON_NAME_MOST } from './domains/admin/roles.ts';
 import { PARTY_ENDS, PARTY_STAGES } from './domains/party/rules.ts';
-import { SHOP_COLLECTIONS, SLOT_IDS } from './domains/shop/catalogue.ts';
+import { SHOP_COLLECTIONS } from './api/shop/shop.catalogue.ts';
 import { DONATE_MAY, DONATION_STATES } from './domains/donate/policy.ts';
 import { INVITE_FLAGS, VISITOR_SHAPE } from './domains/invite/policy.ts';
 import { MARKET_MAY, MARKET_STATES, POSITION_STATES } from './domains/market/policy.ts';
-import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES, SHOP_MAY } from './domains/shop/policy.ts';
+import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from './api/shop/shop.policy.ts';
 import { CHECK_FAMILIES, CHECK_KINDS, CHECK_LISTS, CHECK_RESOLUTIONS } from './domains/reconcile/kinds.ts';
 import { BREAK_DAYS, ELIGIBILITIES, ESCROW_STATES } from './domains/stake/policy.ts';
 import { CLOCKS } from './domains/table/clocks.ts';
@@ -16,8 +16,8 @@ import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from './domains/
 import { string, SAYS_SOMETHING, said, walletCall, WEI } from './core/lib/wire.ts';
 import { matchBoard, matchLog, matchPlay } from './engines/engines.schema.ts';
 import { reportCategory } from './api/friends/friends.schema.ts';
-import { nftMark } from './api/nfts/nfts.schema.ts';
 import { matchHistoryEntry } from './api/profile/profile.schema.ts';
+import { tableLook } from './api/shop/shop.schema.ts';
 
 export const gameStatus = enumOf(['available', 'coming-soon', 'disabled']);
 
@@ -404,115 +404,6 @@ export const reclaimInput = object({ id: string({ max: 36 }) });
 export const vaultBreakInput = object({ days: union(BREAK_DAYS.map((days) => literal(days))) });
 
 export const vaultTermsInput = object({ adult: literal(true) });
-
-/** A look of `domains/shop/catalogue.ts` the reader owns: how it came to them, when, and who gave it when it was a gift. */
-export const ownedLook = object({
-    item: string(),
-    via: enumOf(OWNED_VIA),
-    at: string(),
-    from: string().optional(),
-
-    /** The look minted, or being minted, into the reader's wallet. */
-    nft: nftMark.optional()
-});
-
-/** Everything the reader owns and what they chose for each slot; a slot with nothing chosen is Classic. */
-export const shopCollection = object({
-    owned: array(ownedLook),
-    chosen: array(object({ slot: enumOf(SLOT_IDS), item: string() }))
-});
-
-export type ShopCollectionView = Infer<typeof shopCollection>;
-
-/** A look chosen for a slot, or Classic when `item` is left out. */
-export const shopChooseInput = object({
-    slot: enumOf(SLOT_IDS),
-    item: string({ max: 40 }).optional()
-});
-
-/** A look or a bundle on sale, in wei, and its sale while one runs. What the shop does not list is not for sale. */
-const shopPrice = object({
-    id: string(),
-    price: string(),
-    sale: object({ price: string(), until: string() }).optional()
-});
-
-/** The shop as the reader finds it: not open here, or what is on sale, the featured collection, whether they may buy, and whether their own looks cost them nothing. */
-export const shopState = union([
-    object({
-        open: literal(false),
-        items: array(shopPrice),
-        featured: enumOf(SHOP_COLLECTIONS),
-        may: enumOf(SHOP_MAY),
-        free: literal(true).optional()
-    }),
-    object({
-        open: literal(true),
-        chainId: number(),
-        items: array(shopPrice),
-        featured: enumOf(SHOP_COLLECTIONS),
-        may: enumOf(SHOP_MAY),
-        free: literal(true).optional()
-    })
-]);
-
-export type ShopState = Infer<typeof shopState>;
-
-/** A look or a bundle to buy, for the reader or, by handle, for a friend. */
-export const shopOrderInput = object({
-    item: string({ max: 40 }),
-    for: string({ max: 40 }).optional()
-});
-
-/** One order the reader placed: what, for whom when it is a gift, its price in wei, where it stands and its transaction. */
-export const shopOrder = object({
-    id: string(),
-    item: string(),
-    for: string().optional(),
-    price: string(),
-    state: enumOf(ORDER_STATES),
-    deadline: string(),
-    hash: string().optional(),
-
-    /** The word the shop refused the payment with, while the order is `failed`. */
-    failure: string().optional(),
-
-    /** Whether the sale gave anything: a look already owned by then gives nothing. */
-    delivered: boolean().optional(),
-    at: string(),
-    paidAt: string().optional()
-});
-
-export type ShopOrderView = Infer<typeof shopOrder>;
-
-/** An order, and the purchase the reader's wallet sends to pay for it. */
-/** An order and the call the buyer's wallet sends to pay it. */
-export const shopPaying = object({ order: shopOrder, call: walletCall });
-
-export type ShopPaying = Infer<typeof shopPaying>;
-
-/** What Buy is answered with: an order to pay, or a look the reader is given at once and pays nothing for. */
-export const shopPurchase = union([shopPaying, object({ given: literal(true) })]);
-
-export type ShopPurchase = Infer<typeof shopPurchase>;
-
-export const shopSentInput = object({ hash: string({ pattern: /^0x[0-9a-fA-F]{64}$/ }) });
-
-export const shopOrders = object({ orders: array(shopOrder), cursor: string().optional() });
-
-export type ShopOrders = Infer<typeof shopOrders>;
-
-export const shopOrdersQuery = object({ cursor: string({ max: 80 }).optional() });
-
-/** The NURA in the reader's wallet, in wei. */
-export const shopBalance = object({ address: string(), wallet: string() });
-
-export type ShopBalance = Infer<typeof shopBalance>;
-
-/** What the shop owes the reader for the people they brought in, in wei, and the share of a sale it credits, in basis points. */
-export const shopEarnings = object({ address: string(), earnings: string(), share: number() });
-
-export type ShopEarnings = Infer<typeof shopEarnings>;
 
 /** Whether donations are open here, and for the reader: whether they take them, whether they may give, and the amounts, in wei. */
 export const donationsState = union([
@@ -1438,26 +1329,6 @@ export const partyInput = object({
 });
 
 /**
- * What a player chose for one game's table, a look by kind; a kind left out is Classic. Every
- * player and every watcher of the game draws that player's things in it, and nobody else's.
- */
-export const tableLook = object({
-    dice: string().optional(),
-    pawns: string().optional(),
-    yard: string().optional(),
-    back: string().optional(),
-    face: string().optional(),
-    felt: string().optional(),
-    chips: string().optional(),
-    checkers: string().optional(),
-    home: string().optional(),
-    pieces: string().optional(),
-    celebration: string().optional()
-});
-
-export type TableLookView = Infer<typeof tableLook>;
-
-/**
  * One seat, as the ENVELOPE knows it: who is in it and how their match went.
  *
  * Deliberately not where they stand on a board. This shape is shared by every game, and a colour, a
@@ -1784,7 +1655,7 @@ export const adminShopItemInput = object({
 
 export const adminShopFeatureInput = object({ collection: enumOf(SHOP_COLLECTIONS), reason: said() });
 
-/** Every price moved by one whole percentage, up or down, with the reason (`domains/shop/reprice.ts`). */
+/** Every price moved by one whole percentage, up or down, with the reason (`api/shop/shop.reprice.ts`). */
 export const adminShopRepriceInput = object({ percent: number({ int: true }), reason: said() });
 
 export const adminShopOrdersQuery = object({

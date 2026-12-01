@@ -11,7 +11,7 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { BUNDLES, LOOKS, SHOP_COLLECTIONS } from '../../backend/src/domains/shop/catalogue.ts';
+import { BUNDLES, LOOKS, SHOP_COLLECTIONS } from '../../backend/src/api/shop/shop.catalogue.ts';
 import { PALETTES, SEAT_RAMPS } from '../../frontend/src/game/looks/palette.ts';
 import { cardBack as backArt } from './card-back.mjs';
 import { H as CARD_H, W as CARD_W } from './card-parts.mjs';

@@ -226,18 +226,18 @@ export { CHECKS_PAGE, CHECK_LISTS } from './domains/reconcile/kinds.ts';
 export type { CheckFamily, CheckKind, CheckList, CheckResolution } from './domains/reconcile/kinds.ts';
 
 // domains/shop/catalogue
-export { BUNDLES, CELEBRATION_SLOT, COLLECTION_BLURBS, COLLECTION_NAMES, FEATURED_FIRST, GAME_SLOTS, LEGENDARY_COLLECTIONS, LOOKS, PROFILE_SLOTS, SHOP_COLLECTIONS, SHOP_KINDS, SHOP_SLOTS, bundleOf, bundlePriceFor, isItemId, lookOf, tableSlotsOf } from './domains/shop/catalogue.ts';
-export type { LookId, ShopCollection, ShopGame, ShopKind, ShopSlot } from './domains/shop/catalogue.ts';
+export { BUNDLES, CELEBRATION_SLOT, COLLECTION_BLURBS, COLLECTION_NAMES, FEATURED_FIRST, GAME_SLOTS, LEGENDARY_COLLECTIONS, LOOKS, PROFILE_SLOTS, SHOP_COLLECTIONS, SHOP_KINDS, SHOP_SLOTS, bundleOf, bundlePriceFor, isItemId, lookOf, tableSlotsOf } from './api/shop/shop.catalogue.ts';
+export type { LookId, ShopCollection, ShopGame, ShopKind, ShopSlot } from './api/shop/shop.catalogue.ts';
 
 // domains/shop/policy
-export { OWNED_VIA, SHOP_ITEM_STATUSES } from './domains/shop/policy.ts';
-export type { OrderState, OwnedVia, ShopItemStatus } from './domains/shop/policy.ts';
+export { OWNED_VIA, SHOP_ITEM_STATUSES } from './api/shop/shop.policy.ts';
+export type { OrderState, OwnedVia, ShopItemStatus } from './api/shop/shop.policy.ts';
 
 // domains/shop/refusals
-export { isShopRefusal } from './domains/shop/refusals.ts';
+export { isShopRefusal } from './api/shop/shop.refusals.ts';
 
 // domains/shop/reprice
-export { REPRICE_LEAST, REPRICE_MOST, isRepricePercent, movedBy, repriced } from './domains/shop/reprice.ts';
+export { REPRICE_LEAST, REPRICE_MOST, isRepricePercent, movedBy, repriced } from './api/shop/shop.reprice.ts';
 
 // domains/social/names
 export { NAMES_MAX, PEOPLE_FOUND_MAX, SEARCH_FROM, searchNeedle } from './api/friends/friends.names.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -304,3 +304,5 @@ export type { ChatMessage, ConversationSummary } from './api/chat/chat.types.ts'
 export type { EpochState } from './api/chat/chat.contract.ts';
 
 export type { CallHistory, CallView, CallsState, VoiceChatState } from './api/calls/calls.contract.ts';
+
+export type { ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState } from './api/shop/shop.contract.ts';

@@ -6,16 +6,7 @@ import { StaffMember } from './entities/staff-member.entity.ts';
 import { Suspension } from './entities/suspension.entity.ts';
 
 export * from './admin.contract.ts';
-export { agentOf } from './admin.agent.ts';
-export { createInviteAdmin } from './admin.invites.ts';
-export { type Call, createLiveService, type Online } from './admin.live.ts';
-export { createMarketsMoney } from './admin.markets-money.ts';
-export { createMintersAdmin, type Signer } from './admin.minters.ts';
-export { createNoticeService, type NoticeAsk } from './admin.notice.ts';
-export { createPeopleService, face, type PeopleAsk, type PersonRow } from './admin.people.ts';
-export { createPlayService, type Ended, type Shut, STAFF_OF, type Stuck, stuckKindOf } from './admin.play.ts';
-export { type AdminPortDeps, createAdminPort } from './admin.port.ts';
-export { createReportsService } from './admin.reports.ts';
+export { type AdminKit, type AdminPortDeps, createAdminPort } from './admin.port.ts';
 export {
     ABILITIES,
     type Ability,
@@ -76,9 +67,28 @@ export {
     type SuspendDays
 } from './admin.roles.ts';
 export { adminRoutes } from './admin.routes.ts';
-export { createSeasonService, runningSeason, type SeasonAsk, type SeasonWindow } from './admin.seasons.ts';
-export { createShopMoney, MAX_SHARE_BPS } from './admin.shop-money.ts';
-export { createShopAdmin, type OrderFilters, type Owner, type ShopChange } from './admin.shop.ts';
+export { createAdminInvitesPort } from './invites/invites.port.ts';
+export { createInviteAdmin } from './invites/invites.service.ts';
+export { createMarketsMoney } from './markets/markets.money.ts';
+export { createAdminMarketsPort } from './markets/markets.port.ts';
+export { createAdminMintersPort } from './minters/minters.port.ts';
+export { createMintersAdmin, type Signer } from './minters/minters.service.ts';
+export { createAdminNoticesPort } from './notices/notices.port.ts';
+export { createSeasonService, runningSeason, type SeasonAsk, type SeasonWindow } from './notices/notices.seasons.ts';
+export { createNoticeService, type NoticeAsk } from './notices/notices.service.ts';
+export { agentOf } from './overview/overview.agent.ts';
+export { type Call, createLiveService, type Online } from './overview/overview.live.ts';
+export { createAdminOverviewPort } from './overview/overview.port.ts';
+export { createAdminPeoplePort } from './people/people.port.ts';
+export { createPeopleService, face, type PeopleAsk, type PersonRow } from './people/people.service.ts';
+export { createAdminPlayPort } from './play/play.port.ts';
+export { createPlayService, type Ended, type Shut, STAFF_OF, type Stuck, stuckKindOf } from './play/play.service.ts';
+export { createAdminReportsPort } from './reports/reports.port.ts';
+export { createReportsService } from './reports/reports.service.ts';
+export { createShopMoney, MAX_SHARE_BPS } from './shop/shop.money.ts';
+export { createAdminShopPort } from './shop/shop.port.ts';
+export { createShopAdmin, type OrderFilters, type Owner, type ShopChange } from './shop/shop.service.ts';
+export { createAdminStaffPort } from './staff/staff.port.ts';
 export {
     type Actor,
     createStaffService,
@@ -86,7 +96,9 @@ export {
     type LogFilters,
     record,
     staffRefusal
-} from './admin.staff.ts';
+} from './staff/staff.service.ts';
+export { createAdminSystemPort } from './system/system.port.ts';
+export { createAdminVaultPort } from './vault/vault.port.ts';
 export { Notice, Season, StaffAction, StaffMember, Suspension };
 
 /** The module's entities, for the data source. */

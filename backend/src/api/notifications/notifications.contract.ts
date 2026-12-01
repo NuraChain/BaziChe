@@ -4,5 +4,14 @@
  * types and routes import this file rather than `index.ts`, so the browser's typecheck never meets
  * a decorated entity.
  */
-export * from './notifications.schema.ts';
-export * from './notifications.types.ts';
+export {
+    notification,
+    notificationKind,
+    notificationPage,
+    notificationQuery,
+    notificationRef,
+    pushEndpoint,
+    pushKey,
+    pushSubscribeInput
+} from './notifications.schema.ts';
+export { type Notification, type NotificationKind, type NotificationPage, type NotifyPort } from './notifications.types.ts';

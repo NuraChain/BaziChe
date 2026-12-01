@@ -9,7 +9,7 @@ import { measure, reached, rungId, scopeOf, type Family, type GlobalFacts, type 
 import { levelOf } from '../../../engines/shared/levels.ts';
 import { markOf, nftsOf, unlinked, type NftMark } from '../../nfts/nfts.read.ts';
 import { PROFILE_LOOKS, chosenIn, worn, type ProfileLooks } from '../../shop/shop.looks.ts';
-import { runningSeason } from '../../admin/admin.seasons.ts';
+import { runningSeason } from '../../admin/notices/notices.seasons.ts';
 import { hasSystemSeat, isSystem, notSystem } from '../../system/system.sql.ts';
 
 interface Facts

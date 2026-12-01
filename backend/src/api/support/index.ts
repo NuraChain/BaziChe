@@ -9,4 +9,4 @@ export { createSupportService } from './support.service.ts';
 export { SupportMessage, SupportTicket };
 
 /** The module's entities, for the data source. */
-export const SUPPORT_ENTITIES = [SupportTicket, SupportMessage];
+export const SUPPORT_ENTITIES = [SupportMessage, SupportTicket];

@@ -1,13 +1,13 @@
 import type { DataSource, EntityManager, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 import { HttpError } from '@azerothjs/http';
 
-import { User } from '../../entities/index.ts';
-import { StaffAction } from './entities/staff-action.entity.ts';
-import { StaffMember } from './entities/staff-member.entity.ts';
-import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
-import type { StaffList, StaffLog } from './admin.types.ts';
-import { STAFF_REFUSALS, type StaffRefusal } from './admin.refusals.ts';
-import { LOG_PAGE, outranks, type ActionKind, type GrantedRole, type StaffRole } from './admin.roles.ts';
+import { User } from '../../../entities/index.ts';
+import { StaffAction } from '../entities/staff-action.entity.ts';
+import { StaffMember } from '../entities/staff-member.entity.ts';
+import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../../core/lib/keyset.ts';
+import type { StaffList, StaffLog } from '../admin.types.ts';
+import { STAFF_REFUSALS, type StaffRefusal } from '../admin.refusals.ts';
+import { LOG_PAGE, outranks, type ActionKind, type GrantedRole, type StaffRole } from '../admin.roles.ts';
 
 export interface Actor
 {

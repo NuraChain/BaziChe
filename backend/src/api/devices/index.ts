@@ -4,14 +4,20 @@ import { RecoveryNonce } from './entities/recovery-nonce.entity.ts';
 import { RecoveryVault } from './entities/recovery-vault.entity.ts';
 
 export * from './devices.contract.ts';
-export * from './devices.id.ts';
-export * from './devices.peers.ts';
-export * from './devices.port.ts';
-export * from './devices.recovery-service.ts';
-export * from './devices.recovery.ts';
-export * from './devices.resource.ts';
-export * from './devices.routes.ts';
-export * from './devices.service.ts';
+export { DEVICE_ID_LENGTH, deviceIdFrom, deviceIdMatches, isDeviceId } from './devices.id.ts';
+export { createPeerDevices, type PeerDeviceRow, type SignerRow } from './devices.peers.ts';
+export { createDevicePort, type DevicePortDeps } from './devices.port.ts';
+export { type ArchiveRow, createRecoveryService, type VaultInput, type VaultRow } from './devices.recovery-service.ts';
+export { RECOVERY_PROTOCOL, recoveryChallenge } from './devices.recovery.ts';
+export { deviceLine, namesDevice } from './devices.resource.ts';
+export { devicesRoutes } from './devices.routes.ts';
+export {
+    type AttestationProof,
+    createDeviceService,
+    type DeviceConfig,
+    type DeviceRow,
+    type EnrolInput
+} from './devices.service.ts';
 export { Device, RecoveryNonce, RecoveryVault };
 
 /** The module's entities, for the data source. */

@@ -5,6 +5,27 @@ import { ProfileSponsorship } from './entities/profile-sponsorship.entity.ts';
 import { UserAchievement } from './entities/user-achievement.entity.ts';
 
 export * from './profile.contract.ts';
+export { familiesOf, GAME_FAMILIES, GLOBAL_FAMILIES, RUNGS } from './achievements/achievements.families.ts';
+export {
+    dense,
+    type Family,
+    type GlobalFact,
+    type GlobalFacts,
+    type LadderFacts,
+    linear,
+    measure,
+    type Metric,
+    type Pace,
+    reached,
+    type Rung,
+    rungId,
+    rungsOf,
+    scopeOf,
+    type Tier,
+    tierAt
+} from './achievements/achievements.ladders.ts';
+export { type Rarity, RARITY_IDS, RARITY_SHARE, rarityAt } from './achievements/achievements.rarity.ts';
+export { type AchieveService, createAchieveService, ownMatches, ownOf } from './achievements/achievements.service.ts';
 export {
     AVATAR_MAX_BYTES,
     avatarFile,

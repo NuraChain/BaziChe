@@ -5,11 +5,17 @@ import { User } from './entities/user.entity.ts';
 import { Wallet } from './entities/wallet.entity.ts';
 
 export * from './auth.contract.ts';
-export * from './auth.admin.ts';
-export * from './auth.port.ts';
-export * from './auth.routes.ts';
-export * from './auth.service.ts';
-export * from './auth.signature.ts';
+export { isAdminAddress } from './auth.admin.ts';
+export { createIdentityPort, type IdentityPortDeps } from './auth.port.ts';
+export { authRoutes } from './auth.routes.ts';
+export {
+    createIdentityService,
+    type IdentityConfig,
+    type ProfileRow,
+    type SignedIn,
+    type WalletProof
+} from './auth.service.ts';
+export { deviceText, signInText, type VerifyInput, type VerifyResult, verifySignature } from './auth.signature.ts';
 export { Session, SiweNonce, User, Wallet };
 
 /** The module's entities, for the data source. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { agentOf } from '../src/api/admin/admin.agent.ts';
+import { agentOf } from '../src/api/admin/overview/overview.agent.ts';
 
 const AGENTS: [string, string, { browser?: string; system?: string }][] = [
     ['Chrome on Windows', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', { browser: 'Chrome', system: 'Windows' }],

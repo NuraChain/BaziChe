@@ -53,7 +53,7 @@ They pin wiring that a behaviour test cannot see. When you change that wiring ON
 - `engines/ludo/tests/ludo-purity.spec.ts`: the rules import nothing impure.
 - `core/db/tests/migrate.spec.ts`: the migrations folder and its list.
 - `core/tests/setup.spec.ts`, `tests/key-material.spec.ts`: `.env.example` and the root scripts.
-- `tests/agents-skills.spec.ts`: `AGENTS.md` and `skills/backend/` say the same.
+- `tests/agents-skills.spec.ts`: `AGENTS.md` and `skills/` say the same.
 
 ## Slow specs
 

@@ -7,7 +7,7 @@ import { SRC } from './sources.ts';
 
 const ROOT = join(SRC, '..', '..');
 
-const SKILLS = join(ROOT, 'skills', 'backend');
+const SKILLS = join(ROOT, 'skills');
 
 /** Each skill folder's frontmatter: the name it gives itself and when it says to load it. */
 const skills = readdirSync(SKILLS, { withFileTypes: true })
@@ -54,7 +54,7 @@ describe('the backend skills and AGENTS.md', () =>
 
         for (const row of rows)
         {
-            expect(row.path).toBe(`skills/backend/${ row.name }/SKILL.md`);
+            expect(row.path).toBe(`skills/${ row.name }/SKILL.md`);
         }
     });
 

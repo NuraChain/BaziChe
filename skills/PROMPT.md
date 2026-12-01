@@ -8,7 +8,7 @@ and keep AGENTS.md in sync with them.
 
 1. Read before writing. Never read backend/src/core/compose.ts or any file over ~1000 lines whole: grep it or
    read the range you need. Every fact you write must come from code or docs you opened in this run; name its file.
-2. Write one folder per skill under skills/backend/<name>/SKILL.md, with frontmatter
+2. Write one folder per skill under skills/<name>/SKILL.md, with frontmatter
    ---
    name: <name, equal to the folder>
    description: <one sentence: what it covers and WHEN an agent should load it>

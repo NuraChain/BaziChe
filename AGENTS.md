@@ -40,17 +40,17 @@ monolith in `backend/src`: features in `api/<module>/`, game rules in `engines/`
 
 ### Skills
 
-Each skill is a folder in `skills/backend/` with a `SKILL.md`. This table and the skills say the same
-(`backend/src/tests/agents-skills.spec.ts` fails when they don't); `skills/backend/PROMPT.md` is the prompt that
+Each skill is a folder in `skills/` with a `SKILL.md`. This table and the skills say the same
+(`backend/src/tests/agents-skills.spec.ts` fails when they don't); `skills/PROMPT.md` is the prompt that
 rewrites them when the backend changes.
 
 | Skill | Path | Use when |
 |---|---|---|
-| `backend-config` | `skills/backend/backend-config/SKILL.md` | Use when adding or changing an environment variable, a log line, an ops measure or alert, or code that only development may run: core/env.ts, .env.example, the logger, core/ops and the dev/ folder. |
-| `backend-database` | `skills/backend/backend-database/SKILL.md` | Use when adding or changing a TypeORM entity, a column, an index or a CHECK, writing a migration, or touching the reference seeds: what every start does to the database, and when a migration file is needed. |
-| `backend-engines` | `skills/backend/backend-engines/SKILL.md` | Use when changing a game's rules, its wire schema or its AI player under backend/src/engines, or adding a new game: the Engine contract, what keeps rules pure, and every place a game is registered. |
-| `backend-jobs` | `skills/backend/backend-jobs/SKILL.md` | Use when adding or changing work the server runs by itself (a sweep, a recovery pass, a periodic check) or anything about how the server stops: Services.jobs, start/jobs.ts and the shutdown in main.ts. |
-| `backend-module` | `skills/backend/backend-module/SKILL.md` | Use when adding or changing an API route or module under backend/src/api, or anything exported through contract.ts: the files a module is made of, what may import what, how it is wired in, auth, errors, and what the frontend sees. |
-| `backend-realtime` | `skills/backend/backend-realtime/SKILL.md` | Use when adding or changing a WebSocket frame, a frame handler, the hub, presence, calls or voice over the socket, or a live notice sent after a write: how frames are parsed, limited, handled and sent. |
-| `backend-runtime` | `skills/backend/backend-runtime/SKILL.md` | Use when changing how the backend is built, started or stopped, the HTTP pipeline in start/http.ts, or anything the reverse proxy is relied on for: the build, main.ts and the start/ stages, and the proxy contract. |
-| `backend-testing` | `skills/backend/backend-testing/SKILL.md` | Use when writing, moving or running backend specs, or when one fails: the vitest modes, where specs live, the Postgres specs that only run when asked, the specs that read source as text, and which slow ones time out under load. |
+| `backend-config` | `skills/backend-config/SKILL.md` | Use when adding or changing an environment variable, a log line, an ops measure or alert, or code that only development may run: core/env.ts, .env.example, the logger, core/ops and the dev/ folder. |
+| `backend-database` | `skills/backend-database/SKILL.md` | Use when adding or changing a TypeORM entity, a column, an index or a CHECK, writing a migration, or touching the reference seeds: what every start does to the database, and when a migration file is needed. |
+| `backend-engines` | `skills/backend-engines/SKILL.md` | Use when changing a game's rules, its wire schema or its AI player under backend/src/engines, or adding a new game: the Engine contract, what keeps rules pure, and every place a game is registered. |
+| `backend-jobs` | `skills/backend-jobs/SKILL.md` | Use when adding or changing work the server runs by itself (a sweep, a recovery pass, a periodic check) or anything about how the server stops: Services.jobs, start/jobs.ts and the shutdown in main.ts. |
+| `backend-module` | `skills/backend-module/SKILL.md` | Use when adding or changing an API route or module under backend/src/api, or anything exported through contract.ts: the files a module is made of, what may import what, how it is wired in, auth, errors, and what the frontend sees. |
+| `backend-realtime` | `skills/backend-realtime/SKILL.md` | Use when adding or changing a WebSocket frame, a frame handler, the hub, presence, calls or voice over the socket, or a live notice sent after a write: how frames are parsed, limited, handled and sent. |
+| `backend-runtime` | `skills/backend-runtime/SKILL.md` | Use when changing how the backend is built, started or stopped, the HTTP pipeline in start/http.ts, or anything the reverse proxy is relied on for: the build, main.ts and the start/ stages, and the proxy contract. |
+| `backend-testing` | `skills/backend-testing/SKILL.md` | Use when writing, moving or running backend specs, or when one fails: the vitest modes, where specs live, the Postgres specs that only run when asked, the specs that read source as text, and which slow ones time out under load. |

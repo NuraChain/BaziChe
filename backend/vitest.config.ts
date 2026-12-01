@@ -12,7 +12,7 @@ import { defineConfig } from 'vitest/config';
 // neither decorators nor the config that would fix them.
 //
 // `emitDecoratorMetadata` is what makes `design:type` exist, and TypeORM reads it to infer a
-// column type. tests/decorator-metadata.spec.ts pins all of this so it cannot regress quietly.
+// column type. src/core/db/tests/decorator-metadata.spec.ts pins all of this so it cannot regress quietly.
 export default defineConfig({
     cacheDir: '../node_modules/.vite-backend',
 

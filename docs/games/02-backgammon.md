@@ -193,15 +193,15 @@ about the same as a ludo or hokm win.
 
 ## Tests
 
-- `backend/tests/backgammon-rules.spec.ts`: each rule above by name, the opening counts, the naive
+- `backend/src/**/tests/backgammon-rules.spec.ts`: each rule above by name, the opening counts, the naive
   enumerator cross-check, checker conservation after every single hop of four hundred plies,
   scoring times the cube, the dead cube, no beavers, and the Crawford sequence played for real.
-- `backend/tests/backgammon-engine.spec.ts`: the opening roll and its tie, automatic rolling, the pass,
+- `backend/src/**/tests/backgammon-engine.spec.ts`: the opening roll and its tie, automatic rolling, the pass,
   every refusal, walkouts reported as facts, the turn counter and its key, autoplay, the tallies, and seeded whole
   matches at 1, 3 and 5 points, cube on and off, with every invariant checked after every action.
-- `backend/tests/backgammon-seam.spec.ts`: every reader gets the same board and log all match long,
+- `backend/src/**/tests/backgammon-seam.spec.ts`: every reader gets the same board and log all match long,
   the wire round-trips through the shared unions, and `parse` refuses other games' plays.
-- `backend/tests/engine-contract.spec.ts` plays random 1-point matches under its 3,000-action bound.
+- `backend/src/**/tests/engine-contract.spec.ts` plays random 1-point matches under its 3,000-action bound.
 
 ---
 

@@ -20,7 +20,7 @@
            typecheck, not globals to a server. */
         "lib": ["ES2024", "DOM"]
     },
-    "include": ["src", "tests"],
+    "include": ["src"],
 
     /* Undoes tsconfig.json's exclude: this program is the one that checks the module specs. */
     "exclude": []

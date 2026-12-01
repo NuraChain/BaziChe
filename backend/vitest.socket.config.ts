@@ -11,7 +11,7 @@ import base from './vitest.config.ts';
 export default mergeConfig(base, defineConfig({
     test:
     {
-        include: ['tests/realtime.socket.spec.ts'],
+        include: ['src/core/realtime/tests/realtime.socket.spec.ts'],
         fileParallelism: false,
         env:
         {

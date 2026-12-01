@@ -12,7 +12,8 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const PUBLISHED = new Set(Array.from({ length: 20 }, (_, addressIndex) =>
     toHex(mnemonicToAccount('test test test test test test test test test test test junk', { addressIndex }).getHdKey().privateKey!)));
 
-const SKIP = new Set(['node_modules', 'out', '.vite', 'public', 'bed-src', 'sound-src']);
+// `__tests__` holds a module's specs, which ship as little as backend/tests does.
+const SKIP = new Set(['node_modules', 'out', '.vite', 'public', 'bed-src', 'sound-src', '__tests__']);
 
 const TEXT = /\.(ts|mjs|js|cjs|azeroth|json|md|sh|example)$/;
 

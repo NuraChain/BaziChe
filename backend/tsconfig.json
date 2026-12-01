@@ -53,5 +53,9 @@
         "skipLibCheck": true,
         "sourceMap": true
     },
-    "include": ["src"]
+    "include": ["src"],
+
+    /* Module specs live beside their module (`api/<module>/__tests__/`); they are typechecked by
+       tsconfig.test.json and never emitted. */
+    "exclude": ["src/**/__tests__/**"]
 }

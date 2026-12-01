@@ -7,7 +7,7 @@ import { INVITE_FLAGS, VISITOR_SHAPE } from './domains/invite/policy.ts';
 import { MARKET_MAY, MARKET_STATES, POSITION_STATES } from './domains/market/policy.ts';
 import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from './api/shop/shop.policy.ts';
 import { CHECK_FAMILIES, CHECK_KINDS, CHECK_LISTS, CHECK_RESOLUTIONS } from './domains/reconcile/kinds.ts';
-import { BREAK_DAYS, ELIGIBILITIES, ESCROW_STATES } from './domains/stake/policy.ts';
+import { ESCROW_STATES } from './api/vault/vault.policy.ts';
 import { CLOCKS } from './domains/table/clocks.ts';
 import { PARTNERS } from './domains/table/teams.ts';
 import { VOICE_SCOPES } from './domains/table/voices.ts';
@@ -18,6 +18,7 @@ import { matchBoard, matchLog, matchPlay } from './engines/engines.schema.ts';
 import { reportCategory } from './api/friends/friends.schema.ts';
 import { matchHistoryEntry } from './api/profile/profile.schema.ts';
 import { tableLook } from './api/shop/shop.schema.ts';
+import { vaultGame } from './api/vault/vault.schema.ts';
 
 export const gameStatus = enumOf(['available', 'coming-soon', 'disabled']);
 
@@ -86,38 +87,6 @@ export type SiteNotice = Infer<typeof siteNotice>;
 export const liveCounts = object({ games: array(gameLive), notice: siteNotice.optional() });
 
 export type LiveCounts = Infer<typeof liveCounts>;
-
-const vaultBalances = object({
-    address: string(),
-    free: string(),
-    locked: string(),
-    wallet: string()
-});
-
-export const vaultState = union([
-    object({ configured: literal(false) }),
-    object({
-        configured: literal(true),
-        vault: string(),
-        chainId: number(),
-        fee: number(),
-
-        /** The fee each game is played at; a game named nowhere is played at `fee`. */
-        games: record(number()),
-        maxStake: string(),
-        reclaimAfter: number(),
-        paused: boolean(),
-        ladder: array(string()),
-
-        /** NURA per dollar in wei, as the staff set it, for the shortcuts that open a table; absent while none is set. */
-        usd: string().optional(),
-        may: enumOf(ELIGIBILITIES),
-        breakUntil: string().optional(),
-        balances: vaultBalances.optional()
-    })
-]);
-
-export type VaultState = Infer<typeof vaultState>;
 
 const adminEscrow = object({
     id: string(),
@@ -323,32 +292,6 @@ export type AdminMinterAsked = Infer<typeof adminMinterAsked>;
 
 export const adminShopRefundInput = object({ reason: said() });
 
-export const vaultAmountInput = object({ amount: string({ max: 40 }) });
-
-export const vaultGame = object({
-    id: string(),
-    game: string(),
-    amount: string(),
-    feeBps: number(),
-    seats: number(),
-    seat: number(),
-    state: enumOf(ESCROW_STATES),
-    won: boolean().optional(),
-    share: string().optional(),
-    openTx: string().optional(),
-    closeTx: string().optional(),
-    match: string().optional(),
-    at: string()
-});
-
-export type VaultGame = Infer<typeof vaultGame>;
-
-export const vaultGames = object({ games: array(vaultGame), cursor: string().optional() });
-
-export type VaultGames = Infer<typeof vaultGames>;
-
-export const vaultGamesQuery = object({ cursor: string({ max: 80 }).optional() });
-
 export const adminPeopleQuery = object({
     q: string({ max: 80 }).optional(),
     list: enumOf(PEOPLE_LISTS).optional(),
@@ -398,12 +341,6 @@ export const adminTakeInput = object({ reason: said() });
 export const adminMinorInput = object({ minor: boolean(), reason: said() });
 
 export const adminHistoryQuery = object({ cursor: string({ max: 80 }).optional() });
-
-export const reclaimInput = object({ id: string({ max: 36 }) });
-
-export const vaultBreakInput = object({ days: union(BREAK_DAYS.map((days) => literal(days))) });
-
-export const vaultTermsInput = object({ adult: literal(true) });
 
 /** Whether donations are open here, and for the reader: whether they take them, whether they may give, and the amounts, in wei. */
 export const donationsState = union([
@@ -1270,10 +1207,6 @@ export const tableQuickInput = object({
 export const quickStakeInput = object({ game: string({ max: 32 }), stake: string({ max: 40 }) });
 
 export const readyInput = object({ ready: boolean(), signature: string({ max: 4096 }).optional() });
-
-export const stakeTerms = object({ typedData: string(), deadline: string() });
-
-export type StakeTerms = Infer<typeof stakeTerms>;
 
 export const leaveInput = object({ forfeit: boolean() });
 

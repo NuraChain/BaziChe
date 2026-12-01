@@ -16,7 +16,7 @@ import type { Engine } from '../../engines/shared/engine.ts';
 import { voidedOf } from '../match/service.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding, type Words } from '../reconcile/audit.ts';
 import { claimVerdict, marketVerdict, positionVerdict, type Given, type MarketAfter, type PositionAfter } from '../reconcile/verdicts.ts';
-import { eligibilityOf, WEI_PER_NURA, weiOf, type Eligibility, type Standing } from '../stake/policy.ts';
+import { eligibilityOf, WEI_PER_NURA, weiOf, type Eligibility, type Standing } from '../../api/vault/vault.policy.ts';
 import { hasSystemSeat } from '../system/sql.ts';
 import { choicesOf, verdictOf } from './outcomes.ts';
 import {

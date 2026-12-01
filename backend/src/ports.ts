@@ -36,9 +36,6 @@ import type {
     MatchProof,
     LiveCounts,
     WatchableTables,
-    StakeTerms,
-    VaultGames,
-    VaultState,
     GameList,
     InviteBoard,
     InviteCard,
@@ -55,6 +52,7 @@ import type {
     StaffList,
     StaffLog
 } from './schemas.ts';
+import type { StakeTerms, VaultPort } from './api/vault/vault.types.ts';
 import type { ShopPort } from './api/shop/shop.types.ts';
 import type { CallPort } from './api/calls/calls.types.ts';
 import type { ChatPort } from './api/chat/chat.types.ts';
@@ -77,7 +75,6 @@ import type { WalletCall } from './core/lib/wire.ts';
 import type { Infer } from '@azerothjs/schema';
 import type { AdminSystem, AdminSystemPlayer, AdminSystemPlayers, adminSystemGames, adminSystemPlayersQuery, adminSystemRetire, adminSystemSettings, adminSystemSwitch } from './schemas.ts';
 import type { AdminRate, adminRateInput, adminMinterInput, adminMinterSentInput, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, staffInput, staffLogQuery } from './schemas.ts';
-import type { BreakDays } from './domains/stake/policy.ts';
 import type { QuickAsk } from './domains/table/quick.ts';
 import type { VoiceScope } from './domains/table/voices.ts';
 
@@ -231,23 +228,6 @@ export interface MatchPort
 
     /** Public tables with a game running on them, for somebody looking for one to watch. */
     watchable(me: string, game: string | null): Promise<WatchableTables>;
-}
-
-export interface VaultPort
-{
-    state(me: string): Promise<VaultState>;
-
-    accept(me: string): Promise<VaultState>;
-
-    rest(me: string, days: BreakDays): Promise<VaultState>;
-
-    deposit(me: string, amount: string): Promise<WalletCall>;
-
-    withdraw(me: string, amount: string): Promise<WalletCall>;
-
-    games(me: string, cursor: string | null): Promise<VaultGames>;
-
-    reclaim(me: string, escrowId: string): Promise<WalletCall>;
 }
 
 /** A person's invite code, what came of it, and the page a link with it opens. */

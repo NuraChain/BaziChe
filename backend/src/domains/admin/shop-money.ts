@@ -6,8 +6,8 @@ import { orderIdOf, type ShopAsked, type ShopChain } from '../../core/chain/shop
 import { ShopOrder, User } from '../../entities/index.ts';
 import type { AdminShopMoney } from '../../schemas.ts';
 import { refundAsked } from '../../api/shop/shop.orders.ts';
-import { weiOf } from '../stake/policy.ts';
-import { wireCall } from '../stake/service.ts';
+import { weiOf } from '../../api/vault/vault.policy.ts';
+import { wireCall } from '../../api/vault/vault.service.ts';
 import { record, staffRefusal, type Actor } from './staff.ts';
 
 /** The most of a sale an inviter may be credited, in basis points: the contract's own ceiling. */

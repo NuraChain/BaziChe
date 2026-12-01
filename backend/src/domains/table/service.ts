@@ -3,7 +3,7 @@ import { ConflictError, ForbiddenError, HttpError, NotFoundError, ValidationErro
 import { IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 
 import { Conversation } from '../../api/chat/entities/conversation.entity.ts';
-import { Escrow } from '../../entities/escrow.entity.ts';
+import { Escrow } from '../../api/vault/entities/escrow.entity.ts';
 import { Game } from '../../entities/game.entity.ts';
 import { GameRule } from '../../entities/game-rule.entity.ts';
 import { Match } from '../../entities/match.entity.ts';
@@ -14,7 +14,7 @@ import { keyedQueue } from '../../core/lib/keyed-queue.ts';
 import { firstRow } from '../../core/lib/rows.ts';
 import { ConversationMember } from '../../api/chat/entities/conversation-member.entity.ts';
 import { QuickTable } from '../../entities/quick-table.entity.ts';
-import { StakeConsent } from '../../entities/stake-consent.entity.ts';
+import { StakeConsent } from '../../api/vault/entities/stake-consent.entity.ts';
 import { TableStake } from '../../entities/table-stake.entity.ts';
 import { TableRemoval } from '../../entities/table-removal.entity.ts';
 import { TableSeat } from '../../entities/table-seat.entity.ts';
@@ -22,7 +22,7 @@ import { User } from '../../api/auth/entities/user.entity.ts';
 import type { SocialService } from '../../api/friends/friends.service.ts';
 import { cubeLive } from '../../engines/backgammon/rules/cube.ts';
 import { secureBelow } from '../../engines/shared/randomness-server.ts';
-import type { EscrowState } from '../stake/policy.ts';
+import type { EscrowState } from '../../api/vault/vault.policy.ts';
 import { chairFor, quickOf, type QuickAsk, type QuickFilter } from './quick.ts';
 import { TABLE_REFUSALS, type TableRefusal } from './refusals.ts';
 import { clockFor, isClock } from './clocks.ts';

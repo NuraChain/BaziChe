@@ -11,7 +11,7 @@ import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.t
 import type { DonationPaying, DonationPlayers, DonationView, Donations, DonationsState } from '../../schemas.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/audit.ts';
 import { donationVerdict, type DonationAfter, type Given } from '../reconcile/verdicts.ts';
-import { eligibilityOf, WEI_PER_NURA, type Eligibility, type Standing } from '../stake/policy.ts';
+import { eligibilityOf, WEI_PER_NURA, type Eligibility, type Standing } from '../../api/vault/vault.policy.ts';
 import { LEAST_NURA, MOST_NURA, PRESETS_NURA, type DonateMay, type DonationState } from './policy.ts';
 import { DONATE_REFUSALS, type DonateRefusal } from './refusals.ts';
 import { isSystem } from '../system/sql.ts';

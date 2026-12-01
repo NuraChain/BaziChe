@@ -34,8 +34,8 @@ import { type ProfileSponsor } from './core/chain/sponsor.ts';
 import { createTipsChain, type TipsChain } from './core/chain/tips.ts';
 import { createVault, type Vault } from './core/chain/vault.ts';
 import { GAME_SEEDS } from './core/db/seed-reference.ts';
-import { seatsOfMask } from './domains/stake/policy.ts';
-import { createStakeService, type StakeSweep } from './domains/stake/service.ts';
+import { seatsOfMask } from './api/vault/vault.policy.ts';
+import { createStakeService, type StakeSweep } from './api/vault/vault.service.ts';
 import { createIdentityService } from './api/auth/auth.service.ts';
 import { createInviteService, noInvite } from './domains/invite/service.ts';
 import { isAdminAddress } from './api/auth/auth.admin.ts';
@@ -70,8 +70,8 @@ import type { Books } from './core/chain/rpc.ts';
 import { createShopService } from './api/shop/shop.service.ts';
 import { createReportsService } from './domains/admin/reports.ts';
 import { createStaffService, record, staffRefusal } from './domains/admin/staff.ts';
-import { rateOf, setUsdRate, usdRate } from './domains/stake/rate.ts';
-import { createVaultAdmin } from './domains/stake/admin.ts';
+import { rateOf, setUsdRate, usdRate } from './api/vault/vault.rate.ts';
+import { createVaultAdmin } from './api/vault/vault.admin.ts';
 import { maySeeOnline } from './api/friends/friends.policy.ts';
 import { createSocialService, type PersonRow } from './api/friends/friends.service.ts';
 import type { ServerConfig } from './core/env.ts';
@@ -103,6 +103,7 @@ import { createChannelPort } from './api/channels/channels.port.ts';
 import { createChatPort } from './api/chat/chat.port.ts';
 import { createCallPort } from './api/calls/calls.port.ts';
 import { createShopPort } from './api/shop/shop.port.ts';
+import { createVaultPort } from './api/vault/vault.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -1611,15 +1612,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         identity: createIdentityPort({ identity, live, device, courtesy, invites, tell, ringRooms, notify, ringProfile, config, roleOf }),
 
-        vault: {
-            state: (me) => stakes.state(me),
-            accept: (me) => stakes.accept(me),
-            rest: (me, days) => stakes.rest(me, days),
-            deposit: (me, amount) => stakes.deposit(me, amount),
-            withdraw: (me, amount) => stakes.withdraw(me, amount),
-            games: (me, cursor) => stakes.games(me, cursor),
-            reclaim: (me, escrowId) => stakes.reclaim(me, escrowId)
-        },
+        vault: createVaultPort({ stakes }),
 
         invites: {
             summary: async (me) => linked(await invites.summary(me)),

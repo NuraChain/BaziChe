@@ -3,23 +3,23 @@ import { In, IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 import { getAddress, toHex, type Address, type Hex } from 'viem';
 
 import { commitOf, freshBytes, vaultIdOf, type Refusal, type Stake, type Vault, type VaultCall, type VaultGame } from '../../core/chain/vault.ts';
-import { EscrowSeat } from '../../entities/escrow-seat.entity.ts';
-import { Escrow } from '../../entities/escrow.entity.ts';
+import { EscrowSeat } from './entities/escrow-seat.entity.ts';
+import { Escrow } from './entities/escrow.entity.ts';
 import { Match } from '../../entities/match.entity.ts';
-import { PaidAccount } from '../../entities/paid-account.entity.ts';
-import { StakeConsent } from '../../entities/stake-consent.entity.ts';
+import { PaidAccount } from './entities/paid-account.entity.ts';
+import { StakeConsent } from './entities/stake-consent.entity.ts';
 import { TableSeat } from '../../entities/table-seat.entity.ts';
 import { TableStake } from '../../entities/table-stake.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
-import { User } from '../../api/auth/entities/user.entity.ts';
+import { User } from '../auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
-import type { VaultState } from '../../schemas.ts';
-import { inviterWalletOf } from '../invite/inviter.ts';
-import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/audit.ts';
-import { escrowVerdict } from '../reconcile/verdicts.ts';
-import { gameOff, gameOn, lockTable, lockingAt, stillLocking, tableRefusal } from '../table/service.ts';
-import { CONSENT_MS, eligibilityOf, feeFor, fitsVault, onLadder, potOf, seatsOfMask, shareOf, STAKE_LADDER, weiOf, type BreakDays, type Eligibility, type EscrowState } from './policy.ts';
-import { usdRate } from './rate.ts';
+import type { VaultState } from './vault.types.ts';
+import { inviterWalletOf } from '../../domains/invite/inviter.ts';
+import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../../domains/reconcile/audit.ts';
+import { escrowVerdict } from '../../domains/reconcile/verdicts.ts';
+import { gameOff, gameOn, lockTable, lockingAt, stillLocking, tableRefusal } from '../../domains/table/service.ts';
+import { CONSENT_MS, eligibilityOf, feeFor, fitsVault, onLadder, potOf, seatsOfMask, shareOf, STAKE_LADDER, weiOf, type BreakDays, type Eligibility, type EscrowState } from './vault.policy.ts';
+import { usdRate } from './vault.rate.ts';
 
 interface StandingRow
 {

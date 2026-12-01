@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { rateOf } from '../src/domains/stake/rate.ts';
+import { rateOf } from '../src/api/vault/vault.rate.ts';
 
 import {
     BREAK_DAYS,
@@ -22,7 +22,7 @@ import {
     shareOf,
     weiOf,
     type Standing
-} from '../src/domains/stake/policy.ts';
+} from '../src/api/vault/vault.policy.ts';
 import { TABLE_REFUSALS } from '../src/domains/table/refusals.ts';
 
 const adult: Standing = { address: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266', minor: false, accepted: true, onBreak: false };

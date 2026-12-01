@@ -3,7 +3,7 @@ import type { ChainState } from '../../core/chain/markets.ts';
 import type { DonationState } from '../donate/policy.ts';
 import type { MarketState, PositionState } from '../market/policy.ts';
 import type { OrderState } from '../../api/shop/shop.policy.ts';
-import type { EscrowState } from '../stake/policy.ts';
+import type { EscrowState } from '../../api/vault/vault.policy.ts';
 
 /**
  * What one pair of a record here and what NuraChain holds for it comes to: they agree; the pair is

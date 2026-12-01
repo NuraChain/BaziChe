@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Match } from './match.entity.ts';
-import { Table } from './table.entity.ts';
+import { Match } from '../../../entities/match.entity.ts';
+import { Table } from '../../../entities/table.entity.ts';
 
-import type { EscrowState } from '../domains/stake/policy.ts';
+import type { EscrowState } from '../vault.policy.ts';
 
 @Check('escrows_state_known', `state in ('locking', 'open', 'settling', 'settled', 'refunding', 'refunded', 'reclaimed', 'failed')`)
 @Check('escrows_amount_positive', `amount > 0`)

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { GAME_STATUS } from '../src/core/chain/vault.ts';
 import { CHAIN_STATES } from '../src/core/chain/markets.ts';
-import { ESCROW_STATES } from '../src/domains/stake/policy.ts';
+import { ESCROW_STATES } from '../src/api/vault/vault.policy.ts';
 import {
     claimVerdict,
     donationVerdict,

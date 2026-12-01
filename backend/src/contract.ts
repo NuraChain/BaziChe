@@ -243,7 +243,7 @@ export { REPRICE_LEAST, REPRICE_MOST, isRepricePercent, movedBy, repriced } from
 export { NAMES_MAX, PEOPLE_FOUND_MAX, SEARCH_FROM, searchNeedle } from './api/friends/friends.names.ts';
 
 // domains/stake/policy
-export { ESCROW_STATES, MAX_STAKE_NURA, MAX_STAKE_WEI, MIN_TABLE_STAKE_WEI, STAKE_LADDER, STAKE_STEP_WEI, cutOf, feeFor, potOf, shareOf } from './domains/stake/policy.ts';
+export { ESCROW_STATES, MAX_STAKE_NURA, MAX_STAKE_WEI, MIN_TABLE_STAKE_WEI, STAKE_LADDER, STAKE_STEP_WEI, cutOf, feeFor, potOf, shareOf } from './api/vault/vault.policy.ts';
 
 // domains/support/rules
 export { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES } from './api/support/support.rules.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, SiteNotice, StaffList, StaffLog, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -306,3 +306,5 @@ export type { EpochState } from './api/chat/chat.contract.ts';
 export type { CallHistory, CallView, CallsState, VoiceChatState } from './api/calls/calls.contract.ts';
 
 export type { ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState } from './api/shop/shop.contract.ts';
+
+export type { StakeTerms, VaultGame, VaultGames, VaultState } from './api/vault/vault.contract.ts';

@@ -3,8 +3,8 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@
 import { Between, IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 
 import { commitOf } from '../../core/chain/vault.ts';
-import { EscrowSeat } from '../../entities/escrow-seat.entity.ts';
-import { Escrow } from '../../entities/escrow.entity.ts';
+import { EscrowSeat } from '../../api/vault/entities/escrow-seat.entity.ts';
+import { Escrow } from '../../api/vault/entities/escrow.entity.ts';
 import { MatchAction } from '../../entities/match-action.entity.ts';
 import { MatchPlayer, type MatchResult } from '../../entities/match-player.entity.ts';
 import { Match } from '../../entities/match.entity.ts';
@@ -12,7 +12,7 @@ import { Table } from '../../entities/table.entity.ts';
 import { TableSeat } from '../../entities/table-seat.entity.ts';
 import { TableStake } from '../../entities/table-stake.entity.ts';
 import { User } from '../../api/auth/entities/user.entity.ts';
-import { maskOf } from '../stake/policy.ts';
+import { maskOf } from '../../api/vault/vault.policy.ts';
 import { isSystem } from '../system/sql.ts';
 import { clockOf } from '../table/clocks.ts';
 import { gameOff, gameOn, lockTable, stillLocking, tableRefusal } from '../table/service.ts';

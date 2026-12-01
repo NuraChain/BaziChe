@@ -12,15 +12,7 @@ import {
     adminRateInput,
     liveCounts,
     voiceSwitch,
-    vaultAmountInput,
-    vaultGames,
-    vaultGamesQuery,
-    reclaimInput,
-    stakeTerms,
     quickStakeInput,
-    vaultBreakInput,
-    vaultState,
-    vaultTermsInput,
     donation,
     donationInput,
     donationPaying,
@@ -136,6 +128,8 @@ import {
     partyInput,
     partyState
 } from './schemas.ts';
+import { stakeTerms } from './api/vault/vault.schema.ts';
+import { vaultAmountInput } from './api/vault/vault.schema.ts';
 import { matchHistory } from './api/profile/profile.schema.ts';
 import { personRef } from './api/friends/friends.schema.ts';
 import { supportReply, supportRef, supportThreadQuery, supportThread, supportListQuery, supportList } from './api/support/support.schema.ts';
@@ -154,6 +148,7 @@ import { channelsRoutes } from './api/channels/channels.routes.ts';
 import { chatRoutes } from './api/chat/chat.routes.ts';
 import { callsRoutes } from './api/calls/calls.routes.ts';
 import { shopRoutes } from './api/shop/shop.routes.ts';
+import { vaultRoutes } from './api/vault/vault.routes.ts';
 
 /**
  * The whole API, declared once.
@@ -427,46 +422,7 @@ export function buildApi(ports: Ports)
             retireSystemPlayer: routes.post('/system/players/:handle/retire', { input: adminSystemRetire, output: adminSystemPlayer },
                 async (context) => onlyAdmin(await ports.admin.retireSystemPlayer(context.principal.userId, context.params.handle, context.input)))
         })),
-
-        vault: feature('/vault', [session], (routes) => ({
-            // A guest session is told the vault is not here at all, so no stake is ever offered to it.
-            state: routes.get('/', { output: vaultState }, (context) => context.principal.guest === true
-                ? { configured: false as const }
-                : ports.vault.state(context.principal.userId)),
-
-            accept: routes.post('/terms', { input: vaultTermsInput, output: vaultState }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.vault.accept(context.principal.userId);
-            }),
-
-            rest: routes.post('/break', { input: vaultBreakInput, output: vaultState }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.vault.rest(context.principal.userId, context.input.days);
-            }),
-
-            deposit: routes.post('/deposit', { input: vaultAmountInput, output: walletCall }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.vault.deposit(context.principal.userId, context.input.amount);
-            }),
-
-            withdraw: routes.post('/withdraw', { input: vaultAmountInput, output: walletCall }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.vault.withdraw(context.principal.userId, context.input.amount);
-            }),
-
-            games: routes.get('/games', { query: vaultGamesQuery, output: vaultGames },
-                (context) => ports.vault.games(context.principal.userId, context.query.cursor ?? null)),
-
-            reclaim: routes.post('/reclaim', { input: reclaimInput, output: walletCall }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.vault.reclaim(context.principal.userId, context.input.id);
-            })
-        })),
+        ...vaultRoutes(ports, session),
 
         /**
          * The reader's own invite code with what came of it, a new code in its place, the people they

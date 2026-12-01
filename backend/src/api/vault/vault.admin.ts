@@ -3,11 +3,11 @@ import type { DataSource } from 'typeorm';
 import { getAddress, isAddress, type Address } from 'viem';
 
 import type { Asked, Vault } from '../../core/chain/vault.ts';
-import { Escrow } from '../../entities/escrow.entity.ts';
+import { Escrow } from './entities/escrow.entity.ts';
 import type { AdminVault } from '../../schemas.ts';
-import { tableRefusal } from '../table/service.ts';
-import { ESCROW_STATES, MAX_FEE_BPS, MAX_SHARE_BPS, MAX_STAKE_WEI, MIN_FEE_BPS, MIN_SHARE_BPS, weiOf, type EscrowState } from './policy.ts';
-import { notAmount, notOpen, wireCall } from './service.ts';
+import { tableRefusal } from '../../domains/table/service.ts';
+import { ESCROW_STATES, MAX_FEE_BPS, MAX_SHARE_BPS, MAX_STAKE_WEI, MIN_FEE_BPS, MIN_SHARE_BPS, weiOf, type EscrowState } from './vault.policy.ts';
+import { notAmount, notOpen, wireCall } from './vault.service.ts';
 
 const GAME_GAS = 1_100_000n;
 

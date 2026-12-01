@@ -7,6 +7,7 @@ export interface MetaPortDeps
     config: ServerConfig;
 }
 
+/** The meta port: what the server says of itself before a client decides anything. */
 export function createMetaPort({ config }: MetaPortDeps): MetaPort
 {
     return {

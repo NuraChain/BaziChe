@@ -13,9 +13,11 @@ export interface DevicePortDeps
     db: DataSource;
 }
 
+/** The devices port: a person's devices, enrolling and revoking them, the keys a conversation's devices hold, and recovery. */
 export function createDevicePort({ device, ringRooms, live, db }: DevicePortDeps): DevicePort
 {
     const recovery = createRecoveryService(db);
+
     /**
      * A device as the browser reads it.
      *

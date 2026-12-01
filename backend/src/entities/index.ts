@@ -6,8 +6,8 @@ import { ConversationMember } from '../api/chat/entities/conversation-member.ent
 import { ConversationPin } from '../api/chat/entities/conversation-pin.entity.ts';
 import { Device } from '../api/devices/entities/device.entity.ts';
 import { Discrepancy } from './discrepancy.entity.ts';
-import { Donation } from './donation.entity.ts';
-import { DonationsOff } from './donations-off.entity.ts';
+import { Donation } from '../api/donations/entities/donation.entity.ts';
+import { DonationsOff } from '../api/donations/entities/donations-off.entity.ts';
 import { EquippedItem } from '../api/shop/entities/equipped-item.entity.ts';
 import { EstablishedPlayer } from './established-player.entity.ts';
 import { EscrowSeat } from '../api/vault/entities/escrow-seat.entity.ts';

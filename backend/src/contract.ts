@@ -76,7 +76,7 @@ export { RECOVERY_PROTOCOL, recoveryChallenge } from './api/devices/devices.reco
 export { deviceLine, namesDevice } from './api/devices/devices.resource.ts';
 
 // domains/donate/refusals
-export { isDonateRefusal } from './domains/donate/refusals.ts';
+export { isDonateRefusal } from './api/donations/donations.refusals.ts';
 
 // domains/group/refusals
 export { GROUP_REFUSALS } from './api/groups/groups.refusals.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, SiteNotice, StaffList, StaffLog, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, SiteNotice, StaffList, StaffLog, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -308,3 +308,5 @@ export type { CallHistory, CallView, CallsState, VoiceChatState } from './api/ca
 export type { ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState } from './api/shop/shop.contract.ts';
 
 export type { StakeTerms, VaultGame, VaultGames, VaultState } from './api/vault/vault.contract.ts';
+
+export type { DonationPaying, DonationPlayers, DonationView, Donations, DonationsState } from './api/donations/donations.contract.ts';

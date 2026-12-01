@@ -1,10 +1,5 @@
 import type { SupportPort } from './api/support/support.types.ts';
 import type {
-    DonationPaying,
-    DonationPlayers,
-    DonationView,
-    Donations,
-    DonationsState,
     MarketPaying,
     MarketPositions,
     MarketPositionView,
@@ -52,6 +47,7 @@ import type {
     StaffList,
     StaffLog
 } from './schemas.ts';
+import type { DonatePort } from './api/donations/donations.types.ts';
 import type { StakeTerms, VaultPort } from './api/vault/vault.types.ts';
 import type { ShopPort } from './api/shop/shop.types.ts';
 import type { CallPort } from './api/calls/calls.types.ts';
@@ -259,31 +255,6 @@ export interface InvitePort
 
     /** A device that opened a link, counted once a day and never for the code's own owner. */
     visit(code: string, visitor: string, viewer: string | null): Promise<void>;
-}
-
-/** Somebody watching a game giving NURA to a player of it. */
-export interface DonatePort
-{
-    /** Whether donations are open here, whether the reader takes them, whether they may give, and the amounts. */
-    state(me: string): Promise<DonationsState>;
-
-    /** Whether the reader takes donations from now on. */
-    accept(me: string, on: boolean): Promise<{ accepting: boolean }>;
-
-    /** The players of a game the reader watches, and whether the reader may give to each; a game they cannot watch has none. */
-    players(me: string, matchId: string): Promise<DonationPlayers>;
-
-    /** A gift for a player of that game, and the call the reader's wallet sends to make it. */
-    prepare(me: string, input: { match: string; to: string; amount: string }): Promise<DonationPaying>;
-
-    /** One of the reader's gifts; anything else is `donate-missing`. */
-    one(me: string, id: string): Promise<DonationView>;
-
-    /** The transaction the reader's wallet sent for a gift. */
-    sent(me: string, id: string, hash: string): Promise<DonationView>;
-
-    /** What the reader gave, or was given, newest first, fifty a page. */
-    history(me: string, side: 'given' | 'received', cursor: string | null): Promise<Donations>;
 }
 
 /** People watching a game backing one of its outcomes with NURA, in a pool the winners share. */

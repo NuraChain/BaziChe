@@ -2,7 +2,7 @@ import type { DataSource, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 
 import { stuckOf } from '../../api/vault/vault.admin.ts';
 import { Discrepancy } from '../../entities/discrepancy.entity.ts';
-import { Donation } from '../../entities/donation.entity.ts';
+import { Donation } from '../../api/donations/entities/donation.entity.ts';
 import { Escrow } from '../../api/vault/entities/escrow.entity.ts';
 import { MarketPosition } from '../../entities/market-position.entity.ts';
 import { Market } from '../../entities/market.entity.ts';

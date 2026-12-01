@@ -1,7 +1,7 @@
 import type { DataSource } from 'typeorm';
 
-import { Conversation } from '../../api/chat/entities/conversation.entity.ts';
-import { Donation } from '../../entities/donation.entity.ts';
+import { Conversation } from '../chat/entities/conversation.entity.ts';
+import { Donation } from './entities/donation.entity.ts';
 
 /**
  * The table chat a confirmed gift is said in and who gave whom how much, or null when there is

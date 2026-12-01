@@ -2,7 +2,6 @@ import { array, boolean, enumOf, literal, number, object, record, union, type In
 import { ACTION_KINDS, CLEAR_PARTS, GRANTED_ROLES, MATCH_LISTS, MINTER_CONTRACT_STATES, MINTER_OPERATIONS, MINTER_STATES, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, REPORT_LISTS, REPORT_OUTCOMES, REPORT_STATUSES, SALE_HOURS, STAFF_ROLES, STUCK_KINDS, SUSPEND_CATEGORIES, SUSPEND_DAYS, SEASON_NAME_MOST } from './domains/admin/roles.ts';
 import { PARTY_ENDS, PARTY_STAGES } from './domains/party/rules.ts';
 import { SHOP_COLLECTIONS } from './api/shop/shop.catalogue.ts';
-import { DONATE_MAY, DONATION_STATES } from './domains/donate/policy.ts';
 import { INVITE_FLAGS, VISITOR_SHAPE } from './domains/invite/policy.ts';
 import { MARKET_MAY, MARKET_STATES, POSITION_STATES } from './domains/market/policy.ts';
 import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from './api/shop/shop.policy.ts';
@@ -341,72 +340,6 @@ export const adminTakeInput = object({ reason: said() });
 export const adminMinorInput = object({ minor: boolean(), reason: said() });
 
 export const adminHistoryQuery = object({ cursor: string({ max: 80 }).optional() });
-
-/** Whether donations are open here, and for the reader: whether they take them, whether they may give, and the amounts, in wei. */
-export const donationsState = union([
-    object({ open: literal(false) }),
-    object({
-        open: literal(true),
-        accepting: boolean(),
-        may: enumOf(DONATE_MAY),
-        presets: array(string()),
-        least: string(),
-        most: string()
-    })
-]);
-
-export type DonationsState = Infer<typeof donationsState>;
-
-/** One gift, as its giver or its receiver reads it: `to` for a gift of theirs, `from` for one to them. */
-export const donation = object({
-    id: string(),
-    to: string().optional(),
-    from: string().optional(),
-    amount: string(),
-    state: enumOf(DONATION_STATES),
-    game: string(),
-    deadline: string(),
-    hash: string().optional(),
-
-    /** The chain's word for a gift it refused, or for what it holds in the gift's place. */
-    failure: string().optional(),
-    at: string(),
-    confirmedAt: string().optional()
-});
-
-export type DonationView = Infer<typeof donation>;
-
-/** A gift, and the call the reader's wallet sends to make it. */
-export const donationPaying = object({ donation, call: walletCall });
-
-export type DonationPaying = Infer<typeof donationPaying>;
-
-export const donationInput = object({
-    match: string({ max: 64 }),
-    to: string({ max: 64 }),
-
-    /** Wei. */
-    amount: string({ pattern: /^[0-9]{1,40}$/ })
-});
-
-export const donationSentInput = object({ hash: string({ pattern: /^0x[0-9a-fA-F]{64}$/ }) });
-
-export const donations = object({ donations: array(donation), cursor: string().optional() });
-
-export type Donations = Infer<typeof donations>;
-
-export const donationsQuery = object({ side: enumOf(['given', 'received']), cursor: string({ max: 80 }).optional() });
-
-/** The players of a game the reader watches, and whether the reader may give to each. */
-export const donationPlayers = object({ players: array(object({ who: string(), may: boolean() })) });
-
-export type DonationPlayers = Infer<typeof donationPlayers>;
-
-export const donationPlayersQuery = object({ match: string({ max: 64 }) });
-
-export const donationsAccepting = object({ accepting: boolean() });
-
-export const donationsAcceptInput = object({ on: boolean() });
 
 /** Whether markets are open here, and for the reader: whether they may take a position, and the limits, in wei. */
 export const marketsState = union([

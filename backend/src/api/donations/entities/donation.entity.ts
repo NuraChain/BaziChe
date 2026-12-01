@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Match } from './match.entity.ts';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { Match } from '../../../entities/match.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
-import type { DonationState } from '../domains/donate/policy.ts';
+import type { DonationState } from '../donations.policy.ts';
 
 /**
  * One gift of NURA from somebody watching a game to a player of it, sent from the giver's own

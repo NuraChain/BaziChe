@@ -1,6 +1,6 @@
 import type { GameStatus } from '../../core/chain/vault.ts';
 import type { ChainState } from '../../core/chain/markets.ts';
-import type { DonationState } from '../donate/policy.ts';
+import type { DonationState } from '../../api/donations/donations.policy.ts';
 import type { MarketState, PositionState } from '../market/policy.ts';
 import type { OrderState } from '../../api/shop/shop.policy.ts';
 import type { EscrowState } from '../../api/vault/vault.policy.ts';

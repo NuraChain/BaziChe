@@ -60,8 +60,8 @@ import { createMintersAdmin } from './domains/admin/minters.ts';
 import { createShopMoney } from './domains/admin/shop-money.ts';
 import { worn } from './api/shop/shop.looks.ts';
 import { createOrderService, type ShopSweep } from './api/shop/shop.orders.ts';
-import { donationLineOf } from './domains/donate/line.ts';
-import { createDonationService, type DonateSweep } from './domains/donate/service.ts';
+import { donationLineOf } from './api/donations/donations.line.ts';
+import { createDonationService, type DonateSweep } from './api/donations/donations.service.ts';
 import { createMarketService, type MarketSweep } from './domains/market/service.ts';
 import type { Auditor } from './domains/reconcile/audit.ts';
 import type { CheckFamily, Holder } from './domains/reconcile/kinds.ts';
@@ -104,6 +104,7 @@ import { createChatPort } from './api/chat/chat.port.ts';
 import { createCallPort } from './api/calls/calls.port.ts';
 import { createShopPort } from './api/shop/shop.port.ts';
 import { createVaultPort } from './api/vault/vault.port.ts';
+import { createDonatePort } from './api/donations/donations.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -1668,15 +1669,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         shop: createShopPort({ shop, live, courtesy, ringProfile, orders }),
 
-        donate: {
-            state: (me) => donations.state(me),
-            accept: (me, on) => donations.accept(me, on),
-            players: (me, matchId) => donations.players(me, matchId),
-            prepare: (me, input) => donations.prepare(me, input),
-            one: (me, id) => donations.one(me, id),
-            sent: (me, id, hash) => donations.sent(me, id, hash),
-            history: (me, side, cursor) => donations.history(me, side, cursor)
-        },
+        donate: createDonatePort({ donations }),
 
         markets: {
             state: (me) => markets.state(me),

@@ -13,17 +13,6 @@ import {
     liveCounts,
     voiceSwitch,
     quickStakeInput,
-    donation,
-    donationInput,
-    donationPaying,
-    donationPlayers,
-    donationPlayersQuery,
-    donations,
-    donationsAcceptInput,
-    donationsAccepting,
-    donationsQuery,
-    donationSentInput,
-    donationsState,
     marketClaimInput,
     marketClaimSentInput,
     marketLook,
@@ -149,6 +138,7 @@ import { chatRoutes } from './api/chat/chat.routes.ts';
 import { callsRoutes } from './api/calls/calls.routes.ts';
 import { shopRoutes } from './api/shop/shop.routes.ts';
 import { vaultRoutes } from './api/vault/vault.routes.ts';
+import { donationsRoutes } from './api/donations/donations.routes.ts';
 
 /**
  * The whole API, declared once.
@@ -448,39 +438,7 @@ export function buildApi(ports: Ports)
                 (context) => ports.invites.list(context.principal.userId, context.input.on))
         })),
         ...shopRoutes(ports, session),
-
-        donations: feature('/donations', [session], (routes) => ({
-            state: routes.get('/', { output: donationsState }, (context) => context.principal.guest === true
-                ? { open: false as const }
-                : ports.donate.state(context.principal.userId)),
-
-            accept: routes.post('/accepting', { input: donationsAcceptInput, output: donationsAccepting }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.donate.accept(context.principal.userId, context.input.on);
-            }),
-
-            players: routes.get('/players', { query: donationPlayersQuery, output: donationPlayers },
-                (context) => ports.donate.players(context.principal.userId, context.query.match)),
-
-            /**
-             * A gift, and the call the reader's wallet sends to make it. Nothing is confirmed for the
-             * answer: the gift is the player's when `ArcadeTips` holds it under the giver and its id.
-             */
-            give: routes.post('/', { input: donationInput, output: donationPaying }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.donate.prepare(context.principal.userId, context.input);
-            }),
-
-            history: routes.get('/history', { query: donationsQuery, output: donations },
-                (context) => ports.donate.history(context.principal.userId, context.query.side, context.query.cursor ?? null)),
-
-            one: routes.get('/:id', { output: donation }, (context) => ports.donate.one(context.principal.userId, context.params.id)),
-
-            sent: routes.post('/:id/sent', { input: donationSentInput, output: donation },
-                (context) => ports.donate.sent(context.principal.userId, context.params.id, context.input.hash))
-        })),
+        ...donationsRoutes(ports, session),
 
         markets: feature('/markets', [session], (routes) => ({
             state: routes.get('/', { output: marketsState }, (context) => context.principal.guest === true

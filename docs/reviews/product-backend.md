@@ -64,7 +64,6 @@ in this table requires workload evidence before a production change.
 | Donations | Tips lifecycle, status and chain recovery | Projected reads plus transactional transitions and receipt jobs | Monitor pending receipt age and retry isolation | P1 |
 | Groups | Group discovery, roles, membership, invites and joining | Repositories, table-specific SQL, scoped writes | Verify aggregates, transaction duration and large membership work | P2 |
 | Identity | Wallet/guest sign-in, profiles, sessions and sponsorship | Repositories, DB-time nonce/session predicates and sponsorship locks | Keep sign-in p95 separate from chain and Postgres latency | P1 |
-| Invites | Referrals and site invitations with operator policy | Keysets, repositories and transactional claims | Verify lock duration and scans in redemption history | P2 |
 | Markets | Position reads, place/settle/claim orchestration and recovery | Typed projections and transactional transitions around independent chain work | Monitor stale settlement and receipt retries | P1 |
 | Match | Start, action ledger, deadlines, results, participant and spectator projections | Repeatable-read snapshots, revision and action keys, row-locked writes | Participant reads contain a redundant membership query. Verify long-ledger reads and write-side lock waits independently | P1 |
 | NFT | Owned assets, mint state and chain mirror | Targeted reads and status upserts | Monitor due/retry batches and ownership freshness | P2 |

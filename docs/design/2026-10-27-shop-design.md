@@ -42,9 +42,9 @@ everybody else's things stay as they chose**. This file is the design: the busin
   already owns.
 - **Gifts.** A look bought for a friend, who is told who sent it. Friends only, so no stranger can
   send a minor anything.
-- **Inviters earn.** Whoever brought a buyer in (a counted invite) earns 10% of what that buyer
-  spends in the shop, credited by the contract and claimed from the wallet page, as the vault
-  already gives inviters a share of its fee. The owner sets the share on the contract, 0 to 30%.
+- **Inviters earned, once.** The contract credits a quote's referrer a share of the price, and
+  inviting friends used to name one. Inviting friends is gone: every quote now names nobody, and
+  the wallet page no longer claims what an inviter was credited before.
 - **Everybody sees it.** A look shows on its owner's things at every table, on the profile and in
   lists, which is what sells it; from a player's plate at a table their looks there are named, each
   leading to the shop.
@@ -227,7 +227,7 @@ A section of its own, `shop`, for an admin and the owner.
 - `owned_items`: person, look, when, how (purchase, gift or grant), the order, who gave it.
 - `equipped_items`: person, slot, look, with a foreign key to `owned_items`, so a look taken back
   comes off.
-- `shop_orders`: buyer, recipient, look, price, referrer, the quote's deadline, the state (quoted,
+- `shop_orders`: buyer, recipient, look, price, the quote's deadline, the state (quoted,
   sent, paid, expired, failed or refunded), the hash (one hash pays one order), whether it delivered,
   and the times.
 - `match_players.look`: jsonb, written as a game starts, `{}` for Classic.
@@ -252,7 +252,7 @@ A section of its own, `shop`, for an admin and the owner.
 | SH-D7 | When a table look applies | From the next game's start; a game keeps its looks | changing under a game in play |
 | SH-D8 | Prices | Common 5, rare 12, epic 25, legendary 50 NURA, set by the staff; bundles 30% under their parts and priced down for what is owned; sales with a real end | one price for everything; sales with no end |
 | SH-D9 | Owning | For good; a retired look stays owned and usable | trading, resale, rental |
-| SH-D10 | Inviters | 10% of what the people they brought in spend, claimed from the wallet page; the owner sets 0 to 30% | no share; a share paid at the moment of the sale, which hands control to the inviter inside `buy` |
+| SH-D10 | Inviters | None: removed with inviting friends, so quotes name no referrer and nothing claims an inviter's credit | 10% of what the people they brought in spend, as first built |
 | SH-D11 | Refunds | None for a look that arrived; a payment that delivered nothing is refunded by the owner from Admin › Shop, on the contract | refunds on request |
 | SH-D12 | Launch | Four collections across fifteen kinds with bundles, drawn by our own generators | third-party art |
 | SH-D13 | Words | The shop in all ten languages; the looks' names in English and Persian | names in ten languages |

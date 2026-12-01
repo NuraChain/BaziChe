@@ -16,7 +16,7 @@ Decisions are numbered NFT-D1 onward; each is a default taken here that the owne
 ## What is on the chain today
 
 - `ArcadeShop` (`0x4F03…F21C` on chain 1020) is where a look is **paid** for: a quote the server
-  signs, the buyer's NURA, the inviter's cut. What the buyer then owns is a row in `owned_items`,
+  signs, the buyer's NURA. What the buyer then owns is a row in `owned_items`,
   and nothing on the chain says so.
 - `ArcadeAchievements` (`0x722C…a382`) is deployed: an ERC-1155, one id per achievement key, a rule
   per achievement whether it may move, at most one per player, no burn. It was deployed with an

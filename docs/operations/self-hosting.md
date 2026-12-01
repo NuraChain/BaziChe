@@ -10,7 +10,8 @@ about each alert it raises.
 - **PostgreSQL** with the `citext` and `pgcrypto` extensions available (most distributions ship them
   in their contrib package); the server creates both in its database. It is developed on
   PostgreSQL 18.
-- **A proxy in front for TLS**, such as nginx. The server speaks plain HTTP, and in production it
+- **A reverse proxy in front**, such as nginx or Traefik, for TLS, the security headers,
+  compression and the per-address limits (step 5). The server speaks plain HTTP, and in production it
   trusts `X-Forwarded-For`, so nothing but the proxy may reach its port: a port anybody else can
   reach lets a caller choose their own address.
 
@@ -65,30 +66,99 @@ another one using its database says so in its log.
    one at a time ([rollout.md](rollout.md)). Take a dump before starting an update all the same.
 
 5. Point the proxy at `http://127.0.0.1:4900` (or the `PORT` you wrote), upgrading the WebSocket
-   on `/ws`:
+   on `/ws`. The proxy owns the edge, and the server does none of it itself: TLS and HSTS, the
+   security headers, compressing what the server writes, and the ceiling on how often one address
+   may call `/api` and open `/ws` (`API_RATE_MAX` a minute, 600 by default; the two sign-in routes
+   keep a tighter ceiling inside the server as well). With nginx:
 
    ```nginx
+   # http context
    map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+
+   limit_req_zone $binary_remote_addr zone=baziche_api:10m rate=10r/s;   # API_RATE_MAX 600 a minute
+   limit_req_zone $binary_remote_addr zone=baziche_ws:10m rate=5r/s;     # socket handshakes, 300 a minute
+   limit_req_status 429;
+
+   upstream baziche {
+       server 127.0.0.1:4900;
+       keepalive 32;
+       keepalive_timeout 4s;      # under the server's own 5 s, or a reused connection can meet its close
+   }
 
    server {
        server_name play.example.com;
        client_max_body_size 64m;
 
+       add_header Strict-Transport-Security "max-age=15552000" always;
+       add_header X-Content-Type-Options nosniff always;
+       add_header X-Frame-Options SAMEORIGIN always;
+       add_header Referrer-Policy no-referrer always;
+       add_header X-DNS-Prefetch-Control off always;
+
+       gzip on;
+       gzip_proxied any;
+       gzip_types text/css application/javascript application/json image/svg+xml text/plain;
+
+       proxy_http_version 1.1;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header X-Forwarded-Proto $scheme;
+       proxy_set_header X-Request-Id $request_id;
+       proxy_set_header Connection "";
+
        location / {
-           proxy_pass http://127.0.0.1:4900;
-           proxy_http_version 1.1;
-           proxy_set_header Host $host;
-           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-           proxy_set_header X-Forwarded-Proto $scheme;
+           proxy_pass http://baziche;
+       }
+
+       location /api/ {
+           limit_req zone=baziche_api burst=100 nodelay;
+           proxy_pass http://baziche;
+       }
+
+       location = /ws {
+           limit_req zone=baziche_ws burst=50 nodelay;
            proxy_set_header Upgrade $http_upgrade;
            proxy_set_header Connection $connection_upgrade;
+           proxy_read_timeout 60s;    # past the server's 15 s heartbeat and 10 s wait for its pong
+           proxy_pass http://baziche;
        }
    }
    ```
 
    `client_max_body_size` is there for files sent in the chat: a video or a file is up to 50 MiB
    sealed (a voice message up to 6 MiB), and nginx refuses a body over 1 MB unless told otherwise,
-   so without it nothing larger than a short voice message would ever arrive.
+   so without it nothing larger than a short voice message would ever arrive. `X-Forwarded-For` has
+   to be appended to, as `$proxy_add_x_forwarded_for` does: the server reads the last address on it,
+   the one this proxy wrote, and nothing a caller wrote before it. Behind a second hop (a CDN in
+   front of nginx) that last address is the CDN's; give nginx `real_ip_header` and
+   `set_real_ip_from` for it first.
+
+   With Traefik (Dokploy's proxy), the same as labels on the container:
+
+   ```yaml
+   traefik.http.routers.baziche.middlewares: baziche-edge,baziche-gzip
+   traefik.http.middlewares.baziche-gzip.compress: "true"
+   traefik.http.middlewares.baziche-edge.headers.stsSeconds: "15552000"
+   traefik.http.middlewares.baziche-edge.headers.contentTypeNosniff: "true"
+   traefik.http.middlewares.baziche-edge.headers.customFrameOptionsValue: SAMEORIGIN
+   traefik.http.middlewares.baziche-edge.headers.referrerPolicy: no-referrer
+   traefik.http.middlewares.baziche-edge.headers.customResponseHeaders.X-DNS-Prefetch-Control: "off"
+
+   # /api and /ws on routers of their own, each with its ceiling
+   traefik.http.routers.baziche-api.rule: Host(`play.example.com`) && PathPrefix(`/api/`)
+   traefik.http.routers.baziche-api.middlewares: baziche-edge,baziche-gzip,baziche-api-limit
+   traefik.http.middlewares.baziche-api-limit.ratelimit.average: "10"
+   traefik.http.middlewares.baziche-api-limit.ratelimit.burst: "100"
+   traefik.http.routers.baziche-ws.rule: Host(`play.example.com`) && Path(`/ws`)
+   traefik.http.routers.baziche-ws.middlewares: baziche-edge,baziche-ws-limit
+   traefik.http.middlewares.baziche-ws-limit.ratelimit.average: "5"
+   traefik.http.middlewares.baziche-ws-limit.ratelimit.burst: "50"
+   ```
+
+   Traefik keeps an idle connection to the server for 90 s by default; set its
+   `serversTransport` `forwardingTimeouts.idleConnTimeout` under 5 s, the server's own. It passes
+   `Host` and the WebSocket upgrade as they come, appends to `X-Forwarded-For`, and has no limit on a
+   request's body unless one is set.
 
 6. Check it: `curl -s http://127.0.0.1:4900/api/healthz` answers
    `{"status":"ok","database":true}`.

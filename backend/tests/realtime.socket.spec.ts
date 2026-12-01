@@ -15,6 +15,10 @@ import type { ServerConfig } from '../src/core/env.ts';
 import type { Ports } from '../src/ports.ts';
 import type { Principal } from '../src/core/http/auth.ts';
 import { SEE_MOST, type ServerFrame } from '../src/core/realtime/frames.ts';
+import { callFrames } from '../src/api/calls/calls.realtime.ts';
+import { chatFrames } from '../src/api/chat/chat.realtime.ts';
+import { maySeeOnline } from '../src/api/friends/friends.policy.ts';
+import { matchFrames } from '../src/api/matches/matches.realtime.ts';
 
 /**
  * The handful of claims that need an actual socket.
@@ -78,6 +82,7 @@ beforeAll(async () =>
     identify = async () => PRINCIPAL;
 
     const base = createHub({
+        maySeeOnline,
         now: () => Date.now(),
         accountMax: ACCOUNT_SOCKETS,
         edgesFor: async () => ({
@@ -167,7 +172,8 @@ beforeAll(async () =>
     port = (server.address() as { port: number }).port;
 
     gateway = {
-        ports,
+        principal: (request) => ports.identity.principal(request),
+        frames: { ...callFrames(), ...chatFrames(), ...matchFrames(ports, silent) },
         hub,
         config,
         log: silent,

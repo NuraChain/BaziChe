@@ -6,7 +6,7 @@ import { ConflictError, ForbiddenError, HttpError, NotFoundError, ValidationErro
 import { REFUSALS, isRefusal } from '../src/api/matches/matches.refusals.ts';
 import { refuse } from '../src/api/matches/matches.service.ts';
 import { refused } from '../src/core/realtime/frames.ts';
-import { refusalOf } from '../src/core/realtime/gateway.ts';
+import { refusalOf } from '../src/api/matches/matches.realtime.ts';
 
 const WORDS = Object.keys(REFUSALS);
 

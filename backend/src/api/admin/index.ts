@@ -77,7 +77,7 @@ export { createAdminNoticesPort } from './notices/notices.port.ts';
 export { createSeasonService, runningSeason, type SeasonAsk, type SeasonWindow } from './notices/notices.seasons.ts';
 export { createNoticeService, type NoticeAsk } from './notices/notices.service.ts';
 export { agentOf } from './overview/overview.agent.ts';
-export { type Call, createLiveService, type Online } from './overview/overview.live.ts';
+export { createLiveService } from './overview/overview.live.ts';
 export { createAdminOverviewPort } from './overview/overview.port.ts';
 export { createAdminPeoplePort } from './people/people.port.ts';
 export { createPeopleService, face, type PeopleAsk, type PersonRow } from './people/people.service.ts';

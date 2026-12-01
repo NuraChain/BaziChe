@@ -8,6 +8,7 @@ import type { Party } from '../src/api/friends/friends.policy.ts';
 import type { Principal } from '../src/core/http/auth.ts';
 import type { ServerFrame } from '../src/core/realtime/frames.ts';
 import type { Pulse } from '../src/api/meta/meta.types.ts';
+import { maySeeOnline } from '../src/api/friends/friends.policy.ts';
 
 /**
  * The hub, against a structural fake.
@@ -128,6 +129,7 @@ function build()
     };
 
     state.hub = createHub({
+        maySeeOnline,
         now: () => state.at,
         accountMax: 3,
         edgesFor: async (userId) =>

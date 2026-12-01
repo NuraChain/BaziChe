@@ -1,5 +1,5 @@
-import type { MatchEvent, MatchView } from '../../api/matches/matches.types.ts';
-import type { Pulse } from '../../api/meta/meta.types.ts';
+import type { MatchEvent, MatchView } from '../../api/matches/matches.contract.ts';
+import type { Pulse } from '../../api/meta/meta.contract.ts';
 
 export type PresenceState = 'online' | 'away';
 

@@ -23,8 +23,8 @@ export const RING_SECONDS = 45;
 /** How long a live direct call waits for somebody out of its room to come back, or to come at all (MS-D32). */
 export const ALONE_SECONDS = 30;
 
-/** What a call's room is called on the voice frames, beside a table's id. */
-export const CALL_ROOM = 'call:';
+/** What a call's room is called on the voice frames, beside a table's id; the realtime layer names rooms. */
+export { CALL_ROOM } from '../../core/realtime/rooms.ts';
 
 /** The most people in a group's voice chat at once (MS-D28). */
 export const GROUP_CALL_MOST = 50;

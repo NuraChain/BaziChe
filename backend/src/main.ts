@@ -35,11 +35,15 @@ import { createSocialService } from './api/friends/friends.service.ts';
 import { attachRealtime } from './core/realtime/gateway.ts';
 import { voiceCall } from './api/tables/tables.voice.ts';
 import { callRoom } from './api/calls/calls.rooms.ts';
-import { CALL_ROOM } from './api/calls/calls.rules.ts';
+import { CALL_ROOM } from './core/realtime/rooms.ts';
 import { keyedQueue } from './core/lib/keyed-queue.ts';
 import { createHub } from './core/realtime/hub.ts';
 import { HANDSHAKES_A_MINUTE, SOCKETS_MOST, SOCKETS_PER_ACCOUNT } from './core/realtime/limits.ts';
 import { SESSION_TTL_SECONDS } from './core/http/auth.ts';
+import { callFrames } from './api/calls/calls.realtime.ts';
+import { chatFrames } from './api/chat/chat.realtime.ts';
+import { maySeeOnline } from './api/friends/friends.policy.ts';
+import { matchFrames } from './api/matches/matches.realtime.ts';
 
 const CLIENT_DIR = fileURLToPath(new URL('../.dist-frontend', import.meta.url));
 
@@ -170,6 +174,7 @@ const moves = keyedQueue();
 
 const hub = createHub({
     now: () => Date.now(),
+    maySeeOnline,
     accountMax: SOCKETS_PER_ACCOUNT,
 
     async edgesFor(userId)
@@ -331,7 +336,8 @@ const served = await serve(handler, { port: config.port, hostname: config.host }
 // registered, an Upgrade-flagged request falls through to `mountPages`' catch-all, and every
 // awaited statement here widens that window from a tick into however long the await takes.
 const detachRealtime = attachRealtime(served.server, {
-    ports,
+    principal: (request) => ports.identity.principal(request),
+    frames: { ...callFrames(), ...chatFrames(), ...matchFrames(ports, log) },
     hub,
     config,
     log,

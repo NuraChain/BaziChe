@@ -4,19 +4,7 @@ import { Table, TableSeat, User } from '../../../entities/index.ts';
 import type { AdminLive } from '../admin.types.ts';
 import { STAFF_OF } from '../play/play.service.ts';
 import { LIVE_PAGE, type StaffRole } from '../admin.roles.ts';
-
-export interface Online
-{
-    userId: string;
-    state: 'online' | 'away';
-    since: number;
-}
-
-export interface Call
-{
-    tableId: string;
-    people: string[];
-}
+import type { Call, Online } from '../../../core/realtime/live.ts';
 
 interface PersonRow
 {

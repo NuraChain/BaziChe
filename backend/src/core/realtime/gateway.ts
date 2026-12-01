@@ -1,16 +1,15 @@
 import { randomUUID } from 'node:crypto';
 import type { Server } from 'node:http';
 
-import { HttpError } from '@azerothjs/http';
 import { attachWebSockets } from '@azerothjs/ws';
 import type { Logger } from '@azerothjs/logger';
 
 import type { ServerConfig } from '../env.ts';
-import type { Ports } from '../../ports.ts';
+import type { Principal } from '../http/auth.ts';
 import { admit, toWebRequest } from './admit.ts';
 import { createHandshakeLimit } from './handshake-limit.ts';
-import { matchPlayInput } from '../../api/matches/matches.schema.ts';
-import { ack, BUDGET_WINDOW_MS, FRAME_BUDGETS, FRAME_FLOORS, parseClientFrame, pong, refused, SIGNAL_DATA_MAX, type ClientFrame } from './frames.ts';
+import { BUDGET_WINDOW_MS, FRAME_BUDGETS, FRAME_FLOORS, parseClientFrame, pong, SIGNAL_DATA_MAX, type ClientFrame } from './frames.ts';
+import type { FrameContext, FrameHandlers } from './handlers.ts';
 import type { Connection, Hub } from './hub.ts';
 
 /** What the gateway tells the server's monitor about its sockets (`ops/monitor.ts`). */
@@ -25,7 +24,11 @@ export interface SocketWatch
 
 export interface GatewayDeps
 {
-    ports: Ports;
+    /** Who a socket's upgrade request is signed in as, read from its session cookie. */
+    principal(request: Request): Promise<Principal | null>;
+
+    /** The frames modules answer (`<module>.realtime.ts`), by type. */
+    frames: FrameHandlers;
     hub: Hub;
     config: ServerConfig;
     log: Logger;
@@ -53,65 +56,13 @@ interface Line
     tail: Promise<void>;
 }
 
-const whole = (raw: unknown, parsed: unknown): boolean =>
-{
-    if (typeof raw !== 'object' || raw === null)
-    {
-        return raw === parsed;
-    }
 
-    if (typeof parsed !== 'object' || parsed === null || Array.isArray(raw) !== Array.isArray(parsed))
-    {
-        return false;
-    }
-
-    const kept = parsed as Record<string, unknown>;
-
-    return Object.keys(raw).every((key) => Object.hasOwn(kept, key) && whole((raw as Record<string, unknown>)[key], kept[key]));
-};
-
-export const refusalOf = (error: unknown): { status: number; code: string; message: string } =>
-    error instanceof HttpError && error.expose
-        ? { status: error.status, code: error.code, message: error.message }
-        : { status: 500, code: 'internal', message: 'Something went wrong.' };
 
 const queue = (line: Line, work: () => Promise<void>) =>
 {
     line.tail = line.tail.then(work, work);
 };
 
-async function playOver(deps: GatewayDeps, connection: Connection, frame: Extract<ClientFrame, { t: 'play' }>)
-{
-    const raw = { key: frame.key, ...(frame.rev === undefined ? {} : { rev: frame.rev }), play: frame.play };
-    const input = matchPlayInput.safeParse(raw);
-
-    if (!input.ok || !whole(raw, input.value))
-    {
-        deps.hub.reply(connection, (n) => refused(n, frame.key, frame.match, {
-            status: 422,
-            code: 'validation-failed',
-            message: 'That is not a move in this game.'
-        }));
-        return;
-    }
-
-    try
-    {
-        const answer = await deps.ports.match.play(connection.userId, frame.match, input.value);
-        deps.hub.reply(connection, (n) => ack(n, frame.key, answer.match, answer.applied, answer.events, answer.actionRev));
-    }
-    catch (error)
-    {
-        const refusal = refusalOf(error);
-
-        if (refusal.status === 500)
-        {
-            deps.log.error('realtime play failed', { connection: connection.id, error });
-        }
-
-        deps.hub.reply(connection, (n) => refused(n, frame.key, frame.match, refusal));
-    }
-}
 
 /**
  * The one place a WebSocket is accepted.
@@ -198,6 +149,7 @@ export function attachRealtime(server: Server, deps: GatewayDeps): () => void
             const lastSeen: Record<string, number> = {};
             const spent: Record<string, number[]> = {};
             const line: Line = { tail: Promise.resolve() };
+            const context: FrameContext = { hub: deps.hub, inLine: (work) => queue(line, work) };
             let faults = 0;
             let faultsSince = 0;
 
@@ -252,33 +204,17 @@ export function attachRealtime(server: Server, deps: GatewayDeps): () => void
                     return;
                 }
 
-                if (frame.t === 'voice')
-                {
-                    deps.hub.voice(connection, frame.room, frame.on, frame.muted, frame.opus);
-                    return;
-                }
-
-                if (frame.t === 'sound')
-                {
-                    deps.hub.sound(connection, frame.room, frame.to, frame.codec, frame.at, frame.data);
-                    return;
-                }
-
-                if (frame.t === 'signal')
-                {
-                    deps.hub.signal(connection, frame.room, frame.to, frame.join, frame.kind, frame.data);
-                    return;
-                }
-
                 if (frame.t === 'ping')
                 {
                     deps.hub.reply(connection, (n) => pong(n, Date.now()));
                     return;
                 }
 
-                if (frame.t === 'play')
+                // What a module answers and no floor holds back: a call's audio and signalling, a move.
+                const handler = deps.frames[frame.t] as FrameHandlers[ClientFrame['t']] | undefined;
+                if (handler !== undefined && !handler.floored)
                 {
-                    queue(line, () => playOver(deps, connection, frame));
+                    handler.handle(connection, frame as never, context);
                     return;
                 }
 
@@ -316,7 +252,7 @@ export function attachRealtime(server: Server, deps: GatewayDeps): () => void
                     deps.hub.see(connection, frame.who);
                     return;
                 }
-                deps.hub.typingIn(connection, frame.id);
+                handler?.handle(connection, frame as never, context);
             };
 
             // FIRST, and synchronously. See the note above about the replayed head buffer.
@@ -374,7 +310,7 @@ export function attachRealtime(server: Server, deps: GatewayDeps): () => void
             // Unobserved, so the `.catch` is mandatory: an `async onConnection` is not an option
             // because the package does not observe what it returns, and a rejection here would be
             // an unhandled one.
-            void deps.ports.identity.principal(toWebRequest(request))
+            void deps.principal(toWebRequest(request))
                 .then(async (principal) =>
                 {
                     clearTimeout(deadline);

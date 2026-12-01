@@ -1,11 +1,11 @@
 import { randomBytes } from 'node:crypto';
 
-import { maySeeOnline, type Party, type Relation } from '../../api/friends/friends.policy.ts';
-import { CALL_ROOM } from '../../api/calls/calls.rules.ts';
+import type { Party, Relation } from '../../api/friends/friends.contract.ts';
 import type { Principal } from '../http/auth.ts';
 import { keyedQueue } from '../lib/keyed-queue.ts';
-import type { MatchEvent, MatchView } from '../../api/matches/matches.types.ts';
-import type { Pulse } from '../../api/meta/meta.types.ts';
+import type { MatchEvent, MatchView } from '../../api/matches/matches.contract.ts';
+import type { Pulse } from '../../api/meta/meta.contract.ts';
+import { CALL_ROOM } from './rooms.ts';
 import { SEE_MOST, game, hello, nudge, presence, pulse, signal, sound, typing, voice, watched, type Codec, type PresenceEntry, type PresenceState, type ServerFrame, type SignalKind, type VoicePeer } from './frames.ts';
 
 /**
@@ -60,6 +60,9 @@ export interface HubDeps
     voiceMoved?(userId: string, call: string, here: boolean): void;
 
     mayTalk(a: string, b: string): Promise<boolean>;
+
+    /** Whether `watching` may see that `watched` is online, given what one is to the other: the friends module's policy. */
+    maySeeOnline(watching: Party, watched: Party, relation: Relation): boolean;
 
     pulse(): Promise<Pulse>;
 
@@ -393,7 +396,7 @@ export function createHub(deps: HubDeps): Hub
         // The real policy, per pair, never restated. It always says yes for a friend today -
         // calling it anyway is what makes a later change to the rule reach realtime without
         // anybody editing realtime code.
-        return maySeeOnline(watching, watched, relationFor(viewer, subject));
+        return deps.maySeeOnline(watching, watched, relationFor(viewer, subject));
     };
 
     const pump = (connection: Held) =>

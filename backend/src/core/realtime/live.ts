@@ -1,6 +1,19 @@
-import type { Online, Call } from '../../api/admin/overview/overview.live.ts';
-import type { MatchEventLog } from '../../api/matches/matches.types.ts';
-import type { MatchView } from '../../api/matches/matches.types.ts';
+import type { MatchEventLog, MatchView } from '../../api/matches/matches.contract.ts';
+
+/** Somebody online, as the hub holds them. */
+export interface Online
+{
+    userId: string;
+    state: 'online' | 'away';
+    since: number;
+}
+
+/** A table's call, and who is in it. */
+export interface Call
+{
+    tableId: string;
+    people: string[];
+}
 
 /**
  * What the realtime layer needs to be told, and nothing about how it says it.

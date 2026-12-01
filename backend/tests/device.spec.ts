@@ -1,8 +1,8 @@
 import { webcrypto } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 
-import { deviceIdFrom, deviceIdMatches, isDeviceId } from '../src/domains/device/id.ts';
-import { deviceLine, namesDevice } from '../src/domains/device/resource.ts';
+import { deviceIdFrom, deviceIdMatches, isDeviceId } from '../src/api/devices/devices.id.ts';
+import { deviceLine, namesDevice } from '../src/api/devices/devices.resource.ts';
 import { deviceText, signInText } from '../src/api/auth/auth.signature.ts';
 
 /**

@@ -3,13 +3,13 @@ import type { DataSource } from 'typeorm';
 
 import { mintNonce, normalizeAddress } from '../../core/lib/crypto.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
-import { Device, type Attestation } from '../../entities/device.entity.ts';
-import { Session } from '../../api/auth/entities/session.entity.ts';
-import { SiweNonce } from '../../api/auth/entities/siwe-nonce.entity.ts';
-import { Wallet } from '../../api/auth/entities/wallet.entity.ts';
-import { deviceText, verifySignature } from '../../api/auth/auth.signature.ts';
-import { deviceIdMatches, isDeviceId } from './id.ts';
-import { namesDevice } from './resource.ts';
+import { Device, type Attestation } from './entities/device.entity.ts';
+import { Session } from '../auth/entities/session.entity.ts';
+import { SiweNonce } from '../auth/entities/siwe-nonce.entity.ts';
+import { Wallet } from '../auth/entities/wallet.entity.ts';
+import { deviceText, verifySignature } from '../auth/auth.signature.ts';
+import { deviceIdMatches, isDeviceId } from './devices.id.ts';
+import { namesDevice } from './devices.resource.ts';
 
 /** Five minutes, the same window a sign-in challenge gets. Long enough to read the prompt. */
 const NONCE_TTL_MS = 5 * 60 * 1000;
@@ -67,7 +67,7 @@ export interface EnrolInput
 /**
  * Devices, and the three things that make them worth having before any sealing exists.
  *
- * **An id is a hash of the keys**, recomputed here. `domains/device/id.ts` says why.
+ * **An id is a hash of the keys**, recomputed here. `api/devices/devices.id.ts` says why.
  *
  * **A revoked id never comes back.** The row is kept forever with `revoked_at` set, and enrolment
  * refuses an id that is already in that state. A device whose keys were compromised must not be

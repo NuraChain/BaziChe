@@ -34,7 +34,7 @@ import { ChatFile } from '../../entities/chat-file.entity.ts';
 import { ConversationMember } from '../../entities/conversation-member.entity.ts';
 import { ConversationPin } from '../../entities/conversation-pin.entity.ts';
 import { Conversation } from '../../entities/conversation.entity.ts';
-import { Device } from '../../entities/device.entity.ts';
+import { Device } from '../../api/devices/entities/device.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
 import { Message, type MessageKind } from '../../entities/message.entity.ts';
 import { User } from '../../api/auth/entities/user.entity.ts';

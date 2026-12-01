@@ -1,5 +1,5 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
 /** Which authority vouched for a device: a wallet that signed for it, or the contract wallet it belongs to. */
 export type Attestation = 'wallet' | 'contract';
@@ -10,7 +10,7 @@ export type Attestation = 'wallet' | 'contract';
  * The primary key is NOT generated. It is `base64url(SHA-256(exchangeSpki || signingSpki))`
  * truncated to 22 characters, computed by the client and recomputed by the server before the row
  * is written - so an id can only be claimed by whoever holds those exact public keys. See
- * `domains/device/id.ts`.
+ * `api/devices/devices.id.ts`.
  *
  * Only public halves are stored. There is no column here a private key could land in by accident,
  * which is the point: the server is not a party to the sealing, and the schema says so.

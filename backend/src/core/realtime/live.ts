@@ -1,4 +1,4 @@
-import type { Online, Call } from '../../domains/admin/live.ts';
+import type { Online, Call } from '../../api/admin/admin.live.ts';
 import type { MatchEventLog } from '../../api/matches/matches.types.ts';
 import type { MatchView } from '../../api/matches/matches.types.ts';
 

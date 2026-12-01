@@ -1,10 +1,10 @@
 import type { DataSource, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 
 import { InviteVisit, Referral, User } from '../../entities/index.ts';
-import type { AdminInvites, AdminPersonInvites } from '../../schemas.ts';
-import type { InviteFlag } from '../../api/invites/invites.policy.ts';
-import { face } from './reports.ts';
-import { INVITE_DAYS, INVITE_TOP, type GrantedRole } from './roles.ts';
+import type { AdminInvites, AdminPersonInvites } from './admin.types.ts';
+import type { InviteFlag } from '../invites/invites.policy.ts';
+import { face } from './admin.reports.ts';
+import { INVITE_DAYS, INVITE_TOP, type GrantedRole } from './admin.roles.ts';
 
 /** Today by UTC, as a visit is kept by its day. */
 const TODAY = `(now() at time zone 'utc')::date`;

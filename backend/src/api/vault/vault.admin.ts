@@ -4,7 +4,7 @@ import { getAddress, isAddress, type Address } from 'viem';
 
 import type { Asked, Vault } from '../../core/chain/vault.ts';
 import { Escrow } from './entities/escrow.entity.ts';
-import type { AdminVault } from '../../schemas.ts';
+import type { AdminVault } from '../admin/admin.types.ts';
 import { tableRefusal } from '../tables/tables.service.ts';
 import { ESCROW_STATES, MAX_FEE_BPS, MAX_SHARE_BPS, MAX_STAKE_WEI, MIN_FEE_BPS, MIN_SHARE_BPS, weiOf, type EscrowState } from './vault.policy.ts';
 import { notAmount, notOpen, wireCall } from './vault.service.ts';

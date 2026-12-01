@@ -1,10 +1,11 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Season, User } from '../../entities/index.ts';
+import { User } from '../../entities/index.ts';
+import { Season } from './entities/season.entity.ts';
 import { affectedBy } from '../../core/lib/rows.ts';
-import type { AdminSeasons, SeasonView } from '../../schemas.ts';
-import { RATING_HOME, SEASON_DAYS, SEASON_KEEPS } from './roles.ts';
-import { record, staffRefusal, type Actor } from './staff.ts';
+import type { AdminSeasons, SeasonView } from './admin.types.ts';
+import { RATING_HOME, SEASON_DAYS, SEASON_KEEPS } from './admin.roles.ts';
+import { record, staffRefusal, type Actor } from './admin.staff.ts';
 
 interface SeasonRow
 {

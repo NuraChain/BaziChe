@@ -5,14 +5,14 @@ import { ForbiddenError } from '@azerothjs/http';
 import { getMetadataArgsStorage } from 'typeorm';
 
 import '../src/entities/index.ts';
-import { ACTION_KINDS } from '../src/domains/admin/roles.ts';
+import { ACTION_KINDS } from '../src/api/admin/admin.roles.ts';
 
-import { face, type PersonRow } from '../src/domains/admin/people.ts';
+import { face, type PersonRow } from '../src/api/admin/admin.people.ts';
 import { checkHandle } from '../src/api/profile/profile.handle.ts';
 import { OPENNESS } from '../src/engines/ai/agent.ts';
 import { AGENTS } from '../src/engines/ai/agents.ts';
 import { seatsAPerson } from '../src/api/matches/matches.service.ts';
-import { adminSystem } from '../src/schemas.ts';
+import { adminSystem } from '../src/api/admin/admin.schema.ts';
 import { gamesAfter, gamesText, playerOf, settingsOf, settingsText, strategiesOf, systemViewOf, unknownGames, type PlayerRow } from '../src/domains/system/admin.ts';
 import { systemRefusal } from '../src/domains/system/guard.ts';
 import { looksStaff, systemNameOf } from '../src/domains/system/names.ts';

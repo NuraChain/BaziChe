@@ -1,6 +1,6 @@
 import type { DataSource } from 'typeorm';
 
-import type { AbleTo } from '../../domains/admin/roles.ts';
+import type { AbleTo } from '../admin/admin.roles.ts';
 import { createSupportService } from './support.service.ts';
 import type { SupportPort } from './support.types.ts';
 

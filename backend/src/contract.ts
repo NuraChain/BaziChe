@@ -29,12 +29,12 @@ export { FRAME_FLOORS, SEE_MOST } from './core/realtime/frames.ts';
 export type { ClientFrame, PresenceEntry, PresenceState, ServerFrame } from './core/realtime/frames.ts';
 
 // domains/admin/refusals
-export { STAFF_REFUSALS, isStaffRefusal } from './domains/admin/refusals.ts';
-export type { StaffRefusal } from './domains/admin/refusals.ts';
+export { STAFF_REFUSALS, isStaffRefusal } from './api/admin/admin.refusals.ts';
+export type { StaffRefusal } from './api/admin/admin.refusals.ts';
 
 // domains/admin/roles
-export { ACTION_KINDS, GRANTED_ROLES, LIVE_PAGE, LOG_PAGE, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, PEOPLE_PAGE, PLAY_PAGE, REPORTS_PAGE, REPORT_LISTS, SALE_HOURS, SEASON_NAME_MOST, SHOP_ORDERS_PAGE, STAFF_ROLES, SUSPEND_CATEGORIES, may, outranks as adminOutranks } from './domains/admin/roles.ts';
-export type { Ability, ActionKind, ClearPart, GrantedRole, MatchList, MinterState, NoticeHours, PeopleList, ReportList, ReportOutcome, ReportStatus, SaleHours, StaffRole, StuckKind, SuspendCategory, SuspendDays } from './domains/admin/roles.ts';
+export { ACTION_KINDS, GRANTED_ROLES, LIVE_PAGE, LOG_PAGE, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, PEOPLE_PAGE, PLAY_PAGE, REPORTS_PAGE, REPORT_LISTS, SALE_HOURS, SEASON_NAME_MOST, SHOP_ORDERS_PAGE, STAFF_ROLES, SUSPEND_CATEGORIES, may, outranks as adminOutranks } from './api/admin/admin.roles.ts';
+export type { Ability, ActionKind, ClearPart, GrantedRole, MatchList, MinterState, NoticeHours, PeopleList, ReportList, ReportOutcome, ReportStatus, SaleHours, StaffRole, StuckKind, SuspendCategory, SuspendDays } from './api/admin/admin.roles.ts';
 
 // domains/call/refusals
 export { CALL_REFUSALS } from './api/calls/calls.refusals.ts';
@@ -274,7 +274,6 @@ export { scopeFor } from './api/tables/tables.voices.ts';
 export type { VoiceScope } from './api/tables/tables.voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, SeasonView, StaffList, StaffLog } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -321,3 +320,5 @@ export type { Standing } from './api/games/games.contract.ts';
 export type { PartyInvite, PartyState, PartyView, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary } from './api/tables/tables.contract.ts';
 
 export type { MatchProof, MatchView, MatchWatch, WatchableTables } from './api/matches/matches.contract.ts';
+
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, SeasonView, StaffList, StaffLog } from './api/admin/admin.contract.ts';

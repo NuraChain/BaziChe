@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
-import type { SuspendCategory } from '../domains/admin/roles.ts';
+import type { SuspendCategory } from '../admin.roles.ts';
 
 @Check('suspensions_category_known', `category in ('harassment', 'spam', 'cheating', 'inappropriate', 'other')`)
 @Check('suspensions_until_after', `until is null or until > created_at`)

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { ABILITIES, GRANTED_ROLES, OWNER_WALLET, STAFF_ROLES, may, ownersOf, outranks, shownOwnersOf, type Ability, type StaffRole } from '../src/domains/admin/roles.ts';
-import { STAFF_REFUSALS, isStaffRefusal } from '../src/domains/admin/refusals.ts';
+import { ABILITIES, GRANTED_ROLES, OWNER_WALLET, STAFF_ROLES, may, ownersOf, outranks, shownOwnersOf, type Ability, type StaffRole } from '../src/api/admin/admin.roles.ts';
+import { STAFF_REFUSALS, isStaffRefusal } from '../src/api/admin/admin.refusals.ts';
 
 const ROLES: (StaffRole | null)[] = [null, ...STAFF_ROLES];
 

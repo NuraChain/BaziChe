@@ -1,14 +1,15 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Avatar, Device, PaidAccount, Report, Session, Suspension, User, Wallet } from '../../entities/index.ts';
+import { Avatar, Device, PaidAccount, Report, Session, User, Wallet } from '../../entities/index.ts';
+import { Suspension } from './entities/suspension.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
-import type { AdminPeople } from '../../schemas.ts';
-import { avatarHashOf } from '../../api/profile/profile.avatar.ts';
-import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../../api/friends/friends.names.ts';
-import { isSystem, notSystem } from '../system/sql.ts';
-import { agentOf } from './agent.ts';
-import { outranks, PEOPLE_PAGE, type ClearPart, type GrantedRole, type PeopleList, type ReportStatus, type SuspendCategory, type SuspendDays } from './roles.ts';
-import { record, staffRefusal, type Actor } from './staff.ts';
+import type { AdminPeople } from './admin.types.ts';
+import { avatarHashOf } from '../profile/profile.avatar.ts';
+import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../friends/friends.names.ts';
+import { isSystem, notSystem } from '../../domains/system/sql.ts';
+import { agentOf } from './admin.agent.ts';
+import { outranks, PEOPLE_PAGE, type ClearPart, type GrantedRole, type PeopleList, type ReportStatus, type SuspendCategory, type SuspendDays } from './admin.roles.ts';
+import { record, staffRefusal, type Actor } from './admin.staff.ts';
 
 export interface PeopleAsk
 {

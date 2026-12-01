@@ -1,6 +1,6 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
-import type { MinterOperation, MinterState, StaffRole } from '../../../domains/admin/roles.ts';
+import type { MinterOperation, MinterState, StaffRole } from '../../admin/admin.roles.ts';
 import { User } from '../../auth/entities/user.entity.ts';
 
 /**

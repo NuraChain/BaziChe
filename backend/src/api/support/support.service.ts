@@ -4,7 +4,7 @@ import { LessThan, type DataSource } from 'typeorm';
 import { SupportMessage } from './entities/support-message.entity.ts';
 import { SupportTicket } from './entities/support-ticket.entity.ts';
 import type { SupportCreate, SupportListQuery, SupportReply } from './support.types.ts';
-import { record, type Actor } from '../../domains/admin/staff.ts';
+import { record, type Actor } from '../admin/admin.staff.ts';
 import { MESSAGES_PER_PAGE, SUPPORT_ID, TICKETS_PER_PAGE } from './support.rules.ts';
 
 const summary = (row: SupportTicket) => ({

@@ -1,7 +1,7 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
-import type { GrantedRole } from '../domains/admin/roles.ts';
+import type { GrantedRole } from '../admin.roles.ts';
 
 @Check('staff_members_role_known', `role in ('moderator', 'admin', 'co-owner')`)
 @Check('staff_members_not_self_granted', `granted_by is null or granted_by <> user_id`)

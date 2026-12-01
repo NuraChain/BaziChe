@@ -1,10 +1,11 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Notice, User } from '../../entities/index.ts';
-import type { AdminNotice } from '../../schemas.ts';
-import type { SiteNotice } from '../../api/games/games.types.ts';
-import type { NoticeHours } from './roles.ts';
-import { record, staffRefusal, type Actor } from './staff.ts';
+import { User } from '../../entities/index.ts';
+import { Notice } from './entities/notice.entity.ts';
+import type { AdminNotice } from './admin.types.ts';
+import type { SiteNotice } from '../games/games.types.ts';
+import type { NoticeHours } from './admin.roles.ts';
+import { record, staffRefusal, type Actor } from './admin.staff.ts';
 
 interface StandingRow
 {

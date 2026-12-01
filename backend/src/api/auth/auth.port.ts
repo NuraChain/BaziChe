@@ -3,7 +3,7 @@ import type { ServerConfig } from '../../core/env.ts';
 import { readSessionToken } from '../../core/http/auth.ts';
 import type { Notification } from '../notifications/notifications.types.ts';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import type { GrantedRole, StaffRole } from '../../domains/admin/roles.ts';
+import type { GrantedRole, StaffRole } from '../admin/admin.roles.ts';
 import { isDeviceId } from '../devices/devices.id.ts';
 import { namesDevice } from '../devices/devices.resource.ts';
 import type { createDeviceService } from '../devices/devices.service.ts';

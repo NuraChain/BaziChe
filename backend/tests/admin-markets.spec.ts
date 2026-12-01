@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { errorResponse } from '@azerothjs/http';
 
 import type { MarketsAsked, MarketsChain } from '../src/core/chain/markets.ts';
-import { createMarketsMoney } from '../src/domains/admin/markets-money.ts';
+import { createMarketsMoney } from '../src/api/admin/admin.markets-money.ts';
 
 /**
  * The money page's markets: who operates them as this server signs and as NuraChain names it, and

@@ -146,6 +146,9 @@ export const GAME_SEEDS: GameSeed[] = [
     }
 ];
 
+/** Every game's id: the games the vault takes a stake on. */
+export const PAID_GAMES = GAME_SEEDS.map((game) => game.id);
+
 /**
  * Upserts the catalogue.
  *

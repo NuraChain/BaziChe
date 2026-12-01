@@ -4,12 +4,12 @@ import { BadRequestError, ConflictError, HttpError, UnauthorizedError } from '@a
 import type { DataSource } from 'typeorm';
 
 import type { Principal } from '../../core/http/auth.ts';
-import type { GrantedRole } from '../../domains/admin/roles.ts';
+import type { GrantedRole } from '../admin/admin.roles.ts';
 import { hashToken, isAddress, mintNonce, mintToken, normalizeAddress } from '../../core/lib/crypto.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { Avatar } from '../profile/entities/avatar.entity.ts';
 import { SiweNonce } from './entities/siwe-nonce.entity.ts';
-import { Suspension } from '../../entities/suspension.entity.ts';
+import { Suspension } from '../admin/entities/suspension.entity.ts';
 import { User } from './entities/user.entity.ts';
 import { AVATAR_MAX_BYTES, avatarHashOf, avatarUrl, sniffAvatar } from '../profile/profile.avatar.ts';
 import { candidatesFor, checkHandle, handleFromAddress, normalizeHandle } from '../profile/profile.handle.ts';

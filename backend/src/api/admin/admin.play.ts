@@ -2,9 +2,9 @@ import type { DataSource, EntityManager } from 'typeorm';
 
 import { Escrow, Game, Match, MatchPlayer, Table, TableSeat, User } from '../../entities/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
-import type { AdminMatches, AdminPlay, AdminTables } from '../../schemas.ts';
-import { PLAY_PAGE, STUCK_KINDS, outranks, type MatchList, type StaffRole, type StuckKind } from './roles.ts';
-import { record, staffRefusal, type Actor } from './staff.ts';
+import type { AdminMatches, AdminPlay, AdminTables } from './admin.types.ts';
+import { PLAY_PAGE, STUCK_KINDS, outranks, type MatchList, type StaffRole, type StuckKind } from './admin.roles.ts';
+import { record, staffRefusal, type Actor } from './admin.staff.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

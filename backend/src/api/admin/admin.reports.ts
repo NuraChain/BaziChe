@@ -2,9 +2,9 @@ import type { DataSource, EntityManager } from 'typeorm';
 
 import { ChatFile, Match, MatchPlayer, Report, User, VoiceNote } from '../../entities/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
-import type { AdminReports } from '../../schemas.ts';
-import { REPORTS_PAGE, type GrantedRole, type ReportList, type ReportOutcome, type ReportStatus } from './roles.ts';
-import { record, type Actor } from './staff.ts';
+import type { AdminReports } from './admin.types.ts';
+import { REPORTS_PAGE, type GrantedRole, type ReportList, type ReportOutcome, type ReportStatus } from './admin.roles.ts';
+import { record, type Actor } from './admin.staff.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

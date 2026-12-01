@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
-import type { ActionKind, StaffRole } from '../domains/admin/roles.ts';
+import type { ActionKind, StaffRole } from '../admin.roles.ts';
 
 @Check('staff_actions_kind_known', `kind in ('grant', 'change', 'revoke', 'note', 'suspend', 'lift', 'expire', 'clear', 'sign-out', 'report', 'game', 'void', 'close', 'minor', 'notice', 'check', 'shop-item', 'shop-feature', 'shop-grant', 'shop-revoke', 'shop-refund', 'minter-grant', 'minter-revoke', 'season', 'rate', 'system-players', 'support')`)
 @Check('staff_actions_role_known', `staff_role in ('moderator', 'admin', 'co-owner', 'owner')`)

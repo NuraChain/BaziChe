@@ -38,7 +38,7 @@ One worker keeps the mirror true, by reconciling, not by being told:
 - a look token whose `owned_items` row is gone (a refund, the staff taking it back, a deleted
   account): **burn** it.
 
-So a purchase, a gift, a staff grant, an invite's reward and the backfill are one rule, and a crash
+So a purchase, a gift, a staff grant and the backfill are one rule, and a crash
 anywhere loses nothing: the next pass sees what is still owed.
 
 ## `ArcadeLooks` (NFT-D2)

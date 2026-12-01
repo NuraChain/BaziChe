@@ -18,7 +18,7 @@ It is not a way to make the site look busier: system players are never seated at
 person is waiting, never in a private or paid game, never on a board, and they leave the
 table when the people do. It is not a hidden opponent that changes the money or the rankings: a
 match with a system seat moves no rating, makes no market, and for the people in it counts for no
-quest, no invite, no achievement progress and no streak.
+invite, no achievement progress and no streak.
 
 ## Identity (SP-D1)
 
@@ -168,14 +168,9 @@ The recorder (`match/record.ts`) learns once per finish which seats are system p
   and boards, never notified, and never minted (`nft/service.ts` refuses it, wallet or not). The
   tally ladders stand on `tallies` less `system_tallies` for a person, and on plain `tallies` for a
   system player (`ownOf`).
-- **Rewards:** a match with a system seat in any seat reports **no players** to the quests
-  (`questPlayersOf`). Leaving out only the system opponents was not enough: in a team game a
-  person's partner is among their opponent ids too, so two people could have earned quests together
-  against summoned opponents. A match among people only is passed through unchanged.
-  `eligibilityOf` and the quest claim gate also refuse a system player.
 - **Invites:** a system player is never established and never vouches, and a match with a system
   seat counts towards nothing here: not towards becoming established, and it never counts an
-  invite (`countedBy` does nothing for it), for the same partner reason.
+  invite (`countedBy` does nothing for it).
 - **Money:** never seated at a staked table, and the stake lock refuses a deal that seats one (the
   stakes are refunded). No market is made for a match with a system seat. Never a gift's or a tip's
   recipient, never a "friend" in the shop's gift search.
@@ -307,10 +302,10 @@ The staff log names the system player retired.
 
 ## The tells that were accepted
 
-These follow from putting the integrity of ratings, rewards and money first, and were accepted
+These follow from putting the integrity of ratings and money first, and were accepted
 knowingly:
 
-- a match with a system seat moves no rating, no quest and no streak for the people in it, and
+- a match with a system seat moves no rating and no streak for the people in it, and
   opens no prediction market; someone who looks for that can infer it;
 - the public "playing" count counts people only, so a chair filled without the count rising is a
   system player;

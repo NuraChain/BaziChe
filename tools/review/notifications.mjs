@@ -245,7 +245,7 @@ async function lifecycle(notify, social, [owner, member])
         env: 'test', origin: 'http://127.0.0.1', secret: randomUUID() + randomUUID(),
         adminWallet: '', chainId: '', rpcUrl: '', profileRegistry: '', profileLens: '',
         vaultAddress: '', refereeKey: '', shopAddress: '', tipsAddress: '', marketsAddress: '',
-        looksAddress: '', achievementsAddress: '', minterKey: '', sponsorKey: '', rewardsKey: '', explorerApi: ''
+        looksAddress: '', achievementsAddress: '', minterKey: '', sponsorKey: '', explorerApi: ''
     };
     const ports = buildPorts(db, config, {
         callChanged() {},

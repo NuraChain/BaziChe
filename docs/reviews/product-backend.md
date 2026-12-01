@@ -33,7 +33,7 @@ database. The workspace has no lint script and uses the TypeScript and test gate
   DataSource has `synchronize: false`. The migration DataSource uses its own pool and timeouts.
 - [`main.ts`](../../backend/src/main.ts) starts HTTP, realtime and bounded job cycles. It runs match,
   table and call sweeps, system seats, suspension expiry, stake and commerce recovery,
-  reward payout and reminders, NFT reconciliation and health sampling. The workers and database are
+  NFT reconciliation and health sampling. The workers and database are
   shut down through the server's shutdown path.
 - [`realtime/gateway.ts`](../../backend/src/realtime/gateway.ts) and [`realtime/hub.ts`](../../backend/src/realtime/hub.ts)
   handle session admission, subscriptions, game writes and viewer-specific pushes, voice-room
@@ -43,7 +43,7 @@ database. The workspace has no lint script and uses the TypeScript and test gate
   [`match/service.ts`](../../backend/src/domains/match/service.ts) register all five implemented
   engines. Ludo, Hokm, Backgammon, Poker and Chess share table lifecycle and revision storage.
   The game engine owns each action's legality, state transition, turn, log and visibility.
-- [`chain`](../../backend/src/chain) composes NURA vault, tips, shop, market, sponsorship, rewards
+- [`chain`](../../backend/src/chain) composes NURA vault, tips, shop, market, sponsorship
   and NFT calls. Database jobs reconcile receipt status and compare on-chain facts with local rows.
 
 ## Service inventory
@@ -54,7 +54,7 @@ in this table requires workload evidence before a production change.
 | Service | Responsibilities | TypeORM and persistence | Performance or reliability concern | Priority |
 |---|---|---|---|---|
 | Achievements | Ladders, stats, leaderboard and profile progression | Bounded reads and grouped queries in `achieve/service.ts` | Compare leaderboard window plans and count estimates with representative history | P2 |
-| Admin | Staff, people, reports, notices, games, invites, seasons, shops, rewards, minters and live views | Per-domain repositories and query builders, transactional audit writes | Review high-cardinality filters and paging under staff workloads | P2 |
+| Admin | Staff, people, reports, notices, games, invites, seasons, shops, minters and live views | Per-domain repositories and query builders, transactional audit writes | Review high-cardinality filters and paging under staff workloads | P2 |
 | AI | System-player decisions and move scheduling | Queue/source finds eligible revisions, worker threads run game searches | Monitor queue age, retry/backoff and database polling under a high system-seat share | P2 |
 | Calls | Call invitations, per-user state, room activation and stale-call cleanup | Repository projections and scoped transactions | Batch fan-out queries should be measured by group size | P2 |
 | Catalogue | Current games and supported formats | Reference repository and format projection | Inspect cacheability with staff changes and availability rules | P3 |
@@ -71,7 +71,6 @@ in this table requires workload evidence before a production change.
 | Notifications | Fan-out, unread state, muting and browser push | Keyset paging, conditional publication and dedupe upsert | Fixed divergent retraction recipients and stale invites around group-call end. See the concurrency checks below. | P1 |
 | Party | Ephemeral parties and invitations | In-process state | Keep expiration and single-process behavior explicit if hosting expands | P2 |
 | Reconciliation | Detect and record discrepancies between chain and DB | Repositories and transactional incident writes | Track review backlog and RPC latency before tuning | P1 |
-| Rewards | Quests, streaks, XP, grants, balances and payout attempts | Unique grant source keys, transactional state, retry state machines | Keep money correctness tests around retry, receipt and freeze edges | P1 |
 | Shop | Inventory, equipped looks, quotes, orders and receipt recovery | Repo projection, batched looks, order transactions, chain confirmation | Verify query cost around inventory and jobs in separate work | P2 |
 | Social | Friendships, blocks, muting, profile search and discovery | Repositories and parameterized SQL for visibility and bilateral relations | Measure search selectivity and blocked-list overhead | P1 |
 | Stakes | Table consent, escrow seats, ledger state, settlement and recovery | Transactional row updates, case-specific projections and scoped receipt jobs | Measure lock wait and receipt age while preserving money transitions | P1 |
@@ -95,7 +94,7 @@ in this table requires workload evidence before a production change.
   transaction. Live spectator and participant projections apply their own visibility gates. The
   private Poker bench checks that each member receives their own cards and that event logs omit
   hidden cards.
-- Payment, stake and reward updates depend on transaction-local repositories, constrained state
+- Payment and stake updates depend on transaction-local repositories, constrained state
   transitions and reconciliation of chain receipts. Keep payment and randomness-proof regression
   coverage when changing those paths. This review did not run value-bearing chain transactions.
 - Match and notification histories are worth measuring separately under long retained histories.

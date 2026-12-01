@@ -1,13 +1,11 @@
-# Inviting friends: a code, the way in, and rewards from the shop
+# Inviting friends: a code and the way in
 
 ## Context
 
 The owner, 2026-10-30, while the voice messages were being finished, pasted a brief for "a premium,
 production-ready Referral and Invite Friends system": a referral identity for every account, a way
-in that keeps who invited whom, a page to share from and follow what came of it, rewards with a
-lifecycle that never pays twice, campaigns the staff run, a leaderboard, notifications, protection
-against farming, an admin section, and the whole of it tested. Beside it, in their own words:
-"Reward also can be from shop".
+in that keeps who invited whom, a page to share from and follow what came of it, a leaderboard,
+notifications, protection against farming, an admin section, and the whole of it tested.
 
 The brief asks for the product's real rules to be found before anything is invented. This document
 is that reading and the design built on it.
@@ -100,96 +98,60 @@ count a second wallet of their own by playing it once. A later game without the 
 The `invited` ladder, the shop's inviter share and the notice all follow the counted invite, so all
 three gain the condition with it.
 
-### 4. Rewards: looks from the shop, through campaigns
-
-- **What can be given is a look.** The server holds no NURA and must not invent a payout; the shop's
-  contract already pays inviters in NURA from what their invitees spend, and stays as it is; XP is
-  not given, because a level says how much somebody has played. A look from the shop's catalogue is
-  something the product can give today, owned for good like any other (`owned_items` gains `via =
-  'reward'`, apart from a staff grant).
-- **Nothing is given without a campaign**, and there is none until the staff make one. A campaign
-  (`invite_campaigns`): a name, the look for the inviter, the look for the friend invited, milestones
-  (a number of friends and a look each), the most rewards one inviter can earn in it, whether every
-  reward waits for the staff (`review`), a start and an end, and a state (draft, active, paused,
-  ended). At most one is active, so a referral belongs to exactly one: the campaign active when the
-  friend's account was made (`referrals.campaign_id`).
-- **A reward is a row, and a row is given once.** `invite_rewards (id, campaign_id, user_id,
-  invitee_id, kind, milestone, item_id, state, …)`, unique on (campaign, invitee, kind) for the
-  inviter's and the friend's and on (campaign, user, milestone) for a milestone. When an invite
-  counts, its rewards are written in one transaction, each insert ignoring the one already there, and
-  a reward that does not wait is given in the same transaction (the look inserted, ignored when owned
-  already, which the row then says: nothing given). A second count, a retry or two finishes at once
-  find the rows and give nothing more.
-- **The lifecycle** is in review, given, refused and taken back. The brief's "approved" and
-  "credited" are one step here, because giving a look is one insert in the decision's own
-  transaction; "pending" is "in review". Taking back deletes the look if it came by reward (it comes
-  off every slot it was worn in, by the foreign key).
-- **It is a courtesy.** Writing rewards after a count runs through `courtesy()`: it can fail, and the
-  game it followed stays finished.
-
-### 5. Farming, and what is flagged
+### 4. Farming, and what is flagged
 
 What the product structurally refuses: a second attribution (the primary key), attribution of an
 existing account (creation only), a self-invite (the CHECK, and the code's owner), counting through
-a game with the inviter (§3), a reward twice (the uniques), more than a campaign's limit for one
-inviter, anything for a suspended account.
+a game with the inviter (§3), anything for a suspended account.
 
 What is flagged for a person to look at, never acted on irreversibly: a friend whose first counted
 game came within an hour of joining; a first counted game whose other players were invited by the
 same inviter (a ring of fresh wallets); an inviter with more than ten friends counted in a day. A
-flagged invite's rewards wait for the staff even in a campaign that gives at once. Nothing here
-reads an IP, a fingerprint or a contact list.
+flagged invite is kept off the top inviters. Nothing here reads an IP, a fingerprint or a contact
+list.
 
 The two public routes sit under the api's ceiling and a budget of their own like sign-in's, and a
 visit counts nothing anybody is ranked by.
 
-### 6. The page
+### 5. The page
 
 `/app/invite` ("Invite friends", a lazy chunk), mobile first, every word in the ten languages:
 
 - **The hero**: one headline, one sentence on what counts (a friend joins through your link and
   plays a first game), the link with Copy, Share (the Web Share API where there is one, else a sheet
-  of WhatsApp, Telegram and email links whose words are the reader's language's template), the QR of
-  the link, and while a campaign runs, what it gives.
-- **What came of it**, only what is tracked: people who opened the link (a device a day), joined,
-  played a first game, rewards given and in review.
+  of WhatsApp, Telegram and email links whose words are the reader's language's template), and the QR
+  of the link.
+- **What came of it**, only what is tracked: people who opened the link (a device a day), joined
+  and played a first game.
 - **The people invited**, newest first, twenty a page: the name and handle (public anyway), when they
-  joined, the step they reached (joined, played, rewarded) and the reward's state. Nothing else of
-  them: no online state, no last seen. An account no longer here is a row that says so and no more.
+  joined and the step they reached (joined, played). Nothing else of them: no online state, no
+  last seen. An account no longer here is a row that says so and no more.
 - **The code**, a new one behind its question.
-- **Top inviters**, a tab: friends counted in the running campaign (or all time with none running),
-  never a minor, never somebody who turned it off in Settings ("Show me among the top inviters").
+- **Top inviters**, a tab: friends counted all time, never a minor, never somebody who turned it
+  off in Settings ("Show me among the top inviters").
 - **Its doors**: Invite friends beside Add friend on the Friends page, a chip on `/app/me` beside the
   collection's, and where `notify.invite-*` notices lead.
 
-### 7. Notifications
+### 6. Notifications
 
 A category of its own, `inviting` ("Friends you invited"), and the existing kind moved into it from
-the friend requests. Three kinds: `invite-joined` (a friend's account was made through your link),
-`invite-played` (they played a first game: the invite counts) and `invite-reward` (a look was
-given, held for review, refused or taken back). Each deduplicated by invitee or reward, rung on the
-`me` scope, pushed like any notice.
+the friend requests. Two kinds: `invite-joined` (a friend's account was made through your link) and
+`invite-played` (they played a first game: the invite counts). Each deduplicated by invitee, rung on
+the `me` scope, pushed like any notice.
 
-### 8. The admin
+### 7. The admin
 
 A section `invites` for an admin and the owner, in the Platform group:
 
-- **Overview**: the funnel (visits, joined, played, rewards given, in review, refused, taken back)
-  over a day, a week and all time; the rewards in review count in "Needs you".
-- **Campaigns**: made, changed, started, paused and ended with a reason, one at a time under a lock,
-  each a row of the log (`invite-campaign`); a campaign that gave anything keeps its looks.
-- **Review**: rewards waiting, newest first with the invite's flags; given or refused with a reason;
-  a given one taken back with a reason (`invite-reward`), the rank rule of any action on a person.
+- **Overview**: the funnel (visits, joined, played, flagged) over a day, a week and all time.
 - **A person's page** gains an Invites tab for roles that open People: who invited them and by which
-  code, whom they invited, their rewards and flags.
+  code, whom they invited and their flags.
 
-### 9. Data
+### 8. Data
 
-New: `invite_codes`, `invite_visits`, `invite_campaigns`, `invite_rewards`; `referrals` gains `code`
-and `campaign_id`; `owned_items.via` gains `reward`; `notifications_kind_known` gains
-`invite-played` and `invite-reward`, and `mutes_notice_known` the category `inviting`;
-`staff_actions_kind_known` gains `invite-campaign` and `invite-reward`. Pages by the keyset (`lib/keyset.ts`), counts by aggregate queries, the snapshot
-re-recorded as its own commit.
+New: `invite_codes`, `invite_visits`; `referrals` gains `code`; `notifications_kind_known` gains
+`invite-played`, and `mutes_notice_known` the category `inviting`. Pages by the keyset
+(`lib/keyset.ts`), counts by aggregate queries, the snapshot re-recorded as its own commit.
 
 ## Decisions
 
@@ -199,36 +161,22 @@ re-recorded as its own commit.
 | RF-D2 | The link | `/join/<code>`, a public page that shows the inviter where their public profile would be shown |
 | RF-D3 | Attribution | First touch, kept on the device 30 days, only for an account the sign-in creates; never an existing account, never across devices |
 | RF-D4 | A counted invite | A first finished, not void game the inviter did not play in; the ladder, the shop's share and the notice follow it |
-| RF-D5 | Rewards | Looks from the shop only, through a campaign; no NURA invented, no XP |
-| RF-D6 | Campaigns | One active at a time; a referral belongs to the campaign active when the account was made |
-| RF-D7 | Exactly once | Unique rows a reward, inserts that ignore what is there, the look given in the decision's own transaction |
-| RF-D8 | Lifecycle | In review, given, refused, taken back (approved and credited are one step) |
-| RF-D9 | Flags | Played within an hour, a ring of the inviter's invitees, more than ten a day; flagged rewards wait for the staff; no IP, no fingerprint |
-| RF-D10 | Visits | Counted a device a day by a random token kept on the device; nothing ranked by them |
-| RF-D11 | What a referrer sees | The name and handle of whom they invited and how far each got; nothing else |
-| RF-D12 | Leaderboard | Friends counted, the running campaign or all time; no minors; a switch in Settings to leave it |
-| RF-D13 | Notices | A category `inviting`; joined, played, reward |
-| RF-D14 | The admin | A section `invites` for an admin and the owner; campaigns and reviews in the log |
-| RF-D15 | Sharing | Copy, the Web Share API, WhatsApp, Telegram, email; nothing asks for contacts |
-| RF-D16 | A farm of fresh wallets (the owner, during RF3) | An invite counts only through a game with somebody established; RF-D20 is how it was built |
-| RF-D17 | Many in a day | Past a daily number of counted invites an invite is held for the staff, never lost; RF-D21 |
-| RF-D18 | What waits for the staff | A milestone's look and every reward of a flagged invite; RF-D22 |
-| RF-D19 | A friend suspended, deleted or blocked | Left out of the counts and the list when suspended; a deleted account takes its referral with it; a block hides nothing, since a friend who vanished from the list would say they had blocked their inviter |
-| RF-D20 | Established | An account a week old with five games played out with somebody established or on the staff (the owner by the wallets the server names, and every member of the staff, with no row); an invite counts only through another player in the game who played it out, is established or on the staff, is not suspended and was not brought in by the same inviter |
-| RF-D21 | Many, as built | `many` when the inviter already had five invites counted in the last day (the design said ten) |
-| RF-D22 | What waits, as built | Every milestone; every reward of a flagged invite; every reward of a campaign that reviews them all |
-| RF-D23 | When a campaign gives | Only while the invite's own campaign runs at the moment the invite counts |
-| RF-D24 | The reward notice | Said when a look is given; a reward held, refused or taken back tells nobody, since a hold said aloud tells a farmer which invite was flagged |
-| RF-D25 | Joined and played | `invite-joined` when the account is made through the link, `invite-played` when the invite counts, each with a dedupe key of its own, both in `inviting` |
-| RF-D26 | The most | Counted under the person's row lock; a refused reward does not count against it |
-| RF-D27 | Who vouches, and quick | The player a game counts through must have played it out; `quick` is a first counted game within ten minutes of joining (the design's hour would flag nearly every real friend, who plays at once) |
-| RF-D28 | A suspended account | Given nothing by a campaign, not even a row to review; the friend of a suspended inviter is given their look all the same |
-| RF-D29 | Who runs it | Admin › Invites is an admin's and the owner's; a person's Invites tab is People's, so a moderator reads it and acts on nothing there |
-| RF-D30 | A campaign's looks | Changed only while it has written no reward; its name, most, review and window at any time, each a row of the log |
-| RF-D31 | Giving to a suspended account | Refused (`staff-reward-suspended`); refusing or taking back is allowed |
-| RF-D32 | Taking back | Only a reward given, and the look goes only if it came by reward, off every slot it was worn in; nobody is told |
-| RF-D33 | The overview's days | UTC days, because a visit is kept by its day |
-| RF-D34 | A change against a count | A count rewarding holds its campaign's row shared and a change takes it for update, so what a campaign gives changes only before a count or after it |
+| RF-D5 | Flags | Played within an hour, a ring of the inviter's invitees, more than ten a day; a flagged invite is kept off the top inviters; no IP, no fingerprint |
+| RF-D6 | Visits | Counted a device a day by a random token kept on the device; nothing ranked by them |
+| RF-D7 | What a referrer sees | The name and handle of whom they invited and how far each got; nothing else |
+| RF-D8 | Leaderboard | Friends counted, all time; no minors; a switch in Settings to leave it |
+| RF-D9 | Notices | A category `inviting`; joined, played |
+| RF-D10 | The admin | A section `invites` for an admin and the owner |
+| RF-D11 | Sharing | Copy, the Web Share API, WhatsApp, Telegram, email; nothing asks for contacts |
+| RF-D12 | A farm of fresh wallets (the owner, during RF3) | An invite counts only through a game with somebody established; RF-D15 is how it was built |
+| RF-D13 | Many in a day | Past a daily number of counted invites an invite is flagged, never lost; RF-D16 |
+| RF-D14 | A friend suspended, deleted or blocked | Left out of the counts and the list when suspended; a deleted account takes its referral with it; a block hides nothing, since a friend who vanished from the list would say they had blocked their inviter |
+| RF-D15 | Established | An account a week old with five games played out with somebody established or on the staff (the owner by the wallets the server names, and every member of the staff, with no row); an invite counts only through another player in the game who played it out, is established or on the staff, is not suspended and was not brought in by the same inviter |
+| RF-D16 | Many, as built | `many` when the inviter already had five invites counted in the last day (the design said ten) |
+| RF-D17 | Joined and played | `invite-joined` when the account is made through the link, `invite-played` when the invite counts, each with a dedupe key of its own, both in `inviting` |
+| RF-D18 | Who vouches, and quick | The player a game counts through must have played it out; `quick` is a first counted game within ten minutes of joining (the design's hour would flag nearly every real friend, who plays at once) |
+| RF-D19 | Who runs it | Admin › Invites is an admin's and the owner's; a person's Invites tab is People's, so a moderator reads it and acts on nothing there |
+| RF-D20 | The overview's days | UTC days, because a visit is kept by its day |
 
 ## Phases
 
@@ -236,30 +184,27 @@ Each its own commit or commits: specs first, faults put in one at a time, the ga
 commit's files, the build in budget, and a walk at 1280 in English and 390 in Persian.
 
 - **RF0** `docs(spec)`: this design.
-- **RF1** `feat(schema)`: the four tables, the columns, the kinds and the category, the snapshot.
+- **RF1** `feat(schema)`: the two tables, the column, the kind and the category, the snapshot.
 - **RF2** codes and the way in on the server: the code read, made and retired; the public read and
   the visit with their budget; sign-in's `invite`; `refer` by code; the counted invite's condition.
 - **RF3** the way in in the browser: `/join/:code`, the kept code, sign-in sending it.
 - **RF4** the page: hero, sharing, QR, what came of it, the people invited, the doors, the words.
-- **RF5** campaigns and rewards on the server: writing rewards at a count, giving, flags, the notices.
-- **RF6** the admin's section: overview, campaigns, review, a person's tab, the log, the garbage pass.
+- **RF5** flags and the notices on the server.
+- **RF6** the admin's section: overview, a person's tab, the garbage pass.
 - **RF7** top inviters and the Settings switch; the notices in the browser.
 - **RF8** `test(qa)`: an invite pass on the built server in real browsers (a link shared, opened,
-  joined through, a first game, a reward given, one held and decided, one taken back), the notes.
+  joined through, a first game), the notes.
 - **RF9** `docs(spec)`: as built.
 
 ## Verification
 
-The brief's twenty-one checks, each where it is held: a code per account and its uniqueness (database
+The brief's checks, each where it is held: a code per account and its uniqueness (database
 specs, the pass); a link that opens (browser specs, the pass); attribution, its surviving navigation
 and sign-in, and the relationship written (database specs on `refer`, the pass across pages); an
 existing account and a self-invite refused (database specs); the counted invite's rule (database
-specs with the inviter in the game and without); a reward once, under duplicate and concurrent counts
-(database specs racing two finishes at a gate, as the start race does); taking back (database specs,
-the pass); the numbers (database specs against rows written by hand); sharing (browser specs on the
+specs with the inviter in the game and without); the numbers (database specs against rows written by hand); sharing (browser specs on the
 links and the Web Share call; the pass presses Copy); the QR naming the link (a spec decoding the
-path's modules back); a campaign's limit (database specs); flags and the review (database specs, the
-pass); notices (database specs, browser specs, the pass); the admin's refusals (every route answered
+path's modules back); flags (database specs, the pass); notices (database specs, browser specs, the pass); the admin's refusals (every route answered
 as a page that is not there to anybody else, `app.spec.ts`); pages of a long history (database specs
 across a millisecond); phone and desktop (the walks, the fit of the page at 360 to 1440). Light and
 dark themes do not apply: the product has one theme by design (`frontend/CLAUDE.md`).
@@ -267,10 +212,9 @@ dark themes do not apply: the product has one theme by design (`frontend/CLAUDE.
 ## Not in this work
 
 - Email or phone verification: no account has either; a wallet's signature is how an account exists.
-- NURA rewards: the server holds none; inviters already earn NURA through the shop's contract.
 - Attribution across devices, and anything that would make it possible (fingerprints, IPs, contacts).
-- Vanity codes, and more than one active campaign at a time.
-- Automatic suspension for farming: a flag holds a reward, and a person decides.
+- Vanity codes.
+- Automatic suspension for farming: a flag keeps an invite off the top inviters, and a person decides.
 
 ## As built
 
@@ -278,9 +222,9 @@ Built in this order, each part its own commits with specs, faults put in one at 
 its checks, a build within budget and a walk at 1280 in English and 390 in Persian: RF0 the design
 (`0eae20e1`); RF1 the schema (`6f947c73`); RF2 codes, the public way in and the counted invite
 (`516a195d`); RF3 the way in in the browser (`973e9204`); RF4 the page (`2ef3dd0b`, `834643cb`); RF5
-established players, flags, the notices and rewards from a campaign (`e169be43`, `37068225`,
+established players, flags and the notices (`e169be43`, `37068225`,
 `54ea30c9`, `5519072e`, `785ce767`, `401ca9fb`); RF6 Admin › Invites (`47ac301d`, `298597b6`,
-`13aa98ff`, `c25c2ca4`); RF7 the top inviters, the switch and the campaign on the page (`57476972`,
+`13aa98ff`, `c25c2ca4`); RF7 the top inviters and the switch (`57476972`,
 `47c3def6`); RF8 the invite pass (`3675884a`). On the way, and each a commit of its own: specs that
 left chat messages behind (`b780adb5`), two type errors and an unused import from RF4 and RF5
 (`85bf6f12`, `f56311c9`), the guards fetching the admin's rules so the landing's first chunk stayed
@@ -289,10 +233,10 @@ under its 60 KB (`44663a88`), and the landing's chooser offering every wallet th
 
 Where it differs from the design above:
 
-- **The flags** are RF-D21 and RF-D27: `quick` is ten minutes, not an hour, and `many` five a day,
+- **The flags** are RF-D16 and RF-D18: `quick` is ten minutes, not an hour, and `many` five a day,
   not ten.
-- **The owner's question about ten thousand wallets** became RF-D16 to RF-D18, built as RF-D20 to
-  RF-D22: a farm of fresh wallets that only play each other never counts an invite, because nobody
+- **The owner's question about ten thousand wallets** became RF-D12 and RF-D13, built as RF-D15 and
+  RF-D16: a farm of fresh wallets that only play each other never counts an invite, because nobody
   in its games is established.
 - **The top inviters** are strict places (`rank()` with the handle in the window, as the game boards
   rank), ties to whoever reached the count first, twenty of them, the reader's own place wherever it

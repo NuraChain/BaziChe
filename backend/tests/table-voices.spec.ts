@@ -7,8 +7,9 @@ import { getMetadataArgsStorage } from 'typeorm';
 import { describe, expect, it } from 'vitest';
 
 import '../src/entities/index.ts';
-import { VOICE_SCOPES, callOf, scopeFor } from '../src/domains/table/voices.ts';
-import { tableCreateInput, voiceSwitch } from '../src/schemas.ts';
+import { VOICE_SCOPES, callOf, scopeFor } from '../src/api/tables/tables.voices.ts';
+import { tableCreateInput } from '../src/api/tables/tables.schema.ts';
+import { voiceSwitch } from '../src/api/tables/tables.schema.ts';
 import { defaultTable } from '../../frontend/src/data/tables.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -67,7 +68,7 @@ describe('who a table\'s call is for', () =>
 
     it('is listed by a module that imports nothing, so the browser reads the same list', () =>
     {
-        expect(readFileSync(join(HERE, '..', 'src', 'domains', 'table', 'voices.ts'), 'utf8')).not.toMatch(/^\s*import\s/m);
+        expect(readFileSync(join(HERE, '..', 'src', 'api', 'tables', 'tables.voices.ts'), 'utf8')).not.toMatch(/^\s*import\s/m);
     });
 
     it('is off at a table nobody chose a call for', () =>

@@ -24,19 +24,16 @@ import type {
     MatchWatch,
     MatchProof,
     WatchableTables,
-    TableLinkAudience,
-    TablePrivacy,
-    TableSummary,
     MatchView,
-    PartyState,
     StaffList,
     StaffLog
 } from './schemas.ts';
+import type { PartyPort, TablePort } from './api/tables/tables.types.ts';
 import type { CataloguePort, Leaderboard, LeaderboardWindow } from './api/games/games.types.ts';
 import type { InvitePort } from './api/invites/invites.types.ts';
 import type { MarketPort } from './api/markets/markets.types.ts';
 import type { DonatePort } from './api/donations/donations.types.ts';
-import type { StakeTerms, VaultPort } from './api/vault/vault.types.ts';
+import type { VaultPort } from './api/vault/vault.types.ts';
 import type { ShopPort } from './api/shop/shop.types.ts';
 import type { CallPort } from './api/calls/calls.types.ts';
 import type { ChatPort } from './api/chat/chat.types.ts';
@@ -59,78 +56,6 @@ import type { WalletCall } from './core/lib/wire.ts';
 import type { Infer } from '@azerothjs/schema';
 import type { AdminSystem, AdminSystemPlayer, AdminSystemPlayers, adminSystemGames, adminSystemPlayersQuery, adminSystemRetire, adminSystemSettings, adminSystemSwitch } from './schemas.ts';
 import type { AdminRate, adminRateInput, adminMinterInput, adminMinterSentInput, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, staffInput, staffLogQuery } from './schemas.ts';
-import type { QuickAsk } from './domains/table/quick.ts';
-import type { VoiceScope } from './domains/table/voices.ts';
-
-/**
- * Tables: seat containers, and nothing about playing.
- *
- * Every route names people by handle and the table by its uuid - except `byCode`, which is how a
- * link somebody pasted into a chat resolves. Every write answers with the table as it now stands.
- */
-export interface TablePort
-{
-    quick(me: string, input: QuickAsk & { game: string; voice: VoiceScope; stake?: string; signature?: string }): Promise<TableSummary>;
-
-    quickStake(me: string, game: string, stake: string): Promise<StakeTerms>;
-
-    /** The tables this account is sitting at. */
-    mine(me: string): Promise<TableSummary[]>;
-
-    view(me: string, tableId: string, token?: string): Promise<TableSummary | null>;
-    byCode(me: string, code: string): Promise<TableSummary | null>;
-
-    /**
-     * Opens a table.
-     *
-     * `privacy` and `roomId` are one decision and the service resolves it: a room makes the table
-     * that room's, whatever privacy came with the request, and a `room` privacy with no room is
-     * demoted to `invite` rather than written as a row `tables_room_is_private` refuses.
-     */
-    create(me: string, input: {
-        game: string;
-        seats: number;
-        mode: 'live' | 'turns';
-        privacy: TablePrivacy;
-        linkAudience?: TableLinkAudience;
-        target: number;
-        cube: boolean;
-        blinds: string;
-        clock?: string;
-        chat: boolean;
-        voice: VoiceScope;
-        teams: boolean;
-        invitees: string[];
-        roomId?: string;
-        stake?: string;
-    }): Promise<TableSummary>;
-
-    /**
-     * Sits down, or says there was no chair.
-     *
-     * `seat` absent means the table filled up first - an answer, not an error, because two people
-     * reaching for the last chair is ordinary rather than exceptional.
-     */
-    claim(me: string, tableId: string, token?: string): Promise<{ table: TableSummary; seat: number | null }>;
-
-    leave(me: string, tableId: string, forfeit: boolean): Promise<void>;
-    setReady(me: string, tableId: string, ready: boolean, signature?: string): Promise<TableSummary>;
-
-    stake(me: string, tableId: string): Promise<StakeTerms>;
-    invite(me: string, tableId: string, handle: string): Promise<TableSummary>;
-    remove(me: string, tableId: string, handle: string): Promise<TableSummary>;
-    close(me: string, tableId: string): Promise<void>;
-    setVoice(me: string, tableId: string, voice: VoiceScope): Promise<TableSummary>;
-}
-
-export interface PartyPort
-{
-    state(me: string): Promise<PartyState>;
-    invite(me: string, handle: string, game: string): Promise<PartyState>;
-    accept(me: string, partyId: string): Promise<PartyState>;
-    decline(me: string, partyId: string): Promise<void>;
-    leave(me: string, partyId: string): Promise<void>;
-}
 
 /**
  * A game in progress.

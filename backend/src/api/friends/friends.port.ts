@@ -3,7 +3,7 @@ import type { WriteListener } from '../../core/realtime/live.ts';
 import { discloses, type createFranking } from '../chat/chat.franking.ts';
 import type { createChatService } from '../chat/chat.service.ts';
 import type { createGroupService } from '../groups/groups.service.ts';
-import type { createParties } from '../../domains/party/parties.ts';
+import type { createParties } from '../tables/party/party.parties.ts';
 import { worn } from '../shop/shop.looks.ts';
 import type { Notification } from '../notifications/notifications.types.ts';
 import type { maySeeOnline } from './friends.policy.ts';

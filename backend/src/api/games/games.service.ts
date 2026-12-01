@@ -6,8 +6,8 @@ import { Game } from './entities/game.entity.ts';
 import type { CataloguePort } from './games.types.ts';
 import type { GameList, LiveCounts } from './games.types.ts';
 import { notSystem } from '../../domains/system/sql.ts';
-import { isClock } from '../../domains/table/clocks.ts';
-import type { Partners } from '../../domains/table/teams.ts';
+import { isClock } from '../tables/tables.clocks.ts';
+import type { Partners } from '../tables/tables.teams.ts';
 
 /**
  * Row shapes. Deliberately snake_case and local to this file: the database's names are the

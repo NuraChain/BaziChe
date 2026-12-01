@@ -9,7 +9,7 @@ import { RUNGS } from '../src/api/profile/achievements/achievements.families.ts'
 import { FILE_AS } from '../src/api/chat/chat.files.ts';
 import type { Plan } from '../src/engines/shared/judge.ts';
 import { NOTICES, NOTICE_OF } from '../src/api/notifications/notifications.notices.ts';
-import { quickOf, seatsByDefault } from '../src/domains/table/quick.ts';
+import { quickOf, seatsByDefault } from '../src/api/tables/tables.quick.ts';
 import type { MatchOutcome } from '../src/entities/match.entity.ts';
 import { matchPlayer, matchView } from '../src/schemas.ts';
 import { matchHistoryEntry } from '../src/api/profile/profile.schema.ts';

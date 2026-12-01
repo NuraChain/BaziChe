@@ -8,7 +8,7 @@ import { MarketPosition } from './entities/market-position.entity.ts';
 import { Market } from './entities/market.entity.ts';
 import { MatchPlayer } from '../../entities/match-player.entity.ts';
 import { Match } from '../../entities/match.entity.ts';
-import { Table } from '../../entities/table.entity.ts';
+import { Table } from '../tables/entities/table.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { MarketChoice, MarketLook, MarketPaying, MarketPositions, MarketPositionView, MarketsState } from './markets.types.ts';
 import type { WalletCall } from '../../core/lib/wire.ts';

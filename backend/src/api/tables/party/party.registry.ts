@@ -1,4 +1,4 @@
-import { COOLDOWN_MS, ENDED_MS, IDLE_MS, INVITE_MS, INVITES_HELD, type PartyEnd, type PartyRefusal, type PartyStage } from './rules.ts';
+import { COOLDOWN_MS, ENDED_MS, IDLE_MS, INVITE_MS, INVITES_HELD, type PartyEnd, type PartyRefusal, type PartyStage } from './party.rules.ts';
 
 export interface Party
 {

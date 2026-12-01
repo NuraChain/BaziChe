@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { strikes, type WaitingSeat } from '../src/domains/table/sweep.ts';
+import { strikes, type WaitingSeat } from '../src/api/tables/tables.sweep.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -87,7 +87,7 @@ describe('who a sweep of the waiting tables stands up', () =>
 
     it('is worked out by a module that imports nothing, with no clock in it', () =>
     {
-        const source = read('domains', 'table', 'sweep.ts');
+        const source = read('api', 'tables', 'tables.sweep.ts');
 
         expect(source).not.toMatch(/^\s*import\s/m);
         expect(source).not.toMatch(/\bfrom\s+['"]/);

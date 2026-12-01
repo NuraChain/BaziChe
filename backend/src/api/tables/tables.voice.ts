@@ -1,9 +1,9 @@
 import type { DataSource } from 'typeorm';
 
-import { Table } from '../../entities/table.entity.ts';
-import { TableSeat } from '../../entities/table-seat.entity.ts';
+import { Table } from './entities/table.entity.ts';
+import { TableSeat } from './entities/table-seat.entity.ts';
 import { sideOf, variantOf } from '../../engines/shared/sides.ts';
-import { callOf, type VoiceScope } from './voices.ts';
+import { callOf, type VoiceScope } from './tables.voices.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

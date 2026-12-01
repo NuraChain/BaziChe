@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { createRegistry, type Registry } from '../src/domains/party/registry.ts';
-import { COOLDOWN_MS, ENDED_MS, IDLE_MS, INVITE_MS, INVITES_HELD, PARTY_ENDS, PARTY_STAGES } from '../src/domains/party/rules.ts';
+import { createRegistry, type Registry } from '../src/api/tables/party/party.registry.ts';
+import { COOLDOWN_MS, ENDED_MS, IDLE_MS, INVITE_MS, INVITES_HELD, PARTY_ENDS, PARTY_STAGES } from '../src/api/tables/party/party.rules.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-const read = (file: string) => readFileSync(join(HERE, '..', 'src', 'domains', 'party', file), 'utf8');
+const read = (file: string) => readFileSync(join(HERE, '..', 'src', 'api', 'tables', 'party', file), 'utf8');
 
 interface Due
 {
@@ -753,12 +753,12 @@ describe('the registry', () =>
 {
     it('is worked out by two modules that reach for nothing: no clock, no dice and no import but the rules', () =>
     {
-        const rules = read('rules.ts');
-        const source = read('registry.ts');
+        const rules = read('party.rules.ts');
+        const source = read('party.registry.ts');
 
         expect(rules).not.toMatch(/^\s*import\s/m);
         expect(rules).not.toMatch(/\bfrom\s+['"]/);
-        expect([...source.matchAll(/\bfrom\s+'([^']+)'/g)].map((found) => found[1])).toEqual(['./rules.ts']);
+        expect([...source.matchAll(/\bfrom\s+'([^']+)'/g)].map((found) => found[1])).toEqual(['./party.rules.ts']);
 
         for (const text of [rules, source])
         {

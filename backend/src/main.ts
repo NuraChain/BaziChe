@@ -33,7 +33,7 @@ import { createFranking } from './api/chat/chat.franking.ts';
 import { createIdentityService } from './api/auth/auth.service.ts';
 import { createSocialService } from './api/friends/friends.service.ts';
 import { attachRealtime } from './core/realtime/gateway.ts';
-import { voiceCall } from './domains/table/voice.ts';
+import { voiceCall } from './api/tables/tables.voice.ts';
 import { callRoom } from './api/calls/calls.rooms.ts';
 import { CALL_ROOM } from './api/calls/calls.rules.ts';
 import { keyedQueue } from './core/lib/keyed-queue.ts';

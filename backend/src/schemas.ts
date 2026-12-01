@@ -1,13 +1,10 @@
 import { array, boolean, enumOf, literal, number, object, record, union, type Infer } from '@azerothjs/schema';
 import { ACTION_KINDS, CLEAR_PARTS, GRANTED_ROLES, MATCH_LISTS, MINTER_CONTRACT_STATES, MINTER_OPERATIONS, MINTER_STATES, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, REPORT_LISTS, REPORT_OUTCOMES, REPORT_STATUSES, SALE_HOURS, STAFF_ROLES, STUCK_KINDS, SUSPEND_CATEGORIES, SUSPEND_DAYS, SEASON_NAME_MOST } from './domains/admin/roles.ts';
-import { PARTY_ENDS, PARTY_STAGES } from './domains/party/rules.ts';
 import { SHOP_COLLECTIONS } from './api/shop/shop.catalogue.ts';
 import { INVITE_FLAGS } from './api/invites/invites.policy.ts';
 import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from './api/shop/shop.policy.ts';
 import { CHECK_FAMILIES, CHECK_KINDS, CHECK_LISTS, CHECK_RESOLUTIONS } from './domains/reconcile/kinds.ts';
 import { ESCROW_STATES } from './api/vault/vault.policy.ts';
-import { CLOCKS } from './domains/table/clocks.ts';
-import { VOICE_SCOPES } from './domains/table/voices.ts';
 import { ALERT_KINDS, ALERT_LEVELS, FAMILIES, QUEUES, WORKERS } from './core/ops/measures.ts';
 import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from './domains/system/rules.ts';
 import { string, SAYS_SOMETHING, said, walletCall, WEI } from './core/lib/wire.ts';
@@ -17,6 +14,7 @@ import { matchHistoryEntry } from './api/profile/profile.schema.ts';
 import { tableLook } from './api/shop/shop.schema.ts';
 import { vaultGame } from './api/vault/vault.schema.ts';
 import { gameStatus } from './api/games/games.schema.ts';
+import { tableMode, tablePrivacy } from './api/tables/tables.schema.ts';
 
 const adminEscrow = object({
     id: string(),
@@ -271,10 +269,6 @@ export const adminTakeInput = object({ reason: said() });
 export const adminMinorInput = object({ minor: boolean(), reason: said() });
 
 export const adminHistoryQuery = object({ cursor: string({ max: 80 }).optional() });
-
-export const voiceScope = enumOf(VOICE_SCOPES);
-
-export const voiceSwitch = object({ voice: voiceScope });
 
 /** A person as the staff's lists draw one: the face, and their role on the staff while they hold one. */
 const staffFaceFields = { handle: string(), displayName: string(), hue: number(), avatar: string().optional(), staff: enumOf(STAFF_ROLES).optional() };
@@ -569,241 +563,6 @@ export const adminSeasons = object({
 export type AdminSeasons = Infer<typeof adminSeasons>;
 
 export const adminSeasonStart = object({ name: string({ trim: true, max: SEASON_NAME_MOST }), reason: said() });
-
-/* ------------------------------------------------------------------------ tables */
-
-export const tableMode = enumOf(['live', 'turns']);
-
-/**
- * Who may sit down, and every level is read by a query.
- *
- * `invite` is what `private` was called while it did nothing at all - `byId` had no privacy check,
- * so a table offered as "Only people you invite can sit down" was joinable by anybody holding the
- * code. `friends` was equally empty, because the open list filtered on `public` strictly and a
- * friends table was therefore invisible to friends too.
- *
- * `room` cannot be CHOSEN on this input. It is what a table gets by being opened from a
- * conversation, and `create` derives it from whether a room came with the request - the two are one
- * fact, and a caller able to send them separately is a caller able to send a `public` table with a
- * private group's room attached to it.
- */
-export const tablePrivacy = enumOf(['invite', 'room', 'friends', 'public']);
-
-export type TablePrivacy = Infer<typeof tablePrivacy>;
-
-export const tableLinkAudience = enumOf(['friends', 'everyone']);
-export type TableLinkAudience = Infer<typeof tableLinkAudience>;
-
-/** The three levels a table with blinds can be played at. A closed set, so it is an enum. */
-export const tableBlinds = enumOf(['low', 'mid', 'high']);
-
-/**
- * `ready` means every chair is taken. It does NOT mean playing.
- *
- * There is no game engine behind a table and none is implied: this domain stops at the seam a
- * game plugs into, and a status that claimed otherwise would be the first thing in it that was
- * not true.
- */
-export const tableStatus = enumOf(['open', 'ready', 'playing', 'closed']);
-
-export type TableStatus = Infer<typeof tableStatus>;
-
-export const tableMoney = object({
-    state: enumOf(ESCROW_STATES),
-    feeBps: number(),
-    openTx: string().optional(),
-    closeTx: string().optional(),
-    winners: array(number()).optional(),
-    failed: string().optional(),
-    blame: string().optional()
-});
-
-export type TableMoney = Infer<typeof tableMoney>;
-
-/** One chair. `who` and `invited` are handles, because that is how the wire names a person. */
-export const tableSeat = object({
-    seat: number(),
-    ai: literal(true).optional(),
-    who: string().optional(),
-    invited: string().optional(),
-    ready: boolean(),
-    host: boolean()
-});
-
-export type TableSeat = Infer<typeof tableSeat>;
-
-/**
- * A table, as everything that renders one needs it.
- *
- * `id` is the uuid and `code` is the short thing a person reads out - unlike a group, whose slug
- * IS its id, because a table code is disposable and a table is usually reached by link.
- */
-export const tableSummary = object({
-    id: string(),
-    code: string(),
-    game: string(),
-    seats: number(),
-    mode: tableMode,
-    privacy: tablePrivacy,
-    target: number(),
-    cube: boolean(),
-    blinds: string(),
-
-    /** The time control each side plays under (`table/clocks.ts`). Absent at a game with none and at a turn-based table. */
-    clock: enumOf(CLOCKS).optional(),
-    chat: boolean(),
-    voice: voiceScope,
-    teams: boolean(),
-    status: tableStatus,
-    host: string().optional(),
-    chairs: array(tableSeat),
-    taken: number(),
-
-    /** This viewer's chair, absent when they are not sitting here. */
-    mine: number().optional(),
-
-    /** Absent for somebody who has not sat down: no chair, no thread. */
-    conversationId: string().optional(),
-
-    /** The game being played here, absent until somebody starts one. */
-    matchId: string().optional(),
-
-    lastMatchId: string().optional(),
-
-    yourTurn: boolean().optional(),
-
-    /**
-     * The conversation this table was opened in, absent for a table opened from the games pages.
-     *
-     * Not the table's own `conversationId`, which every table has. This is the room whose members
-     * are its guest list, and it is on the wire so a client can say "in Friday Night Crew" rather
-     * than leaving a person to wonder why a table they can see is not in the public list.
-     */
-    roomId: string().optional(),
-
-    removed: boolean().optional(),
-
-    closedBy: literal('staff').optional(),
-
-    quick: boolean().optional(),
-    linkToken: string().optional(),
-
-    keptOut: array(string()).optional(),
-
-    stake: string().optional(),
-
-    money: tableMoney.optional(),
-
-    createdAt: string()
-});
-
-export type TableSummary = Infer<typeof tableSummary>;
-
-export const tableList = object({ tables: array(tableSummary) });
-
-export const tableCreateInput = object({
-    linkAudience: tableLinkAudience.optional(),
-    game: string({ max: 32 }),
-    seats: number({ int: true, min: 2, max: 32 }),
-    mode: tableMode,
-    privacy: tablePrivacy,
-    target: number({ int: true, min: 0, max: 9999 }),
-    cube: boolean(),
-    blinds: tableBlinds,
-
-    /** Asked for, and normalized like the cube: a game with no controls, or a turn-based table, stores none. */
-    clock: enumOf(CLOCKS).optional(),
-    chat: boolean(),
-    voice: voiceScope,
-    teams: boolean(),
-
-    /** Handles. Each one holds a chair until they take it or the host gives it away. */
-    invitees: array(string({ max: 32 })),
-
-    /**
-     * The conversation to open this table IN, making its members the guest list.
-     *
-     * Absent for a table opened from the games pages, which is the global kind. Present for one
-     * opened from a chat thread or a group, which is the kind the other people in that room can
-     * join and nobody else can see - and it DECIDES the privacy rather than travelling beside it,
-     * so `privacy` is ignored when this is here.
-     */
-    roomId: string({ max: 64 }).optional(),
-
-    stake: string({ max: 40 }).optional()
-});
-
-export const tableQuickInput = object({
-    humansOnly: boolean().optional(),
-    game: string({ max: 32 }),
-    seats: number({ int: true, min: 2, max: 9 }).optional(),
-    mode: tableMode.optional(),
-    target: number({ int: true, min: 1, max: 9999 }).optional(),
-    blinds: tableBlinds.optional(),
-    cube: boolean().optional(),
-    teams: boolean().optional(),
-    clock: enumOf(CLOCKS).optional(),
-    voice: voiceScope,
-    stake: string({ max: 40 }).optional(),
-    signature: string({ max: 4096 }).optional()
-});
-
-export const quickStakeInput = object({ game: string({ max: 32 }), stake: string({ max: 40 }) });
-
-export const readyInput = object({ ready: boolean(), signature: string({ max: 4096 }).optional() });
-
-export const leaveInput = object({ forfeit: boolean() });
-
-export const openQuery = object({ game: string().optional(), mode: tableMode.optional() });
-
-/** What a seat claim answers: the chair, or nothing when there was none to be had. */
-export const seatResult = object({
-    table: tableSummary,
-    seat: number().optional()
-});
-
-export const partyStage = enumOf(PARTY_STAGES);
-
-export const partyEnd = enumOf(PARTY_ENDS);
-
-export const partyView = object({
-    id: string(),
-    game: string(),
-    leader: string(),
-    member: string(),
-    stage: partyStage,
-    remainingMs: number({ int: true, min: 0 })
-});
-
-export type PartyView = Infer<typeof partyView>;
-
-export const partyInvite = object({
-    id: string(),
-    game: string(),
-    from: string(),
-    remainingMs: number({ int: true, min: 0 })
-});
-
-export type PartyInvite = Infer<typeof partyInvite>;
-
-export const partyEnded = object({
-    id: string(),
-    reason: partyEnd,
-    by: string().optional()
-});
-
-export const partyState = object({
-    party: partyView.optional(),
-    invites: array(partyInvite),
-    ended: partyEnded.optional()
-});
-
-export type PartyState = Infer<typeof partyState>;
-
-export const partyInput = object({
-    id: string({ max: 32 }),
-    game: string({ max: 32 })
-});
 
 /**
  * One seat, as the ENVELOPE knows it: who is in it and how their match went.

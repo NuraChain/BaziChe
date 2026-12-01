@@ -10,7 +10,7 @@ import { HttpError, ValidationError } from '@azerothjs/http';
 import { REFUSALS } from '../src/domains/match/refusals.ts';
 import { SHOP_REFUSALS, isShopRefusal, type ShopRefusal } from '../src/api/shop/shop.refusals.ts';
 import { shopRefusal } from '../src/api/shop/shop.service.ts';
-import { TABLE_REFUSALS } from '../src/domains/table/refusals.ts';
+import { TABLE_REFUSALS } from '../src/api/tables/tables.refusals.ts';
 
 const WORDS = Object.keys(SHOP_REFUSALS) as ShopRefusal[];
 

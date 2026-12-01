@@ -35,7 +35,7 @@ import { ConversationMember } from './entities/conversation-member.entity.ts';
 import { ConversationPin } from './entities/conversation-pin.entity.ts';
 import { Conversation } from './entities/conversation.entity.ts';
 import { Device } from '../devices/entities/device.entity.ts';
-import { Table } from '../../entities/table.entity.ts';
+import { Table } from '../tables/entities/table.entity.ts';
 import { Message, type MessageKind } from './entities/message.entity.ts';
 import { User } from '../auth/entities/user.entity.ts';
 import { VoiceNote } from './entities/voice-note.entity.ts';

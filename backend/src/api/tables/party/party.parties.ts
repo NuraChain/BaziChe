@@ -1,6 +1,6 @@
-import type { PartyState } from '../../schemas.ts';
-import type { Registry } from './registry.ts';
-import type { PartyRefusal } from './rules.ts';
+import type { PartyState } from '../tables.types.ts';
+import type { Registry } from './party.registry.ts';
+import type { PartyRefusal } from './party.rules.ts';
 
 export interface PartiesDeps
 {

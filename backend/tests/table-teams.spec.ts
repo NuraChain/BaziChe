@@ -9,8 +9,8 @@ import { describe, expect, it } from 'vitest';
 import '../src/entities/index.ts';
 import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { variantOf, type Variant } from '../src/engines/shared/sides.ts';
-import { PARTNERS, teamsOf } from '../src/domains/table/teams.ts';
-import { tableCreateInput } from '../src/schemas.ts';
+import { PARTNERS, teamsOf } from '../src/api/tables/tables.teams.ts';
+import { tableCreateInput } from '../src/api/tables/tables.schema.ts';
 import { tableRules } from '../src/api/games/games.schema.ts';
 import { TABLE_RULES, defaultTable } from '../../frontend/src/data/tables.ts';
 
@@ -40,7 +40,7 @@ describe('whether a table is two against two', () =>
 
     it('is asked of a module that imports nothing, so the browser asks the same one', () =>
     {
-        expect(readFileSync(join(HERE, '..', 'src', 'domains', 'table', 'teams.ts'), 'utf8')).not.toMatch(/^\s*import\s/m);
+        expect(readFileSync(join(HERE, '..', 'src', 'api', 'tables', 'tables.teams.ts'), 'utf8')).not.toMatch(/^\s*import\s/m);
     });
 
     it('has three answers for a game, and the catalogue, the wire and the list name the same three', () =>

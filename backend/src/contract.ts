@@ -212,14 +212,14 @@ export { NOTICES, NOTICE_OF } from './api/notifications/notifications.notices.ts
 export type { Notice } from './api/notifications/notifications.notices.ts';
 
 // domains/party/parties
-export { createParties } from './domains/party/parties.ts';
-export type { Parties, PartyWhy } from './domains/party/parties.ts';
+export { createParties } from './api/tables/party/party.parties.ts';
+export type { Parties, PartyWhy } from './api/tables/party/party.parties.ts';
 
 // domains/party/registry
-export { createRegistry } from './domains/party/registry.ts';
+export { createRegistry } from './api/tables/party/party.registry.ts';
 
 // domains/party/rules
-export { INVITE_MS, PARTY_REFUSALS, isPartyRefusal } from './domains/party/rules.ts';
+export { INVITE_MS, PARTY_REFUSALS, isPartyRefusal } from './api/tables/party/party.rules.ts';
 
 // domains/reconcile/kinds
 export { CHECKS_PAGE, CHECK_LISTS } from './domains/reconcile/kinds.ts';
@@ -254,27 +254,27 @@ export { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST, isSkill } from '.
 export type { Skill } from './domains/system/rules.ts';
 
 // domains/table/clocks
-export { CLOCK_DEFAULT, clockOf } from './domains/table/clocks.ts';
-export type { ClockId } from './domains/table/clocks.ts';
+export { CLOCK_DEFAULT, clockOf } from './api/tables/tables.clocks.ts';
+export type { ClockId } from './api/tables/tables.clocks.ts';
 
 // domains/table/quick
-export { chairFor, quickOf, seatsByDefault } from './domains/table/quick.ts';
-export type { QuickAsk } from './domains/table/quick.ts';
+export { chairFor, quickOf, seatsByDefault } from './api/tables/tables.quick.ts';
+export type { QuickAsk } from './api/tables/tables.quick.ts';
 
 // domains/table/refusals
-export { TABLE_REFUSALS, isTableRefusal } from './domains/table/refusals.ts';
-export type { TableRefusal } from './domains/table/refusals.ts';
+export { TABLE_REFUSALS, isTableRefusal } from './api/tables/tables.refusals.ts';
+export type { TableRefusal } from './api/tables/tables.refusals.ts';
 
 // domains/table/teams
-export { guestChairs, teamsOf } from './domains/table/teams.ts';
-export type { Partners } from './domains/table/teams.ts';
+export { guestChairs, teamsOf } from './api/tables/tables.teams.ts';
+export type { Partners } from './api/tables/tables.teams.ts';
 
 // domains/table/voices
-export { scopeFor } from './domains/table/voices.ts';
-export type { VoiceScope } from './domains/table/voices.ts';
+export { scopeFor } from './api/tables/tables.voices.ts';
+export type { VoiceScope } from './api/tables/tables.voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, StaffList, StaffLog, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, MatchProof, MatchView, MatchWatch, SeasonView, StaffList, StaffLog, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -317,3 +317,5 @@ export type { InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedP
 
 export type { GameSummary, LeaderboardWindow, LiveCounts, SiteNotice } from './api/games/games.contract.ts';
 export type { Standing } from './api/games/games.contract.ts';
+
+export type { PartyInvite, PartyState, PartyView, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary } from './api/tables/tables.contract.ts';

@@ -11,7 +11,7 @@ import type { HokmRefusal } from '../src/engines/hokm/rules/state.ts';
 import type { PokerRefusal } from '../src/engines/poker/rules/state.ts';
 import type { RefusalReason } from '../src/engines/ludo/rules/state.ts';
 import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
-import { teamsOf } from '../src/domains/table/teams.ts';
+import { teamsOf } from '../src/api/tables/tables.teams.ts';
 import { matchPlay } from '../src/engines/engines.schema.ts';
 import { matchLog } from '../src/engines/engines.schema.ts';
 import { matchBoard } from '../src/engines/engines.schema.ts';

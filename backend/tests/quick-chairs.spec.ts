@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { chairFor } from '../src/domains/table/quick.ts';
+import { chairFor } from '../src/api/tables/tables.quick.ts';
 
 describe('the chair a quick search takes', () =>
 {

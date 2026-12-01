@@ -2,14 +2,12 @@ import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 
 import { onlyAdmin } from './core/http/found.ts';
-import { offChain, requireSession } from './core/http/auth.ts';
+import { requireSession } from './core/http/auth.ts';
 import type { Ports } from './ports.ts';
 import {
 
     adminRate,
     adminRateInput,
-    voiceSwitch,
-    quickStakeInput,
     adminClearInput,
     adminHistoryQuery,
     adminLiftInput,
@@ -78,33 +76,18 @@ import {
     staffList,
     staffLog,
     staffLogQuery,
-    openQuery,
-    leaveInput,
-    readyInput,
-    seatResult,
-    tableCreateInput,
-    tableList,
-    tableQuickInput,
-    tableSummary,
     matchView,
     matchWatch,
-    matchProof,
-    watchableTables,
-    matchDelta,
+    matchProof, matchDelta,
     matchAck,
     matchActionInput,
     matchPlayInput,
-    historyQuery,
-    partyInput,
-    partyState
+    historyQuery
 } from './schemas.ts';
-import { stakeTerms } from './api/vault/vault.schema.ts';
 import { vaultAmountInput } from './api/vault/vault.schema.ts';
 import { matchHistory } from './api/profile/profile.schema.ts';
-import { personRef } from './api/friends/friends.schema.ts';
 import { supportReply, supportRef, supportThreadQuery, supportThread, supportListQuery, supportList } from './api/support/support.schema.ts';
 import { sinceQuery } from './core/lib/wire.ts';
-import { ack } from './core/lib/wire.ts';
 import { walletCall } from './core/lib/wire.ts';
 import { supportRoutes } from './api/support/support.routes.ts';
 import { metaRoutes } from './api/meta/meta.routes.ts';
@@ -123,9 +106,7 @@ import { donationsRoutes } from './api/donations/donations.routes.ts';
 import { marketsRoutes } from './api/markets/markets.routes.ts';
 import { invitesRoutes } from './api/invites/invites.routes.ts';
 import { gamesRoutes } from './api/games/games.routes.ts';
-
-/** Whether a table's stake, as it arrives, asks for any NURA at all. */
-const staked = (stake: string | undefined) => stake !== undefined && /[1-9]/.test(stake);
+import { tablesRoutes } from './api/tables/tables.routes.ts';
 
 export function buildApi(ports: Ports)
 {
@@ -355,171 +336,7 @@ export function buildApi(ports: Ports)
         ...friendsRoutes(ports, session),
         ...groupsRoutes(ports, session),
         ...channelsRoutes(ports, session),
-
-        /**
-         * Tables.
-         *
-         * A table is a SEAT CONTAINER. Nothing here starts, plays or scores a game, and nothing
-         * pretends to: the domain stops at the seam a game engine plugs into, so the furthest a
-         * table gets is `ready` - every chair taken.
-         *
-         * Guarded at the feature. Reads are open to any signed-in account for a public table,
-         * and a table this caller cannot see answers exactly as one that does not exist.
-         */
-        tables: feature('/tables', [session], (routes) => ({
-            /** Where this account is already sitting. Survives a reload and a second device. */
-            mine: routes.get('/mine', { output: tableList }, async (context) => ({
-                tables: await ports.table.mine(context.principal.userId)
-            })),
-
-            // A stake is NURA in the vault, signed for with the wallet, so a guest plays for nothing.
-            create: routes.post('/', { input: tableCreateInput, output: tableSummary }, (context) =>
-            {
-                if (staked(context.input.stake))
-                {
-                    offChain(context.principal);
-                }
-                return ports.table.create(context.principal.userId, context.input);
-            }),
-
-            quick: routes.post('/quick', { input: tableQuickInput, output: tableSummary }, (context) =>
-            {
-                if (staked(context.input.stake))
-                {
-                    offChain(context.principal);
-                }
-                return ports.table.quick(context.principal.userId, context.input);
-            }),
-
-            quickStake: routes.post('/quick/stake', { input: quickStakeInput, output: stakeTerms }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.table.quickStake(context.principal.userId, context.input.game, context.input.stake);
-            }),
-
-            linked: routes.get('/:id/invite/:token', { output: tableSummary }, async (context) =>
-            {
-                const table = await ports.table.view(context.principal.userId, context.params.id, context.params.token);
-                if (table === null)
-                {
-                    throw new NotFoundError('No table there.');
-                }
-                return table;
-            }),
-
-            claimLinked: routes.post('/:id/invite/:token/seat', { output: seatResult }, async (context) =>
-            {
-                const { table, seat } = await ports.table.claim(context.principal.userId, context.params.id, context.params.token);
-                return seat === null ? { table } : { table, seat };
-            }),
-
-            /** Resolves the short code somebody pasted into a chat. */
-            byCode: routes.get('/code/:code', { output: tableSummary }, async (context) =>
-            {
-                const table = await ports.table.byCode(context.principal.userId, context.params.code);
-                if (table === null)
-                {
-                    throw new NotFoundError('No table there.');
-                }
-                return table;
-            }),
-
-            view: routes.get('/:id', { output: tableSummary }, async (context) =>
-            {
-                const table = await ports.table.view(context.principal.userId, context.params.id);
-                if (table === null)
-                {
-                    throw new NotFoundError('No table there.');
-                }
-                return table;
-            }),
-
-            /**
-             * Sits down.
-             *
-             * 200 either way, with `seat` absent when the table filled up first. Two people
-             * reaching for the last chair is the ordinary case, not an exception - and an error
-             * would make the loser's client show a failure for something that simply happened.
-             */
-            claim: routes.post('/:id/seat', { output: seatResult }, async (context) =>
-            {
-                const claimed = await ports.table.claim(context.principal.userId, context.params.id);
-                return claimed.seat === null
-                    ? { table: claimed.table }
-                    : { table: claimed.table, seat: claimed.seat };
-            }),
-
-            leave: routes.post('/:id/leave', { input: leaveInput, output: ack }, async (context) =>
-            {
-                await ports.table.leave(context.principal.userId, context.params.id, context.input.forfeit);
-                return { ok: true };
-            }),
-
-            ready: routes.post('/:id/ready', { input: readyInput, output: tableSummary },
-                (context) => ports.table.setReady(context.principal.userId, context.params.id, context.input.ready, context.input.signature)),
-
-            stake: routes.post('/:id/stake', { output: stakeTerms }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.table.stake(context.principal.userId, context.params.id);
-            }),
-
-            /**
-             * Tables with a game running on them, declared BEFORE `/:id` so the literal is not
-             * swallowed by the parameter pattern.
-             */
-            watchable: routes.get('/watching', { query: openQuery, output: watchableTables }, (context) =>
-                ports.match.watchable(context.principal.userId, context.query.game ?? null)),
-
-            invite: routes.post('/:id/invite', { input: personRef, output: tableSummary },
-                (context) => ports.table.invite(context.principal.userId, context.params.id, context.input.id)),
-
-            remove: routes.post('/:id/remove', { input: personRef, output: tableSummary },
-                (context) => ports.table.remove(context.principal.userId, context.params.id, context.input.id)),
-
-            close: routes.post('/:id/close', { output: ack }, async (context) =>
-            {
-                await ports.table.close(context.principal.userId, context.params.id);
-                return { ok: true };
-            }),
-
-            voice: routes.post('/:id/voice', { input: voiceSwitch, output: tableSummary },
-                (context) => ports.table.setVoice(context.principal.userId, context.params.id, context.input.voice)),
-
-            /**
-             * Deals the board.
-             *
-             * A table verb rather than a match one, because until this runs there is no match to
-             * address. Any seated player may press it once every chair is taken and everybody is
-             * ready: the precondition is already unanimous, so asking the host as well would be
-             * ceremony that strands a table whose host closed the tab. Pressing it twice, or four
-             * people pressing it at once, answers with the one match that exists.
-             */
-            start: routes.post('/:id/start', { output: matchView },
-                (context) => ports.match.start(context.principal.userId, context.params.id))
-        })),
-
-        parties: feature('/parties', [session], (routes) => ({
-            state: routes.get('/', { output: partyState }, (context) => ports.party.state(context.principal.userId)),
-
-            invite: routes.post('/', { input: partyInput, output: partyState },
-                (context) => ports.party.invite(context.principal.userId, context.input.id, context.input.game)),
-
-            accept: routes.post('/:id/accept', { output: partyState },
-                (context) => ports.party.accept(context.principal.userId, context.params.id)),
-
-            decline: routes.post('/:id/decline', { output: ack }, async (context) =>
-            {
-                await ports.party.decline(context.principal.userId, context.params.id);
-                return { ok: true };
-            }),
-
-            leave: routes.post('/:id/leave', { output: ack }, async (context) =>
-            {
-                await ports.party.leave(context.principal.userId, context.params.id);
-                return { ok: true };
-            })
-        })),
+        ...tablesRoutes(ports, session),
         ...callsRoutes(ports, session),
 
         /**

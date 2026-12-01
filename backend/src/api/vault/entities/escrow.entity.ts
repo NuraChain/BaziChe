@@ -1,6 +1,6 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Match } from '../../../entities/match.entity.ts';
-import { Table } from '../../../entities/table.entity.ts';
+import { Table } from '../../tables/entities/table.entity.ts';
 
 import type { EscrowState } from '../vault.policy.ts';
 

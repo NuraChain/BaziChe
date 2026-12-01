@@ -6,10 +6,10 @@ import { describe, expect, it } from 'vitest';
 
 import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { cubeLive } from '../src/engines/backgammon/rules/cube.ts';
-import { CLOCK_DEFAULT, clockFor } from '../src/domains/table/clocks.ts';
-import { quickOf, seatsByDefault, type QuickAsk, type QuickFilter, type QuickMake, type QuickRules } from '../src/domains/table/quick.ts';
-import { teamsOf } from '../src/domains/table/teams.ts';
-import { tableQuickInput } from '../src/schemas.ts';
+import { CLOCK_DEFAULT, clockFor } from '../src/api/tables/tables.clocks.ts';
+import { quickOf, seatsByDefault, type QuickAsk, type QuickFilter, type QuickMake, type QuickRules } from '../src/api/tables/tables.quick.ts';
+import { teamsOf } from '../src/api/tables/tables.teams.ts';
+import { tableQuickInput } from '../src/api/tables/tables.schema.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -302,7 +302,7 @@ describe('where a quick search is worked out', () =>
 {
     it('is a module that imports nothing, so the browser asks the same one', () =>
     {
-        const source = readFileSync(join(HERE, '..', 'src', 'domains', 'table', 'quick.ts'), 'utf8');
+        const source = readFileSync(join(HERE, '..', 'src', 'api', 'tables', 'tables.quick.ts'), 'utf8');
 
         expect(source).not.toMatch(/^\s*import\s/m);
         expect(source).not.toMatch(/\bfrom\s+['"]/);

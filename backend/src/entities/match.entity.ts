@@ -1,6 +1,6 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Game } from '../api/games/entities/game.entity.ts';
-import { Table } from './table.entity.ts';
+import { Table } from '../api/tables/entities/table.entity.ts';
 import type { Variant } from '../engines/shared/sides.ts';
 import type { RandomnessProtocol } from '../engines/shared/randomness.ts';
 

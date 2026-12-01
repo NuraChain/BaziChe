@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { HttpError, NotFoundError, ValidationError, errorResponse } from '@azerothjs/http';
 
 import { REFUSALS } from '../src/domains/match/refusals.ts';
-import { TABLE_REFUSALS, isTableRefusal, type TableRefusal } from '../src/domains/table/refusals.ts';
-import { noInvitee, tableRefusal } from '../src/domains/table/service.ts';
+import { TABLE_REFUSALS, isTableRefusal, type TableRefusal } from '../src/api/tables/tables.refusals.ts';
+import { noInvitee, tableRefusal } from '../src/api/tables/tables.service.ts';
 import { sourceText } from './sources.ts';
 
 const WORDS = Object.keys(TABLE_REFUSALS) as TableRefusal[];
@@ -16,7 +16,7 @@ const FRAMEWORK = [400, 401, 403, 404, 405, 409, 413, 415, 422, 429, 499, 500, 5
     .concat(new ValidationError({}).code);
 
 
-const THROWERS = ['domains/table/service.ts', 'domains/match/service.ts', 'api/vault/vault.service.ts', 'api/vault/vault.admin.ts', 'services.ts'];
+const THROWERS = ['api/tables/tables.service.ts', 'domains/match/service.ts', 'api/vault/vault.service.ts', 'api/vault/vault.admin.ts', 'services.ts'];
 
 const sourceOf = (path: string) => sourceText(path);
 
@@ -116,7 +116,7 @@ describe('somebody the host took out of a table', () =>
 
     it('is the one word the removal adds: whoever may not ask for it is answered as for a table that is not there', async () =>
     {
-        const source = sourceOf('domains/table/service.ts');
+        const source = sourceOf('api/tables/tables.service.ts');
         const removal = source.slice(source.indexOf('async remove('), source.indexOf('async close('));
 
         const missing = removal.match(/new NotFoundError\('[^']*'\)/g) ?? [];
@@ -153,7 +153,7 @@ describe('nobody to invite', () =>
 
     it('is the only thing an invitation says about who somebody is, a name nobody holds included', () =>
     {
-        const source = sourceOf('domains/table/service.ts');
+        const source = sourceOf('api/tables/tables.service.ts');
 
         expect(['You cannot reach that account.', 'They are not taking invitations'].filter((old) => source.includes(old))).toEqual([]);
         expect(sourceOf('services.ts').includes('throw noInvitee()')).toBe(true);

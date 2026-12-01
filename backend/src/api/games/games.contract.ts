@@ -27,3 +27,4 @@ export {
     type SiteNotice,
     type Standing
 } from './games.types.ts';
+export { gamesRoutes } from './games.routes.ts';

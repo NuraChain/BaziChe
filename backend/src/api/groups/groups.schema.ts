@@ -1,7 +1,7 @@
 import { array, boolean, enumOf, number, literal, object, record } from '@azerothjs/schema';
 import { FIRST_MEMBERS_MOST, GROUP_EVENTS, GROUP_REPORT_STATES, GROUP_RIGHTS, GROUP_ROLES } from './groups.roles.ts';
 import { string } from '../../core/lib/wire.ts';
-import { personSummary, reportCategory } from '../friends/friends.schema.ts';
+import { personSummary, reportCategory } from '../friends/friends.contract.ts';
 
 export const groupRole = enumOf(GROUP_ROLES);
 

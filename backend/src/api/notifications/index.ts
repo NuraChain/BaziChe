@@ -6,7 +6,6 @@ export * from './notifications.contract.ts';
 export { createNotifyPort, type NotifyPortDeps } from './notifications.port.ts';
 export { makePushKeys, pushKeys, subjectOf } from './notifications.push-keys.ts';
 export { PUSH_TIMEOUT_MS, type PushOutcome, sendPush, type VapidKeys, vapidToken } from './notifications.push.ts';
-export { notificationsRoutes } from './notifications.routes.ts';
 export { createNotifyService, type NotificationRow, PAGE } from './notifications.service.ts';
 export { Notification, PushSubscription };
 

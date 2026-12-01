@@ -1,6 +1,6 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { InviteCode } from './invite-code.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 
 import type { InviteFlag } from '../invites.policy.ts';
 

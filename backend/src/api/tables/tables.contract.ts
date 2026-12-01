@@ -75,5 +75,7 @@ export {
     seatsByDefault
 } from './tables.quick.ts';
 export { isTableRefusal, TABLE_REFUSALS, type TableRefusal } from './tables.refusals.ts';
+export { tablesRoutes } from './tables.routes.ts';
+export { strikes, type WaitingSeat } from './tables.sweep.ts';
 export { guestChairs, type Partners, PARTNERS, teamsOf } from './tables.teams.ts';
 export { callOf, scopeFor, VOICE_SCOPES, type VoiceScope } from './tables.voices.ts';

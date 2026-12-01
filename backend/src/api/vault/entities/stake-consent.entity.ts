@@ -1,6 +1,6 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { Table } from '../../tables/entities/table.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { Table } from '../../tables/index.ts';
+import { User } from '../../auth/index.ts';
 
 @Check('stake_consents_nonce_shape', `nonce ~ '^0x[0-9a-f]{64}$'`)
 @Check('stake_consents_commitment_shape', `commitment ~ '^0x[0-9a-f]{64}$'`)

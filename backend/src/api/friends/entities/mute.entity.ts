@@ -1,5 +1,5 @@
 import { Check, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 
 export type MuteSubject = 'person' | 'conversation' | 'game' | 'notice';
 

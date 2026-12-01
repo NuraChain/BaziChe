@@ -1,12 +1,12 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { User } from '../../auth/entities/user.entity.ts';
-import { Game } from '../../games/entities/game.entity.ts';
-import { MatchPlayer } from '../../matches/entities/match-player.entity.ts';
-import { Match } from '../../matches/entities/match.entity.ts';
-import { TableSeat } from '../../tables/entities/table-seat.entity.ts';
-import { Table } from '../../tables/entities/table.entity.ts';
-import { Escrow } from '../../vault/entities/escrow.entity.ts';
+import { User } from '../../auth/index.ts';
+import { Game } from '../../games/index.ts';
+import { MatchPlayer } from '../../matches/index.ts';
+import { Match } from '../../matches/index.ts';
+import { TableSeat } from '../../tables/index.ts';
+import { Table } from '../../tables/index.ts';
+import { Escrow } from '../../vault/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../../core/lib/keyset.ts';
 import type { AdminMatches, AdminPlay, AdminTables } from '../admin.types.ts';
 import { PLAY_PAGE, STUCK_KINDS, outranks, type MatchList, type StaffRole, type StuckKind } from '../admin.roles.ts';

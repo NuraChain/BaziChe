@@ -2,10 +2,10 @@ import { webcrypto, type webcrypto as WebCrypto } from 'node:crypto';
 import type { DataSource } from 'typeorm';
 import { privateKeyToAccount } from 'viem/accounts';
 
-import { pairKeyOf } from '../../api/chat/chat.service.ts';
-import { deviceText } from '../../api/auth/auth.signature.ts';
-import { deviceIdFrom } from '../../api/devices/devices.id.ts';
-import { SWITCH_COLUMNS, SWITCH_DEFAULTS, SWITCHES } from '../../api/groups/groups.roles.ts';
+import { pairKeyOf } from '../../api/chat/index.ts';
+import { deviceText } from '../../api/auth/auth.contract.ts';
+import { deviceIdFrom } from '../../api/devices/index.ts';
+import { SWITCH_COLUMNS, SWITCH_DEFAULTS, SWITCHES } from '../../api/groups/groups.contract.ts';
 import { firstRow, rowsOf } from '../lib/rows.ts';
 import { WALLET_FIXTURES, WALLET_FRIENDSHIPS, WALLET_GROUP } from './wallet-fixtures.ts';
 

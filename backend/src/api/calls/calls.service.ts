@@ -5,12 +5,12 @@ import { In, IsNull, type DataSource, type EntityManager } from 'typeorm';
 
 import { Call } from './entities/call.entity.ts';
 import { CallParticipant } from './entities/call-participant.entity.ts';
-import { Conversation } from '../chat/entities/conversation.entity.ts';
-import { ConversationMember } from '../chat/entities/conversation-member.entity.ts';
-import { User } from '../auth/entities/user.entity.ts';
+import { Conversation } from '../chat/index.ts';
+import { ConversationMember } from '../chat/index.ts';
+import { User } from '../auth/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
-import { FACES, mayIn, outranks, type GroupRight, type GroupRole, type GroupStanding, type GroupSwitches } from '../groups/groups.roles.ts';
-import type { SocialService } from '../friends/friends.service.ts';
+import { FACES, mayIn, outranks, type GroupRight, type GroupRole, type GroupStanding, type GroupSwitches } from '../groups/groups.contract.ts';
+import type { SocialService } from '../friends/index.ts';
 import { CALL_REFUSALS, type CallRefusal } from './calls.refusals.ts';
 import { callMoved } from './calls.rooms.ts';
 import { ALONE_SECONDS, EMPTY_SECONDS, GROUP_CALL_MOST, RING_SECONDS, type CallEnding, type CallKind, type CallState } from './calls.rules.ts';

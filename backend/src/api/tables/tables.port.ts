@@ -1,11 +1,11 @@
 import type { Note } from '../../core/logger.ts';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import type { MatchLoad, createMatchService } from '../matches/matches.service.ts';
-import type { createChatService } from '../chat/chat.service.ts';
-import type { createSocialService } from '../friends/friends.service.ts';
-import type { Notification } from '../notifications/notifications.types.ts';
-import { seatsOfMask } from '../vault/vault.policy.ts';
-import type { createStakeService } from '../vault/vault.service.ts';
+import type { MatchLoad, createMatchService } from '../matches/index.ts';
+import type { createChatService } from '../chat/index.ts';
+import type { createSocialService } from '../friends/index.ts';
+import type { Notification } from '../notifications/notifications.contract.ts';
+import { seatsOfMask } from '../vault/vault.contract.ts';
+import type { createStakeService } from '../vault/index.ts';
 import { isClock } from './tables.clocks.ts';
 import { noInvitee, type TableRow, type createTableService } from './tables.service.ts';
 import type { TablePort, TableSummary } from './tables.types.ts';

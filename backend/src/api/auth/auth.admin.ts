@@ -1,4 +1,4 @@
-import { ownersOf } from '../admin/admin.roles.ts';
+import { ownersOf } from '../admin/admin.contract.ts';
 
 export function isAdminAddress(address: string | null, admin: string)
 {

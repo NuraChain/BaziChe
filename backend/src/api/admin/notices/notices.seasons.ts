@@ -1,6 +1,6 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 import { Season } from '../entities/season.entity.ts';
 import { affectedBy } from '../../../core/lib/rows.ts';
 import type { AdminSeasons, SeasonView } from '../admin.types.ts';

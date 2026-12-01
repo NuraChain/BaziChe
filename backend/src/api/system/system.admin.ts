@@ -1,11 +1,11 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Game } from '../games/entities/game.entity.ts';
+import { Game } from '../games/index.ts';
 import { Setting } from '../../core/db/entities/setting.entity.ts';
 import { cursorOf, instantOf, keyOf, keysetAfter, type Keyed } from '../../core/lib/keyset.ts';
 import { rowsOf } from '../../core/lib/rows.ts';
-import type { AdminSystem, AdminSystemPlayer, AdminSystemPlayers } from '../admin/admin.types.ts';
-import { record, staffRefusal, type Actor } from '../admin/staff/staff.service.ts';
+import type { AdminSystem, AdminSystemPlayer, AdminSystemPlayers } from '../admin/admin.contract.ts';
+import { record, staffRefusal, type Actor } from '../admin/index.ts';
 import { hasSystemSeat, isSystem } from './system.sql.ts';
 import {
     POOL_LEAST,

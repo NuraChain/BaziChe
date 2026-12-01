@@ -1,5 +1,5 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 
 export type NotificationKind = 'friend-request' | 'friend-accepted' | 'group-added' | 'table-invite' | 'table-removed' | 'message' | 'turn' | 'invite-joined' | 'invite-played' | 'gift' | 'donation' | 'group-request' | 'group-approved' | 'group-owner' | 'channel-invite' | 'group-report' | 'call' | 'call-missed' | 'group-call';
 

@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import type { achievementTier, achievementRarity, earnedAchievement, playerRecord, progress, achievementFamily, achievementSummary, achievementLadder, personRecord, matchHistoryEntry, matchHistory, profileSponsorAsk, chainProfileState, chainProfile, chainPerson, chainFace, chainCall, publicPerson } from './profile.schema.ts';
-import type { NftPage } from '../nfts/nfts.types.ts';
+import type { NftPage } from '../nfts/nfts.contract.ts';
 
 export type AchievementTier = Infer<typeof achievementTier>;
 

@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import type { shopCollection, shopState, shopOrder, shopPaying, shopPurchase, shopOrders, shopBalance, shopEarnings, tableLook } from './shop.schema.ts';
-import type { WalletCall } from '../../contract.ts';
+import type { WalletCall } from '../../core/lib/wire.ts';
 import type { ShopSlot } from './shop.catalogue.ts';
 
 export type ShopCollectionView = Infer<typeof shopCollection>;

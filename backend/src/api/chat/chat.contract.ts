@@ -57,6 +57,7 @@ export {
     recipientList,
     voiceAad
 } from './chat.envelope.ts';
+export { FILE_REACHED_BY_ME, fileNamed } from './chat.file-rules.ts';
 export {
     ALBUM_HOLDS,
     type AlbumHolds,
@@ -84,6 +85,7 @@ export {
 } from './chat.files.ts';
 export { MEDIA_KINDS, MEDIA_PAGE, type MediaKind, THREAD_MOST, THREAD_PAGE, threadSize } from './chat.pages.ts';
 export { isMessageRefusal, MESSAGE_REFUSALS, type MessageRefused } from './chat.refusals.ts';
+export { chatRoutes } from './chat.routes.ts';
 export {
     VOICE_DAY_BYTES,
     VOICE_FILE_LEAST,

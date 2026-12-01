@@ -2,7 +2,7 @@ import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
 import { sinceQuery } from '../../core/lib/wire.ts';
-import { matchHistory } from '../profile/profile.schema.ts';
+import { matchHistory } from '../profile/profile.contract.ts';
 import {
     historyQuery,
     matchAck,

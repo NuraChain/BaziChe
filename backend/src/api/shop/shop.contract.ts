@@ -72,6 +72,15 @@ export {
     tierOf
 } from './shop.catalogue.ts';
 export {
+    chosenIn,
+    listLookColumns,
+    PROFILE_LOOKS,
+    type ProfileLookColumn,
+    profileLookColumns,
+    type ProfileLooks,
+    worn
+} from './shop.looks.ts';
+export {
     ORDER_STATES,
     type OrderState,
     OWNED_VIA,
@@ -83,3 +92,4 @@ export {
 } from './shop.policy.ts';
 export { isShopRefusal, SHOP_REFUSALS, type ShopRefusal } from './shop.refusals.ts';
 export { isRepricePercent, movedBy, type Priced, REPRICE_LEAST, REPRICE_MOST, repriced } from './shop.reprice.ts';
+export { shopRoutes } from './shop.routes.ts';

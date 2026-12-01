@@ -5,6 +5,17 @@
  * a decorated entity.
  */
 export {
+    type Audit,
+    AUDIT_PAGE,
+    type AuditAsk,
+    audited,
+    type Auditor,
+    type Finding,
+    nothing,
+    RECENT,
+    type Words
+} from './reconcile.audit.ts';
+export {
     CHECK_FAMILIES,
     CHECK_KINDS,
     CHECK_LISTS,

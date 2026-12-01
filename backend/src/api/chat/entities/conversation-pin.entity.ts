@@ -1,7 +1,7 @@
 import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { Conversation } from './conversation.entity.ts';
 import { Message } from './message.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 
 /**
  * A message pinned at the head of its conversation, for everybody in it.

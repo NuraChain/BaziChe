@@ -1,7 +1,7 @@
 import { Check, Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
 
 import { Game } from './game.entity.ts';
-import type { Partners } from '../../tables/tables.teams.ts';
+import type { Partners } from '../../tables/tables.contract.ts';
 
 /** How a game decides who goes first and what is random. */
 /** Whether anything is wagered. `play-money` is chips with no value; there is no real money. */

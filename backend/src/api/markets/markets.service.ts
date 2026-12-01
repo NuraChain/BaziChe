@@ -6,18 +6,18 @@ import { marketIdOf, termsHashOf, type MarketOnChain, type MarketsCall, type Mar
 import { MarketDisclosure } from './entities/market-disclosure.entity.ts';
 import { MarketPosition } from './entities/market-position.entity.ts';
 import { Market } from './entities/market.entity.ts';
-import { MatchPlayer } from '../matches/entities/match-player.entity.ts';
-import { Match } from '../matches/entities/match.entity.ts';
-import { Table } from '../tables/entities/table.entity.ts';
+import { MatchPlayer } from '../matches/index.ts';
+import { Match } from '../matches/index.ts';
+import { Table } from '../tables/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { MarketChoice, MarketLook, MarketPaying, MarketPositions, MarketPositionView, MarketsState } from './markets.types.ts';
 import type { WalletCall } from '../../core/lib/wire.ts';
 import type { Engine } from '../../engines/shared/engine.ts';
-import { voidedOf } from '../matches/matches.service.ts';
-import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding, type Words } from '../reconcile/reconcile.audit.ts';
-import { claimVerdict, marketVerdict, positionVerdict, type Given, type MarketAfter, type PositionAfter } from '../reconcile/reconcile.verdicts.ts';
-import { eligibilityOf, WEI_PER_NURA, weiOf, type Eligibility, type Standing } from '../vault/vault.policy.ts';
-import { hasSystemSeat } from '../system/system.sql.ts';
+import { voidedOf } from '../matches/index.ts';
+import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding, type Words } from '../reconcile/reconcile.contract.ts';
+import { claimVerdict, marketVerdict, positionVerdict, type Given, type MarketAfter, type PositionAfter } from '../reconcile/index.ts';
+import { eligibilityOf, WEI_PER_NURA, weiOf, type Eligibility, type Standing } from '../vault/vault.contract.ts';
+import { hasSystemSeat } from '../system/system.contract.ts';
 import { choicesOf, verdictOf } from './markets.outcomes.ts';
 import {
     LEAST_STAKE_NURA,

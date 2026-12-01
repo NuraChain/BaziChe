@@ -8,7 +8,6 @@ import { Referral } from './entities/referral.entity.ts';
 export * from './invites.contract.ts';
 export { inviterWalletOf } from './invites.inviter.ts';
 export { createInvitePort, type InvitePortDeps } from './invites.port.ts';
-export { invitesRoutes } from './invites.routes.ts';
 export { createInviteService, inviteRefusal, noInvite } from './invites.service.ts';
 export { EstablishedPlayer, InviteBoardOff, InviteCode, InviteVisit, Referral };
 

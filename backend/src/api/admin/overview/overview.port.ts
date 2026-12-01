@@ -1,4 +1,4 @@
-import { poolOf } from '../../reconcile/reconcile.sample.ts';
+import { poolOf } from '../../reconcile/index.ts';
 import { may } from '../admin.roles.ts';
 import type { AdminPort } from '../admin.types.ts';
 import type { AdminKit } from '../admin.port.ts';

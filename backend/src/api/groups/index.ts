@@ -10,8 +10,6 @@ import { Group } from './entities/group.entity.ts';
 
 export * from './groups.contract.ts';
 export { createGroupPort, type GroupPortDeps } from './groups.port.ts';
-export { saidOf } from './groups.reports.ts';
-export { groupsRoutes } from './groups.routes.ts';
 export {
     type Changed,
     createGroupService,
@@ -25,7 +23,6 @@ export {
     type ReportCopyRow,
     switchesOf
 } from './groups.service.ts';
-export { candidatesFor, checkSlug, SLUG_MAX, slugFromName, type SlugRefusal } from './groups.slug.ts';
 export { GroupBan, GroupEvent, GroupInvite, GroupMember, GroupMute, GroupReport, GroupRequest, Group };
 
 /** The module's entities, for the data source. */

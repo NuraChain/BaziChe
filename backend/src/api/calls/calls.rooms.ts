@@ -2,7 +2,7 @@ import type { DataSource } from 'typeorm';
 
 import { Call } from './entities/call.entity.ts';
 import { CallParticipant } from './entities/call-participant.entity.ts';
-import { ConversationMember } from '../chat/entities/conversation-member.entity.ts';
+import { ConversationMember } from '../chat/index.ts';
 import { CALL_ROOM, GROUP_CALL_MOST, type CallKind } from './calls.rules.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

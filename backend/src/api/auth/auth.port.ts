@@ -1,15 +1,15 @@
 import { BadRequestError, ConflictError } from '@azerothjs/http';
 import type { ServerConfig } from '../../core/env.ts';
 import { readSessionToken } from '../../core/http/auth.ts';
-import type { Notification } from '../notifications/notifications.types.ts';
+import type { Notification } from '../notifications/notifications.contract.ts';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import type { GrantedRole, StaffRole } from '../admin/admin.roles.ts';
-import { isDeviceId } from '../devices/devices.id.ts';
-import { namesDevice } from '../devices/devices.resource.ts';
-import type { createDeviceService } from '../devices/devices.service.ts';
-import type { createInviteService } from '../invites/invites.service.ts';
-import type { createNotifyService } from '../notifications/notifications.service.ts';
-import { worn, type ProfileLooks } from '../shop/shop.looks.ts';
+import type { GrantedRole, StaffRole } from '../admin/admin.contract.ts';
+import { isDeviceId } from '../devices/index.ts';
+import { namesDevice } from '../devices/devices.contract.ts';
+import type { createDeviceService } from '../devices/index.ts';
+import type { createInviteService } from '../invites/index.ts';
+import type { createNotifyService } from '../notifications/index.ts';
+import { worn, type ProfileLooks } from '../shop/shop.contract.ts';
 import type { createIdentityService } from './auth.service.ts';
 import type { Account, IdentityPort } from './auth.types.ts';
 

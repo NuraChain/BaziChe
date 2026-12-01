@@ -21,6 +21,7 @@ export {
     voteInput
 } from './channels.schema.ts';
 export { type ChannelPort, type ChannelPost, type ChannelSummary } from './channels.types.ts';
+export { channelsRoutes } from './channels.routes.ts';
 export {
     CHANNEL_BIO_MOST,
     CHANNEL_NAME_LEAST,

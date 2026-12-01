@@ -2,22 +2,22 @@ import { In, type DataSource, type EntityManager } from 'typeorm';
 import { getAddress, toHex, zeroAddress, type Address, type Hex } from 'viem';
 
 import { itemOf, orderIdOf, type Quote, type ShopAsked, type ShopCall, type ShopChain } from '../../core/chain/shop.ts';
-import { Friendship } from '../friends/entities/friendship.entity.ts';
+import { Friendship } from '../friends/index.ts';
 import { EquippedItem } from './entities/equipped-item.entity.ts';
 import { OwnedItem } from './entities/owned-item.entity.ts';
 import { ShopCollection } from './entities/shop-collection.entity.ts';
 import { ShopItem } from './entities/shop-item.entity.ts';
 import { ShopOrder } from './entities/shop-order.entity.ts';
-import { User } from '../auth/entities/user.entity.ts';
+import { User } from '../auth/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { ShopOrderView, ShopPaying, ShopPurchase, ShopState } from './shop.types.ts';
-import { inviterWalletOf } from '../invites/invites.inviter.ts';
-import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/reconcile.audit.ts';
-import { orderVerdict, type OrderAfter, type Sold } from '../reconcile/reconcile.verdicts.ts';
+import { inviterWalletOf } from '../invites/index.ts';
+import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/reconcile.contract.ts';
+import { orderVerdict, type OrderAfter, type Sold } from '../reconcile/index.ts';
 import { FEATURED_FIRST, SHOP_COLLECTIONS, bundleOf, bundlePriceFor, isItemId } from './shop.catalogue.ts';
 import type { OrderState, ShopItemStatus, ShopMay } from './shop.policy.ts';
 import { shopRefusal } from './shop.service.ts';
-import { notSystem } from '../system/system.sql.ts';
+import { notSystem } from '../system/system.contract.ts';
 
 /** How long a quote is good for: the shop takes it until then and never after. */
 const QUOTE_LIFE = `interval '30 minutes'`;

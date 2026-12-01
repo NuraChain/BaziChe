@@ -1,15 +1,15 @@
 import type { DataSource } from 'typeorm';
 
-import { Match } from '../matches/entities/match.entity.ts';
-import { TableSeat } from '../tables/entities/table-seat.entity.ts';
-import { Table } from '../tables/entities/table.entity.ts';
+import { Match } from '../matches/index.ts';
+import { TableSeat } from '../tables/index.ts';
+import { Table } from '../tables/index.ts';
 import { Game } from './entities/game.entity.ts';
 
 import type { CataloguePort } from './games.types.ts';
 import type { GameList, LiveCounts } from './games.types.ts';
-import { notSystem } from '../system/system.sql.ts';
-import { isClock } from '../tables/tables.clocks.ts';
-import type { Partners } from '../tables/tables.teams.ts';
+import { notSystem } from '../system/system.contract.ts';
+import { isClock } from '../tables/tables.contract.ts';
+import type { Partners } from '../tables/tables.contract.ts';
 
 /**
  * Row shapes. Deliberately snake_case and local to this file: the database's names are the

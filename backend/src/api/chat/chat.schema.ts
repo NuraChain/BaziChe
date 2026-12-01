@@ -1,5 +1,5 @@
 import { enumOf, object, array, number, literal, boolean } from '@azerothjs/schema';
-import { CALL_ENDINGS } from '../../contract.ts';
+import { CALL_ENDINGS } from '../calls/calls.contract.ts';
 import { string } from '../../core/lib/wire.ts';
 import { FILE_ALBUM_MOST, FILE_ALBUM_LEAST, FILE_AS } from './chat.files.ts';
 import { MEDIA_KINDS } from './chat.pages.ts';

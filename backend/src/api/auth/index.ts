@@ -7,7 +7,6 @@ import { Wallet } from './entities/wallet.entity.ts';
 export * from './auth.contract.ts';
 export { isAdminAddress } from './auth.admin.ts';
 export { createIdentityPort, type IdentityPortDeps } from './auth.port.ts';
-export { authRoutes } from './auth.routes.ts';
 export {
     createIdentityService,
     type IdentityConfig,
@@ -15,6 +14,7 @@ export {
     type SignedIn,
     type WalletProof
 } from './auth.service.ts';
+export { type Attestation } from './entities/wallet.entity.ts';
 export { Session, SiweNonce, User, Wallet };
 
 /** The module's entities, for the data source. */

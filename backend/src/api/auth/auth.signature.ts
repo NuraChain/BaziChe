@@ -12,7 +12,7 @@ import {
 
 import { boundedClient, refusedByContract } from '../../core/chain/rpc.ts';
 import { normalizeAddress } from '../../core/lib/crypto.ts';
-import { deviceLine } from '../devices/devices.resource.ts';
+import { deviceLine } from '../devices/devices.contract.ts';
 
 /**
  * The words a wallet is asked to sign, composed HERE and stored with the nonce.

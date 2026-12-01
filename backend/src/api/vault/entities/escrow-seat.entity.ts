@@ -1,6 +1,6 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { Escrow } from './escrow.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 
 @Check('escrow_seats_seat_range', `seat between 0 and 8`)
 @Check('escrow_seats_address_shape', `address ~ '^0x[0-9a-f]{40}$'`)

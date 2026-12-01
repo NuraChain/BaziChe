@@ -4,8 +4,9 @@ import { Game } from './entities/game.entity.ts';
 
 export * from './games.contract.ts';
 export { type CataloguePortDeps, createCataloguePort } from './games.port.ts';
-export { gamesRoutes } from './games.routes.ts';
 export { createCatalogueService } from './games.service.ts';
+export { type Stakes } from './entities/game-rule.entity.ts';
+export { type GameStatus } from './entities/game.entity.ts';
 export { GameRule, Game };
 
 /** The module's entities, for the data source. */

@@ -51,6 +51,7 @@ export {
     type GroupSwitchesWire
 } from './groups.types.ts';
 export { GROUP_REFUSALS, type GroupRefusal } from './groups.refusals.ts';
+export { saidOf } from './groups.reports.ts';
 export {
     FACES,
     FIRST_MEMBERS_MOST,
@@ -82,3 +83,5 @@ export {
     SWITCH_DEFAULTS,
     SWITCHES
 } from './groups.roles.ts';
+export { groupsRoutes } from './groups.routes.ts';
+export { candidatesFor, checkSlug, SLUG_MAX, slugFromName, type SlugRefusal } from './groups.slug.ts';

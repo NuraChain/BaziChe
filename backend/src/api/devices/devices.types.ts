@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import type { attestation, device, deviceList, recoveryState, archiveList, peerDevice, conversationDevices, peerSigner, conversationSigners } from './devices.schema.ts';
-import type { Challenge as DeviceChallenge } from '../../contract.ts';
+import type { Challenge as DeviceChallenge } from '../auth/auth.contract.ts';
 
 export type Attestation = Infer<typeof attestation>;
 

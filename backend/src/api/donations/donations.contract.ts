@@ -35,3 +35,4 @@ export {
     PRESETS_NURA
 } from './donations.policy.ts';
 export { DONATE_REFUSALS, type DonateRefusal, isDonateRefusal } from './donations.refusals.ts';
+export { donationsRoutes } from './donations.routes.ts';

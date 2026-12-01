@@ -1,7 +1,7 @@
 import { array, boolean, enumOf, literal, number, object } from '@azerothjs/schema';
 import { VOICE_SCOPES } from './tables.voices.ts';
 import { string } from '../../core/lib/wire.ts';
-import { ESCROW_STATES } from '../vault/vault.policy.ts';
+import { ESCROW_STATES } from '../vault/vault.contract.ts';
 import { CLOCKS } from './tables.clocks.ts';
 import { PARTY_STAGES, PARTY_ENDS } from './party/party.rules.ts';
 

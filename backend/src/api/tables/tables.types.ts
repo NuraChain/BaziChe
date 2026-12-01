@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import { tablePrivacy, tableLinkAudience, tableStatus, tableMoney, tableSeat, tableSummary, partyView, partyInvite, partyState } from './tables.schema.ts';
-import type { StakeTerms } from '../vault/vault.types.ts';
+import type { StakeTerms } from '../vault/vault.contract.ts';
 import type { QuickAsk } from './tables.quick.ts';
 import type { VoiceScope } from './tables.voices.ts';
 

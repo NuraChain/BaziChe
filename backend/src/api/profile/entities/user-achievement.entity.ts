@@ -1,7 +1,7 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { Achievement } from './achievement.entity.ts';
-import { Match } from '../../matches/entities/match.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { Match } from '../../matches/index.ts';
+import { User } from '../../auth/index.ts';
 
 /**
  * Who has earned what.

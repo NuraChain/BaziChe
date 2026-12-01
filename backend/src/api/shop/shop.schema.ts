@@ -1,6 +1,6 @@
 import { object, enumOf, array, union, number, literal, boolean } from '@azerothjs/schema';
 import { string, walletCall } from '../../core/lib/wire.ts';
-import { nftMark } from '../nfts/nfts.schema.ts';
+import { nftMark } from '../nfts/nfts.contract.ts';
 import { SHOP_COLLECTIONS, SLOT_IDS } from './shop.catalogue.ts';
 import { ORDER_STATES, OWNED_VIA, SHOP_MAY } from './shop.policy.ts';
 

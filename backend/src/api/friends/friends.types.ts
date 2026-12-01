@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import type { relation, muteSubject, personSummary, socialGraph, personView, friendRequest, privacy } from './friends.schema.ts';
-import type { PublicPerson } from '../profile/profile.types.ts';
+import type { PublicPerson } from '../profile/profile.contract.ts';
 
 export type Relation = Infer<typeof relation>;
 

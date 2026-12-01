@@ -4,9 +4,7 @@ import { MarketPosition } from './entities/market-position.entity.ts';
 import { Market } from './entities/market.entity.ts';
 
 export * from './markets.contract.ts';
-export { BEHIND_MOST_MS, choicesOf, type Ended, outcomeOf, verdictOf } from './markets.outcomes.ts';
 export { createMarketPort, type MarketPortDeps } from './markets.port.ts';
-export { marketsRoutes } from './markets.routes.ts';
 export {
     createMarketService,
     GONE_AFTER_MS,

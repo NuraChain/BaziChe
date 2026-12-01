@@ -3,8 +3,8 @@ import { In, IsNull, type DataSource } from 'typeorm';
 import type { Books } from '../../core/chain/rpc.ts';
 import { Discrepancy } from './entities/discrepancy.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
-import type { AdminCheck, AdminChecks } from '../admin/admin.types.ts';
-import { record, staffRefusal, type Actor } from '../admin/staff/staff.service.ts';
+import type { AdminCheck, AdminChecks } from '../admin/admin.contract.ts';
+import { record, staffRefusal, type Actor } from '../admin/index.ts';
 import { AUDIT_PAGE, type Audit, type Auditor, type Finding, type Words } from './reconcile.audit.ts';
 import { CHECKS_PAGE, type CheckFamily, type CheckKind, type CheckList, type CheckResolution, type Holder } from './reconcile.kinds.ts';
 

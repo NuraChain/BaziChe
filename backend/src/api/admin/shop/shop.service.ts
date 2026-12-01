@@ -1,17 +1,17 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { User } from '../../auth/entities/user.entity.ts';
-import { EquippedItem } from '../../shop/entities/equipped-item.entity.ts';
-import { OwnedItem } from '../../shop/entities/owned-item.entity.ts';
-import { ShopCollection } from '../../shop/entities/shop-collection.entity.ts';
-import { ShopItem } from '../../shop/entities/shop-item.entity.ts';
-import { ShopOrder } from '../../shop/entities/shop-order.entity.ts';
+import { User } from '../../auth/index.ts';
+import { EquippedItem } from '../../shop/index.ts';
+import { OwnedItem } from '../../shop/index.ts';
+import { ShopCollection } from '../../shop/index.ts';
+import { ShopItem } from '../../shop/index.ts';
+import { ShopOrder } from '../../shop/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../../core/lib/keyset.ts';
 import type { AdminShop, AdminShopOrders } from '../admin.types.ts';
-import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, bundleOf, lookOf, type ShopCollection as Collection } from '../../shop/shop.catalogue.ts';
-import { refundAsked } from '../../shop/shop.orders.ts';
-import { isRepricePercent, repriced, type Priced } from '../../shop/shop.reprice.ts';
-import type { OrderState, OwnedVia, ShopItemStatus } from '../../shop/shop.policy.ts';
+import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, bundleOf, lookOf, type ShopCollection as Collection } from '../../shop/shop.contract.ts';
+import { refundAsked } from '../../shop/index.ts';
+import { isRepricePercent, repriced, type Priced } from '../../shop/shop.contract.ts';
+import type { OrderState, OwnedVia, ShopItemStatus } from '../../shop/shop.contract.ts';
 import { SHOP_ORDERS_PAGE, type SaleHours } from '../admin.roles.ts';
 import { record, staffRefusal, type Actor } from '../staff/staff.service.ts';
 

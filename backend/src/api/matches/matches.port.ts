@@ -1,8 +1,8 @@
 import type { MatchPlay } from '../../engines/engines.schema.ts';
 import { WATCH_TAIL } from '../../engines/shared/turns.ts';
-import type { createAchieveService } from '../profile/achievements/achievements.service.ts';
-import type { createTableService } from '../tables/tables.service.ts';
-import type { createStakeService } from '../vault/vault.service.ts';
+import type { createAchieveService } from '../profile/index.ts';
+import type { createTableService } from '../tables/index.ts';
+import type { createStakeService } from '../vault/index.ts';
 import { voidedOf, type MatchLoad, type createMatchService } from './matches.service.ts';
 import type { MatchEventLog, MatchPort, MatchView } from './matches.types.ts';
 

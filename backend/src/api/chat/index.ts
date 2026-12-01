@@ -12,11 +12,9 @@ import { VoicePlay } from './entities/voice-play.entity.ts';
 
 export * from './chat.contract.ts';
 export { createEpochService, type EpochRow, type MintInput, type WrappedRow } from './chat.epochs.ts';
-export { FILE_REACHED_BY_ME, fileNamed } from './chat.file-rules.ts';
 export { createFranking, discloses, type Franking } from './chat.franking.ts';
 export { type ChatPortDeps, createChatPort } from './chat.port.ts';
 export { chatFrames } from './chat.realtime.ts';
-export { chatRoutes } from './chat.routes.ts';
 export {
     type ConversationRow,
     createChatService,
@@ -29,6 +27,8 @@ export {
     type SealedInput,
     type VoiceLimits
 } from './chat.service.ts';
+export { type ConversationKind } from './entities/conversation.entity.ts';
+export { type MessageKind } from './entities/message.entity.ts';
 export { ChatFile, ConversationEpoch, ConversationMember, ConversationPin, Conversation, EpochArchive, EpochKey, Message, VoiceNote, VoicePlay };
 
 /** The module's entities, for the data source. */

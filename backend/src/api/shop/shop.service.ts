@@ -4,7 +4,7 @@ import { In, type DataSource, type EntityManager } from 'typeorm';
 import { EquippedItem } from './entities/equipped-item.entity.ts';
 import { OwnedItem } from './entities/owned-item.entity.ts';
 import type { ShopCollectionView } from './shop.types.ts';
-import { markOf, nftsOf } from '../nfts/nfts.read.ts';
+import { markOf, nftsOf } from '../nfts/index.ts';
 import { SHOP_SLOTS, fitsSlot, isSlot, tableSlotsOf } from './shop.catalogue.ts';
 import type { OwnedVia } from './shop.policy.ts';
 import { SHOP_REFUSALS, type ShopRefusal } from './shop.refusals.ts';

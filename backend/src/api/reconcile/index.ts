@@ -2,17 +2,6 @@
 import { Discrepancy } from './entities/discrepancy.entity.ts';
 
 export * from './reconcile.contract.ts';
-export {
-    type Audit,
-    AUDIT_PAGE,
-    type AuditAsk,
-    audited,
-    type Auditor,
-    type Finding,
-    nothing,
-    RECENT,
-    type Words
-} from './reconcile.audit.ts';
 export { createSampler, poolOf, type Sampling } from './reconcile.sample.ts';
 export { createReconciler, type ReconcileHooks, type ReconcileSweep } from './reconcile.service.ts';
 export {

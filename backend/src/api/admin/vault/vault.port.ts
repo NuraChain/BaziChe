@@ -1,4 +1,4 @@
-import { rateOf, setUsdRate, usdRate } from '../../vault/vault.rate.ts';
+import { rateOf, setUsdRate, usdRate } from '../../vault/index.ts';
 import { record, staffRefusal } from '../staff/staff.service.ts';
 import type { AdminPort } from '../admin.types.ts';
 import type { AdminKit } from '../admin.port.ts';

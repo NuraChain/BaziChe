@@ -1,18 +1,18 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Session } from '../../auth/entities/session.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
-import { Wallet } from '../../auth/entities/wallet.entity.ts';
-import { Device } from '../../devices/entities/device.entity.ts';
-import { Report } from '../../friends/entities/report.entity.ts';
-import { Avatar } from '../../profile/entities/avatar.entity.ts';
-import { PaidAccount } from '../../vault/entities/paid-account.entity.ts';
+import { Session } from '../../auth/index.ts';
+import { User } from '../../auth/index.ts';
+import { Wallet } from '../../auth/index.ts';
+import { Device } from '../../devices/index.ts';
+import { Report } from '../../friends/index.ts';
+import { Avatar } from '../../profile/index.ts';
+import { PaidAccount } from '../../vault/index.ts';
 import { Suspension } from '../entities/suspension.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../../core/lib/keyset.ts';
 import type { AdminPeople } from '../admin.types.ts';
-import { avatarHashOf } from '../../profile/profile.avatar.ts';
-import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../../friends/friends.names.ts';
-import { isSystem, notSystem } from '../../system/system.sql.ts';
+import { avatarHashOf } from '../../profile/profile.contract.ts';
+import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../../friends/friends.contract.ts';
+import { isSystem, notSystem } from '../../system/system.contract.ts';
 import { agentOf } from '../overview/overview.agent.ts';
 import { outranks, PEOPLE_PAGE, type ClearPart, type GrantedRole, type PeopleList, type ReportStatus, type SuspendCategory, type SuspendDays } from '../admin.roles.ts';
 import { record, staffRefusal, type Actor } from '../staff/staff.service.ts';

@@ -1,11 +1,11 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { User } from '../../auth/entities/user.entity.ts';
-import { ChatFile } from '../../chat/entities/chat-file.entity.ts';
-import { VoiceNote } from '../../chat/entities/voice-note.entity.ts';
-import { Report } from '../../friends/entities/report.entity.ts';
-import { MatchPlayer } from '../../matches/entities/match-player.entity.ts';
-import { Match } from '../../matches/entities/match.entity.ts';
+import { User } from '../../auth/index.ts';
+import { ChatFile } from '../../chat/index.ts';
+import { VoiceNote } from '../../chat/index.ts';
+import { Report } from '../../friends/index.ts';
+import { MatchPlayer } from '../../matches/index.ts';
+import { Match } from '../../matches/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../../core/lib/keyset.ts';
 import type { AdminReports } from '../admin.types.ts';
 import { REPORTS_PAGE, type GrantedRole, type ReportList, type ReportOutcome, type ReportStatus } from '../admin.roles.ts';

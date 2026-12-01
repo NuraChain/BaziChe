@@ -3,12 +3,12 @@ import type { DataSource } from 'typeorm';
 import { getAddress, isAddress, type Address } from 'viem';
 
 import { orderIdOf, type ShopAsked, type ShopChain } from '../../../core/chain/shop.ts';
-import { User } from '../../auth/entities/user.entity.ts';
-import { ShopOrder } from '../../shop/entities/shop-order.entity.ts';
+import { User } from '../../auth/index.ts';
+import { ShopOrder } from '../../shop/index.ts';
 import type { AdminShopMoney } from '../admin.types.ts';
-import { refundAsked } from '../../shop/shop.orders.ts';
-import { weiOf } from '../../vault/vault.policy.ts';
-import { wireCall } from '../../vault/vault.service.ts';
+import { refundAsked } from '../../shop/index.ts';
+import { weiOf } from '../../vault/vault.contract.ts';
+import { wireCall } from '../../vault/index.ts';
 import { record, staffRefusal, type Actor } from '../staff/staff.service.ts';
 
 /** The most of a sale an inviter may be credited, in basis points: the contract's own ceiling. */

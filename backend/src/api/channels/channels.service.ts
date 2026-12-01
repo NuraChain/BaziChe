@@ -1,17 +1,17 @@
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@azerothjs/http';
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Avatar } from '../profile/entities/avatar.entity.ts';
+import { Avatar } from '../profile/index.ts';
 import { ChannelMember } from './entities/channel-member.entity.ts';
 import { ChannelVote } from './entities/channel-vote.entity.ts';
-import { ChatFile } from '../chat/entities/chat-file.entity.ts';
+import { ChatFile } from '../chat/index.ts';
 import { cursorFor, instantOf, keyOf, keysetAfter } from '../../core/lib/keyset.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
-import { FILE_REACHED_BY_ME, fileNamed } from '../chat/chat.file-rules.ts';
-import { sentFileOf, type SentFile } from '../chat/chat.files.ts';
-import { candidatesFor, checkSlug, slugFromName } from '../groups/groups.slug.ts';
-import { avatarHashOf, avatarUrl, type AvatarType } from '../profile/profile.avatar.ts';
-import type { SocialService } from '../friends/friends.service.ts';
+import { FILE_REACHED_BY_ME, fileNamed } from '../chat/chat.contract.ts';
+import { sentFileOf, type SentFile } from '../chat/chat.contract.ts';
+import { candidatesFor, checkSlug, slugFromName } from '../groups/groups.contract.ts';
+import { avatarHashOf, avatarUrl, type AvatarType } from '../profile/profile.contract.ts';
+import type { SocialService } from '../friends/index.ts';
 import {
     CHANNEL_BIO_MOST,
     CHANNEL_NAME_LEAST,

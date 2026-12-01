@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 
 import { FILE_SEALED_LEAST, FILE_SEALED_MOST } from '../chat.files.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 
 /**
  * A photo, a video or a file sent in the chat, as the ciphertext its sender's browser made. The key

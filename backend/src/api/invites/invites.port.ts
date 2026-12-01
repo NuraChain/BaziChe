@@ -1,9 +1,9 @@
 import { getAddress } from 'viem';
 import type { Vault } from '../../core/chain/vault.ts';
 import type { ServerConfig } from '../../core/env.ts';
-import type { createIdentityService } from '../auth/auth.service.ts';
-import type { createSocialService } from '../friends/friends.service.ts';
-import { worn } from '../shop/shop.looks.ts';
+import type { createIdentityService } from '../auth/index.ts';
+import type { createSocialService } from '../friends/index.ts';
+import { worn } from '../shop/shop.contract.ts';
 import { noInvite, type createInviteService } from './invites.service.ts';
 import type { InvitePort } from './invites.types.ts';
 

@@ -1,7 +1,7 @@
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
 import { ack, cursorQuery } from '../../core/lib/wire.ts';
-import { conversationDevices, conversationSigners } from '../devices/devices.schema.ts';
+import { conversationDevices, conversationSigners } from '../devices/devices.contract.ts';
 import {
     albumInput,
     albumSent,

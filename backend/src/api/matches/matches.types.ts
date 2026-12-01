@@ -1,8 +1,8 @@
 import type { Infer } from '@azerothjs/schema';
 import { matchView, matchEvent, matchWatch, matchProof, watchableTables } from './matches.schema.ts';
-import type { MatchPlay } from '../../contract.ts';
-import type { LeaderboardWindow, Leaderboard } from '../games/games.types.ts';
-import type { MatchHistory, PersonRecord, AchievementLadder } from '../profile/profile.types.ts';
+import type { MatchPlay } from '../../engines/engines.schema.ts';
+import type { LeaderboardWindow, Leaderboard } from '../games/games.contract.ts';
+import type { MatchHistory, PersonRecord, AchievementLadder } from '../profile/profile.contract.ts';
 
 export type MatchView = Infer<typeof matchView>;
 

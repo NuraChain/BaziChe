@@ -7,7 +7,6 @@ import { Suspension } from './entities/suspension.entity.ts';
 
 export * from './admin.contract.ts';
 export { type AdminKit, type AdminPortDeps, createAdminPort } from './admin.port.ts';
-export { adminRoutes } from './admin.routes.ts';
 export { createAdminInvitesPort } from './invites/invites.port.ts';
 export { createInviteAdmin } from './invites/invites.service.ts';
 export { createMarketsMoney } from './markets/markets.money.ts';
@@ -17,7 +16,6 @@ export { createMintersAdmin, type Signer } from './minters/minters.service.ts';
 export { createAdminNoticesPort } from './notices/notices.port.ts';
 export { createSeasonService, runningSeason, type SeasonAsk, type SeasonWindow } from './notices/notices.seasons.ts';
 export { createNoticeService, type NoticeAsk } from './notices/notices.service.ts';
-export { agentOf } from './overview/overview.agent.ts';
 export { createLiveService } from './overview/overview.live.ts';
 export { createAdminOverviewPort } from './overview/overview.port.ts';
 export { createAdminPeoplePort } from './people/people.port.ts';

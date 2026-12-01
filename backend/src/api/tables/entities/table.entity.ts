@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import type { TableLinkAudience } from '../tables.types.ts';
-import { Conversation } from '../../chat/entities/conversation.entity.ts';
-import { Game } from '../../games/entities/game.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { Conversation } from '../../chat/index.ts';
+import { Game } from '../../games/index.ts';
+import { User } from '../../auth/index.ts';
 import type { VoiceScope } from '../tables.voices.ts';
 
 export type TableMode = 'live' | 'turns';

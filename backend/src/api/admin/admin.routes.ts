@@ -2,9 +2,9 @@ import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
 import { onlyAdmin } from '../../core/http/found.ts';
 import { walletCall } from '../../core/lib/wire.ts';
-import { supportList, supportListQuery, supportRef, supportReply, supportThread, supportThreadQuery } from '../support/support.schema.ts';
-import type { SupportPort } from '../support/support.types.ts';
-import { vaultAmountInput } from '../vault/vault.schema.ts';
+import { supportList, supportListQuery, supportRef, supportReply, supportThread, supportThreadQuery } from '../support/support.contract.ts';
+import type { SupportPort } from '../support/support.contract.ts';
+import { vaultAmountInput } from '../vault/vault.contract.ts';
 import {
     adminCheckClose,
     adminCheckClosed,

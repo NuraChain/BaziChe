@@ -1,9 +1,9 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 import { Notice } from '../entities/notice.entity.ts';
 import type { AdminNotice } from '../admin.types.ts';
-import type { SiteNotice } from '../../games/games.types.ts';
+import type { SiteNotice } from '../../games/games.contract.ts';
 import type { NoticeHours } from '../admin.roles.ts';
 import { record, staffRefusal, type Actor } from '../staff/staff.service.ts';
 

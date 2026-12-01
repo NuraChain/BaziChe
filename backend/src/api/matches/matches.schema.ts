@@ -1,8 +1,8 @@
 import { object, number, literal, enumOf, array, boolean } from '@azerothjs/schema';
 import { string } from '../../core/lib/wire.ts';
 import { matchBoard, matchLog, matchPlay } from '../../engines/engines.schema.ts';
-import { tableLook } from '../shop/shop.schema.ts';
-import { ESCROW_STATES } from '../vault/vault.policy.ts';
+import { tableLook } from '../shop/shop.contract.ts';
+import { ESCROW_STATES } from '../vault/vault.contract.ts';
 
 /**
  * One seat, as the ENVELOPE knows it: who is in it and how their match went.

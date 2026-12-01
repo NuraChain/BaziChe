@@ -9,7 +9,6 @@ export * from './tables.contract.ts';
 export { createPartyPort, type PartyPortDeps } from './party/party.port.ts';
 export { partyRefusal, partyRefused } from './party/party.refusals.ts';
 export { createTablePort, type TablePortDeps } from './tables.port.ts';
-export { tablesRoutes } from './tables.routes.ts';
 export {
     createTableService,
     gameOff,
@@ -26,8 +25,8 @@ export {
     tableRefusal,
     type TableRow
 } from './tables.service.ts';
-export { strikes, type WaitingSeat } from './tables.sweep.ts';
 export { voiceCall } from './tables.voice.ts';
+export { type TableMode } from './entities/table.entity.ts';
 export { QuickTable, TableRemoval, TableSeat, TableStake, Table };
 
 /** The module's entities, for the data source. */

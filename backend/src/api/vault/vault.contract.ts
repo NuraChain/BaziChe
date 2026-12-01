@@ -54,3 +54,4 @@ export {
     WEI_PER_NURA,
     weiOf
 } from './vault.policy.ts';
+export { vaultRoutes } from './vault.routes.ts';

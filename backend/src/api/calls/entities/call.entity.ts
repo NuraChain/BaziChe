@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 import type { CallEnding, CallKind, CallState } from '../calls.rules.ts';
-import { Conversation } from '../../chat/entities/conversation.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { Conversation } from '../../chat/index.ts';
+import { User } from '../../auth/index.ts';
 
 /**
  * A call in a conversation: between the two people of a direct one, or a group's voice chat

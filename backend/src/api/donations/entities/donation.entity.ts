@@ -1,6 +1,6 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Match } from '../../matches/entities/match.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { Match } from '../../matches/index.ts';
+import { User } from '../../auth/index.ts';
 
 import type { DonationState } from '../donations.policy.ts';
 

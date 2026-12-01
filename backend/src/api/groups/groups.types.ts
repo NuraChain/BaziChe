@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import type { groupRole, groupPrivacy, groupSwitches, groupSummary, groupMembers, groupLog, groupLinks, groupLinkFace, groupRequests, groupReport, groupReports } from './groups.schema.ts';
-import type { PersonSummary } from '../friends/friends.types.ts';
+import type { PersonSummary } from '../friends/friends.contract.ts';
 
 export type GroupRole = Infer<typeof groupRole>;
 

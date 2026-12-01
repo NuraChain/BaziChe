@@ -1,11 +1,11 @@
 import { ForbiddenError, NotFoundError } from '@azerothjs/http';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import { discloses, type createFranking } from '../chat/chat.franking.ts';
-import type { createChatService } from '../chat/chat.service.ts';
-import type { createGroupService } from '../groups/groups.service.ts';
-import type { createParties } from '../tables/party/party.parties.ts';
-import { worn } from '../shop/shop.looks.ts';
-import type { Notification } from '../notifications/notifications.types.ts';
+import { discloses, type createFranking } from '../chat/index.ts';
+import type { createChatService } from '../chat/index.ts';
+import type { createGroupService } from '../groups/index.ts';
+import type { createParties } from '../tables/tables.contract.ts';
+import { worn } from '../shop/shop.contract.ts';
+import type { Notification } from '../notifications/notifications.contract.ts';
 import type { maySeeOnline } from './friends.policy.ts';
 import type { PersonRow, createSocialService } from './friends.service.ts';
 import type { PersonSummary, SocialPort } from './friends.types.ts';

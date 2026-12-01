@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 import { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST, type ChannelPrivacy } from '../channels.rules.ts';
-import { Avatar } from '../../profile/entities/avatar.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { Avatar } from '../../profile/index.ts';
+import { User } from '../../auth/index.ts';
 
 /**
  * A channel: a broadcast its owner and admins post to and anybody may follow.

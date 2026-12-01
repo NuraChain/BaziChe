@@ -59,3 +59,4 @@ export {
     type Party,
     type RequestRefusal
 } from './friends.policy.ts';
+export { friendsRoutes } from './friends.routes.ts';

@@ -1,5 +1,5 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 
 @Check('notices_en_length', `char_length(en) between 3 and 200`)
 @Check('notices_fa_length', `char_length(fa) between 3 and 200`)

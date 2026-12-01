@@ -1,7 +1,7 @@
 import { enumOf, object, number, record, array, boolean, union, literal } from '@azerothjs/schema';
 import { RARITY_IDS } from './achievements/achievements.rarity.ts';
 import { string, localizedText } from '../../core/lib/wire.ts';
-import { nftMark } from '../nfts/nfts.schema.ts';
+import { nftMark } from '../nfts/nfts.contract.ts';
 
 export const achievementTier = enumOf(['bronze', 'silver', 'gold', 'platinum', 'diamond']);
 

@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import { adminVault, staffList, staffLog, adminShopMoney, adminMarkets, adminMinters, adminMinterAsked, adminPeople, adminReports, adminReport, adminPlay, adminOverview, adminInvites, adminPersonInvites, adminPerson, adminCheck, adminChecks, adminCheckClosed, adminRate, adminNotice, seasonView, adminSeasons, adminSystem, adminSystemPlayer, adminSystemPlayers, adminMatches, adminTables, adminShop, adminShopOrders, adminLive, type staffLogQuery, type staffInput, type adminVoidInput, type adminTakeInput, type adminTablesQuery, type adminSystemSwitch, type adminSystemSettings, type adminSystemRetire, type adminSystemPlayersQuery, type adminSystemGames, type adminSuspendInput, type adminSignOutInput, type adminShopRepriceInput, type adminShopRefundInput, type adminShopOrdersQuery, type adminShopItemInput, type adminShopFeatureInput, type adminSeasonStart, type adminReviewInput, type adminReportsQuery, type adminRateInput, type adminPeopleQuery, type adminNoticeInput, type adminNoticeEnd, type adminNoteInput, type adminMinterSentInput, type adminMinterInput, type adminMinorInput, type adminMatchesQuery, type adminLiveQuery, type adminLiftInput, type adminGiveInput, type adminGameInput, type adminCloseInput, type adminClearInput, type adminChecksQuery, type adminCheckClose } from './admin.schema.ts';
-import type { WalletCall } from '../../contract.ts';
+import type { WalletCall } from '../../core/lib/wire.ts';
 
 export type AdminVault = Infer<typeof adminVault>;
 

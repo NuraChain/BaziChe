@@ -5,7 +5,6 @@ import { DonationsOff } from './entities/donations-off.entity.ts';
 export * from './donations.contract.ts';
 export { donationLineOf } from './donations.line.ts';
 export { createDonatePort, type DonatePortDeps } from './donations.port.ts';
-export { donationsRoutes } from './donations.routes.ts';
 export {
     createDonationService,
     donateRefusal,

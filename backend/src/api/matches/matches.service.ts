@@ -3,22 +3,22 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@
 import { Between, IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 
 import { commitOf } from '../../core/chain/vault.ts';
-import { EscrowSeat } from '../vault/entities/escrow-seat.entity.ts';
-import { Escrow } from '../vault/entities/escrow.entity.ts';
+import { EscrowSeat } from '../vault/index.ts';
+import { Escrow } from '../vault/index.ts';
 import { MatchAction } from './entities/match-action.entity.ts';
 import { MatchPlayer, type MatchResult } from './entities/match-player.entity.ts';
 import { Match } from './entities/match.entity.ts';
-import { Table } from '../tables/entities/table.entity.ts';
-import { TableSeat } from '../tables/entities/table-seat.entity.ts';
-import { TableStake } from '../tables/entities/table-stake.entity.ts';
-import { User } from '../auth/entities/user.entity.ts';
-import { maskOf } from '../vault/vault.policy.ts';
-import { isSystem } from '../system/system.sql.ts';
-import { clockOf } from '../tables/tables.clocks.ts';
-import { gameOff, gameOn, lockTable, stillLocking, tableRefusal } from '../tables/tables.service.ts';
+import { Table } from '../tables/index.ts';
+import { TableSeat } from '../tables/index.ts';
+import { TableStake } from '../tables/index.ts';
+import { User } from '../auth/index.ts';
+import { maskOf } from '../vault/vault.contract.ts';
+import { isSystem } from '../system/system.contract.ts';
+import { clockOf } from '../tables/tables.contract.ts';
+import { gameOff, gameOn, lockTable, stillLocking, tableRefusal } from '../tables/index.ts';
 import { hmacSha256, keccak } from '../../core/lib/crypto.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
-import type { AchieveService } from '../profile/achievements/achievements.service.ts';
+import type { AchieveService } from '../profile/index.ts';
 import { firstRow } from '../../core/lib/rows.ts';
 import { createRecorder } from './matches.record.ts';
 import { envelopeOf } from './matches.envelope.ts';
@@ -34,10 +34,10 @@ import { REFUSALS, isRefusal, type RefusalWord } from './matches.refusals.ts';
 import { variantOf } from '../../engines/shared/sides.ts';
 import { nextMissForfeits, turnMs } from '../../engines/shared/turns.ts';
 import type { MatchLog } from '../../engines/engines.schema.ts';
-import type { MatchHistory } from '../profile/profile.types.ts';
+import type { MatchHistory } from '../profile/profile.contract.ts';
 import type { Draws, Engine, ForfeitReason, Moment, TableConfig } from '../../engines/shared/engine.ts';
 import type { MatchPlay } from '../../engines/engines.schema.ts';
-import type { LooksReader, TableLook } from '../shop/shop.service.ts';
+import type { LooksReader, TableLook } from '../shop/index.ts';
 
 /** One page of somebody's history. Big enough to be worth a request, small enough to render. */
 const HISTORY_PAGE = 20;

@@ -1,12 +1,12 @@
 import type { DataSource, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 
-import { stuckOf } from '../vault/vault.admin.ts';
+import { stuckOf } from '../vault/index.ts';
 import { Discrepancy } from './entities/discrepancy.entity.ts';
-import { Donation } from '../donations/entities/donation.entity.ts';
-import { Escrow } from '../vault/entities/escrow.entity.ts';
-import { MarketPosition } from '../markets/entities/market-position.entity.ts';
-import { Market } from '../markets/entities/market.entity.ts';
-import { ShopOrder } from '../shop/entities/shop-order.entity.ts';
+import { Donation } from '../donations/index.ts';
+import { Escrow } from '../vault/index.ts';
+import { MarketPosition } from '../markets/index.ts';
+import { Market } from '../markets/index.ts';
+import { ShopOrder } from '../shop/index.ts';
 import type { Queue } from '../../core/ops/measures.ts';
 import type { Sampled } from '../../core/ops/monitor.ts';
 

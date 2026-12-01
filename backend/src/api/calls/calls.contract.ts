@@ -26,6 +26,7 @@ export {
     type VoiceChatState
 } from './calls.types.ts';
 export { CALL_REFUSALS, type CallRefusal } from './calls.refusals.ts';
+export { callsRoutes } from './calls.routes.ts';
 export {
     ALONE_SECONDS,
     CALL_ENDINGS,

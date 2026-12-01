@@ -2,8 +2,8 @@ import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, 
 import type { FileAs } from '../chat.files.ts';
 import { ChatFile } from './chat-file.entity.ts';
 import { Conversation } from './conversation.entity.ts';
-import { Device } from '../../devices/entities/device.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { Device } from '../../devices/index.ts';
+import { User } from '../../auth/index.ts';
 import { VoiceNote } from './voice-note.entity.ts';
 
 export type MessageKind = 'text' | 'voice' | 'file' | 'reaction' | 'edit' | 'deleted' | 'system' | 'invite' | 'result';

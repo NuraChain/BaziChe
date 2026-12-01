@@ -11,7 +11,6 @@ export { envelopeOf } from './matches.envelope.ts';
 export { createMatchPort, type MatchPortDeps } from './matches.port.ts';
 export { matchFrames, refusalOf } from './matches.realtime.ts';
 export { apartOf, createRecorder, playedOf, type Recorder, streakOf, talliesApartOf } from './matches.record.ts';
-export { matchesRoutes } from './matches.routes.ts';
 export {
     type ActionLog,
     createMatchService,
@@ -27,6 +26,9 @@ export {
     VOIDED,
     voidedOf
 } from './matches.service.ts';
+export { type MatchActionKind } from './entities/match-action.entity.ts';
+export { type MatchResult } from './entities/match-player.entity.ts';
+export { type MatchOutcome } from './entities/match.entity.ts';
 export { MatchAction, MatchPlayer, Match, PlayerStats };
 
 /** The module's entities, for the data source. */

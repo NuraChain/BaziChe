@@ -40,3 +40,4 @@ export {
 } from './devices.types.ts';
 export { RECOVERY_PROTOCOL, recoveryChallenge } from './devices.recovery.ts';
 export { deviceLine, namesDevice } from './devices.resource.ts';
+export { devicesRoutes } from './devices.routes.ts';

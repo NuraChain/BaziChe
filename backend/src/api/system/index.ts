@@ -40,10 +40,8 @@ export {
     systemChairFor,
     waitingSince
 } from './system.fill.ts';
-export { type Held, systemRefusal } from './system.guard.ts';
 export { looksStaff, type SystemName, systemNameOf } from './system.names.ts';
 export { poolStep, styleOf, systemUserOf, takeIdle, type Wanted } from './system.pool.ts';
-export { hasSystemSeat, isSystem, notSystem } from './system.sql.ts';
 export { SystemPlayer };
 
 /** The module's entities, for the data source. */

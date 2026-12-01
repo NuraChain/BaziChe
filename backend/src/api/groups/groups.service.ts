@@ -3,9 +3,9 @@ import { randomBytes } from 'node:crypto';
 import { ConflictError, ForbiddenError, HttpError, NotFoundError, ValidationError } from '@azerothjs/http';
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { ConversationMember } from '../chat/entities/conversation-member.entity.ts';
-import { Conversation } from '../chat/entities/conversation.entity.ts';
-import { Friendship } from '../friends/entities/friendship.entity.ts';
+import { ConversationMember } from '../chat/index.ts';
+import { Conversation } from '../chat/index.ts';
+import { Friendship } from '../friends/index.ts';
 import { GroupBan } from './entities/group-ban.entity.ts';
 import { GroupEvent } from './entities/group-event.entity.ts';
 import { GroupInvite } from './entities/group-invite.entity.ts';
@@ -14,12 +14,12 @@ import { GroupMute } from './entities/group-mute.entity.ts';
 import { GroupReport } from './entities/group-report.entity.ts';
 import { GroupRequest } from './entities/group-request.entity.ts';
 import { Group, type GroupPrivacy } from './entities/group.entity.ts';
-import { Report, type ReportCategory } from '../friends/entities/report.entity.ts';
-import { User } from '../auth/entities/user.entity.ts';
+import { Report, type ReportCategory } from '../friends/index.ts';
+import { User } from '../auth/index.ts';
 import { instantOf, keysetAfter } from '../../core/lib/keyset.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
-import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../friends/friends.names.ts';
-import type { SocialService } from '../friends/friends.service.ts';
+import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../friends/friends.contract.ts';
+import type { SocialService } from '../friends/index.ts';
 import { GROUP_REFUSALS, type GroupRefusal } from './groups.refusals.ts';
 import {
     FIRST_MEMBERS_MOST, GROUP_LOG_PAGE, GROUP_REPORTS_PAGE, GROUP_RIGHTS, LINK_TOKEN, MEMBERS_PAGE, RANK, SWITCH_COLUMNS, SWITCH_DEFAULTS, SWITCHES, mayIn, outranks,

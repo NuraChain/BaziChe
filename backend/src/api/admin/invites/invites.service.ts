@@ -1,10 +1,10 @@
 import type { DataSource, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 
-import { User } from '../../auth/entities/user.entity.ts';
-import { InviteVisit } from '../../invites/entities/invite-visit.entity.ts';
-import { Referral } from '../../invites/entities/referral.entity.ts';
+import { User } from '../../auth/index.ts';
+import { InviteVisit } from '../../invites/index.ts';
+import { Referral } from '../../invites/index.ts';
 import type { AdminInvites, AdminPersonInvites } from '../admin.types.ts';
-import type { InviteFlag } from '../../invites/invites.policy.ts';
+import type { InviteFlag } from '../../invites/invites.contract.ts';
 import { face } from '../reports/reports.service.ts';
 import { INVITE_DAYS, INVITE_TOP, type GrantedRole } from '../admin.roles.ts';
 

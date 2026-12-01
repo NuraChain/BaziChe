@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import type { vaultGames, vaultGame, vaultState, stakeTerms } from './vault.schema.ts';
-import type { WalletCall } from '../../contract.ts';
+import type { WalletCall } from '../../core/lib/wire.ts';
 import type { BreakDays } from './vault.policy.ts';
 
 export type VaultState = Infer<typeof vaultState>;

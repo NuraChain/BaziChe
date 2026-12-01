@@ -7,8 +7,9 @@ import { Report } from './entities/report.entity.ts';
 
 export * from './friends.contract.ts';
 export { createSocialPort, type SocialPortDeps } from './friends.port.ts';
-export { friendsRoutes } from './friends.routes.ts';
 export { createSocialService, type PersonRow, type RequestRow, type SocialService } from './friends.service.ts';
+export { type RequestOutcome } from './entities/friend-request.entity.ts';
+export { type ReportCategory, type ReportStatus } from './entities/report.entity.ts';
 export { Block, FriendRequest, Friendship, Mute, Report };
 
 /** The module's entities, for the data source. */

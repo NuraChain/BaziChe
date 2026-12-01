@@ -1,5 +1,5 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Device } from '../../devices/entities/device.entity.ts';
+import { Device } from '../../devices/index.ts';
 import { User } from './user.entity.ts';
 
 /**

@@ -187,3 +187,5 @@ export {
     type SuspendCategory,
     type SuspendDays
 } from './admin.roles.ts';
+export { adminRoutes } from './admin.routes.ts';
+export { agentOf } from './overview/overview.agent.ts';

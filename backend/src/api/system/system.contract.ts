@@ -4,6 +4,7 @@
  * types and routes import this file rather than `index.ts`, so the browser's typecheck never meets
  * a decorated entity.
  */
+export { type Held, systemRefusal } from './system.guard.ts';
 export {
     type AiFigures,
     gameOn,
@@ -21,3 +22,4 @@ export {
     WAIT_LEAST,
     WAIT_MOST
 } from './system.rules.ts';
+export { hasSystemSeat, isSystem, notSystem } from './system.sql.ts';

@@ -8,7 +8,6 @@ export * from './vault.contract.ts';
 export { createVaultAdmin, stuckOf } from './vault.admin.ts';
 export { createVaultPort, type VaultPortDeps } from './vault.port.ts';
 export { rateOf, setUsdRate, usdRate } from './vault.rate.ts';
-export { vaultRoutes } from './vault.routes.ts';
 export {
     createStakeService,
     notAmount,

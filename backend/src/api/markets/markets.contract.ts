@@ -28,6 +28,7 @@ export {
     type MarketsState,
     type MarketView
 } from './markets.types.ts';
+export { BEHIND_MOST_MS, choicesOf, type Ended, outcomeOf, verdictOf } from './markets.outcomes.ts';
 export {
     type Choice,
     LEAST_STAKE_NURA,
@@ -49,3 +50,4 @@ export {
     TICKET_LIFE_MS
 } from './markets.policy.ts';
 export { isMarketRefusal, MARKET_REFUSALS, type MarketRefusal } from './markets.refusals.ts';
+export { marketsRoutes } from './markets.routes.ts';

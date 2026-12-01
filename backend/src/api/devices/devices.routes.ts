@@ -1,7 +1,7 @@
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
 import { ack } from '../../core/lib/wire.ts';
-import { challenge } from '../auth/auth.schema.ts';
+import { challenge } from '../auth/auth.contract.ts';
 import {
     archiveInput,
     archiveList,

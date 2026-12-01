@@ -1,21 +1,21 @@
 import { In, IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 
-import { User } from '../../auth/entities/user.entity.ts';
-import { Referral } from '../../invites/entities/referral.entity.ts';
-import { MatchPlayer } from '../../matches/entities/match-player.entity.ts';
-import { Match } from '../../matches/entities/match.entity.ts';
-import { PlayerStats } from '../../matches/entities/player-stats.entity.ts';
-import { Table } from '../../tables/entities/table.entity.ts';
+import { User } from '../../auth/index.ts';
+import { Referral } from '../../invites/index.ts';
+import { MatchPlayer } from '../../matches/index.ts';
+import { Match } from '../../matches/index.ts';
+import { PlayerStats } from '../../matches/index.ts';
+import { Table } from '../../tables/index.ts';
 import { UserAchievement } from '../entities/user-achievement.entity.ts';
-import type { Leaderboard, LeaderboardWindow, Standing } from '../../games/games.types.ts';
+import type { Leaderboard, LeaderboardWindow, Standing } from '../../games/games.contract.ts';
 import type { AchievementFamily, AchievementLadder, AchievementSummary, EarnedAchievement, PersonRecord } from '../profile.types.ts';
 import { GAME_FAMILIES, RUNGS, familiesOf } from './achievements.families.ts';
 import { measure, reached, rungId, scopeOf, type Family, type GlobalFacts, type LadderFacts, type Pace, type Rung } from './achievements.ladders.ts';
 import { levelOf } from '../../../engines/shared/levels.ts';
-import { markOf, nftsOf, unlinked, type NftMark } from '../../nfts/nfts.read.ts';
-import { PROFILE_LOOKS, chosenIn, worn, type ProfileLooks } from '../../shop/shop.looks.ts';
-import { runningSeason } from '../../admin/notices/notices.seasons.ts';
-import { hasSystemSeat, isSystem, notSystem } from '../../system/system.sql.ts';
+import { markOf, nftsOf, unlinked, type NftMark } from '../../nfts/index.ts';
+import { PROFILE_LOOKS, chosenIn, worn, type ProfileLooks } from '../../shop/shop.contract.ts';
+import { runningSeason } from '../../admin/index.ts';
+import { hasSystemSeat, isSystem, notSystem } from '../../system/system.contract.ts';
 
 interface Facts
 {

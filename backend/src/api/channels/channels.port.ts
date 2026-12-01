@@ -2,8 +2,8 @@ import { NotFoundError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 import type { ServerConfig } from '../../core/env.ts';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import type { createSocialService } from '../friends/friends.service.ts';
-import type { Notification } from '../notifications/notifications.types.ts';
+import type { createSocialService } from '../friends/index.ts';
+import type { Notification } from '../notifications/notifications.contract.ts';
 import { createChannelService } from './channels.service.ts';
 import type { ChannelPort } from './channels.types.ts';
 

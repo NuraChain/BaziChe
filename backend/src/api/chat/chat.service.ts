@@ -34,16 +34,16 @@ import { ChatFile } from './entities/chat-file.entity.ts';
 import { ConversationMember } from './entities/conversation-member.entity.ts';
 import { ConversationPin } from './entities/conversation-pin.entity.ts';
 import { Conversation } from './entities/conversation.entity.ts';
-import { Device } from '../devices/entities/device.entity.ts';
-import { Table } from '../tables/entities/table.entity.ts';
+import { Device } from '../devices/index.ts';
+import { Table } from '../tables/index.ts';
 import { Message, type MessageKind } from './entities/message.entity.ts';
-import { User } from '../auth/entities/user.entity.ts';
+import { User } from '../auth/index.ts';
 import { VoiceNote } from './entities/voice-note.entity.ts';
 import { VoicePlay } from './entities/voice-play.entity.ts';
-import type { MessageRefusal } from '../friends/friends.policy.ts';
-import type { SocialService } from '../friends/friends.service.ts';
-import { GROUP_REFUSALS } from '../groups/groups.refusals.ts';
-import { PINS_MOST, SWITCH_COLUMNS, SWITCHES, mayIn, type GroupRight, type GroupRole } from '../groups/groups.roles.ts';
+import type { MessageRefusal } from '../friends/friends.contract.ts';
+import type { SocialService } from '../friends/index.ts';
+import { GROUP_REFUSALS } from '../groups/groups.contract.ts';
+import { PINS_MOST, SWITCH_COLUMNS, SWITCHES, mayIn, type GroupRight, type GroupRole } from '../groups/groups.contract.ts';
 
 export interface ConversationRow
 {

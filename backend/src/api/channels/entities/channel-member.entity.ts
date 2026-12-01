@@ -2,7 +2,7 @@ import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, 
 
 import type { ChannelRole } from '../channels.rules.ts';
 import { Channel } from './channel.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 
 /**
  * One person's place in a channel: their role, and how far they have read.

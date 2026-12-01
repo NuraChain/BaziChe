@@ -56,6 +56,46 @@ export {
     type Progress,
     type PublicPerson
 } from './profile.types.ts';
+export { familiesOf, GAME_FAMILIES, GLOBAL_FAMILIES, RUNGS } from './achievements/achievements.families.ts';
+export {
+    dense,
+    type Family,
+    type GlobalFact,
+    type GlobalFacts,
+    type LadderFacts,
+    linear,
+    measure,
+    type Metric,
+    type Pace,
+    reached,
+    type Rung,
+    rungId,
+    rungsOf,
+    scopeOf,
+    type Tier,
+    tierAt
+} from './achievements/achievements.ladders.ts';
+export { type Rarity, RARITY_IDS, RARITY_SHARE, rarityAt } from './achievements/achievements.rarity.ts';
+export {
+    AVATAR_MAX_BYTES,
+    avatarFile,
+    avatarHashOf,
+    type AvatarType,
+    avatarUrl,
+    sniffAvatar
+} from './profile.avatar.ts';
+export {
+    callsFor,
+    type ChainProfiles,
+    type ChainSettings,
+    createChainProfiles,
+    LENS_ABI,
+    type ProfileFields,
+    RECORD_KEY,
+    RECORD_MAX_BYTES,
+    recordValue,
+    REGISTRY_ABI
+} from './profile.chain.ts';
 export {
     candidatesFor,
     checkHandle,
@@ -63,3 +103,4 @@ export {
     type HandleRefusal,
     normalizeHandle
 } from './profile.handle.ts';
+export { profileRoutes } from './profile.routes.ts';

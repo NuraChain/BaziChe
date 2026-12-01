@@ -2,7 +2,7 @@ import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
 import { ack, cursorQuery } from '../../core/lib/wire.ts';
-import { personRef } from '../friends/friends.schema.ts';
+import { personRef } from '../friends/friends.contract.ts';
 import {
     groupAddable,
     groupAnswerInput,

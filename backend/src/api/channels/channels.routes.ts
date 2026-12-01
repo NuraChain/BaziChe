@@ -1,7 +1,7 @@
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
 import { ack } from '../../core/lib/wire.ts';
-import { personRef } from '../friends/friends.schema.ts';
+import { personRef } from '../friends/friends.contract.ts';
 import {
     channelFaceInput,
     channelList,

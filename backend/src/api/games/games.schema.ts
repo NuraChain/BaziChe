@@ -1,7 +1,7 @@
 import { enumOf, object, array, number, boolean } from '@azerothjs/schema';
 import { string } from '../../core/lib/wire.ts';
-import { CLOCKS } from '../tables/tables.clocks.ts';
-import { PARTNERS } from '../tables/tables.teams.ts';
+import { CLOCKS } from '../tables/tables.contract.ts';
+import { PARTNERS } from '../tables/tables.contract.ts';
 
 export const gameStatus = enumOf(['available', 'coming-soon', 'disabled']);
 

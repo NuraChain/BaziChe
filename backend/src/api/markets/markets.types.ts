@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import { marketsState, marketChoice, marketPosition, marketView, marketLook, marketPaying, marketPositions } from './markets.schema.ts';
-import type { WalletCall } from '../../contract.ts';
+import type { WalletCall } from '../../core/lib/wire.ts';
 
 export type MarketsState = Infer<typeof marketsState>;
 

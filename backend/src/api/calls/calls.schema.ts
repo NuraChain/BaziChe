@@ -1,6 +1,6 @@
 import { object, enumOf, number, boolean, array, literal } from '@azerothjs/schema';
 import { string } from '../../core/lib/wire.ts';
-import { groupRole } from '../groups/groups.schema.ts';
+import { groupRole } from '../groups/groups.contract.ts';
 import { CALL_KINDS, CALL_STATES, CALL_ENDINGS } from './calls.rules.ts';
 
 export const answerInput = object({ id: string(), outcome: enumOf(['accepted', 'declined']) });

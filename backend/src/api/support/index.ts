@@ -4,7 +4,6 @@ import { SupportTicket } from './entities/support-ticket.entity.ts';
 
 export * from './support.contract.ts';
 export { createSupportPort, type SupportPortDeps } from './support.port.ts';
-export { supportRoutes } from './support.routes.ts';
 export { createSupportService } from './support.service.ts';
 export { SupportMessage, SupportTicket };
 

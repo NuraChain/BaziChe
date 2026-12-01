@@ -1,6 +1,6 @@
 import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { Conversation } from './conversation.entity.ts';
-import { Device } from '../../devices/entities/device.entity.ts';
+import { Device } from '../../devices/index.ts';
 
 /**
  * A frozen set of recipient devices, and the key that belongs to it.

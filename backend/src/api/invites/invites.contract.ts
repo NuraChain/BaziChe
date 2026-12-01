@@ -39,3 +39,4 @@ export {
     VISITOR_SHAPE
 } from './invites.policy.ts';
 export { INVITE_REFUSALS, type InviteRefusal } from './invites.refusals.ts';
+export { invitesRoutes } from './invites.routes.ts';

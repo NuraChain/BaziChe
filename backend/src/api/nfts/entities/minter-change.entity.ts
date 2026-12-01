@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
-import type { MinterOperation, MinterState, StaffRole } from '../../admin/admin.roles.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import type { MinterOperation, MinterState, StaffRole } from '../../admin/admin.contract.ts';
+import { User } from '../../auth/index.ts';
 
 /**
  * One grant or revoke of the NFT minter's `MINTER_ROLE` on a contract, from the moment the owner

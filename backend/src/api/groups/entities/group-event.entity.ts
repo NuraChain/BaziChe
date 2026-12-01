@@ -2,7 +2,7 @@ import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, 
 
 import { GROUP_EVENTS, GROUP_ROLES, type GroupEventKind, type GroupRole } from '../groups.roles.ts';
 import { Group } from './group.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { User } from '../../auth/index.ts';
 
 const listed = (values: readonly string[]) => values.map((value) => `'${ value }'`).join(', ');
 

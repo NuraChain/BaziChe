@@ -6,7 +6,6 @@ import { Channel } from './entities/channel.entity.ts';
 
 export * from './channels.contract.ts';
 export { type ChannelPortDeps, createChannelPort } from './channels.port.ts';
-export { channelsRoutes } from './channels.routes.ts';
 export {
     type ChannelService,
     type ChannelView,

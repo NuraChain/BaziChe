@@ -1,6 +1,6 @@
 import { NotFoundError } from '@azerothjs/http';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import { mayIn } from '../groups/groups.roles.ts';
+import { mayIn } from '../groups/groups.contract.ts';
 import { callRefusal, type CallChange, type CallRow, type createCallService } from './calls.service.ts';
 import type { CallPort, CallView } from './calls.types.ts';
 

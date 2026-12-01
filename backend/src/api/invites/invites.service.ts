@@ -3,19 +3,19 @@ import { randomInt } from 'node:crypto';
 import { HttpError } from '@azerothjs/http';
 import { IsNull, type DataSource, type EntityManager } from 'typeorm';
 
-import { User } from '../auth/entities/user.entity.ts';
-import { MatchPlayer } from '../matches/entities/match-player.entity.ts';
-import { Match } from '../matches/entities/match.entity.ts';
+import { User } from '../auth/index.ts';
+import { MatchPlayer } from '../matches/index.ts';
+import { Match } from '../matches/index.ts';
 import { EstablishedPlayer } from './entities/established-player.entity.ts';
 import { InviteBoardOff } from './entities/invite-board-off.entity.ts';
 import { InviteCode } from './entities/invite-code.entity.ts';
 import { InviteVisit } from './entities/invite-visit.entity.ts';
 import { Referral } from './entities/referral.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
-import { PROFILE_LOOKS, chosenIn, worn } from '../shop/shop.looks.ts';
+import { PROFILE_LOOKS, chosenIn, worn } from '../shop/shop.contract.ts';
 import { CODE_ALPHABET, CODE_LENGTH, ESTABLISHED_DAYS, ESTABLISHED_GAMES, MANY_A_DAY, QUICK_MINUTES, TOP_INVITERS, codeFrom, type InviteFlag } from './invites.policy.ts';
 import { INVITE_REFUSALS, type InviteRefusal } from './invites.refusals.ts';
-import { hasSystemSeat, notSystem } from '../system/system.sql.ts';
+import { hasSystemSeat, notSystem } from '../system/system.contract.ts';
 
 export const inviteRefusal = (word: InviteRefusal, message: string, details?: Record<string, string>) =>
     new HttpError(INVITE_REFUSALS[word], message, { code: word, ...(details === undefined ? {} : { details }) });

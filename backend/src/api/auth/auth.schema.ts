@@ -1,5 +1,5 @@
 import { object, number, boolean, enumOf, literal } from '@azerothjs/schema';
-import { STAFF_ROLES } from '../../contract.ts';
+import { STAFF_ROLES } from '../admin/admin.contract.ts';
 import { string } from '../../core/lib/wire.ts';
 
 /**

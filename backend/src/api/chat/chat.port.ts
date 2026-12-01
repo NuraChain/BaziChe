@@ -1,12 +1,12 @@
 import { NotFoundError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import { createPeerDevices, type PeerDeviceRow } from '../devices/devices.peers.ts';
-import type { createDeviceService } from '../devices/devices.service.ts';
-import type { ConversationDevices } from '../devices/devices.types.ts';
-import type { createSocialService } from '../friends/friends.service.ts';
-import type { GroupRow, createGroupService } from '../groups/groups.service.ts';
-import type { createNotifyService } from '../notifications/notifications.service.ts';
+import { createPeerDevices, type PeerDeviceRow } from '../devices/index.ts';
+import type { createDeviceService } from '../devices/index.ts';
+import type { ConversationDevices } from '../devices/devices.contract.ts';
+import type { createSocialService } from '../friends/index.ts';
+import type { GroupRow, createGroupService } from '../groups/index.ts';
+import type { createNotifyService } from '../notifications/index.ts';
 import { createEpochService } from './chat.epochs.ts';
 import { threadSize } from './chat.pages.ts';
 import type { ConversationRow, MessageRow, createChatService } from './chat.service.ts';

@@ -3,7 +3,7 @@ import { getAddress, isAddress, type Address } from 'viem';
 
 import type { MarketsAsked, MarketsChain } from '../../../core/chain/markets.ts';
 import type { AdminMarkets } from '../admin.types.ts';
-import { wireCall } from '../../vault/vault.service.ts';
+import { wireCall } from '../../vault/index.ts';
 import { staffRefusal } from '../staff/staff.service.ts';
 
 const off = () => staffRefusal('staff-markets-off', 'Markets are not open here.');

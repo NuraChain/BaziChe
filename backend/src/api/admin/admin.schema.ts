@@ -1,17 +1,21 @@
 import { object, enumOf, number, union, literal, array, boolean, record } from '@azerothjs/schema';
 import { said, SAYS_SOMETHING, string, walletCall, WEI } from '../../core/lib/wire.ts';
-import { ESCROW_STATES } from '../vault/vault.policy.ts';
+import { ESCROW_STATES } from '../vault/vault.contract.ts';
 import { GRANTED_ROLES, ACTION_KINDS, STAFF_ROLES, MINTER_STATES, MINTER_OPERATIONS, MINTER_CONTRACT_STATES, PEOPLE_LISTS, SUSPEND_DAYS, SUSPEND_CATEGORIES, REPORT_STATUSES, CLEAR_PARTS, REPORT_OUTCOMES, REPORT_LISTS, NOTICE_MAX, NOTICE_HOURS, SEASON_NAME_MOST, STUCK_KINDS, MATCH_LISTS, SALE_HOURS } from './admin.roles.ts';
-import { reportCategory } from '../friends/friends.schema.ts';
-import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from '../shop/shop.policy.ts';
-import { gameStatus } from '../games/games.schema.ts';
-import { CHECK_LISTS, POOL_MOST, POOL_LEAST, QUEUES, SKILLS, WAIT_MOST, WAIT_LEAST, WORKERS, SHOP_COLLECTIONS } from '../../contract.ts';
+import { reportCategory } from '../friends/friends.contract.ts';
+import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from '../shop/shop.contract.ts';
+import { gameStatus } from '../games/games.contract.ts';
+import { CHECK_LISTS } from '../reconcile/reconcile.contract.ts';
+import { POOL_MOST, POOL_LEAST, WAIT_MOST, WAIT_LEAST } from '../system/system.contract.ts';
+import { QUEUES, WORKERS } from '../../core/ops/measures.ts';
+import { SKILLS } from '../../engines/ai/skills.ts';
+import { SHOP_COLLECTIONS } from '../shop/shop.contract.ts';
 import { ALERT_KINDS, ALERT_LEVELS, FAMILIES } from '../../core/ops/measures.ts';
-import { INVITE_FLAGS } from '../invites/invites.policy.ts';
-import { matchHistoryEntry } from '../profile/profile.schema.ts';
-import { vaultGame } from '../vault/vault.schema.ts';
-import { CHECK_FAMILIES, CHECK_KINDS, CHECK_RESOLUTIONS } from '../reconcile/reconcile.kinds.ts';
-import { tableMode, tablePrivacy } from '../tables/tables.schema.ts';
+import { INVITE_FLAGS } from '../invites/invites.contract.ts';
+import { matchHistoryEntry } from '../profile/profile.contract.ts';
+import { vaultGame } from '../vault/vault.contract.ts';
+import { CHECK_FAMILIES, CHECK_KINDS, CHECK_RESOLUTIONS } from '../reconcile/reconcile.contract.ts';
+import { tableMode, tablePrivacy } from '../tables/tables.contract.ts';
 
 const adminEscrow = object({
     id: string(),

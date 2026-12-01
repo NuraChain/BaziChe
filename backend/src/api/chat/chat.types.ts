@@ -1,6 +1,6 @@
 import type { Infer } from '@azerothjs/schema';
 import type { chatRelation, chatMessage, conversationSummary, messagePage, epochState, mediaPage } from './chat.schema.ts';
-import type { ConversationDevices, ConversationSigners } from '../devices/devices.types.ts';
+import type { ConversationDevices, ConversationSigners } from '../devices/devices.contract.ts';
 
 export type ChatRelation = Infer<typeof chatRelation>;
 

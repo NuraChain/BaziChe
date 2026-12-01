@@ -1,10 +1,10 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import type { SentFile } from '../../chat/chat.files.ts';
+import type { SentFile } from '../../chat/chat.contract.ts';
 import { CHANNEL_TEXT_MOST, type ChannelPostKind, type Poll } from '../channels.rules.ts';
 import { Channel } from './channel.entity.ts';
-import { ChatFile } from '../../chat/entities/chat-file.entity.ts';
-import { User } from '../../auth/entities/user.entity.ts';
+import { ChatFile } from '../../chat/index.ts';
+import { User } from '../../auth/index.ts';
 
 /**
  * One post in a channel: words, a photo, a video or a file with its caption, or a poll.

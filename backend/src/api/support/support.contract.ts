@@ -21,6 +21,7 @@ export {
     type SupportReply,
     type SupportThread
 } from './support.types.ts';
+export { supportRoutes } from './support.routes.ts';
 export {
     BODY_LIMIT,
     MESSAGES_PER_PAGE,

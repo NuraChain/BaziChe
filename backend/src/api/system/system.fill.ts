@@ -1,10 +1,10 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
 import { rowsOf } from '../../core/lib/rows.ts';
-import { lockTable, seatAt, standUp } from '../../api/tables/tables.service.ts';
-import { takeIdle } from './pool.ts';
-import { gameOn, systemConfigOf, type SystemConfig } from './rules.ts';
-import { isSystem, notSystem } from './sql.ts';
+import { lockTable, seatAt, standUp } from '../tables/tables.service.ts';
+import { takeIdle } from './system.pool.ts';
+import { gameOn, systemConfigOf, type SystemConfig } from './system.rules.ts';
+import { isSystem, notSystem } from './system.sql.ts';
 
 /**
  * Seat filling, people first: after a person has waited at an open public quick table, the server

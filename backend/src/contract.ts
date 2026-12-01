@@ -222,8 +222,8 @@ export { createRegistry } from './api/tables/party/party.registry.ts';
 export { INVITE_MS, PARTY_REFUSALS, isPartyRefusal } from './api/tables/party/party.rules.ts';
 
 // domains/reconcile/kinds
-export { CHECKS_PAGE, CHECK_LISTS } from './domains/reconcile/kinds.ts';
-export type { CheckFamily, CheckKind, CheckList, CheckResolution } from './domains/reconcile/kinds.ts';
+export { CHECKS_PAGE, CHECK_LISTS } from './api/reconcile/reconcile.kinds.ts';
+export type { CheckFamily, CheckKind, CheckList, CheckResolution } from './api/reconcile/reconcile.kinds.ts';
 
 // domains/shop/catalogue
 export { BUNDLES, CELEBRATION_SLOT, COLLECTION_BLURBS, COLLECTION_NAMES, FEATURED_FIRST, GAME_SLOTS, LEGENDARY_COLLECTIONS, LOOKS, PROFILE_SLOTS, SHOP_COLLECTIONS, SHOP_KINDS, SHOP_SLOTS, bundleOf, bundlePriceFor, isItemId, lookOf, tableSlotsOf } from './api/shop/shop.catalogue.ts';
@@ -250,8 +250,8 @@ export { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES } from './api/support/support
 export type { SupportStatus } from './api/support/support.rules.ts';
 
 // domains/system/rules
-export { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST, isSkill } from './domains/system/rules.ts';
-export type { Skill } from './domains/system/rules.ts';
+export { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST, isSkill } from './api/system/system.rules.ts';
+export type { Skill } from './api/system/system.rules.ts';
 
 // domains/table/clocks
 export { CLOCK_DEFAULT, clockOf } from './api/tables/tables.clocks.ts';

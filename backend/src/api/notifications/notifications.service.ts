@@ -8,7 +8,7 @@ import { NOTICE_OF } from './notifications.notices.ts';
 import { Notification } from './entities/notification.entity.ts';
 import { PushSubscription } from './entities/push-subscription.entity.ts';
 import type { SocialService } from '../friends/friends.service.ts';
-import { notSystem } from '../../domains/system/sql.ts';
+import { notSystem } from '../system/system.sql.ts';
 
 export interface NotificationRow
 {

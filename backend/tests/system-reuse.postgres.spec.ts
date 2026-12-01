@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 
 import { createAchieveService } from '../src/api/profile/achievements/achievements.service.ts';
 import { createMatchService } from '../src/api/matches/matches.service.ts';
-import { createSeatFiller } from '../src/domains/system/fill.ts';
+import { createSeatFiller } from '../src/api/system/system.fill.ts';
 import { Match, MatchPlayer, Setting, SystemPlayer, Table, TableSeat } from '../src/entities/index.ts';
 import { postgres, tableDatabase } from './table-database.ts';
 

@@ -13,11 +13,11 @@ import { OPENNESS } from '../src/engines/ai/agent.ts';
 import { AGENTS } from '../src/engines/ai/agents.ts';
 import { seatsAPerson } from '../src/api/matches/matches.service.ts';
 import { adminSystem } from '../src/api/admin/admin.schema.ts';
-import { gamesAfter, gamesText, playerOf, settingsOf, settingsText, strategiesOf, systemViewOf, unknownGames, type PlayerRow } from '../src/domains/system/admin.ts';
-import { systemRefusal } from '../src/domains/system/guard.ts';
-import { looksStaff, systemNameOf } from '../src/domains/system/names.ts';
-import { poolStep, styleOf, systemUserOf } from '../src/domains/system/pool.ts';
-import { SKILLS, SYSTEM_DEFAULTS, gameOn, noAiFigures, systemConfigOf, systemConfigText } from '../src/domains/system/rules.ts';
+import { gamesAfter, gamesText, playerOf, settingsOf, settingsText, strategiesOf, systemViewOf, unknownGames, type PlayerRow } from '../src/api/system/system.admin.ts';
+import { systemRefusal } from '../src/api/system/system.guard.ts';
+import { looksStaff, systemNameOf } from '../src/api/system/system.names.ts';
+import { poolStep, styleOf, systemUserOf } from '../src/api/system/system.pool.ts';
+import { SKILLS, SYSTEM_DEFAULTS, gameOn, noAiFigures, systemConfigOf, systemConfigText } from '../src/api/system/system.rules.ts';
 
 /** xorshift32, in [0, 1). */
 const seeded = (seed: number) =>

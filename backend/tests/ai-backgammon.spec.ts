@@ -11,7 +11,7 @@ import { settle, turns } from '../src/engines/backgammon/rules/moves.ts';
 import type { BackgammonAction, BackgammonState } from '../src/engines/backgammon/rules/state.ts';
 import type { Draws, TableConfig } from '../src/engines/shared/engine.ts';
 import { backgammonEngine as engine } from '../src/engines/backgammon/backgammon.engine.ts';
-import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
+import { SKILLS, type Skill } from '../src/api/system/system.rules.ts';
 import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /** The xorshift `Draws` the other agent specs play with. */

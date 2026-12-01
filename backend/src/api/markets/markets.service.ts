@@ -14,10 +14,10 @@ import type { MarketChoice, MarketLook, MarketPaying, MarketPositions, MarketPos
 import type { WalletCall } from '../../core/lib/wire.ts';
 import type { Engine } from '../../engines/shared/engine.ts';
 import { voidedOf } from '../matches/matches.service.ts';
-import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding, type Words } from '../../domains/reconcile/audit.ts';
-import { claimVerdict, marketVerdict, positionVerdict, type Given, type MarketAfter, type PositionAfter } from '../../domains/reconcile/verdicts.ts';
+import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding, type Words } from '../reconcile/reconcile.audit.ts';
+import { claimVerdict, marketVerdict, positionVerdict, type Given, type MarketAfter, type PositionAfter } from '../reconcile/reconcile.verdicts.ts';
 import { eligibilityOf, WEI_PER_NURA, weiOf, type Eligibility, type Standing } from '../vault/vault.policy.ts';
-import { hasSystemSeat } from '../../domains/system/sql.ts';
+import { hasSystemSeat } from '../system/system.sql.ts';
 import { choicesOf, verdictOf } from './markets.outcomes.ts';
 import {
     LEAST_STAKE_NURA,

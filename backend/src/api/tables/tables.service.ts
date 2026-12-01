@@ -28,7 +28,7 @@ import { TABLE_REFUSALS, type TableRefusal } from './tables.refusals.ts';
 import { clockFor, isClock } from './tables.clocks.ts';
 import { guestChairs, teamsOf, type Partners } from './tables.teams.ts';
 import { scopeFor, type VoiceScope } from './tables.voices.ts';
-import { isSystem, notSystem } from '../../domains/system/sql.ts';
+import { isSystem, notSystem } from '../system/system.sql.ts';
 
 /**
  * What the catalogue says a table of this game may be.

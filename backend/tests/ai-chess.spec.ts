@@ -8,7 +8,7 @@ import { attacked, legalMoves } from '../src/engines/chess/rules/moves.ts';
 import { keyOf } from '../src/engines/chess/rules/status.ts';
 import { colourOfSeat, turnSeat, type ChessAction, type ChessState } from '../src/engines/chess/rules/state.ts';
 import { chessEngine } from '../src/engines/chess/chess.engine.ts';
-import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
+import { SKILLS, type Skill } from '../src/api/system/system.rules.ts';
 import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /**

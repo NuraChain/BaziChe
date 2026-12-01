@@ -1,8 +1,8 @@
 import type { EntityManager } from 'typeorm';
 
 import { rowsOf } from '../../core/lib/rows.ts';
-import { systemNameOf, type SystemName } from './names.ts';
-import { STYLE_MOST, type Skill, type SystemConfig } from './rules.ts';
+import { systemNameOf, type SystemName } from './system.names.ts';
+import { STYLE_MOST, type Skill, type SystemConfig } from './system.rules.ts';
 
 /** What a seat filler asks the pool for. */
 export interface Wanted

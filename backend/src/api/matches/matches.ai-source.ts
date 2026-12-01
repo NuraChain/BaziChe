@@ -4,8 +4,8 @@ import { rowsOf } from '../../core/lib/rows.ts';
 import type { MatchLog } from '../../engines/engines.schema.ts';
 import { turnMs } from '../../engines/shared/turns.ts';
 import { variantOf } from '../../engines/shared/sides.ts';
-import { hasSystemSeat } from '../../domains/system/sql.ts';
-import { isSkill } from '../../domains/system/rules.ts';
+import { hasSystemSeat } from '../system/system.sql.ts';
+import { isSkill } from '../system/system.rules.ts';
 import { AI_ENGINES, OPENNESS, inputOf, type Hidden, type SeatLog } from '../../engines/ai/agent.ts';
 import type { SeatRow, Source, Turn } from '../../engines/ai/runtime.ts';
 

@@ -25,7 +25,7 @@ import { metricsAt } from './core/http/metrics.ts';
 import { createOps } from './core/http/ops.ts';
 import { SAMPLE_MS } from './core/ops/measures.ts';
 import { createMonitor } from './core/ops/monitor.ts';
-import { poolOf } from './core/ops/sample.ts';
+import { poolOf } from './api/reconcile/reconcile.sample.ts';
 import { apiRateLimit, publicInviteRateLimit, signInRateLimit } from './core/http/rate-limit.ts';
 import { createServerLogger } from './core/logger.ts';
 import { createChatService } from './api/chat/chat.service.ts';

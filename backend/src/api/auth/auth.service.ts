@@ -15,8 +15,8 @@ import { AVATAR_MAX_BYTES, avatarHashOf, avatarUrl, sniffAvatar } from '../profi
 import { candidatesFor, checkHandle, handleFromAddress, normalizeHandle } from '../profile/profile.handle.ts';
 import { signInText, verifySignature } from './auth.signature.ts';
 import { PROFILE_LOOKS, chosenIn, type ProfileLooks } from '../shop/shop.looks.ts';
-import { systemRefusal, type Held } from '../../domains/system/guard.ts';
-import { isSystem } from '../../domains/system/sql.ts';
+import { systemRefusal, type Held } from '../system/system.guard.ts';
+import { isSystem } from '../system/system.sql.ts';
 
 /** Five minutes. A signature older than this is refused however valid it is. */
 const NONCE_TTL_MS = 5 * 60 * 1000;

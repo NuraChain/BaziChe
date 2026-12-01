@@ -16,8 +16,8 @@ import {
     waitingSince,
     type Board,
     type Chair
-} from '../src/domains/system/fill.ts';
-import { SYSTEM_DEFAULTS, type SystemConfig } from '../src/domains/system/rules.ts';
+} from '../src/api/system/system.fill.ts';
+import { SYSTEM_DEFAULTS, type SystemConfig } from '../src/api/system/system.rules.ts';
 
 const NOW = 1_800_000_000_000;
 

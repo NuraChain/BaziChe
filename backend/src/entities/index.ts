@@ -5,7 +5,7 @@ import { ConversationEpoch } from '../api/chat/entities/conversation-epoch.entit
 import { ConversationMember } from '../api/chat/entities/conversation-member.entity.ts';
 import { ConversationPin } from '../api/chat/entities/conversation-pin.entity.ts';
 import { Device } from '../api/devices/entities/device.entity.ts';
-import { Discrepancy } from './discrepancy.entity.ts';
+import { Discrepancy } from '../api/reconcile/entities/discrepancy.entity.ts';
 import { Donation } from '../api/donations/entities/donation.entity.ts';
 import { DonationsOff } from '../api/donations/entities/donations-off.entity.ts';
 import { EquippedItem } from '../api/shop/entities/equipped-item.entity.ts';
@@ -75,7 +75,7 @@ import { StaffAction } from '../api/admin/entities/staff-action.entity.ts';
 import { StaffMember } from '../api/admin/entities/staff-member.entity.ts';
 import { StakeConsent } from '../api/vault/entities/stake-consent.entity.ts';
 import { Suspension } from '../api/admin/entities/suspension.entity.ts';
-import { SystemPlayer } from './system-player.entity.ts';
+import { SystemPlayer } from '../api/system/entities/system-player.entity.ts';
 import { TableStake } from '../api/tables/entities/table-stake.entity.ts';
 import { User } from '../api/auth/entities/user.entity.ts';
 import { UserAchievement } from '../api/profile/entities/user-achievement.entity.ts';

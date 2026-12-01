@@ -13,7 +13,7 @@ import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.t
 import { PROFILE_LOOKS, chosenIn, worn } from '../shop/shop.looks.ts';
 import { CODE_ALPHABET, CODE_LENGTH, ESTABLISHED_DAYS, ESTABLISHED_GAMES, MANY_A_DAY, QUICK_MINUTES, TOP_INVITERS, codeFrom, type InviteFlag } from './invites.policy.ts';
 import { INVITE_REFUSALS, type InviteRefusal } from './invites.refusals.ts';
-import { hasSystemSeat, notSystem } from '../../domains/system/sql.ts';
+import { hasSystemSeat, notSystem } from '../system/system.sql.ts';
 
 export const inviteRefusal = (word: InviteRefusal, message: string, details?: Record<string, string>) =>
     new HttpError(INVITE_REFUSALS[word], message, { code: word, ...(details === undefined ? {} : { details }) });

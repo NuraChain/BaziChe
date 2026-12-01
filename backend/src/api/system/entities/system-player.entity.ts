@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
-import type { Skill } from '../domains/system/rules.ts';
+import type { Skill } from '../system.rules.ts';
 
 /**
  * A seat the server plays: a `users` row only because chairs, match seats and moves all key on a

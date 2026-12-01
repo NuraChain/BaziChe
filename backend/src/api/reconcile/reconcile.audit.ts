@@ -1,5 +1,5 @@
 import { cursorFor, type Keyed } from '../../core/lib/keyset.ts';
-import type { CheckKind } from './kinds.ts';
+import type { CheckKind } from './reconcile.kinds.ts';
 
 /** What one side says, in words the admin translates: a state, an amount, an address, seats, a time. */
 export type Words = Record<string, string>;

@@ -1,9 +1,9 @@
 import type { GameStatus } from '../../core/chain/vault.ts';
 import type { ChainState } from '../../core/chain/markets.ts';
-import type { DonationState } from '../../api/donations/donations.policy.ts';
-import type { MarketState, PositionState } from '../../api/markets/markets.policy.ts';
-import type { OrderState } from '../../api/shop/shop.policy.ts';
-import type { EscrowState } from '../../api/vault/vault.policy.ts';
+import type { DonationState } from '../donations/donations.policy.ts';
+import type { MarketState, PositionState } from '../markets/markets.policy.ts';
+import type { OrderState } from '../shop/shop.policy.ts';
+import type { EscrowState } from '../vault/vault.policy.ts';
 
 /**
  * What one pair of a record here and what NuraChain holds for it comes to: they agree; the pair is

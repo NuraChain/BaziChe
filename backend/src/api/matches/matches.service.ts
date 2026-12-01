@@ -13,7 +13,7 @@ import { TableSeat } from '../tables/entities/table-seat.entity.ts';
 import { TableStake } from '../tables/entities/table-stake.entity.ts';
 import { User } from '../auth/entities/user.entity.ts';
 import { maskOf } from '../vault/vault.policy.ts';
-import { isSystem } from '../../domains/system/sql.ts';
+import { isSystem } from '../system/system.sql.ts';
 import { clockOf } from '../tables/tables.clocks.ts';
 import { gameOff, gameOn, lockTable, stillLocking, tableRefusal } from '../tables/tables.service.ts';
 import { hmacSha256, keccak } from '../../core/lib/crypto.ts';

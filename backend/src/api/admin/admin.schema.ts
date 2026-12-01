@@ -10,7 +10,7 @@ import { ALERT_KINDS, ALERT_LEVELS, FAMILIES } from '../../core/ops/measures.ts'
 import { INVITE_FLAGS } from '../invites/invites.policy.ts';
 import { matchHistoryEntry } from '../profile/profile.schema.ts';
 import { vaultGame } from '../vault/vault.schema.ts';
-import { CHECK_FAMILIES, CHECK_KINDS, CHECK_RESOLUTIONS } from '../../domains/reconcile/kinds.ts';
+import { CHECK_FAMILIES, CHECK_KINDS, CHECK_RESOLUTIONS } from '../reconcile/reconcile.kinds.ts';
 import { tableMode, tablePrivacy } from '../tables/tables.schema.ts';
 
 const adminEscrow = object({

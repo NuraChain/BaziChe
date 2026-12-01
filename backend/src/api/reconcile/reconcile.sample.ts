@@ -1,14 +1,14 @@
 import type { DataSource, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 
-import { stuckOf } from '../../api/vault/vault.admin.ts';
-import { Discrepancy } from '../../entities/discrepancy.entity.ts';
-import { Donation } from '../../api/donations/entities/donation.entity.ts';
-import { Escrow } from '../../api/vault/entities/escrow.entity.ts';
-import { MarketPosition } from '../../api/markets/entities/market-position.entity.ts';
-import { Market } from '../../api/markets/entities/market.entity.ts';
-import { ShopOrder } from '../../api/shop/entities/shop-order.entity.ts';
-import type { Queue } from './measures.ts';
-import type { Sampled } from './monitor.ts';
+import { stuckOf } from '../vault/vault.admin.ts';
+import { Discrepancy } from './entities/discrepancy.entity.ts';
+import { Donation } from '../donations/entities/donation.entity.ts';
+import { Escrow } from '../vault/entities/escrow.entity.ts';
+import { MarketPosition } from '../markets/entities/market-position.entity.ts';
+import { Market } from '../markets/entities/market.entity.ts';
+import { ShopOrder } from '../shop/entities/shop-order.entity.ts';
+import type { Queue } from '../../core/ops/measures.ts';
+import type { Sampled } from '../../core/ops/monitor.ts';
 
 /** The database pool as the driver holds it: open, idle, and callers waiting for one. */
 export const poolOf = (db: DataSource) =>

@@ -8,7 +8,7 @@ import { FriendRequest } from './entities/friend-request.entity.ts';
 import { Friendship } from './entities/friendship.entity.ts';
 import { Mute, type MuteSubject } from './entities/mute.entity.ts';
 import { isNotice } from '../notifications/notifications.notices.ts';
-import { isSystem, notSystem } from '../../domains/system/sql.ts';
+import { isSystem, notSystem } from '../system/system.sql.ts';
 import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from './friends.names.ts';
 import { PROFILE_LOOKS, chosenIn, profileLookColumns, type ProfileLooks } from '../shop/shop.looks.ts';
 import { GroupReport } from '../groups/entities/group-report.entity.ts';

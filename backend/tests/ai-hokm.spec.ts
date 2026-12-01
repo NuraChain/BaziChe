@@ -9,7 +9,7 @@ import { RANKS, SUITS, cardOf, rankOf, suitOf, type Rank, type Suit } from '../s
 import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
 import { deckFor, trickWinner } from '../src/engines/hokm/rules/cards.ts';
 import { sideCount, type HokmEvent, type HokmState } from '../src/engines/hokm/rules/state.ts';
-import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
+import { SKILLS, type Skill } from '../src/api/system/system.rules.ts';
 import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /**

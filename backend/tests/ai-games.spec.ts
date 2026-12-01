@@ -5,7 +5,7 @@ import { AGENTS } from '../src/engines/ai/agents.ts';
 import { fallbackOf } from '../src/engines/ai/runtime.ts';
 import type { Draws, Engine, TableConfig } from '../src/engines/shared/engine.ts';
 import type { Format } from '../src/engines/shared/sides.ts';
-import { SKILLS } from '../src/domains/system/rules.ts';
+import { SKILLS } from '../src/api/system/system.rules.ts';
 import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /** The same xorshift `Draws` `engine-contract.spec.ts` plays its random games with. */

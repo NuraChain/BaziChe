@@ -6,7 +6,7 @@ import { MatchAction } from './entities/match-action.entity.ts';
 import { MatchPlayer } from './entities/match-player.entity.ts';
 import { PlayerStats } from './entities/player-stats.entity.ts';
 import type { AchieveService } from '../profile/achievements/achievements.service.ts';
-import { isSystem } from '../../domains/system/sql.ts';
+import { isSystem } from '../system/system.sql.ts';
 import type { Ending, Engine } from '../../engines/shared/engine.ts';
 import { movesOf, planOf, type Verdict } from '../../engines/shared/judge.ts';
 import { XP_FINISH, xpFor } from '../../engines/shared/levels.ts';

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { createSeatFiller } from '../src/domains/system/fill.ts';
+import { createSeatFiller } from '../src/api/system/system.fill.ts';
 import { postgres, tableDatabase } from './table-database.ts';
 
 it.skipIf(!postgres)('matches human-only requests and keeps system fill out across sweeps and retries', async () =>

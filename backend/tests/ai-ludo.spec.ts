@@ -10,7 +10,7 @@ import { FINISHED, RING_STEPS, YARD, isProtectedRing, ringIndex } from '../src/e
 import { create } from '../src/engines/ludo/rules/engine.ts';
 import type { EngineAction, GameEvent, LudoState } from '../src/engines/ludo/rules/state.ts';
 import { sideOf, type Format } from '../src/engines/shared/sides.ts';
-import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
+import { SKILLS, type Skill } from '../src/api/system/system.rules.ts';
 import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /** The xorshift `Draws` the other agent specs play with. */

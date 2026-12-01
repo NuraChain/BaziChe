@@ -9,12 +9,12 @@ import { MatchPlayer } from '../matches/entities/match-player.entity.ts';
 import { Match } from '../matches/entities/match.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { DonationPaying, DonationPlayers, DonationView, Donations, DonationsState } from './donations.types.ts';
-import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../../domains/reconcile/audit.ts';
-import { donationVerdict, type DonationAfter, type Given } from '../../domains/reconcile/verdicts.ts';
+import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/reconcile.audit.ts';
+import { donationVerdict, type DonationAfter, type Given } from '../reconcile/reconcile.verdicts.ts';
 import { eligibilityOf, WEI_PER_NURA, type Eligibility, type Standing } from '../vault/vault.policy.ts';
 import { LEAST_NURA, MOST_NURA, PRESETS_NURA, type DonateMay, type DonationState } from './donations.policy.ts';
 import { DONATE_REFUSALS, type DonateRefusal } from './donations.refusals.ts';
-import { isSystem } from '../../domains/system/sql.ts';
+import { isSystem } from '../system/system.sql.ts';
 
 /** How long a prepared gift's call is good for: the contract takes it until then and never after. */
 const GIFT_LIFE = `interval '30 minutes'`;

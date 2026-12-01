@@ -11,7 +11,7 @@ import {
     orderVerdict,
     positionVerdict,
     type Verdict
-} from '../src/domains/reconcile/verdicts.ts';
+} from '../src/api/reconcile/reconcile.verdicts.ts';
 
 /** Every cell of a table, as `here there verdict` lines, so a changed cell is one line of the diff. */
 const cells = <H extends string, T extends string>(heres: readonly H[], theres: readonly T[], verdict: (here: H, there: T) => Verdict) =>

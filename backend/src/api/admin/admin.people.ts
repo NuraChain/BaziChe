@@ -6,7 +6,7 @@ import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/
 import type { AdminPeople } from './admin.types.ts';
 import { avatarHashOf } from '../profile/profile.avatar.ts';
 import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../friends/friends.names.ts';
-import { isSystem, notSystem } from '../../domains/system/sql.ts';
+import { isSystem, notSystem } from '../system/system.sql.ts';
 import { agentOf } from './admin.agent.ts';
 import { outranks, PEOPLE_PAGE, type ClearPart, type GrantedRole, type PeopleList, type ReportStatus, type SuspendCategory, type SuspendDays } from './admin.roles.ts';
 import { record, staffRefusal, type Actor } from './admin.staff.ts';

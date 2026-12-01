@@ -11,7 +11,7 @@ import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
 import type { Draws } from '../src/engines/shared/engine.ts';
 import { CATEGORIES, evaluate } from '../src/engines/poker/rules/evaluator.ts';
 import type { PokerState } from '../src/engines/poker/rules/state.ts';
-import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
+import { SKILLS, type Skill } from '../src/api/system/system.rules.ts';
 import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /**

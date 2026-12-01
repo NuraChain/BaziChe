@@ -6,7 +6,7 @@ import { rowsOf } from '../../core/lib/rows.ts';
 import { RUNGS } from '../profile/achievements/achievements.families.ts';
 import { NFT_BATCH_MOST, NFT_SENDS_PER_PASS, type NftCollection, type NftState } from './nfts.rules.ts';
 import { awardAchievement, burnLook, mintLooks, settleSent, type Change, type TokenRow } from './nfts.steps.ts';
-import { notSystem } from '../../domains/system/sql.ts';
+import { notSystem } from '../system/system.sql.ts';
 
 /** The achievements minted: the legendary rungs, the top tenth of every ladder (`rarityAt`). */
 export const LEGENDARY: readonly string[] = RUNGS.filter((rung) => rung.rarity === 'legendary').map((rung) => rung.id);

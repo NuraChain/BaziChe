@@ -12,12 +12,12 @@ import { User } from '../auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { ShopOrderView, ShopPaying, ShopPurchase, ShopState } from './shop.types.ts';
 import { inviterWalletOf } from '../invites/invites.inviter.ts';
-import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../../domains/reconcile/audit.ts';
-import { orderVerdict, type OrderAfter, type Sold } from '../../domains/reconcile/verdicts.ts';
+import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/reconcile.audit.ts';
+import { orderVerdict, type OrderAfter, type Sold } from '../reconcile/reconcile.verdicts.ts';
 import { FEATURED_FIRST, SHOP_COLLECTIONS, bundleOf, bundlePriceFor, isItemId } from './shop.catalogue.ts';
 import type { OrderState, ShopItemStatus, ShopMay } from './shop.policy.ts';
 import { shopRefusal } from './shop.service.ts';
-import { notSystem } from '../../domains/system/sql.ts';
+import { notSystem } from '../system/system.sql.ts';
 
 /** How long a quote is good for: the shop takes it until then and never after. */
 const QUOTE_LIFE = `interval '30 minutes'`;

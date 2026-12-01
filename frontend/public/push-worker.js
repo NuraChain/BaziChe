@@ -116,14 +116,9 @@ const leadOf = (row) =>
         return '/app/games';
     }
 
-    if (row.kind === 'gift' || row.kind === 'invite-reward')
+    if (row.kind === 'gift')
     {
         return '/app/shop/collection';
-    }
-
-    if (row.kind === 'reward-ready' || row.kind === 'reward-streak')
-    {
-        return '/app/rewards';
     }
 
     if (row.kind === 'invite-joined' || row.kind === 'invite-played')

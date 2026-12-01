@@ -3,8 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { mayReceive } from '../src/domains/donate/service.ts';
 import { movesOf, planOf, type SeatFacts } from '../src/domains/match/judge.ts';
 import { ownMatches, ownOf } from '../src/domains/achieve/service.ts';
-import { apartOf, playedOf, questPlayersOf, streakOf, talliesApartOf } from '../src/domains/match/record.ts';
-import { countsForQuests, type RewardFinishPlayer } from '../src/domains/reward/progress.ts';
+import { apartOf, playedOf, streakOf, talliesApartOf } from '../src/domains/match/record.ts';
 
 const seat = (facts: Partial<SeatFacts> & { seat: number; place: number }): SeatFacts => ({
     side: facts.seat,
@@ -100,54 +99,6 @@ describe('the counters kept apart', () =>
         expect(playedOf({ result: 'won', credit: false })).toBe(0);
         expect(playedOf({ result: 'won', credit: true })).toBe(1);
         expect(playedOf({ result: 'lost', credit: false })).toBe(1);
-    });
-});
-
-describe('what the quests are told', () =>
-{
-    // 4-seat hokm: seats 0 and 2 are one side, 1 and 3 the other; the recorder lists every other seat, partner included.
-    const table = (seats: readonly string[], won: readonly number[]): RewardFinishPlayer[] => seats.map((userId, seat) => ({
-        userId,
-        seat,
-        result: won.includes(seat) ? 'won' : 'lost',
-        credit: won.includes(seat),
-        ownTurns: 40,
-        tally: { hands: 7, tricks: 30 },
-        opponentIds: seats.filter((other) => other !== userId)
-    }));
-    const counts = (players: readonly RewardFinishPlayer[], established: readonly string[], friends: Record<string, string[]>) =>
-        players.map((one) => countsForQuests({
-            game: 'hokm',
-            ...one,
-            playerId: one.userId,
-            establishedOpponents: established,
-            friendOpponentIds: friends[one.userId] ?? []
-        }));
-
-    it('tells nothing when two established friends partner against two system players', () =>
-    {
-        const players = table(['ann', 'bot-a', 'ben', 'bot-b'], [0, 2]);
-
-        expect(questPlayersOf(players, new Set(['bot-a', 'bot-b']))).toEqual([]);
-    });
-
-    it('tells nothing for a mixed match either', () =>
-    {
-        expect(questPlayersOf(table(['ann', 'bot-a', 'ben', 'cy'], [0, 2]), new Set(['bot-a']))).toEqual([]);
-    });
-
-    it('tells the same two people against two people exactly what it always did, partner as friend included', () =>
-    {
-        const players = table(['ann', 'cy', 'ben', 'dee'], [0, 2]);
-        const told = questPlayersOf(players, new Set());
-
-        expect(told).toEqual(players);
-        expect(counts(told, ['ann', 'ben', 'cy', 'dee'], { ann: ['ben'], ben: ['ann'] })).toEqual([
-            { played: 1, won: 1, 'played-with-friend': 1, 'tally:hands': 7, 'tally:tricks': 30 },
-            { played: 1, 'tally:hands': 7, 'tally:tricks': 30 },
-            { played: 1, won: 1, 'played-with-friend': 1, 'tally:hands': 7, 'tally:tricks': 30 },
-            { played: 1, 'tally:hands': 7, 'tally:tricks': 30 }
-        ]);
     });
 });
 

@@ -2,8 +2,6 @@ import { In, IsNull, Not, type EntityManager } from 'typeorm';
 
 import { Match, MatchAction, MatchPlayer, PlayerStats, Table } from '../../entities/index.ts';
 import type { AchieveService } from '../achieve/service.ts';
-import type { QuestProgressHook, RewardFinishEffects, RewardFinishPlayer } from '../reward/progress.ts';
-import type { GameId } from '../reward/quests.ts';
 import { isSystem } from '../system/sql.ts';
 import type { Ending, Engine } from './engine.ts';
 import { movesOf, planOf, type Verdict } from './judge.ts';
@@ -71,14 +69,6 @@ export const talliesApartOf = (match: { system: boolean; mine: boolean }, tally:
     (match.system && !match.mine ? { ...tally } : {});
 
 /**
- * The players a finished match reports to the quests: nobody when any seat was a system player.
- * Leaving out only the system opponents is not enough: in a team game a person's partner is in
- * `opponentIds` too, so two people could earn quests together against summoned opponents.
- */
-export const questPlayersOf = <Player>(players: readonly Player[], system: ReadonlySet<string>): Player[] =>
-    (system.size > 0 ? [] : [...players]);
-
-/**
  * A person's win streak after a match. One with a system seat neither adds nor resets it, so a best
  * streak can never be built against opponents summoned at will; a system player's own moves as usual.
  */
@@ -87,16 +77,15 @@ export const streakOf = (held: number, move: Verdict['streak'], match: { system:
 
 export interface Recorder
 {
-    finish(tx: EntityManager, match: Match, engine: Engine, state: unknown, ending: Ending): Promise<RewardFinishEffects>;
+    finish(tx: EntityManager, match: Match, engine: Engine, state: unknown, ending: Ending): Promise<void>;
 }
 
-export function createRecorder(achieve: AchieveService, reward?: QuestProgressHook): Recorder
+export function createRecorder(achieve: AchieveService): Recorder
 {
     return {
         async finish(tx, match, engine, state, ending)
         {
-            let effects: RewardFinishEffects = { changed: [], ready: [] };
-            const game = engine.id as GameId;
+            const game = engine.id;
             const matchId = match.id;
             const format = { seats: match.seats, variant: match.variant };
             const players = await tx.getRepository(MatchPlayer).find({ where: { matchId }, order: { userId: 'ASC' } });
@@ -243,28 +232,6 @@ export function createRecorder(achieve: AchieveService, reward?: QuestProgressHo
             {
                 await achieve.record(tx, player.userId, matchId, game);
             }
-
-            if (reward?.onFinish !== undefined)
-            {
-                const rewardPlayers: RewardFinishPlayer[] = questPlayersOf(counted.flatMap((player): RewardFinishPlayer[] =>
-                {
-                    const verdict = verdictOf(player.seat);
-
-                    return verdict === undefined ? [] : [{
-                        userId: player.userId,
-                        seat: player.seat,
-                        result: verdict.result,
-                        credit: verdict.credit,
-                        ownTurns: ledger.find((row) => row.seat === player.seat)?.own ?? 0,
-                        tally: bySeat.get(player.seat) ?? {},
-                        opponentIds: [...new Set(players.filter((other) => other.userId !== player.userId).map((other) => other.userId))]
-                    }];
-                }), system);
-
-                effects = await reward.onFinish(tx, match, game, rewardPlayers);
-            }
-
-            return effects;
         }
     };
 }

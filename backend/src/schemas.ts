@@ -1,12 +1,12 @@
 import { array, boolean, enumOf, literal, number, object, record, string as text, union, type Infer, type StringOptions } from '@azerothjs/schema';
-import { ACTION_KINDS, CLEAR_PARTS, GRANTED_ROLES, MATCH_LISTS, MINTER_CONTRACT_STATES, MINTER_OPERATIONS, MINTER_STATES, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, REPORT_LISTS, REPORT_OUTCOMES, REPORT_STATUSES, SALE_HOURS, STAFF_ROLES, STUCK_KINDS, SUSPEND_CATEGORIES, SUSPEND_DAYS, CAMPAIGN_MOST, CAMPAIGN_MOVES, MILESTONE_MOST, MILESTONES_MOST, REWARD_LISTS, REWARD_MOVES, SEASON_NAME_MOST } from './domains/admin/roles.ts';
+import { ACTION_KINDS, CLEAR_PARTS, GRANTED_ROLES, MATCH_LISTS, MINTER_CONTRACT_STATES, MINTER_OPERATIONS, MINTER_STATES, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, REPORT_LISTS, REPORT_OUTCOMES, REPORT_STATUSES, SALE_HOURS, STAFF_ROLES, STUCK_KINDS, SUSPEND_CATEGORIES, SUSPEND_DAYS, SEASON_NAME_MOST } from './domains/admin/roles.ts';
 import { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_ID, SUPPORT_STATES } from './domains/support/rules.ts';
 import { RARITY_IDS } from './domains/achieve/rarity.ts';
 import { PARTY_ENDS, PARTY_STAGES } from './domains/party/rules.ts';
 import { CALL_ENDINGS, CALL_KINDS, CALL_STATES } from './domains/call/rules.ts';
 import { SHOP_COLLECTIONS, SLOT_IDS } from './domains/shop/catalogue.ts';
 import { DONATE_MAY, DONATION_STATES } from './domains/donate/policy.ts';
-import { CAMPAIGN_STATES, INVITE_FLAGS, REWARD_KINDS, REWARD_STATES, VISITOR_SHAPE } from './domains/invite/policy.ts';
+import { INVITE_FLAGS, VISITOR_SHAPE } from './domains/invite/policy.ts';
 import { MARKET_MAY, MARKET_STATES, POSITION_STATES } from './domains/market/policy.ts';
 import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES, SHOP_MAY } from './domains/shop/policy.ts';
 import { CHECK_FAMILIES, CHECK_KINDS, CHECK_LISTS, CHECK_RESOLUTIONS } from './domains/reconcile/kinds.ts';
@@ -20,7 +20,6 @@ import { CHANNEL_BIO_MOST, CHANNEL_NAME_MOST, CHANNEL_POST_KINDS, CHANNEL_PRIVAC
 import { FILE_ALBUM_LEAST, FILE_ALBUM_MOST, FILE_AS } from './domains/chat/files.ts';
 import { MEDIA_KINDS } from './domains/chat/pages.ts';
 import { ALERT_KINDS, ALERT_LEVELS, FAMILIES, QUEUES, WORKERS } from './ops/measures.ts';
-import { REWARD_BUDGET_MOST, REWARD_CAP, REWARD_CYCLE_DAYS, REWARD_POOL_MOST } from './domains/reward/rules.ts';
 import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from './domains/system/rules.ts';
 
 const NUL = String.fromCharCode(0);
@@ -358,8 +357,6 @@ export const account = object({
     theme: string().optional(),
     effect: string().optional(),
 
-    /** Present while rewards are switched on here, so their door is drawn without asking and hidden while they are off. */
-    rewards: literal(true).optional(),
 
     /**
      * True while this SESSION signed in with a guest key the browser holds. Everything on chain is
@@ -1666,25 +1663,9 @@ export const publicPerson = object({
 export type PublicPerson = Infer<typeof publicPerson>;
 
 /**
- * What the campaign running now gives: a look to whoever invited for each friend whose invite
- * counts, one to the friend, a look for a number of friends, at most `most` rewards a person, and
- * whether every reward is looked at first. Never which reward is waiting for whom.
- */
-const inviteCampaign = object({
-    name: string(),
-    inviter: string().optional(),
-    invitee: string().optional(),
-    milestones: array(object({ count: number(), item: string() })),
-    most: number().optional(),
-    review: boolean(),
-    endsAt: string().optional()
-});
-
-/**
  * The reader's own code and the link that carries it (`next` is when a new one may be made, while
  * that is still ahead), what came of their links over every code they have had (the devices that
- * opened one, a device a day, the friends who joined and those who played), and the campaign
- * running now.
+ * opened one, a device a day, the friends who joined and those who played).
  */
 export const inviteSummary = object({
     code: string(),
@@ -1693,8 +1674,7 @@ export const inviteSummary = object({
     next: string().optional(),
     visits: number(),
     joined: number(),
-    played: number(),
-    campaign: inviteCampaign.optional()
+    played: number()
 });
 
 export type InviteSummary = Infer<typeof inviteSummary>;
@@ -1726,13 +1706,11 @@ export type InvitedPeople = Infer<typeof invitedPeople>;
 export const invitedQuery = object({ cursor: string({ max: 80 }).optional() });
 
 /**
- * The top inviters: friends whose invite counted, in the campaign running now or all time with
- * none, each in a place of their own; and the reader's own place when they are on it. `listed`
+ * The top inviters: friends whose invite counted, all time, each in a place of their own; and the reader's own place when they are on it. `listed`
  * says whether the reader let themselves be shown.
  */
 export const inviteBoard = object({
     listed: boolean(),
-    campaign: object({ name: string() }).optional(),
     rows: array(object({ place: number(), person: inviteFace, friends: number() })),
     me: object({ place: number(), friends: number() }).optional()
 });
@@ -1907,9 +1885,6 @@ export const adminOverview = object({
     /** What paid orders not refunded came to, in wei, over the last day, the week and in all, and how many delivered nothing, for a role that opens Money where the shop runs. */
     shop: object({ day: string(), week: string(), all: string(), undelivered: number() }).optional(),
 
-    /** The rewards of inviting friends that wait for the staff, for a role that opens Invites. */
-    invites: object({ waiting: number() }).optional(),
-
     /** The disagreements with NuraChain still open, for a role that opens Money where this server checks any. */
     checks: number().optional(),
 
@@ -1932,109 +1907,28 @@ export const adminOverview = object({
 
 export type AdminOverview = Infer<typeof adminOverview>;
 
-/** What inviting friends came to in a window: devices that opened a link, friends who joined, played and were flagged, and the rewards written, by how each stands now. */
+/** What inviting friends came to in a window: devices that opened a link, friends who joined, played and were flagged. */
 const inviteFunnel = object({
     visits: number(),
     joined: number(),
     played: number(),
-    flagged: number(),
-    given: number(),
-    review: number(),
-    refused: number(),
-    taken: number()
+    flagged: number()
 });
 
-/** A campaign as the staff read it: what it gives, its limits and window, who wrote it, and what came of it. */
-export const adminInviteCampaign = object({
-    id: string(),
-    name: string(),
-    state: enumOf(CAMPAIGN_STATES),
-    inviterItem: string().optional(),
-    inviteeItem: string().optional(),
-    milestones: array(object({ count: number(), item: string() })),
-    most: number().optional(),
-    review: boolean(),
-    startsAt: string().optional(),
-    endsAt: string().optional(),
-    at: string(),
-    by: string().optional(),
-    running: boolean(),
-
-    /** It has written a reward, so what it gives stays as it is. */
-    gave: boolean(),
-    joined: number(),
-    played: number(),
-    given: number(),
-    waiting: number(),
-    refused: number(),
-    taken: number()
-});
-
-export type AdminInviteCampaign = Infer<typeof adminInviteCampaign>;
-
-/** Inviting friends at a glance, by UTC days: today, the last seven days and all, each of the last fourteen days, the inviters whose friends played most, the campaign running and the rewards waiting. */
+/** Inviting friends at a glance, by UTC days: today, the last seven days and all, each of the last fourteen days, and the inviters whose friends played most. */
 export const adminInvites = object({
     today: inviteFunnel,
     week: inviteFunnel,
     all: inviteFunnel,
     days: array(object({ day: string(), visits: number(), joined: number(), played: number() })),
-    top: array(object({ person: staffFace, joined: number(), played: number(), flagged: number() })),
-    running: adminInviteCampaign.optional(),
-    waiting: number()
+    top: array(object({ person: staffFace, joined: number(), played: number(), flagged: number() }))
 });
 
 export type AdminInvites = Infer<typeof adminInvites>;
 
-export const adminInviteCampaigns = object({ campaigns: array(adminInviteCampaign), cursor: string().optional() });
-
-export type AdminInviteCampaigns = Infer<typeof adminInviteCampaigns>;
-
-export const adminCampaignsQuery = object({ cursor: string({ max: 80 }).optional() });
-
-/** A campaign as the staff write it, whole, every time: an absent look, limit or end is none. */
-export const adminCampaignInput = object({
-    name: string({ min: 3, max: 80, pattern: SAYS_SOMETHING }),
-    inviterItem: string({ min: 1, max: 40 }).optional(),
-    inviteeItem: string({ min: 1, max: 40 }).optional(),
-    milestones: array(object({ count: number({ int: true, min: 1, max: MILESTONE_MOST }), item: string({ min: 1, max: 40 }) }), { max: MILESTONES_MOST }),
-    most: number({ int: true, min: 1, max: CAMPAIGN_MOST }).optional(),
-    review: boolean(),
-    startsAt: string({ max: 40 }).optional(),
-    endsAt: string({ max: 40 }).optional(),
-    reason: said()
-});
-
-export type AdminCampaignInput = Infer<typeof adminCampaignInput>;
-
-export const adminCampaignMove = object({ to: enumOf(CAMPAIGN_MOVES), reason: said() });
-
-/** A reward as the staff read it: for whom, what for, how it stands and who decided, the invite's flags and the friend it came through. */
-export const adminInviteReward = object({
-    id: string(),
-    kind: enumOf(REWARD_KINDS),
-    milestone: number().optional(),
-    item: string(),
-    state: enumOf(REWARD_STATES),
-    delivered: boolean().optional(),
-    at: string(),
-    decidedAt: string().optional(),
-    decidedBy: string().optional(),
-    reason: string().optional(),
-    campaign: object({ id: string(), name: string() }),
-    flags: array(enumOf(INVITE_FLAGS)).optional(),
-    person: object({ ...staffFaceFields, suspended: boolean() }),
-    friend: staffFace.optional()
-});
-
-export type AdminInviteReward = Infer<typeof adminInviteReward>;
-
-export const adminInviteRewards = object({ rewards: array(adminInviteReward), cursor: string().optional(), waiting: number() });
-
-export type AdminInviteRewards = Infer<typeof adminInviteRewards>;
-
 /**
  * Inviting friends as one person's page reads it: who invited them, by which code and when, when their invite
- * counted and its flags; what came of their own invites; and their rewards newest first, fifty of them.
+ * counted and its flags; and what came of their own invites.
  */
 export const adminPersonInvites = object({
     by: object({
@@ -2042,12 +1936,9 @@ export const adminPersonInvites = object({
         code: string().optional(),
         at: string(),
         countedAt: string().optional(),
-        flags: array(enumOf(INVITE_FLAGS)).optional(),
-        campaign: object({ id: string(), name: string() }).optional()
+        flags: array(enumOf(INVITE_FLAGS)).optional()
     }).optional(),
-    invited: object({ joined: number(), played: number(), flagged: number() }),
-    rewards: array(adminInviteReward),
-    more: boolean().optional()
+    invited: object({ joined: number(), played: number(), flagged: number() })
 });
 
 export type AdminPersonInvites = Infer<typeof adminPersonInvites>;
@@ -2095,10 +1986,6 @@ export const adminPerson = object({
 });
 
 export type AdminPerson = Infer<typeof adminPerson>;
-
-export const adminRewardsQuery = object({ list: enumOf(REWARD_LISTS).optional(), person: string({ max: 40 }).optional(), cursor: string({ max: 80 }).optional() });
-
-export const adminRewardDecision = object({ to: enumOf(REWARD_MOVES), reason: said() });
 
 export const adminChecksQuery = object({ list: enumOf(CHECK_LISTS).optional(), cursor: string({ max: 80 }).optional() });
 
@@ -3643,20 +3530,11 @@ export const notificationKind = enumOf([
     /** Somebody who came in through the reader's link has played a first game, and the invite counts. */
     'invite-played',
 
-    /** An invite gave the reader a look, which is in their collection now. */
-    'invite-reward',
-
     /** A friend bought the reader a look, and it is theirs now. */
     'gift',
 
     /** Somebody watching a game the reader plays gave them NURA, and the gift is theirs now. */
     'donation',
-
-    /** A reward quest is ready to be claimed. */
-    'reward-ready',
-
-    /** A reward streak reminder is ready for the player today. */
-    'reward-streak',
 
     /** Somebody asked to join a group the reader may let people into. */
     'group-request',
@@ -3682,284 +3560,6 @@ export const notificationKind = enumOf([
     /** Somebody started a voice chat in a group the reader is in; taken back once it ends. */
     'group-call'
 ]);
-
-export const rewardLadderStep = object({
-    day: number(),
-    amount: number(),
-    claimed: boolean(),
-    look: enumOf(['weekly', 'exclusive']).optional(),
-
-    /** NURA the day pays beside its ladder amount: day 30's bonus. */
-    bonus: number().optional()
-});
-
-/** A quest of today or this week. `metric` is the browser's key for its words: a tally as `tally:<name>`; `reward` is the NURA it pays. */
-export const rewardQuest = object({
-    id: string(),
-    game: string(),
-    metric: string(),
-    target: number(),
-    reward: number(),
-    progress: number(),
-    done: boolean(),
-    claimed: boolean()
-});
-
-export const rewardState = object({
-    /** The live streak's ladder position: 0 once a day was missed. */
-    streak: number(),
-
-    /** The absolute reward day of the last check-in. */
-    lastDay: number(),
-    best: number(),
-    claimable: boolean(),
-    today: number(),
-
-    /** The ladder position today's check-in pays, or paid. */
-    position: number(),
-    ladder: array(rewardLadderStep),
-    cycleGranted: number(),
-    withdrawable: number(),
-    daily: array(rewardQuest),
-    weekly: array(rewardQuest),
-
-    /** The NURA the week's chest pays. */
-    chest: number(),
-    chestClaimed: boolean(),
-
-    /** Why NURA is not earned (rule 7); after a check-in, also why it paid less (the cap or the day's budget). */
-    reason: string().optional()
-});
-
-export type RewardState = Infer<typeof rewardState>;
-
-export const rewardHistoryItem = object({
-    id: string(),
-    kind: enumOf(['check-in', 'quest', 'withdrawal', 'bonus']),
-    at: string(),
-    amount: number(),
-    note: string().optional()
-});
-
-export const rewardHistoryPage = object({
-    items: array(rewardHistoryItem),
-    hasMore: boolean(),
-    cursor: string().optional()
-});
-
-export type RewardHistoryPage = Infer<typeof rewardHistoryPage>;
-
-export const rewardQuestClaim = object({
-    claimed: boolean(),
-    period: enumOf(['daily', 'weekly']),
-    id: string(),
-    amount: number(),
-    reason: string().optional()
-});
-
-export type RewardQuestClaim = Infer<typeof rewardQuestClaim>;
-
-export const rewardWithdraw = object({
-    status: enumOf(['ready', 'queued', 'none']),
-    amount: number(),
-    txHash: string().optional(),
-    queued: number()
-});
-
-export type RewardWithdraw = Infer<typeof rewardWithdraw>;
-
-/** What the player may still withdraw, in whole NURA: answered while rewards are switched off too. */
-export const rewardBalance = object({
-    withdrawable: number()
-});
-
-export type RewardBalance = Infer<typeof rewardBalance>;
-
-export const rewardClaimAll = object({
-    claimed: array(object({
-        period: enumOf(['daily', 'weekly']),
-        id: string(),
-        amount: number(),
-        reason: string().optional()
-    })),
-    total: number()
-});
-
-export type RewardClaimAll = Infer<typeof rewardClaimAll>;
-
-export const rewardActivity = object({
-    today: number(),
-    matchesPlayed: number(),
-    daily: object({ done: number(), claimed: number() }),
-    weekly: object({ done: number(), claimed: number() }),
-    activityScore: number(),
-    activityLevel: enumOf(['bronze', 'silver', 'gold']),
-    firstMatchOfDay: boolean()
-});
-
-export type RewardActivity = Infer<typeof rewardActivity>;
-
-const rewardNura = () => number({ int: true, min: 0, max: REWARD_CAP });
-
-/** What a cycle pays, in whole NURA: the 30-day ladder by position, the bonus, one daily quest, one weekly quest and the chest. */
-export const rewardAmounts = object({
-    ladder: array(rewardNura(), { min: REWARD_CYCLE_DAYS, max: REWARD_CYCLE_DAYS }),
-    bonus: rewardNura(),
-    daily: rewardNura(),
-    weekly: rewardNura(),
-    chest: rewardNura()
-});
-
-/** Rewards as the staff run them: the switch, the amounts and the most they pay one player a cycle, the looks, and the cycle's budget in whole NURA. */
-export const adminRewardConfig = object({
-    on: boolean(),
-    amounts: rewardAmounts,
-    mostPerCycle: number(),
-    cap: number(),
-    pool: array(string()),
-    exclusive: string().optional(),
-    budget: number()
-});
-
-export type AdminRewardConfig = Infer<typeof adminRewardConfig>;
-
-export const adminRewardSwitch = object({ on: boolean(), reason: said() });
-
-export const adminRewardAmountsInput = object({ amounts: rewardAmounts, reason: said() });
-
-/** The looks a reward may give: the pool, each a look the shop has (never a bundle), and the cycle's exclusive one, or none. */
-export const adminRewardLooksInput = object({
-    pool: array(string({ min: 1, max: 40 }), { max: REWARD_POOL_MOST }),
-    exclusive: string({ min: 1, max: 40 }).optional(),
-    reason: said()
-});
-
-export const adminRewardBudgetInput = object({ budget: number({ int: true, min: 0, max: REWARD_BUDGET_MOST }), reason: said() });
-
-export const adminRewardFreezeInput = object({ frozen: boolean(), reason: said() });
-
-/** Whether a player's rewards are frozen, and when it was done and why while they are. */
-export const adminRewardFreeze = object({
-    handle: string(),
-    frozen: boolean(),
-    reason: string().optional(),
-    at: string().optional()
-});
-
-export type AdminRewardFreeze = Infer<typeof adminRewardFreeze>;
-
-const REWARD_SOURCES = ['checkin', 'bonus', 'daily', 'weekly', 'chest'] as const;
-
-/** A player as a reward line shows them. */
-const rewardFace = object({ handle: string(), displayName: string(), hue: number(), avatar: string().optional() });
-
-const REWARD_PAYOUT_STATES = ['queued', 'sent', 'mined', 'failed'] as const;
-
-/** NURA granted by each source, in whole NURA. */
-const rewardBySource = object({ checkin: number(), bonus: number(), daily: number(), weekly: number(), chest: number() });
-
-/** Where the cycle's budget stands, in whole NURA: all of it, what has opened by the end of today, what is granted so far and today. */
-const adminRewardBudget = object({
-    cycle: number(),
-    cycleDay: number(),
-    day: number(),
-    budget: number(),
-    open: number(),
-    used: number(),
-    usedToday: number()
-});
-
-/** A reward day in the staff's log, in whole NURA; `day` is absent on the one row of grants written before each kept its day. */
-const adminRewardDay = object({
-    day: number().optional(),
-    cycleDay: number().optional(),
-    granted: rewardBySource,
-    total: number(),
-    skins: number(),
-    players: number(),
-    paidOut: number(),
-
-    /** The cycle's grants through this day, and what the budget had opened by its end. */
-    used: number().optional(),
-    open: number().optional()
-});
-
-export const adminRewardDaysQuery = object({ cycle: string({ max: 6, pattern: /^\d{1,6}$/ }).optional() });
-
-/** One cycle's daily log, newest day first, with the budget it ran against. */
-export const adminRewardDays = object({ cycle: number(), budget: number(), days: array(adminRewardDay) });
-
-export type AdminRewardDays = Infer<typeof adminRewardDays>;
-
-export const adminRewardDayQuery = object({ cursor: string({ max: 80 }).optional() });
-
-/** One line of a reward day: a grant (what it wanted before clipping, and a look it gave) or a payout (its transaction and state). */
-const adminRewardEntry = union([
-    object({
-        kind: literal('grant'),
-        id: string(),
-        person: rewardFace,
-        source: enumOf(REWARD_SOURCES),
-        quest: string().optional(),
-        amount: number(),
-        wanted: number(),
-        item: string().optional(),
-        delivered: boolean().optional(),
-        at: string()
-    }),
-    object({
-        kind: literal('payout'),
-        id: string(),
-        person: rewardFace,
-        amount: number(),
-        state: enumOf(REWARD_PAYOUT_STATES),
-        hash: string().optional(),
-        attempts: number(),
-        at: string()
-    })
-]);
-
-export const adminRewardDayEntries = object({ day: number(), rows: array(adminRewardEntry), cursor: string().optional() });
-
-export type AdminRewardDayEntries = Infer<typeof adminRewardDayEntries>;
-
-const adminRewardPayout = object({
-    id: string(),
-    person: rewardFace,
-    wallet: string(),
-    amount: number(),
-    state: enumOf(REWARD_PAYOUT_STATES),
-    hash: string().optional(),
-    attempts: number(),
-    at: string()
-});
-
-/** Rewards at a glance: the budget today, the rewards wallet, the payout queue (failed first) and the cycle's top earners. */
-export const adminRewardOverview = object({
-    budget: adminRewardBudget,
-    wallet: object({
-        configured: boolean(),
-        address: string().optional(),
-        chainId: number().optional(),
-
-        /** Absent when the chain could not be read. */
-        balance: number().optional()
-    }),
-    queue: object({ queued: number(), sent: number(), owed: number(), rows: array(adminRewardPayout) }),
-    top: array(object({ person: rewardFace, earned: number(), frozen: boolean() }))
-});
-
-export type AdminRewardOverview = Infer<typeof adminRewardOverview>;
-
-export const adminRewardFrozenQuery = object({ cursor: string({ max: 80 }).optional() });
-
-/** The players whose rewards are frozen, newest first, with why, by whom and when. */
-export const adminRewardFrozen = object({
-    rows: array(object({ person: rewardFace, reason: string(), by: string().optional(), at: string() })),
-    cursor: string().optional()
-});
-
-export type AdminRewardFrozen = Infer<typeof adminRewardFrozen>;
 
 /* ----------------------------------------------------------------- system players */
 

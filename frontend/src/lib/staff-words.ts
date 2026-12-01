@@ -2,7 +2,6 @@ import { ApiError } from '../api.ts';
 import { isStaffRefusal } from '../../../backend/src/domains/admin/refusals.ts';
 import { STAFF_ROLES, type ReportStatus, type StaffRole } from '../../../backend/src/domains/admin/roles.ts';
 import type { InviteFlag } from '../../../backend/src/domains/invite/policy.ts';
-import { amountsOf, mostPerCycle } from '../../../backend/src/domains/reward/rules.ts';
 import { SHOP_COLLECTIONS } from '../../../backend/src/domains/shop/catalogue.ts';
 import { isSkill, type Skill } from '../../../backend/src/domains/system/rules.ts';
 import { normalizeName } from '../../../backend/src/lib/naming.ts';
@@ -104,20 +103,6 @@ const SHELF_LINES: Readonly<Record<string, MessageKey>> = {
     retired: 'admin.log.line.shop.retired'
 };
 
-const CAMPAIGN_LINES: Readonly<Record<string, MessageKey>> = {
-    draft: 'admin.log.line.invite.draft',
-    changed: 'admin.log.line.invite.changed',
-    active: 'admin.log.line.invite.active',
-    paused: 'admin.log.line.invite.paused',
-    ended: 'admin.log.line.invite.ended'
-};
-
-const REWARD_LINES: Readonly<Record<string, MessageKey>> = {
-    given: 'admin.log.line.invite.given',
-    refused: 'admin.log.line.invite.refused',
-    taken: 'admin.log.line.invite.taken'
-};
-
 const isRole = (value: string | undefined): value is StaffRole => STAFF_ROLES.some((role) => role === value);
 
 export const foldHandle = (typed: string) => normalizeName(typed.trim().replace(/^@/, ''));
@@ -127,24 +112,6 @@ export const whyStaffRefused = (error: unknown) => (error instanceof ApiError &&
 export { handleParts };
 
 const nuraIn = (wei: string | undefined, locale: LocaleApi) => (wei !== undefined && /^\d+$/.test(wei) ? locale.n(nuraOf(wei), { maximumFractionDigits: 4 }) : '');
-
-/** A count of whole NURA as the log keeps it, which is text. */
-const wholeIn = (count: string | undefined, locale: LocaleApi) => (count !== undefined && /^\d+$/.test(count) ? locale.n(Number(count)) : '');
-
-/** The most a logged set of reward amounts pays one player a cycle. */
-const mostIn = (said: string | undefined, locale: LocaleApi) =>
-{
-    try
-    {
-        const amounts = amountsOf(JSON.parse(said ?? 'null'));
-
-        return amounts === null ? '' : locale.n(mostPerCycle(amounts));
-    }
-    catch
-    {
-        return '';
-    }
-};
 
 /** A game id as the log keeps it, in the reader's words. */
 const gameIn = (game: string, locale: LocaleApi) =>
@@ -317,11 +284,6 @@ const said = (row: LogRow, locale: LocaleApi) =>
         return locale.t('admin.log.line.shop.feature', { ...slots, collection: collection === undefined ? row.details.to ?? '' : collectionName(collection, locale) });
     }
 
-    if (row.kind === 'invite-campaign')
-    {
-        return locale.t(CAMPAIGN_LINES[row.details.to ?? ''] ?? 'admin.log.line.invite.changed', { ...slots, campaign: row.details.name ?? '' });
-    }
-
     if (row.kind === 'minter-grant' || row.kind === 'minter-revoke')
     {
         return locale.t(row.kind === 'minter-grant' ? 'admin.log.line.minter.grant' : 'admin.log.line.minter.revoke', { ...slots, minter: shortAddress(row.details.minter ?? '') });
@@ -332,33 +294,6 @@ const said = (row: LogRow, locale: LocaleApi) =>
         const name = row.details.name ?? '';
 
         return locale.t(name === '' ? 'admin.log.line.season' : 'admin.log.line.seasonNamed', { ...slots, number: locale.n(Number(row.details.number ?? '0')), name });
-    }
-
-    if (row.kind === 'invite-reward')
-    {
-        return locale.t(REWARD_LINES[row.details.to ?? ''] ?? 'admin.log.line.invite.given', { ...slots, look: itemName(row.details.item ?? '', locale) });
-    }
-
-    if (row.kind === 'reward-freeze')
-    {
-        return locale.t(row.details.to === 'thawed' ? 'admin.log.line.reward.thaw' : 'admin.log.line.reward.freeze', slots);
-    }
-
-    if (row.kind === 'reward-config' && row.details.part === 'switch')
-    {
-        return locale.t(row.details.to === 'on' ? 'admin.log.line.reward.on' : 'admin.log.line.reward.off', slots);
-    }
-
-    if (row.kind === 'reward-config' && row.details.part === 'budget')
-    {
-        return locale.t('admin.log.line.reward.budget', { ...slots, from: wholeIn(row.details.from, locale), to: wholeIn(row.details.to, locale) });
-    }
-
-    if (row.kind === 'reward-config')
-    {
-        return row.details.part === 'looks'
-            ? locale.t('admin.log.line.reward.looks', slots)
-            : locale.t('admin.log.line.reward.amounts', { ...slots, most: mostIn(row.details.to, locale) });
     }
 
     if (row.kind === 'support')

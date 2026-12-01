@@ -87,7 +87,7 @@ const UNPLAYED: RecordPart[] = ['level'];
 
 const TABS = ['overview', 'reports', 'games', 'looks', 'invites', 'history'] as const;
 
-const NO_INVITES: AdminPersonInvites = { invited: { joined: 0, played: 0, flagged: 0 }, rewards: [] };
+const NO_INVITES: AdminPersonInvites = { invited: { joined: 0, played: 0, flagged: 0 } };
 
 export default component PersonPage()
 {
@@ -317,8 +317,6 @@ export default component PersonPage()
     derived owned = looks.map((one) => one.item);
 
     derived invites = person?.invites ?? NO_INVITES;
-
-    derived mayDecide = me !== null && may(me.staff ?? null, 'invites');
 
     derived tab = TABS.find((one) => one === address.text('tab')) ?? 'overview';
 
@@ -838,7 +836,7 @@ export default component PersonPage()
                         </div>
 
                         <div class="flex flex-col gap-4" role="tabpanel" aria-label={ locale.t('admin.person.tab.invites') } hidden={ !onInvites } data-panel="invites">
-                            <PersonInvites invites={ invites } handle={ handle } decides={ mayDecide } />
+                            <PersonInvites invites={ invites } />
                         </div>
 
                         <section class="flex flex-col gap-3" role="tabpanel" aria-labelledby="person-history" hidden={ !onHistory } data-panel="history">

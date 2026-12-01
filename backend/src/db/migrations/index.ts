@@ -4,6 +4,7 @@ import { FillMessengerColumns1793682422851 } from './1793682422851-FillMessenger
 import { RewardGrantSourceKey1794600000000 } from './1794600000000-RewardGrantSourceKey.ts';
 import { RewardPayoutRecovery1794600001000 } from './1794600001000-RewardPayoutRecovery.ts';
 import { RemoveTournaments1796083200000 } from './1796083200000-RemoveTournaments.ts';
+import { RemoveRewards1796083300000 } from './1796083300000-RemoveRewards.ts';
 
 /**
  * Every migration, oldest first, listed by hand: a glob would resolve against the working directory
@@ -21,5 +22,6 @@ export const MIGRATIONS: (new () => MigrationInterface)[] = [
     FillMessengerColumns1793682422851,
     RewardGrantSourceKey1794600000000,
     RewardPayoutRecovery1794600001000,
-    RemoveTournaments1796083200000
+    RemoveTournaments1796083200000,
+    RemoveRewards1796083300000
 ];

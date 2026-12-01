@@ -64,7 +64,6 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.page.tab.link': 'Ваша ссылка',
     'invite.page.tab.top': 'Лучшие пригласившие',
     'invite.top.title': 'Лучшие пригласившие',
-    'invite.top.inCampaign': 'Друзья, сыгравшие во время «{campaign}»',
     'invite.top.allTime': 'Друзья, сыгравшие за всё время',
     'invite.top.friends': {
         one: 'друг',
@@ -78,22 +77,5 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.top.settings': 'Изменить в настройках',
     'invite.top.minor': 'Игроки младше 18 лет здесь не показываются.',
     'invite.top.empty': 'Здесь пока никого нет.',
-    'invite.top.failed': 'Не удалось прочитать список лучших пригласивших.',
-    'invite.campaign.title': '«{campaign}» идёт сейчас',
-    'invite.campaign.forYou': 'Ваш за каждого сыгравшего друга',
-    'invite.campaign.forFriend': 'Вашего друга после его первой партии',
-    'invite.campaign.milestone': {
-        one: 'Ваш, когда сыграет {friends} друг',
-        few: 'Ваш, когда сыграют {friends} друга',
-        many: 'Ваш, когда сыграют {friends} друзей',
-        other: 'Ваш, когда сыграют {friends} друга'
-    },
-    'invite.campaign.most': {
-        one: 'До {looks} облика на человека',
-        few: 'До {looks} обликов на человека',
-        many: 'До {looks} обликов на человека',
-        other: 'До {looks} облика на человека'
-    },
-    'invite.campaign.review': 'Наша команда проверяет каждую награду перед выдачей.',
-    'invite.campaign.until': 'До {when}'
+    'invite.top.failed': 'Не удалось прочитать список лучших пригласивших.'
 };

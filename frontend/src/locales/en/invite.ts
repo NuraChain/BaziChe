@@ -61,7 +61,6 @@ export const invite = {
     'invite.page.tab.link': 'Your link',
     'invite.page.tab.top': 'Top inviters',
     'invite.top.title': 'Top inviters',
-    'invite.top.inCampaign': 'Friends who played during “{campaign}”',
     'invite.top.allTime': 'Friends who played, all time',
     'invite.top.friends': {
         one: 'friend',
@@ -73,18 +72,5 @@ export const invite = {
     'invite.top.settings': 'Change it in Settings',
     'invite.top.minor': 'Players under 18 are not shown here.',
     'invite.top.empty': 'Nobody is on it yet.',
-    'invite.top.failed': 'The top inviters could not be read.',
-    'invite.campaign.title': '“{campaign}” is on',
-    'invite.campaign.forYou': 'Yours for each friend who plays',
-    'invite.campaign.forFriend': 'Your friend’s once they play a game',
-    'invite.campaign.milestone': {
-        one: 'Yours once {friends} friend has played',
-        other: 'Yours once {friends} friends have played'
-    },
-    'invite.campaign.most': {
-        one: 'Up to {looks} look each',
-        other: 'Up to {looks} looks each'
-    },
-    'invite.campaign.review': 'Our team checks every reward before it is given.',
-    'invite.campaign.until': 'Until {when}'
+    'invite.top.failed': 'The top inviters could not be read.'
 };

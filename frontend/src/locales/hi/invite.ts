@@ -64,7 +64,6 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.page.tab.link': 'तुम्हारा लिंक',
     'invite.page.tab.top': 'सबसे ज़्यादा न्योते',
     'invite.top.title': 'सबसे ज़्यादा न्योते',
-    'invite.top.inCampaign': '“{campaign}” के दौरान खेलने वाले दोस्त',
     'invite.top.allTime': 'खेलने वाले दोस्त, शुरू से अब तक',
     'invite.top.friends': {
         one: 'दोस्त',
@@ -76,18 +75,5 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.top.settings': 'सेटिंग्स में बदलो',
     'invite.top.minor': '18 से कम उम्र के खिलाड़ी यहाँ नहीं दिखते।',
     'invite.top.empty': 'अभी यहाँ कोई नहीं है।',
-    'invite.top.failed': 'सबसे ज़्यादा न्योतों की सूची पढ़ी नहीं जा सकी।',
-    'invite.campaign.title': '“{campaign}” चल रहा है',
-    'invite.campaign.forYou': 'खेलने वाले हर दोस्त पर तुम्हारा',
-    'invite.campaign.forFriend': 'एक गेम खेलने पर तुम्हारे दोस्त का',
-    'invite.campaign.milestone': {
-        one: '{friends} दोस्त के खेलने पर तुम्हारा',
-        other: '{friends} दोस्तों के खेलने पर तुम्हारा'
-    },
-    'invite.campaign.most': {
-        one: 'हर किसी को {looks} लुक तक',
-        other: 'हर किसी को {looks} लुक तक'
-    },
-    'invite.campaign.review': 'हमारी टीम हर इनाम देने से पहले उसे जाँचती है।',
-    'invite.campaign.until': '{when} तक'
+    'invite.top.failed': 'सबसे ज़्यादा न्योतों की सूची पढ़ी नहीं जा सकी।'
 };

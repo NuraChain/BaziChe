@@ -28,10 +28,6 @@ import type {
     AdminMinters,
     AdminShopMoney,
     AdminShopOrders,
-    AdminInviteCampaign,
-    AdminInviteCampaigns,
-    AdminInviteReward,
-    AdminInviteRewards,
     AdminInvites,
     AdminTables,
     AdminReport,
@@ -111,19 +107,11 @@ import type {
     ShopPurchase,
     ShopState,
     StaffList,
-    StaffLog,
-    RewardState,
-    RewardHistoryPage,
-    RewardQuestClaim,
-    RewardClaimAll,
-    RewardActivity,
-    RewardBalance,
-    RewardWithdraw
+    StaffLog
 } from './schemas.ts';
 import type { Infer } from '@azerothjs/schema';
 import type { AdminSystem, AdminSystemPlayer, AdminSystemPlayers, adminSystemGames, adminSystemPlayersQuery, adminSystemRetire, adminSystemSettings, adminSystemSwitch } from './schemas.ts';
-import type { AdminRewardConfig, AdminRewardDayEntries, AdminRewardDays, AdminRewardFreeze, AdminRewardFrozen, AdminRewardOverview, adminRewardDayQuery, adminRewardDaysQuery, adminRewardFrozenQuery, adminRewardAmountsInput, adminRewardBudgetInput, adminRewardFreezeInput, adminRewardLooksInput, adminRewardSwitch } from './schemas.ts';
-import type { AdminRate, adminRateInput, adminMinterInput, adminMinterSentInput, adminCampaignInput, adminCampaignMove, adminCampaignsQuery, adminRewardDecision, adminRewardsQuery, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, shopBalance, shopEarnings, shopOrders, staffInput, staffLogQuery } from './schemas.ts';
+import type { AdminRate, adminRateInput, adminMinterInput, adminMinterSentInput, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, shopBalance, shopEarnings, shopOrders, staffInput, staffLogQuery } from './schemas.ts';
 import type { BreakDays } from './domains/stake/policy.ts';
 import type { ShopSlot } from './domains/shop/catalogue.ts';
 import type { QuickAsk } from './domains/table/quick.ts';
@@ -818,7 +806,7 @@ export interface InvitePort
     /** The people the reader invited, newest first, twenty a page; a suspended account left out. */
     people(me: string, cursor: string | null): Promise<InvitedPeople>;
 
-    /** The top inviters, in the campaign running now or all time with none, and the reader's own place when they are on it. */
+    /** The top inviters, all time, and the reader's own place when they are on it. */
     board(me: string): Promise<InviteBoard>;
 
     /** Whether the reader is shown among the top inviters. */
@@ -1078,45 +1066,6 @@ export interface AdminPort
     /** Inviting friends at a glance, for a role that opens Invites, as every call below is. */
     invites(me: string): Promise<AdminInvites | null>;
 
-    campaigns(me: string, query: Infer<typeof adminCampaignsQuery>): Promise<AdminInviteCampaigns | null>;
-
-    writeCampaign(me: string, input: Infer<typeof adminCampaignInput>): Promise<AdminInviteCampaign | null>;
-
-    changeCampaign(me: string, id: string, input: Infer<typeof adminCampaignInput>): Promise<AdminInviteCampaign | null>;
-
-    moveCampaign(me: string, id: string, input: Infer<typeof adminCampaignMove>): Promise<AdminInviteCampaign | null>;
-
-    rewards(me: string, query: Infer<typeof adminRewardsQuery>): Promise<AdminInviteRewards | null>;
-
-    /** A reward given, refused or taken back, held to the rank rule against the person it is for. */
-    decideReward(me: string, id: string, input: Infer<typeof adminRewardDecision>): Promise<AdminInviteReward | null>;
-
-    /** Daily rewards as they run: for a role that opens Rewards. */
-    rewardConfig(me: string): Promise<AdminRewardConfig | null>;
-
-    /** Rewards at a glance, for a role that opens Rewards: the budget today, the wallet, the payout queue and the top earners. */
-    rewardOverview(me: string): Promise<AdminRewardOverview | null>;
-
-    /** One cycle's daily log; null as well for a cycle not begun. */
-    rewardDays(me: string, query: Infer<typeof adminRewardDaysQuery>): Promise<AdminRewardDays | null>;
-
-    /** One reward day's grants and payouts, a page at a time; null as well for a day not begun. */
-    rewardDay(me: string, day: string, query: Infer<typeof adminRewardDayQuery>): Promise<AdminRewardDayEntries | null>;
-
-    rewardFrozen(me: string, query: Infer<typeof adminRewardFrozenQuery>): Promise<AdminRewardFrozen | null>;
-
-    /** The owner's alone (`wallet`), each a staff action: the switch, the amounts, the looks and the cycle's budget. */
-    switchRewards(me: string, input: Infer<typeof adminRewardSwitch>): Promise<AdminRewardConfig | null>;
-
-    setRewardAmounts(me: string, input: Infer<typeof adminRewardAmountsInput>): Promise<AdminRewardConfig | null>;
-
-    setRewardLooks(me: string, input: Infer<typeof adminRewardLooksInput>): Promise<AdminRewardConfig | null>;
-
-    setRewardBudget(me: string, input: Infer<typeof adminRewardBudgetInput>): Promise<AdminRewardConfig | null>;
-
-    /** Freezes or thaws one player's rewards, held to the rank rule against them. */
-    freezeRewards(me: string, handle: string, input: Infer<typeof adminRewardFreezeInput>): Promise<AdminRewardFreeze | null>;
-
     /** System players for a role holding `system`: the setting, the figures and the pool. */
     system(me: string): Promise<AdminSystem | null>;
 
@@ -1134,18 +1083,6 @@ export interface AdminPort
 }
 
 /** Every port the API declaration may reach. One member per domain. */
-export interface RewardPort
-{
-    state(me: string): Promise<RewardState>;
-    checkIn(me: string): Promise<RewardState>;
-    claimQuest(me: string, period: 'daily' | 'weekly', id: string): Promise<RewardQuestClaim>;
-    claimAll(me: string): Promise<RewardClaimAll>;
-    withdraw(me: string): Promise<RewardWithdraw>;
-    balance(me: string): Promise<RewardBalance>;
-    history(me: string, cursor?: string | null): Promise<RewardHistoryPage>;
-    activity(me: string): Promise<RewardActivity>;
-}
-
 export interface Ports
 {
     support: {
@@ -1174,7 +1111,6 @@ export interface Ports
     chain: ChainPort;
     vault: VaultPort;
     invites: InvitePort;
-    reward: RewardPort;
     shop: ShopPort;
     donate: DonatePort;
     markets: MarketPort;

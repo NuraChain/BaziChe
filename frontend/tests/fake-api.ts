@@ -20,9 +20,6 @@ import type {
     Account,
     CallHistory,
     CallView,
-    AdminCampaignInput,
-    AdminInviteCampaign,
-    AdminInviteReward,
     AdminInvites,
     AdminPeople,
     AdminPerson,
@@ -61,20 +58,9 @@ import type {
     NftItem,
     PersonSummary,
     Privacy,
-    RewardActivity,
-    RewardClaimAll,
-    RewardHistoryPage,
-    AdminRewardConfig,
-    AdminRewardDayEntries,
-    AdminRewardDays,
-    AdminRewardFrozen,
-    AdminRewardOverview,
     AdminSystem,
     AdminSystemPlayer,
     AdminSystemPlayers,
-    RewardQuestClaim,
-    RewardState,
-    RewardWithdraw,
     ShopBalance,
     ShopCollectionView,
     ShopEarnings,
@@ -94,9 +80,8 @@ import { repriced } from '../../backend/src/domains/shop/reprice.ts';
 import { ESCROW_STATES, STAKE_LADDER } from '../../backend/src/domains/stake/policy.ts';
 import { STAFF_REFUSALS, type StaffRefusal } from '../../backend/src/domains/admin/refusals.ts';
 import { CHECKS_PAGE, type CheckFamily, type CheckList } from '../../backend/src/domains/reconcile/kinds.ts';
-import { INVITES_PAGE, LIVE_PAGE, LOG_PAGE, may, outranks, PEOPLE_PAGE, PLAY_PAGE, REPORTS_PAGE, SHOP_ORDERS_PAGE, type Ability, type CampaignMove, type RewardList, type RewardMove, type ActionKind, type ClearPart, type GrantedRole, type PeopleList, type ReportList, type ReportOutcome, type ReportStatus, type StaffRole, type SuspendCategory, type SuspendDays } from '../../backend/src/domains/admin/roles.ts';
+import { LIVE_PAGE, LOG_PAGE, may, outranks, PEOPLE_PAGE, PLAY_PAGE, REPORTS_PAGE, SHOP_ORDERS_PAGE, type Ability, type ActionKind, type ClearPart, type GrantedRole, type PeopleList, type ReportList, type ReportOutcome, type ReportStatus, type StaffRole, type SuspendCategory, type SuspendDays } from '../../backend/src/domains/admin/roles.ts';
 import { ALERT_ABILITY } from '../../backend/src/ops/measures.ts';
-import { amountsOf, mostPerCycle, REWARD_AMOUNTS, REWARD_CAP } from '../../backend/src/domains/reward/rules.ts';
 import { isSkill, POOL_LEAST, POOL_MOST, WAIT_LEAST, WAIT_MOST } from '../../backend/src/domains/system/rules.ts';
 import {
     FRIENDSHIP_FIXTURES,
@@ -195,7 +180,7 @@ interface GroupLogWire
 interface NotificationWire
 {
     id: string;
-    kind: 'friend-request' | 'friend-accepted' | 'group-added' | 'table-invite' | 'table-removed' | 'message' | 'turn' | 'invite-joined' | 'invite-played' | 'invite-reward' | 'gift' | 'donation' | 'group-request' | 'group-approved' | 'group-owner' | 'channel-invite' | 'group-report' | 'call' | 'call-missed' | 'group-call';
+    kind: 'friend-request' | 'friend-accepted' | 'group-added' | 'table-invite' | 'table-removed' | 'message' | 'turn' | 'invite-joined' | 'invite-played' | 'gift' | 'donation' | 'group-request' | 'group-approved' | 'group-owner' | 'channel-invite' | 'group-report' | 'call' | 'call-missed' | 'group-call';
     actor?: string;
     ref: Record<string, string>;
     count: number;
@@ -872,113 +857,12 @@ const pageOf = <T extends { id: string }>(rows: readonly T[], cursor: string | u
     return { rows: structuredClone(page), ...(rows.length > from + size && last !== undefined ? { cursor: last.id } : {}) };
 };
 
-const funnelFresh = () => ({ visits: 0, joined: 0, played: 0, flagged: 0, given: 0, review: 0, refused: 0, taken: 0 });
+const funnelFresh = () => ({ visits: 0, joined: 0, played: 0, flagged: 0 });
 
-/** Inviting friends as the staff read it: nothing yet. The running campaign and the rewards waiting are read off the campaigns and the rewards. */
+/** Inviting friends as the staff read it: nothing yet. */
 const invitesAdminFresh = () => ({
-    overview: { today: funnelFresh(), week: funnelFresh(), all: funnelFresh(), days: [], top: [] } as Omit<AdminInvites, 'running' | 'waiting'>,
-    campaigns: [] as AdminInviteCampaign[],
-    rewards: [] as AdminInviteReward[],
-    written: 0,
-
-    /** A promise a write, a move or a decision waits on before it is answered, so a spec can look between the press and the answer. */
-    hold: null as Promise<void> | null
+    overview: { today: funnelFresh(), week: funnelFresh(), all: funnelFresh(), days: [], top: [] } as AdminInvites
 });
-
-/** A campaign's words as the server reads them, refused as it refuses them: a look to give, looks the shop sells, one milestone a number of friends, and an end after the start. */
-const campaignShaped = (input: AdminCampaignInput) =>
-{
-    const looks = [input.inviterItem, input.inviteeItem, ...input.milestones.map((one) => one.item)].filter((item) => item !== undefined);
-
-    if (looks.length === 0)
-    {
-        throw staffRefused('staff-campaign-empty', 'A campaign has to give a look.');
-    }
-
-    if (looks.some((item) => lookOf(item) === undefined))
-    {
-        throw staffRefused('staff-campaign-look', 'The shop sells no such look.');
-    }
-
-    const milestones = [...input.milestones].sort((left, right) => left.count - right.count);
-
-    if (milestones.some((one, at) => at > 0 && one.count === milestones[at - 1].count))
-    {
-        throw staffRefused('staff-campaign-milestone', 'Two milestones ask for the same number of friends.');
-    }
-
-    const timeOf = (text: string | undefined) => (text === undefined ? null : Number.isNaN(Date.parse(text)) ? undefined : new Date(text).toISOString());
-    const startsAt = timeOf(input.startsAt);
-    const endsAt = timeOf(input.endsAt);
-
-    if (startsAt === undefined || endsAt === undefined || (startsAt !== null && endsAt !== null && Date.parse(endsAt) <= Date.parse(startsAt)))
-    {
-        throw staffRefused('staff-campaign-window', 'A campaign ends after it begins.');
-    }
-
-    return {
-        name: input.name,
-        ...(input.inviterItem === undefined ? {} : { inviterItem: input.inviterItem }),
-        ...(input.inviteeItem === undefined ? {} : { inviteeItem: input.inviteeItem }),
-        milestones,
-        ...(input.most === undefined ? {} : { most: input.most }),
-        review: input.review,
-        ...(startsAt === null ? {} : { startsAt }),
-        ...(endsAt === null ? {} : { endsAt })
-    };
-};
-
-const CAMPAIGN_FIELDS = ['name', 'inviterItem', 'inviteeItem', 'milestones', 'most', 'review', 'startsAt', 'endsAt'] as const;
-
-const CAMPAIGN_GIVES: readonly string[] = ['inviterItem', 'inviteeItem', 'milestones'];
-
-/** What a campaign written again without it no longer has: a look, a limit or an end left out is none. */
-const CAMPAIGN_UNSET = ['inviterItem', 'inviteeItem', 'most', 'startsAt', 'endsAt'] as const;
-
-/** Whether a campaign written now runs: started, and inside its window by the specs' clock. */
-const runsNow = (campaign: AdminInviteCampaign) =>
-{
-    const now = runtime().clock.now();
-
-    return campaign.state === 'active'
-        && (campaign.startsAt === undefined || Date.parse(campaign.startsAt) <= now)
-        && (campaign.endsAt === undefined || Date.parse(campaign.endsAt) > now);
-};
-
-const invitesHeld = async () =>
-{
-    if (server.invitesAdmin.hold !== null)
-    {
-        await server.invitesAdmin.hold;
-    }
-};
-
-const campaignHeld = (id: string) =>
-{
-    const campaign = server.invitesAdmin.campaigns.find((one) => one.id === id);
-
-    if (campaign === undefined)
-    {
-        throw new ApiError(404, 'not-found', 'Nothing there.', undefined);
-    }
-
-    return campaign;
-};
-
-const inviteLogged = (kind: 'invite-campaign' | 'invite-reward', reason: string, details: Record<string, string>, person?: string) =>
-{
-    const actor = staffRoleOf(server.me);
-
-    staffLogged({
-        at: new Date(runtime().clock.now()).toISOString(),
-        staff: server.me,
-        ...(actor === null ? {} : { staffRole: actor }),
-        kind,
-        ...(person === undefined ? {} : { person }),
-        reason,
-        details
-    });
-};
 
 const staffRoleOf = (handle: string) => (server.staff.owners.includes(handle) ? 'owner' : server.staff.members.find((one) => one.handle === handle)?.role ?? null);
 
@@ -1086,7 +970,7 @@ const accountView = (handle: string): AdminPerson =>
         games: [],
         paidGames: [],
         looks: [],
-        invites: { invited: { joined: 0, played: 0, flagged: 0 }, rewards: [] },
+        invites: { invited: { joined: 0, played: 0, flagged: 0 } },
         ...structuredClone(server.accounts.about[handle] ?? {})
     };
 };
@@ -1364,121 +1248,6 @@ const donationOf = (id: string) =>
     }
 
     return found;
-};
-
-/** A reward state on absolute day 1050 with nothing checked in yet: the ladder pays position 1 today. */
-export const rewardState = (): RewardState => ({
-    streak: 0,
-    lastDay: 0,
-    best: 0,
-    claimable: true,
-    today: 1050,
-    position: 1,
-    ladder: Array.from({ length: 30 }, (_, index) => ({
-        day: index + 1,
-        amount: index === 29 ? 0 : 500,
-        claimed: false,
-        ...(index === 29 ? { look: 'exclusive' as const, bonus: 20_000 } : {})
-    })),
-    cycleGranted: 0,
-    withdrawable: 0,
-    daily: [
-        { id: 'any-played-daily', game: 'any', metric: 'played', target: 6, reward: 1000, progress: 6, done: true, claimed: false },
-        { id: 'hokm-tally:kots-daily', game: 'hokm', metric: 'tally:kots', target: 5, reward: 1000, progress: 0, done: false, claimed: false }
-    ],
-    weekly: [],
-    chest: 1000,
-    chestClaimed: false
-});
-
-type RewardHistoryRow = RewardHistoryPage['items'][number];
-
-const rewardsFresh = () => ({
-    state: rewardState(),
-
-    /** Every ledger row, newest first; a page is `page` of them. */
-    history: [] as RewardHistoryRow[],
-    page: 2,
-
-    /** Why the next check-in or claim paid less, as the server would add it. */
-    reason: undefined as string | undefined,
-
-    /** Promises a state read waits on before it is answered, one per read, so a spec can look while it loads. */
-    stateHolds: [] as Promise<void>[],
-
-    /** What the next withdrawal answers. */
-    withdraw: { status: 'none', amount: 0, queued: 0 } as RewardWithdraw,
-
-    /** The NURA left to withdraw, answered whether rewards are on or off. */
-    balance: 0,
-
-    /** A refusal every read and press answers with, as the server does once rewards are switched off or the player is frozen. */
-    refuse: null as { status: number; code: string } | null
-});
-
-const rewardFace = (handle: string) => ({ handle, displayName: handle, hue: 120 });
-
-/** Rewards as the staff read them: switched off with the default amounts, nothing granted, nobody frozen. */
-const rewardsAdminFresh = () => ({
-    config: {
-        on: false,
-        amounts: { ...REWARD_AMOUNTS, ladder: [...REWARD_AMOUNTS.ladder] },
-        mostPerCycle: mostPerCycle(REWARD_AMOUNTS),
-        cap: REWARD_CAP,
-        pool: [] as string[],
-        budget: 25_000_000
-    } as AdminRewardConfig,
-    overview: {
-        budget: { cycle: 34, cycleDay: 3, day: 1023, budget: 25_000_000, open: 2_500_000, used: 1_000, usedToday: 500 },
-        wallet: { configured: true, address: '0x00000000000000000000000000000000000000aa', chainId: 1, balance: 900 },
-        queue: { queued: 1, sent: 0, owed: 1_000, rows: [{ id: 'payout-1', person: rewardFace('dana'), wallet: '0x00000000000000000000000000000000000000bb', amount: 1_000, state: 'failed', attempts: 3, at: '2026-10-27T10:00:00.000Z' }] },
-        top: [{ person: rewardFace('dana'), earned: 1_000, frozen: false }]
-    } as AdminRewardOverview,
-    days: { cycle: 34, budget: 25_000_000, days: [] } as AdminRewardDays,
-
-    /** Every line of a reward day, newest first; a page is `page` of them. */
-    entries: {} as Record<number, AdminRewardDayEntries['rows']>,
-    frozen: [] as AdminRewardFrozen['rows'],
-    page: 2
-});
-
-const rewardsRefusal = () =>
-{
-    const refused = server.rewards.refuse;
-
-    if (refused !== null)
-    {
-        throw new ApiError(refused.status, refused.code, refused.code, undefined);
-    }
-};
-
-/** One page of a keyset list the fakes keep in an array, the cursor being the id of the last row given. */
-const rewardPageOf = <Row>(rows: Row[], idOf: (row: Row) => string, cursor: string | undefined) =>
-{
-    const from = cursor === undefined ? 0 : rows.findIndex((one) => idOf(one) === cursor) + 1;
-    const page = rows.slice(from, from + server.rewardsAdmin.page);
-    const more = from + server.rewardsAdmin.page < rows.length;
-
-    return { rows: structuredClone(page), ...(more ? { cursor: idOf(page[page.length - 1]) } : {}) };
-};
-
-const rewardConfigured = (part: string, reason: string, change: (config: AdminRewardConfig) => AdminRewardConfig) =>
-{
-    staffGate('wallet');
-
-    const actor = staffRoleOf(server.me);
-
-    server.rewardsAdmin.config = change(server.rewardsAdmin.config);
-    staffLogged({
-        at: new Date(runtime().clock.now()).toISOString(),
-        staff: server.me,
-        ...(actor === null ? {} : { staffRole: actor }),
-        kind: 'reward-config',
-        reason,
-        details: { part }
-    });
-
-    return structuredClone(server.rewardsAdmin.config);
 };
 
 /** System players as the staff read them: switched off, two games, an empty runtime, and whatever pool a spec sets. */
@@ -1805,8 +1574,6 @@ export const server =
     nura: nuraFresh(),
     shop: shopFresh(),
     donate: donateFresh(),
-    rewards: rewardsFresh(),
-    rewardsAdmin: rewardsAdminFresh(),
     systemAdmin: systemAdminFresh(),
     markets: marketsFresh(),
     admin: adminFresh(),
@@ -2068,8 +1835,6 @@ export const server =
         server.nura = nuraFresh();
         server.shop = shopFresh();
         server.donate = donateFresh();
-        server.rewards = rewardsFresh();
-        server.rewardsAdmin = rewardsAdminFresh();
         server.systemAdmin = systemAdminFresh();
         server.markets = marketsFresh();
         server.admin = adminFresh();
@@ -2358,109 +2123,6 @@ export const client =
 {
     admin:
     {
-        async rewardConfig(): Promise<AdminRewardConfig>
-        {
-            server.calls.push('admin.rewardConfig');
-            staffGate('rewards');
-
-            return structuredClone(server.rewardsAdmin.config);
-        },
-
-        async rewardOverview(): Promise<AdminRewardOverview>
-        {
-            server.calls.push('admin.rewardOverview');
-            staffGate('rewards');
-
-            return structuredClone(server.rewardsAdmin.overview);
-        },
-
-        async rewardDays({ query }: { query: { cycle?: string } }): Promise<AdminRewardDays>
-        {
-            server.calls.push(`admin.rewardDays ${ query.cycle ?? '' }`);
-            staffGate('rewards');
-
-            return { ...structuredClone(server.rewardsAdmin.days), ...(query.cycle === undefined ? {} : { cycle: Number(query.cycle) }) };
-        },
-
-        async rewardDay({ params, query }: { params: { day: string }; query: { cursor?: string } }): Promise<AdminRewardDayEntries>
-        {
-            server.calls.push(`admin.rewardDay ${ params.day } ${ query.cursor ?? '' }`);
-            staffGate('rewards');
-
-            const day = Number(params.day);
-
-            return { day, ...rewardPageOf(server.rewardsAdmin.entries[day] ?? [], (row) => row.id, query.cursor) };
-        },
-
-        async rewardFrozen({ query }: { query: { cursor?: string } }): Promise<AdminRewardFrozen>
-        {
-            server.calls.push(`admin.rewardFrozen ${ query.cursor ?? '' }`);
-            staffGate('rewards');
-
-            return rewardPageOf(server.rewardsAdmin.frozen, (row) => row.person.handle, query.cursor);
-        },
-
-        async switchRewards({ input }: { input: { on: boolean; reason: string } }): Promise<AdminRewardConfig>
-        {
-            server.calls.push(`admin.switchRewards ${ input.on } ${ input.reason }`);
-
-            return rewardConfigured('switch', input.reason, (config) => ({ ...config, on: input.on }));
-        },
-
-        async setRewardAmounts({ input }: { input: { amounts: AdminRewardConfig['amounts']; reason: string } }): Promise<AdminRewardConfig>
-        {
-            server.calls.push(`admin.setRewardAmounts ${ input.reason }`);
-            staffGate('wallet');
-
-            const amounts = amountsOf(input.amounts);
-
-            if (amounts === null)
-            {
-                throw staffRefused('staff-reward-amounts', 'Those amounts pay one player more than the cap.');
-            }
-
-            return rewardConfigured('amounts', input.reason, (config) => ({ ...config, amounts: { ...amounts, ladder: [...amounts.ladder] }, mostPerCycle: mostPerCycle(amounts) }));
-        },
-
-        async setRewardLooks({ input }: { input: { pool: string[]; exclusive?: string; reason: string } }): Promise<AdminRewardConfig>
-        {
-            server.calls.push(`admin.setRewardLooks ${ input.pool.join(',') } ${ input.exclusive ?? '' }`);
-
-            return rewardConfigured('looks', input.reason, (config) =>
-            {
-                const { exclusive: _, ...rest } = config;
-
-                return { ...rest, pool: [...input.pool], ...(input.exclusive === undefined ? {} : { exclusive: input.exclusive }) };
-            });
-        },
-
-        async setRewardBudget({ input }: { input: { budget: number; reason: string } }): Promise<AdminRewardConfig>
-        {
-            server.calls.push(`admin.setRewardBudget ${ input.budget }`);
-
-            return rewardConfigured('budget', input.reason, (config) => ({ ...config, budget: input.budget }));
-        },
-
-        async freezeRewards({ params, input }: { params: { handle: string }; input: { frozen: boolean; reason: string } })
-        {
-            server.calls.push(`admin.freezeRewards ${ params.handle } ${ input.frozen }`);
-            staffGate('rewards');
-
-            const at = new Date(runtime().clock.now()).toISOString();
-            const held = server.rewardsAdmin;
-
-            held.frozen = held.frozen.filter((row) => row.person.handle !== params.handle);
-
-            if (input.frozen)
-            {
-                held.frozen.unshift({ person: rewardFace(params.handle), reason: input.reason, by: server.me, at });
-            }
-
-            held.overview.top = held.overview.top.map((row) => (row.person.handle === params.handle ? { ...row, frozen: input.frozen } : row));
-
-            return { handle: params.handle, frozen: input.frozen, ...(input.frozen ? { reason: input.reason, at } : {}) };
-        },
-
         async system(): Promise<AdminSystem>
         {
             server.calls.push('admin.system');
@@ -2946,7 +2608,6 @@ export const client =
                 ...(may(role, 'money') && money !== undefined ? { money } : {}),
                 ...(may(role, 'money') && shop !== undefined ? { shop } : {}),
                 ...(may(role, 'money') && checks !== undefined ? { checks } : {}),
-                ...(may(role, 'invites') ? { invites: { waiting: server.invitesAdmin.rewards.filter((one) => one.state === 'review').length } } : {}),
                 ...(may(role, 'health') && health !== undefined ? { health } : {}),
                 ...(may(role, 'money') && payouts !== undefined ? { payouts } : {})
             };
@@ -3480,194 +3141,9 @@ export const client =
             server.calls.push('admin.invites');
             staffGate('invites');
 
-            const held = server.invitesAdmin;
-            const running = held.campaigns.find((one) => one.running);
-
-            return structuredClone({ ...held.overview, ...(running === undefined ? {} : { running }), waiting: held.rewards.filter((one) => one.state === 'review').length });
-        },
-
-        async campaigns({ query }: { query: { cursor?: string } })
-        {
-            server.calls.push(`admin.campaigns ${ JSON.stringify(query) }`);
-            staffGate('invites');
-
-            const { rows, ...rest } = pageOf(server.invitesAdmin.campaigns, query.cursor, INVITES_PAGE);
-
-            return { campaigns: rows, ...rest };
-        },
-
-        async writeCampaign({ input }: { input: AdminCampaignInput })
-        {
-            server.calls.push(`admin.writeCampaign ${ JSON.stringify(input) }`);
-            staffGate('invites');
-            await invitesHeld();
-
-            const shaped = campaignShaped(input);
-
-            server.invitesAdmin.written += 1;
-
-            const campaign: AdminInviteCampaign = {
-                id: `campaign-${ server.invitesAdmin.written }`,
-                ...shaped,
-                state: 'draft',
-                at: new Date(runtime().clock.now()).toISOString(),
-                by: server.me,
-                running: false,
-                gave: false,
-                joined: 0,
-                played: 0,
-                given: 0,
-                waiting: 0,
-                refused: 0,
-                taken: 0
-            };
-
-            server.invitesAdmin.campaigns.unshift(campaign);
-            inviteLogged('invite-campaign', input.reason, { campaign: campaign.id, name: campaign.name, to: 'draft' });
-
-            return structuredClone(campaign);
-        },
-
-        async changeCampaign({ params, input }: { params: { id: string }; input: AdminCampaignInput })
-        {
-            server.calls.push(`admin.changeCampaign ${ params.id } ${ JSON.stringify(input) }`);
-            staffGate('invites');
-            await invitesHeld();
-
-            const campaign = campaignHeld(params.id);
-            const shaped: Partial<AdminInviteCampaign> = campaignShaped(input);
-
-            if (campaign.state === 'ended')
-            {
-                throw staffRefused('staff-campaign-ended', 'An ended campaign stays as it ended.');
-            }
-
-            const fields = CAMPAIGN_FIELDS.filter((field) => JSON.stringify(campaign[field]) !== JSON.stringify(shaped[field]));
-
-            if (fields.length === 0)
-            {
-                return structuredClone(campaign);
-            }
-
-            if (campaign.gave && fields.some((field) => CAMPAIGN_GIVES.includes(field)))
-            {
-                throw staffRefused('staff-campaign-gave', 'What a campaign gives stays once it has given something.');
-            }
-
-            for (const field of CAMPAIGN_UNSET)
-            {
-                delete campaign[field];
-            }
-
-            Object.assign(campaign, shaped);
-            inviteLogged('invite-campaign', input.reason, { campaign: campaign.id, name: campaign.name, to: 'changed', fields: fields.join(' ') });
-
-            return structuredClone(campaign);
-        },
-
-        async moveCampaign({ params, input }: { params: { id: string }; input: { to: CampaignMove; reason: string } })
-        {
-            server.calls.push(`admin.moveCampaign ${ params.id } ${ input.to } ${ input.reason }`);
-            staffGate('invites');
-            await invitesHeld();
-
-            const campaign = campaignHeld(params.id);
-
-            if (campaign.state === input.to)
-            {
-                return structuredClone(campaign);
-            }
-
-            if (campaign.state === 'ended')
-            {
-                throw staffRefused('staff-campaign-ended', 'An ended campaign stays as it ended.');
-            }
-
-            if (input.to === 'paused' && campaign.state !== 'active')
-            {
-                throw staffRefused('staff-campaign-move', 'Only a campaign that runs can be paused.');
-            }
-
-            if (input.to === 'active' && server.invitesAdmin.campaigns.some((one) => one.state === 'active'))
-            {
-                throw staffRefused('staff-campaign-running', 'Another campaign is running.');
-            }
-
-            if (input.to === 'active' && campaign.endsAt !== undefined && Date.parse(campaign.endsAt) <= runtime().clock.now())
-            {
-                throw staffRefused('staff-campaign-window', 'Its end has passed.');
-            }
-
-            campaign.state = input.to;
-            campaign.running = runsNow(campaign);
-            inviteLogged('invite-campaign', input.reason, { campaign: campaign.id, name: campaign.name, to: input.to });
-
-            return structuredClone(campaign);
-        },
-
-        async rewards({ query }: { query: { list?: RewardList; person?: string; cursor?: string } })
-        {
-            server.calls.push(`admin.rewards ${ JSON.stringify(query) }`);
-            staffGate('invites');
-
-            const list = query.list ?? 'review';
-            const person = (query.person ?? '').replace(/^@/, '').toLowerCase();
-            const rewards = server.invitesAdmin.rewards;
-            const listed = rewards.filter((one) => (list === 'all' || one.state === list) && (person === '' || one.person.handle.toLowerCase() === person));
-            const { rows, ...rest } = pageOf(listed, query.cursor, INVITES_PAGE);
-
-            return { rewards: rows, ...rest, waiting: rewards.filter((one) => one.state === 'review').length };
-        },
-
-        async decideReward({ params, input }: { params: { id: string }; input: { to: RewardMove; reason: string } })
-        {
-            server.calls.push(`admin.decideReward ${ params.id } ${ input.to } ${ input.reason }`);
-            staffGate('invites');
-            await invitesHeld();
-
-            const reward = server.invitesAdmin.rewards.find((one) => one.id === params.id);
-
-            if (reward === undefined)
-            {
-                throw new ApiError(404, 'not-found', 'Nothing there.', undefined);
-            }
-
-            reachedBy(reward.person.handle);
-
-            if (reward.state === input.to)
-            {
-                return structuredClone(reward);
-            }
-
-            if (input.to === 'taken' ? reward.state !== 'given' : reward.state !== 'review')
-            {
-                throw staffRefused('staff-reward-move', 'That reward does not stand where that decision is made.');
-            }
-
-            if (input.to === 'given' && reward.person.suspended)
-            {
-                throw staffRefused('staff-reward-suspended', 'A suspended account is given nothing.');
-            }
-
-            reward.state = input.to;
-            reward.decidedBy = server.me;
-            reward.decidedAt = new Date(runtime().clock.now()).toISOString();
-            reward.reason = input.reason;
-
-            if (input.to === 'given')
-            {
-                reward.delivered = true;
-            }
-
-            if (input.to === 'refused')
-            {
-                delete reward.delivered;
-            }
-
-            inviteLogged('invite-reward', input.reason, { reward: reward.id, item: reward.item, to: input.to, campaign: reward.campaign.id }, reward.person.handle);
-
-            return structuredClone(reward);
+            return structuredClone(server.invitesAdmin.overview);
         }
+
     },
 
     shop:
@@ -3890,109 +3366,6 @@ export const client =
             }
 
             return { ...gift };
-        }
-    },
-
-    rewards:
-    {
-        async state(): Promise<RewardState>
-        {
-            server.calls.push('rewards.state');
-            rewardsRefusal();
-
-            const held = server.rewards.stateHolds.shift();
-
-            if (held !== undefined)
-            {
-                await held;
-            }
-
-            return structuredClone(server.rewards.state);
-        },
-        async checkIn(): Promise<RewardState>
-        {
-            server.calls.push('rewards.checkIn');
-
-            const now = server.rewards.state;
-
-            if (now.claimable)
-            {
-                server.rewards.state = {
-                    ...now,
-                    claimable: false,
-                    streak: now.position,
-                    lastDay: now.today,
-                    ladder: now.ladder.map((step) => (step.day <= now.position ? { ...step, claimed: true } : step))
-                };
-            }
-
-            const reason = now.claimable ? server.rewards.reason : undefined;
-
-            return { ...structuredClone(server.rewards.state), ...(reason === undefined ? {} : { reason }) };
-        },
-        async claimQuest({ params }: { params: { period: string; id: string } }): Promise<RewardQuestClaim>
-        {
-            server.calls.push(`rewards.claimQuest ${ params.period } ${ params.id }`);
-
-            const period = params.period === 'weekly' ? 'weekly' : 'daily';
-            const quest = server.rewards.state[period].find((one) => one.id === params.id);
-
-            if (quest === undefined || !quest.done || quest.claimed)
-            {
-                return { claimed: false, period, id: params.id, amount: 0, reason: quest?.claimed === true ? 'reward-claimed' : 'not-ready' };
-            }
-
-            quest.claimed = true;
-
-            const reason = server.rewards.reason;
-
-            return { claimed: true, period, id: params.id, amount: reason === undefined ? 300 : 0, ...(reason === undefined ? {} : { reason }) };
-        },
-        async claimAll(): Promise<RewardClaimAll>
-        {
-            server.calls.push('rewards.claimAll');
-
-            const reason = server.rewards.reason;
-            const claimed = (['daily', 'weekly'] as const).flatMap((period) => server.rewards.state[period]
-                .filter((one) => one.done && !one.claimed)
-                .map((one) =>
-                {
-                    one.claimed = true;
-
-                    return { period, id: one.id, amount: reason === undefined ? 300 : 0, ...(reason === undefined ? {} : { reason }) };
-                }));
-
-            return { claimed, total: claimed.reduce((sum, one) => sum + one.amount, 0) };
-        },
-        async withdraw()
-        {
-            server.calls.push('rewards.withdraw');
-
-            rewardsRefusal();
-
-            return structuredClone(server.rewards.withdraw);
-        },
-        async balance()
-        {
-            server.calls.push('rewards.balance');
-
-            return { withdrawable: server.rewards.balance };
-        },
-        async history({ query }: { query: { cursor?: string } }): Promise<RewardHistoryPage>
-        {
-            server.calls.push(`rewards.history ${ query.cursor ?? '' }`);
-
-            const from = query.cursor === undefined ? 0 : server.rewards.history.findIndex((one) => one.id === query.cursor) + 1;
-            const items = server.rewards.history.slice(from, from + server.rewards.page);
-            const hasMore = from + server.rewards.page < server.rewards.history.length;
-
-            return { items: structuredClone(items), hasMore, ...(hasMore ? { cursor: items[items.length - 1].id } : {}) };
-        },
-        async activity(): Promise<RewardActivity>
-        {
-            server.calls.push('rewards.activity');
-
-            return { today: 1050, matchesPlayed: 0, daily: { done: 0, claimed: 0 }, weekly: { done: 0, claimed: 0 }, activityScore: 0, activityLevel: 'bronze', firstMatchOfDay: false };
         }
     },
 

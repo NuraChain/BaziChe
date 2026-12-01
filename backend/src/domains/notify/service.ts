@@ -88,7 +88,6 @@ export function createNotifyService(db: DataSource, social: SocialService)
             actorId: string | null;
             ref: Record<string, string>;
             dedupeKey: string;
-            once?: boolean;
         }): Promise<boolean>
         {
             if (input.actorId === input.userId)
@@ -113,21 +112,18 @@ export function createNotifyService(db: DataSource, social: SocialService)
             }
 
             // A system player is told nothing: no row, so no badge and no push.
-            const conflict = input.once === true
-                ? 'on conflict (user_id, dedupe_key) do nothing returning id'
-                : `on conflict (user_id, dedupe_key) do update set
-                       count      = case when notifications.kind = excluded.kind then notifications.count + 1 else 1 end,
-                       kind       = excluded.kind,
-                       created_at = now(),
-                       read_at    = null,
-                       actor_id   = excluded.actor_id,
-                       ref        = excluded.ref
-                   returning id`;
             const rows = await db.query(
                 `insert into notifications (user_id, kind, actor_id, ref, dedupe_key)
                  select $1::uuid, $2, $3::uuid, $4::jsonb, $5
                   where ${ notSystem('$1::uuid') }
-                 ${ conflict }`,
+                 on conflict (user_id, dedupe_key) do update set
+                    count      = case when notifications.kind = excluded.kind then notifications.count + 1 else 1 end,
+                    kind       = excluded.kind,
+                    created_at = now(),
+                    read_at    = null,
+                    actor_id   = excluded.actor_id,
+                    ref        = excluded.ref
+                 returning id`,
                 [input.userId, input.kind, input.actorId, JSON.stringify(clean(input.ref)), input.dedupeKey]
             );
             return rowsOf(rows).length > 0;

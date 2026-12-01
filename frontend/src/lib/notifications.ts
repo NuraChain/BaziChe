@@ -15,11 +15,8 @@ export const NOTIFICATION_ICON: Record<NotificationKind, IconName> = {
     'turn': 'dice',
     'invite-joined': 'invite',
     'invite-played': 'dice',
-    'invite-reward': 'gift',
     'gift': 'gift',
     'donation': 'coins',
-    'reward-ready': 'gift',
-    'reward-streak': 'gift',
     'group-request': 'friend-add',
     'group-approved': 'friend-check',
     'group-owner': 'crest-crown',
@@ -40,11 +37,8 @@ const SAYS: Record<NotificationKind, MessageKey> = {
     'message': 'notify.message',
     'invite-joined': 'notify.inviteJoined',
     'invite-played': 'notify.invitePlayed',
-    'invite-reward': 'notify.inviteReward',
     'gift': 'notify.gift',
     'donation': 'notify.donation',
-    'reward-ready': 'notify.rewardReady',
-    'reward-streak': 'notify.rewardStreak',
     'group-request': 'notify.groupRequest',
     'group-approved': 'notify.groupApproved',
     'group-owner': 'notify.groupOwner',
@@ -91,13 +85,9 @@ export function targetOf(item: Notification): string | null
     {
         return '/app/games';
     }
-    if (item.kind === 'gift' || item.kind === 'invite-reward')
+    if (item.kind === 'gift')
     {
         return '/app/shop/collection';
-    }
-    if (item.kind === 'reward-ready' || item.kind === 'reward-streak')
-    {
-        return '/app/rewards';
     }
     if (item.kind === 'invite-joined' || item.kind === 'invite-played')
     {

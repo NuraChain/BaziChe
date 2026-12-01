@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { getMetadataArgsStorage } from 'typeorm';
 
 import '../src/entities/index.ts';
-import { CAMPAIGN_STATES, CODE_ALPHABET, CODE_LENGTH, INVITE_FLAGS, REWARD_KINDS, REWARD_STATES, VISITOR_SHAPE, codeFrom } from '../src/domains/invite/policy.ts';
+import { CODE_ALPHABET, CODE_LENGTH, INVITE_FLAGS, VISITOR_SHAPE, codeFrom } from '../src/domains/invite/policy.ts';
 
 const expressionOf = (name: string) => getMetadataArgsStorage().checks.find((one) => one.name === name)?.expression ?? '';
 
@@ -12,11 +12,8 @@ const wordsIn = (name: string) => [...expressionOf(name).matchAll(/'([a-z-]+)'/g
 
 describe('an invite\'s rules, in the database and in the code', () =>
 {
-    it('name the same states, kinds and flags', () =>
+    it('name the same flags', () =>
     {
-        expect(wordsIn('invite_campaigns_state_known')).toEqual([...CAMPAIGN_STATES]);
-        expect(wordsIn('invite_rewards_kind_known')).toEqual([...REWARD_KINDS]);
-        expect(wordsIn('invite_rewards_state_known')).toEqual([...REWARD_STATES]);
         expect(wordsIn('referrals_flags_known')).toEqual([...INVITE_FLAGS]);
     });
 

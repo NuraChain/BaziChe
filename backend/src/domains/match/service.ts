@@ -19,7 +19,6 @@ import { gameOff, gameOn, lockTable, stillLocking, tableRefusal } from '../table
 import { hmacSha256, keccak } from '../../lib/crypto.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../lib/keyset.ts';
 import type { AchieveService } from '../achieve/service.ts';
-import type { QuestProgressHook, RewardFinishEffects } from '../reward/progress.ts';
 import { firstRow } from '../../lib/rows.ts';
 import { createRecorder } from './record.ts';
 import { envelopeOf } from './envelope.ts';
@@ -65,11 +64,10 @@ export interface MatchWalkout
 {
     matchId: string;
     before: number;
-    rewardEffects: RewardFinishEffects;
 }
 
 export type Expired =
-    | { matchId: string; game: string; played: true; before: number; rewardEffects: RewardFinishEffects }
+    | { matchId: string; game: string; played: true; before: number }
     | { matchId: string; game: string; played: false; reason: string };
 
 export interface MatchSeatRow
@@ -199,8 +197,6 @@ export const FOLD_MAX = 8;
 export const seatsAPerson = (chairs: readonly { userId: string | null }[], system: ReadonlySet<string>) =>
     chairs.some((chair) => chair.userId !== null && !system.has(chair.userId));
 
-const NO_REWARD_EFFECTS: RewardFinishEffects = { changed: [], ready: [] };
-
 export const VOIDED = { seat: -1, kind: 'forfeit', verb: 'void' } as const;
 
 export const voidedOf = (state: unknown) => (state as { voided?: unknown }).voided === true;
@@ -215,9 +211,9 @@ const CLASSIC: LooksReader = async (_runner, _game, userIds) => new Map(userIds.
 
 const PROBE_DRAWS: Draws = { die: () => 1, shuffle: (items) => [...items] };
 
-export function createMatchService(db: DataSource, achieve: AchieveService, engines: readonly Engine[] = ENGINES, looksOf: LooksReader = CLASSIC, reward?: QuestProgressHook)
+export function createMatchService(db: DataSource, achieve: AchieveService, engines: readonly Engine[] = ENGINES, looksOf: LooksReader = CLASSIC)
 {
-    const recorder = createRecorder(achieve, reward);
+    const recorder = createRecorder(achieve);
 
     const byGame = new Map(engines.map((engine) => [engine.id, engine]));
 
@@ -503,7 +499,6 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
     {
         const ending = engine.finish(next);
         const rearm = ending === null && !sameTurn(engine, match.state, next);
-        let rewardEffects = NO_REWARD_EFFECTS;
 
         const written = await tx.getRepository(Match).update(
             { id: match.id, rev: match.rev },
@@ -546,7 +541,7 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
 
         if (ending !== null)
         {
-            rewardEffects = await recorder.finish(tx, match, engine, next, ending);
+            await recorder.finish(tx, match, engine, next, ending);
             await tx.getRepository(TableSeat).update({ tableId: match.tableId, ready: true }, { ready: false });
             await tx.getRepository(Escrow).update(
                 { matchId: match.id, state: 'open' },
@@ -555,8 +550,6 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
                     : { state: 'refunding', updatedAt: () => 'now()' }
             );
         }
-
-        return rewardEffects;
     };
 
     return {
@@ -801,7 +794,7 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
             me: string,
             matchId: string,
             want: { play: MatchPlay | null; rev?: number; key: string }
-        ): Promise<{ load: MatchLoad; applied: Applied; before: number; actionRev?: number; rewardEffects: RewardFinishEffects }> =>
+        ): Promise<{ load: MatchLoad; applied: Applied; before: number; actionRev?: number }> =>
         {
             if (!UUID.test(matchId))
             {
@@ -810,7 +803,6 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
 
             let before = -1;
             let actionRev: number | undefined;
-            let rewardEffects = NO_REWARD_EFFECTS;
 
             const applied = await db.transaction(async (tx): Promise<Applied> =>
             {
@@ -890,7 +882,7 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
                 }
 
                 // Replay needs the original clock reading for a timed chess action.
-                rewardEffects = await commit(tx, match, engine, outcome.state, outcome.events, {
+                await commit(tx, match, engine, outcome.state, outcome.events, {
                     seat: seat.seat,
                     userId: me,
                     kind: want.play === null && conceded === null ? 'forfeit' : 'play',
@@ -902,7 +894,7 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
                 return 'now';
             });
 
-            return { load: await dealtIn(me, matchId), applied, before, actionRev, rewardEffects };
+            return { load: await dealtIn(me, matchId), applied, before, actionRev };
         },
 
         proof: async (me: string, matchId: string) =>
@@ -996,7 +988,7 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
                 return null;
             }
 
-            const rewardEffects = await commit(tx, match, engine, outcome.state, outcome.events, {
+            await commit(tx, match, engine, outcome.state, outcome.events, {
                 seat: seat.seat,
                 userId: me,
                 kind: 'forfeit',
@@ -1004,7 +996,7 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
                 key: null
             }, await modeOf(tx, match.tableId), rng.audit());
 
-            return { matchId: match.id, before: match.rev, rewardEffects };
+            return { matchId: match.id, before: match.rev };
         },
 
         /**
@@ -1123,7 +1115,6 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
             {
                 return await db.transaction(async (tx): Promise<Expired | null> =>
                 {
-                    let rewardEffects = NO_REWARD_EFFECTS;
                     const match = await tx.getRepository(Match)
                         .createQueryBuilder('m')
                         .where('m.finished_at is null and m.deadline_at < now()')
@@ -1194,7 +1185,7 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
 
                     const step = async (at: Match, next: unknown, events: unknown[], randomness: RandomnessAudit | null) =>
                     {
-                        rewardEffects = await commit(tx, at, engine, next, events, {
+                        await commit(tx, at, engine, next, events, {
                             seat,
                             userId: null,
                             kind: forfeiting ? 'forfeit' : 'play',
@@ -1228,7 +1219,7 @@ export function createMatchService(db: DataSource, achieve: AchieveService, engi
                         await postpone(tx, match.id, mode);
                     }
 
-                    return { matchId: match.id, game: match.game, played: true, before: match.rev, rewardEffects };
+                    return { matchId: match.id, game: match.game, played: true, before: match.rev };
                 });
             }
             catch (error: unknown)

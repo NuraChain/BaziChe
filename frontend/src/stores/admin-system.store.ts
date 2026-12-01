@@ -4,7 +4,90 @@ import type { Skill } from '../../../backend/src/domains/system/rules.ts';
 import type { AdminSystem, AdminSystemPlayer } from '../../../backend/src/schemas.ts';
 import { client } from '../api.ts';
 import { useAccount } from './account.store.ts';
-import { paged, type Paged } from './admin-rewards.store.ts';
+
+interface Page<Row>
+{
+    rows: Row[];
+    cursor?: string;
+}
+
+/** A keyset list read a page at a time: the first page follows its key, and older pages belong to the first page they continued. */
+interface Paged<Row>
+{
+    rows: Getter<Row[]>;
+    loading: Getter<boolean>;
+    failed: Getter<boolean>;
+    error: Getter<unknown>;
+    more: Getter<boolean>;
+    older(): Promise<void>;
+    refetch(): Promise<void>;
+}
+
+function paged<Key, Row>(key: () => Key | null, read: (key: Key, cursor?: string) => Promise<Page<Row>>, name: string): Paged<Row>
+{
+    const first = createResource(key, (asked) => read(asked), { name });
+
+    const [tail, setTail] = createSignal<{ from: Page<Row>; rows: Row[]; cursor?: string } | null>(null);
+
+    const continued = () =>
+    {
+        const held = tail();
+
+        return held !== null && held.from === first.data() ? held : null;
+    };
+
+    const cursor = () =>
+    {
+        const held = continued();
+
+        return held === null ? first.data()?.cursor : held.cursor;
+    };
+
+    let paging = false;
+
+    return {
+        rows: () => [...(first.data()?.rows ?? []), ...(continued()?.rows ?? [])],
+        loading: () => first.loading(),
+        failed: () => first.error() !== null && first.data() === undefined,
+        error: () => first.error(),
+        more: () => cursor() !== undefined,
+
+        async older()
+        {
+            const from = untrack(first.data);
+            const after = untrack(cursor);
+            const asked = untrack(key);
+
+            if (from === undefined || after === undefined || asked === null || paging)
+            {
+                return;
+            }
+
+            paging = true;
+
+            try
+            {
+                const next = await read(asked, after);
+
+                // A page that answers after the list was read again belongs to a list no longer shown.
+                if (untrack(first.data) === from)
+                {
+                    setTail({ from, rows: [...(untrack(continued)?.rows ?? []), ...next.rows], ...(next.cursor === undefined ? {} : { cursor: next.cursor }) });
+                }
+            }
+            finally
+            {
+                paging = false;
+            }
+        },
+
+        async refetch()
+        {
+            setTail(null);
+            await first.refetch();
+        }
+    };
+}
 
 export type AdminSystemView = 'system' | 'players';
 

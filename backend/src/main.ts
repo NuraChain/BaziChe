@@ -26,7 +26,7 @@ import { createOps } from './http/ops.ts';
 import { SAMPLE_MS } from './ops/measures.ts';
 import { createMonitor } from './ops/monitor.ts';
 import { poolOf } from './ops/sample.ts';
-import { apiRateLimit, publicInviteRateLimit, rewardRateLimit, signInRateLimit } from './http/rate-limit.ts';
+import { apiRateLimit, publicInviteRateLimit, signInRateLimit } from './http/rate-limit.ts';
 import { createServerLogger } from './logger.ts';
 import { createChatService } from './domains/chat/service.ts';
 import { createFranking } from './domains/chat/franking.ts';
@@ -320,7 +320,6 @@ const handler = pipeline(
     apiRateLimit({ limit: config.apiRateMax, trustProxy: config.env === 'production' }),
     signInRateLimit({ apiLimit: config.apiRateMax, trustProxy: config.env === 'production' }),
     publicInviteRateLimit({ apiLimit: config.apiRateMax, trustProxy: config.env === 'production' }),
-    rewardRateLimit({ apiLimit: config.apiRateMax, trustProxy: config.env === 'production' }),
 
     // Inside the limiters, so a guess at the token is metered like any other request.
     metricsAt(config.metricsToken, () => monitor.metrics())
@@ -726,86 +725,6 @@ const sweepDonations = () =>
 giving = setTimeout(sweepDonations, DONATION_SWEEP_MS);
 giving.unref();
 
-const REWARD_SWEEP_MS = 3_000;
-
-const REWARD_SWEEP_BUDGET_MS = 4_000;
-
-let rewarding: NodeJS.Timeout | null = null;
-
-const rewardTold = new Map<string, string>();
-
-const sweepRewards = () =>
-{
-    void ports.jobs.sweepRewards(REWARD_SWEEP_BUDGET_MS)
-        .then(({ mined, retried, failed, faults }) =>
-        {
-            if (mined + retried + failed > 0)
-            {
-                log.info('reward payouts moved', { mined, retried, failed });
-            }
-
-            const now = new Map(faults.map((one) => [one.payout, one.error]));
-            for (const [payout, error] of now)
-            {
-                if (rewardTold.get(payout) !== error)
-                {
-                    log.warn('reward payout step failed', { payout, error });
-                }
-            }
-
-            rewardTold.clear();
-            now.forEach((error, payout) => rewardTold.set(payout, error));
-        })
-        .catch((error: unknown) => log.error('reward payout sweep failed', { error }))
-        .finally(() =>
-        {
-            if (rewarding !== null)
-            {
-                rewarding = setTimeout(sweepRewards, REWARD_SWEEP_MS);
-                rewarding.unref();
-            }
-        });
-};
-
-rewarding = setTimeout(sweepRewards, REWARD_SWEEP_MS);
-rewarding.unref();
-
-/** A minute apart: the window it works in is hours long, and outside it, or once the day's walk is done, a pass asks nothing. */
-const REMINDER_SWEEP_MS = 60_000;
-
-const REMINDER_SWEEP_BUDGET_MS = 10_000;
-
-let reminding: NodeJS.Timeout | null = null;
-
-const remindStreaks = () =>
-{
-    void ports.jobs.remindStreaks(REMINDER_SWEEP_BUDGET_MS)
-        .then(({ told, missed }) =>
-        {
-            if (told > 0)
-            {
-                log.info('streak reminders sent', { told });
-            }
-
-            if (missed > 0)
-            {
-                log.warn('streak reminders could not be sent', { missed });
-            }
-        })
-        .catch((error: unknown) => log.error('streak reminder sweep failed', { error }))
-        .finally(() =>
-        {
-            if (reminding !== null)
-            {
-                reminding = setTimeout(remindStreaks, REMINDER_SWEEP_MS);
-                reminding.unref();
-            }
-        });
-};
-
-reminding = setTimeout(remindStreaks, REMINDER_SWEEP_MS);
-reminding.unref();
-
 const MARKET_SWEEP_MS = 3_000;
 
 const MARKET_SWEEP_BUDGET_MS = 4_000;
@@ -1024,16 +943,6 @@ handleShutdownSignals(served, {
         {
             clearTimeout(giving);
             giving = null;
-        }
-        if (rewarding !== null)
-        {
-            clearTimeout(rewarding);
-            rewarding = null;
-        }
-        if (reminding !== null)
-        {
-            clearTimeout(reminding);
-            reminding = null;
         }
         if (marketing !== null)
         {

@@ -10,7 +10,7 @@ import Panel from '../ui/panel.component.azeroth';
 import Skeleton from '../ui/skeleton.component.azeroth';
 
 /**
- * The top inviters: whose friends played, in the campaign running now or all time, each in a place of
+ * The top inviters: whose friends played, all time, each in a place of
  * their own, the reader's row marked, and below it why the reader is not there or where they are when
  * that is past the twenty.
  */
@@ -32,7 +32,7 @@ export default component TopInviters(props: { board: InviteBoard | null; failed:
 
     derived empty = shown && !placed;
 
-    derived scope = held?.campaign === undefined ? locale.t('invite.top.allTime') : locale.t('invite.top.inCampaign', { campaign: held.campaign.name });
+    derived scope = locale.t('invite.top.allTime');
 
     derived standing = held?.me ?? null;
 

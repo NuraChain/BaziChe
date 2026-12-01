@@ -4,7 +4,6 @@ import ConfirmSheet from '../../components/app/confirm-sheet.component.azeroth';
 import Page from '../../components/app/page.component.azeroth';
 import PageHeader from '../../components/app/page-header.component.azeroth';
 import LazyInviteEarnings from '../../components/social/lazy-invite-earnings.component.azeroth';
-import LazyInviteCampaign from '../../components/social/lazy-invite-campaign.component.azeroth';
 import TopInviters from '../../components/social/top-inviters.component.azeroth';
 import Avatar from '../../components/ui/avatar.component.azeroth';
 import Badge from '../../components/ui/badge.component.azeroth';
@@ -32,9 +31,9 @@ import { useToasts } from '../../stores/toasts.store.ts';
 const TABS = ['link', 'top'] as const;
 
 /**
- * The reader's own invite link: copied, shared or shown as a code to scan, what the campaign
- * running now gives, what came of it, the friends who joined through it, and a new code when the
- * old one has gone too far; and beside it the top inviters.
+ * The reader's own invite link: copied, shared or shown as a code to scan, what came of it, the
+ * friends who joined through it, and a new code when the old one has gone too far; and beside it
+ * the top inviters.
  */
 export default component InvitePage()
 {
@@ -117,8 +116,6 @@ export default component InvitePage()
     derived playedCount = locale.n(held?.played ?? 0);
 
     derived qr = link === '' ? null : qrOf(link);
-
-    derived campaign = held?.campaign ?? null;
 
     derived shared = { subject: locale.t('invite.page.shareSubject'), text: locale.t('invite.page.shareText'), url: link };
 
@@ -240,10 +237,6 @@ export default component InvitePage()
                             </Show>
                         </div>
                     </section>
-
-                    <Show when={ campaign } let={ running }>
-                        <LazyInviteCampaign campaign={ running } />
-                    </Show>
 
                     <LazyInviteEarnings />
 

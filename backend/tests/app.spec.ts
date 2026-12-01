@@ -130,9 +130,7 @@ describe('a profile for somebody signed out', () =>
 
 describe('inviting friends', () =>
 {
-    const CAMPAIGN = { name: 'Spring friends', inviter: 'dice.storm', milestones: [{ count: 5, item: 'decoration.void' }], review: false };
-
-    const SUMMARY = { code: 'ABCD2345', link: 'http://localhost:3100/join/ABCD2345', since: '2026-10-30T10:00:00.000Z', visits: 3, joined: 2, played: 1, campaign: CAMPAIGN };
+    const SUMMARY = { code: 'ABCD2345', link: 'http://localhost:3100/join/ABCD2345', since: '2026-10-30T10:00:00.000Z', visits: 3, joined: 2, played: 1 };
 
     const RENEWED = { code: 'WXYZ6789', link: 'http://localhost:3100/join/WXYZ6789', since: '2026-10-30T11:00:00.000Z', next: '2026-10-31T11:00:00.000Z', visits: 3, joined: 2, played: 1 };
 
@@ -140,7 +138,7 @@ describe('inviting friends', () =>
 
     const PEOPLE = { people: [{ person: FACE, joinedAt: '2026-10-30T12:00:00.000Z', played: true }], cursor: '1792540800000000|00000000-0000-4000-8000-000000000001' };
 
-    const BOARD = { listed: true, campaign: { name: 'Spring friends' }, rows: [{ place: 1, person: FACE, friends: 3 }], me: { place: 1, friends: 3 } };
+    const BOARD = { listed: true, rows: [{ place: 1, person: FACE, friends: 3 }], me: { place: 1, friends: 3 } };
 
     const VISITOR = 'Ab3_-xyzAb3_-xyzAb3_-x';
 
@@ -154,7 +152,7 @@ describe('inviting friends', () =>
                 summary: (...said: unknown[]) =>
                 {
                     told.push(['summary', ...said]);
-                    return Promise.resolve({ ...SUMMARY, campaign: { ...CAMPAIGN, id: 'a-uuid', state: 'active', createdBy: 'a-uuid' } });
+                    return Promise.resolve(SUMMARY);
                 },
                 people: (...said: unknown[]) =>
                 {
@@ -1766,7 +1764,7 @@ describe('the owner\'s view of the vault', () =>
             identity: {
                 principal: () => Promise.resolve({ userId: 'somebody', handle: 'somebody', isMinor: false, sessionId: 'a-session' })
             },
-            admin: Object.fromEntries(['vault', 'fee', 'ceiling', 'fees', 'pause', 'staff', 'setStaff', 'log', 'people', 'person', 'history', 'note', 'suspend', 'lift', 'clear', 'signOut', 'minor', 'reports', 'reportsWaiting', 'report', 'review', 'play', 'switchGame', 'liveMatches', 'waitingTables', 'voidMatch', 'closeTable', 'overview', 'checks', 'closeCheck', 'live', 'notice', 'putNotice', 'endNotice', 'shop', 'shopItem', 'shopFeature', 'shopOrders', 'giveLook', 'takeLook', 'shopMoney', 'shopWithdraw', 'shopShare', 'shopSeller', 'shopPause', 'shopRefund', 'minters', 'minterGrant', 'minterRevoke', 'minterSent', 'invites', 'campaigns', 'writeCampaign', 'changeCampaign', 'moveCampaign', 'rewards', 'decideReward', 'rewardConfig', 'switchRewards', 'setRewardAmounts', 'setRewardLooks', 'setRewardBudget', 'freezeRewards', 'system', 'systemPlayers', 'switchSystem', 'setSystemGames', 'setSystemSettings', 'retireSystemPlayer'].map((verb) => [verb, (...said: unknown[]) =>
+            admin: Object.fromEntries(['vault', 'fee', 'ceiling', 'fees', 'pause', 'staff', 'setStaff', 'log', 'people', 'person', 'history', 'note', 'suspend', 'lift', 'clear', 'signOut', 'minor', 'reports', 'reportsWaiting', 'report', 'review', 'play', 'switchGame', 'liveMatches', 'waitingTables', 'voidMatch', 'closeTable', 'overview', 'checks', 'closeCheck', 'live', 'notice', 'putNotice', 'endNotice', 'shop', 'shopItem', 'shopFeature', 'shopOrders', 'giveLook', 'takeLook', 'shopMoney', 'shopWithdraw', 'shopShare', 'shopSeller', 'shopPause', 'shopRefund', 'minters', 'minterGrant', 'minterRevoke', 'minterSent', 'invites', 'system', 'systemPlayers', 'switchSystem', 'setSystemGames', 'setSystemSettings', 'retireSystemPlayer'].map((verb) => [verb, (...said: unknown[]) =>
             {
                 told.push([verb, ...said]);
 
@@ -2254,86 +2252,15 @@ describe('the owner\'s view of the vault', () =>
         expect(await response.json()).toEqual({ change: id, call });
     });
 
-    it('answers anybody who may not run invites as a page that is not there, and takes a campaign, a move and a decision only in the shapes the wire offers', async () =>
+    it('answers anybody who may not run invites as a page that is not there', async () =>
     {
         const told: unknown[][] = [];
         const app = owned(told, null);
-        const id = '0a6a3f0e-1111-4222-8333-444455556666';
-        const campaign = { name: 'Bring a friend', inviterItem: 'dice.glow', milestones: [{ count: 3, item: 'decoration.jade' }], review: false, reason: 'Spring is here' };
-        const answers = [
-            await sent(app, '/invites'),
-            await sent(app, '/invites/campaigns?cursor=c'),
-            await sent(app, '/invites/campaigns', campaign),
-            await sent(app, `/invites/campaigns/${ id }`, campaign),
-            await sent(app, `/invites/campaigns/${ id }/state`, { to: 'active', reason: 'Spring is here' }),
-            await sent(app, '/invites/rewards?list=given'),
-            await sent(app, `/invites/rewards/${ id }`, { to: 'given', reason: 'A real friend' })
-        ];
+        const response = await sent(app, '/invites');
+        const body = await response.json() as { error: { code: string; message: string } };
 
-        for (const response of answers)
-        {
-            const body = await response.json() as { error: { code: string; message: string } };
-
-            expect([response.status, body.error.code, body.error.message]).toEqual([404, 'not-found', 'Nothing there.']);
-        }
-
-        expect(told).toEqual([
-            ['invites', 'somebody'],
-            ['campaigns', 'somebody', { cursor: 'c' }],
-            ['writeCampaign', 'somebody', campaign],
-            ['changeCampaign', 'somebody', id, campaign],
-            ['moveCampaign', 'somebody', id, { to: 'active', reason: 'Spring is here' }],
-            ['rewards', 'somebody', { list: 'given' }],
-            ['decideReward', 'somebody', id, { to: 'given', reason: 'A real friend' }]
-        ]);
-        expect((await sent(app, '/invites/campaigns', { ...campaign, name: 'ab' })).status).toBe(422);
-        expect((await sent(app, '/invites/campaigns', { ...campaign, milestones: Array.from({ length: 6 }, (_, at) => ({ count: at + 1, item: 'dice.glow' })) })).status).toBe(422);
-        expect((await sent(app, '/invites/campaigns', { ...campaign, most: 0 })).status).toBe(422);
-        expect((await sent(app, '/invites/campaigns', { ...campaign, review: undefined })).status).toBe(422);
-        expect((await sent(app, `/invites/campaigns/${ id }/state`, { to: 'draft', reason: 'Back to the start' })).status).toBe(422);
-        expect((await sent(app, `/invites/rewards/${ id }`, { to: 'review', reason: 'Look again' })).status).toBe(422);
-        expect((await sent(app, '/invites/rewards?list=pending')).status).toBe(422);
-        expect(told).toHaveLength(7);
-    });
-
-    it('answers anybody who may not run rewards as a page that is not there, and takes a change only in the shapes the wire offers', async () =>
-    {
-        const told: unknown[][] = [];
-        const app = owned(told, null);
-        const amounts = { ladder: Array.from({ length: 30 }, () => 1000), bonus: 20_000, daily: 1_000, weekly: 3_000, chest: 1_000 };
-        const answers = [
-            await sent(app, '/rewards'),
-            await sent(app, '/rewards/switch', { on: true, reason: 'Ready to run' }),
-            await sent(app, '/rewards/amounts', { amounts, reason: 'New numbers' }),
-            await sent(app, '/rewards/looks', { pool: ['dice.gold'], exclusive: 'pieces.oni', reason: 'New looks' }),
-            await sent(app, '/rewards/budget', { budget: 1_000_000, reason: 'Smaller pool' }),
-            await sent(app, '/rewards/people/mina/freeze', { frozen: true, reason: 'Farming accounts' })
-        ];
-
-        for (const response of answers)
-        {
-            const body = await response.json() as { error: { code: string; message: string } };
-
-            expect([response.status, body.error.code, body.error.message]).toEqual([404, 'not-found', 'Nothing there.']);
-        }
-
-        expect(told).toEqual([
-            ['rewardConfig', 'somebody'],
-            ['switchRewards', 'somebody', { on: true, reason: 'Ready to run' }],
-            ['setRewardAmounts', 'somebody', { amounts, reason: 'New numbers' }],
-            ['setRewardLooks', 'somebody', { pool: ['dice.gold'], exclusive: 'pieces.oni', reason: 'New looks' }],
-            ['setRewardBudget', 'somebody', { budget: 1_000_000, reason: 'Smaller pool' }],
-            ['freezeRewards', 'somebody', 'mina', { frozen: true, reason: 'Farming accounts' }]
-        ]);
-        expect((await sent(app, '/rewards/switch', { on: true, reason: 'ab' })).status).toBe(422);
-        expect((await sent(app, '/rewards/amounts', { amounts: { ...amounts, ladder: amounts.ladder.slice(1) }, reason: 'New numbers' })).status).toBe(422);
-        expect((await sent(app, '/rewards/amounts', { amounts: { ...amounts, daily: 1.5 }, reason: 'New numbers' })).status).toBe(422);
-        expect((await sent(app, '/rewards/amounts', { amounts: { ...amounts, bonus: 200_001 }, reason: 'New numbers' })).status).toBe(422);
-        expect((await sent(app, '/rewards/looks', { pool: Array.from({ length: 41 }, () => 'dice.gold'), reason: 'New looks' })).status).toBe(422);
-        expect((await sent(app, '/rewards/budget', { budget: -1, reason: 'Smaller pool' })).status).toBe(422);
-        expect((await sent(app, '/rewards/budget', { budget: 1_000_000_000_000, reason: 'Smaller pool' })).status).toBe(422);
-        expect((await sent(app, '/rewards/people/mina/freeze', { reason: 'Farming accounts' })).status).toBe(422);
-        expect(told).toHaveLength(6);
+        expect([response.status, body.error.code, body.error.message]).toEqual([404, 'not-found', 'Nothing there.']);
+        expect(told).toEqual([['invites', 'somebody']]);
     });
 
     it('hands the owner\'s wallet the shop\'s call as the port composed it', async () =>

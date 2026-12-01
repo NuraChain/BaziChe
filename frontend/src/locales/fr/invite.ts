@@ -64,7 +64,6 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.page.tab.link': 'Votre lien',
     'invite.page.tab.top': 'Meilleurs parrains',
     'invite.top.title': 'Meilleurs parrains',
-    'invite.top.inCampaign': 'Amis qui ont joué pendant « {campaign} »',
     'invite.top.allTime': 'Amis qui ont joué, depuis le début',
     'invite.top.friends': {
         one: 'ami',
@@ -77,20 +76,5 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.top.settings': 'Le changer dans les Réglages',
     'invite.top.minor': 'Les joueurs de moins de 18 ans n’apparaissent pas ici.',
     'invite.top.empty': 'Personne pour l’instant.',
-    'invite.top.failed': 'La liste des meilleurs parrains n’a pas pu être lue.',
-    'invite.campaign.title': '« {campaign} » est en cours',
-    'invite.campaign.forYou': 'À vous pour chaque ami qui joue',
-    'invite.campaign.forFriend': 'À votre ami dès sa première partie',
-    'invite.campaign.milestone': {
-        one: 'À vous quand {friends} ami a joué',
-        many: 'À vous quand {friends} amis ont joué',
-        other: 'À vous quand {friends} amis ont joué'
-    },
-    'invite.campaign.most': {
-        one: 'Jusqu’à {looks} apparence chacun',
-        many: 'Jusqu’à {looks} apparences chacun',
-        other: 'Jusqu’à {looks} apparences chacun'
-    },
-    'invite.campaign.review': 'Notre équipe vérifie chaque récompense avant de la donner.',
-    'invite.campaign.until': 'Jusqu’au {when}'
+    'invite.top.failed': 'La liste des meilleurs parrains n’a pas pu être lue.'
 };

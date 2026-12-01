@@ -64,7 +64,6 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.page.tab.link': 'Bağlantın',
     'invite.page.tab.top': 'En çok davet edenler',
     'invite.top.title': 'En çok davet edenler',
-    'invite.top.inCampaign': '“{campaign}” sırasında oynayan arkadaşlar',
     'invite.top.allTime': 'Oynayan arkadaşlar, tüm zamanlar',
     'invite.top.friends': {
         one: 'arkadaş',
@@ -76,18 +75,5 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.top.settings': 'Ayarlar’dan değiştir',
     'invite.top.minor': '18 yaşından küçük oyuncular burada görünmez.',
     'invite.top.empty': 'Henüz kimse yok.',
-    'invite.top.failed': 'En çok davet edenler listesi okunamadı.',
-    'invite.campaign.title': '“{campaign}” sürüyor',
-    'invite.campaign.forYou': 'Oynayan her arkadaş için senin',
-    'invite.campaign.forFriend': 'Bir oyun oynadığında arkadaşının',
-    'invite.campaign.milestone': {
-        one: '{friends} arkadaşın oynadığında senin',
-        other: '{friends} arkadaşın oynadığında senin'
-    },
-    'invite.campaign.most': {
-        one: 'Kişi başı {looks} görünüme kadar',
-        other: 'Kişi başı {looks} görünüme kadar'
-    },
-    'invite.campaign.review': 'Ekibimiz her ödülü vermeden önce kontrol eder.',
-    'invite.campaign.until': '{when} tarihine kadar'
+    'invite.top.failed': 'En çok davet edenler listesi okunamadı.'
 };

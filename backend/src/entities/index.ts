@@ -37,9 +37,7 @@ import { GroupRequest } from './group-request.entity.ts';
 import { Group } from './group.entity.ts';
 import { Game } from './game.entity.ts';
 import { InviteBoardOff } from './invite-board-off.entity.ts';
-import { InviteCampaign } from './invite-campaign.entity.ts';
 import { InviteCode } from './invite-code.entity.ts';
-import { InviteReward } from './invite-reward.entity.ts';
 import { InviteVisit } from './invite-visit.entity.ts';
 import { MarketDisclosure } from './market-disclosure.entity.ts';
 import { MarketPosition } from './market-position.entity.ts';
@@ -55,15 +53,6 @@ import { TableSeat } from './table-seat.entity.ts';
 import { Table } from './table.entity.ts';
 import { Mute } from './mute.entity.ts';
 import { Notice } from './notice.entity.ts';
-import { RewardCheckin } from './reward-checkin.entity.ts';
-import { RewardCycleTotal } from './reward-cycle-total.entity.ts';
-import { RewardFreeze } from './reward-freeze.entity.ts';
-import { RewardGrant } from './reward-grant.entity.ts';
-import { RewardPayout } from './reward-payout.entity.ts';
-import { RewardQuestGame } from './reward-quest-game.entity.ts';
-import { RewardQuestOpponent } from './reward-quest-opponent.entity.ts';
-import { RewardQuestProgress } from './reward-quest-progress.entity.ts';
-import { RewardStreak } from './reward-streak.entity.ts';
 import { Setting } from './setting.entity.ts';
 import { Notification } from './notification.entity.ts';
 import { OwnedItem } from './owned-item.entity.ts';
@@ -97,9 +86,9 @@ import { Wallet } from './wallet.entity.ts';
 export {
     Achievement, Avatar, Block, Call, CallParticipant, Channel, ChannelMember, ChannelPost, ChannelVote, ChatFile, Conversation, ConversationEpoch, ConversationMember, ConversationPin, Device, Discrepancy, Donation, DonationsOff, EpochKey, EquippedItem, Escrow, EscrowSeat, EstablishedPlayer,
     EpochArchive, FriendRequest, Friendship,
-    Game, GameRule, Group, GroupBan, GroupEvent, GroupInvite, GroupMember, GroupMute, GroupReport, GroupRequest, InviteBoardOff, InviteCampaign, InviteCode, InviteReward, InviteVisit, Market, MarketDisclosure, MarketPosition, Match, MatchAction, MatchPlayer, Message, MinterChange, Mute,
+    Game, GameRule, Group, GroupBan, GroupEvent, GroupInvite, GroupMember, GroupMute, GroupReport, GroupRequest, InviteBoardOff, InviteCode, InviteVisit, Market, MarketDisclosure, MarketPosition, Match, MatchAction, MatchPlayer, Message, MinterChange, Mute,
     NftToken, Notice, Notification, OwnedItem, PaidAccount, PlayerStats, ProfileSponsorship, PushSubscription,
-    QuickTable, RecoveryNonce, RecoveryVault, Referral, Report, SupportTicket, SupportMessage, RewardCheckin, RewardCycleTotal, RewardFreeze, RewardGrant, RewardPayout, RewardQuestGame, RewardQuestOpponent, RewardQuestProgress, RewardStreak, Season, Session, Setting, ShopCollection, ShopItem, ShopOrder, SiweNonce, StaffAction, StaffMember, StakeConsent, Suspension, SystemPlayer, Table, TableRemoval, TableSeat, TableStake, User,
+    QuickTable, RecoveryNonce, RecoveryVault, Referral, Report, SupportTicket, SupportMessage, Season, Session, Setting, ShopCollection, ShopItem, ShopOrder, SiweNonce, StaffAction, StaffMember, StakeConsent, Suspension, SystemPlayer, Table, TableRemoval, TableSeat, TableStake, User,
     UserAchievement, VoiceNote, VoicePlay, Wallet
 };
 
@@ -118,7 +107,7 @@ export const entities: Function[] = [
     User, Avatar, Wallet, Session, SiweNonce, Device, ProfileSponsorship,
     Friendship, FriendRequest, Block, Mute, Report, SupportTicket, SupportMessage,
     Conversation, ConversationMember, VoiceNote, ChatFile, Message, VoicePlay, ConversationPin, ConversationEpoch, EpochKey, EpochArchive,
-    RecoveryVault, RecoveryNonce, InviteCode, InviteVisit, InviteCampaign, InviteReward, InviteBoardOff, Referral, EstablishedPlayer,
+    RecoveryVault, RecoveryNonce, InviteCode, InviteVisit, InviteBoardOff, Referral, EstablishedPlayer,
     Group, GroupMember, GroupBan, GroupMute, GroupInvite, GroupRequest, GroupEvent, GroupReport,
     Channel, ChannelMember, ChannelPost, ChannelVote,
     Call, CallParticipant,
@@ -127,7 +116,6 @@ export const entities: Function[] = [
     Notification, PushSubscription,
     PaidAccount, TableStake, StakeConsent, Escrow, EscrowSeat,
     StaffMember, StaffAction, Suspension, Notice, Season, Setting,
-    RewardStreak, RewardCheckin, RewardQuestProgress, RewardQuestOpponent, RewardQuestGame, RewardGrant, RewardPayout, RewardCycleTotal, RewardFreeze,
     ShopItem, ShopCollection, ShopOrder, OwnedItem, EquippedItem, NftToken, MinterChange,
     Donation, DonationsOff,
     Market, MarketPosition, MarketDisclosure,

@@ -17,30 +17,8 @@ export const codeFrom = (text: string | undefined) =>
 /** A device that opened a link names itself by a token it made up and keeps: 22 letters of base64url, as a device id is. */
 export const VISITOR_SHAPE = /^[A-Za-z0-9_-]{22}$/;
 
-/** A campaign being written (`draft`), giving (`active`), stopped for now (`paused`) or over (`ended`). At most one is active. */
-export const CAMPAIGN_STATES = ['draft', 'active', 'paused', 'ended'] as const;
-
-export type CampaignState = (typeof CAMPAIGN_STATES)[number];
-
 /** How many places the top inviters show. */
 export const TOP_INVITERS = 20;
-
-/** A number of friends counted, and the look it gives whoever reaches it. */
-export interface Milestone
-{
-    count: number;
-    item: string;
-}
-
-/** Who a reward is for: whoever invited, the friend invited, or whoever reached a milestone of friends counted. */
-export const REWARD_KINDS = ['inviter', 'invitee', 'milestone'] as const;
-
-export type RewardKind = (typeof REWARD_KINDS)[number];
-
-/** Waiting for the staff (`review`), given, refused, or given and then taken back (`taken`). */
-export const REWARD_STATES = ['review', 'given', 'refused', 'taken'] as const;
-
-export type RewardState = (typeof REWARD_STATES)[number];
 
 /**
  * What makes a counted invite wait for a person, never act on its own: its first counted game came

@@ -42,7 +42,6 @@ import { createShopChain, type ShopChain } from './chain/shop.ts';
 import { createMarketsChain, type MarketsChain } from './chain/markets.ts';
 import { createNftChain, type NftChain } from './chain/minting.ts';
 import { createProfileSponsor, type ProfileSponsor } from './chain/sponsor.ts';
-import { createRewardWallet, type RewardWallet } from './chain/rewards.ts';
 import { createTipsChain, type TipsChain } from './chain/tips.ts';
 import { createVault, type Vault } from './chain/vault.ts';
 import { GAME_SEEDS } from './db/seed-reference.ts';
@@ -60,7 +59,6 @@ import { createNoticeService } from './domains/admin/notice.ts';
 import { createSeasonService } from './domains/admin/seasons.ts';
 import { createShopAdmin } from './domains/admin/shop.ts';
 import { createInviteAdmin } from './domains/admin/invites.ts';
-import { createRewardAdmin } from './domains/admin/rewards.ts';
 import { createSystemAdmin, strategiesOf } from './domains/system/admin.ts';
 import { OPENNESS } from './domains/ai/agent.ts';
 import { AGENTS } from './domains/ai/agents.ts';
@@ -82,9 +80,6 @@ import type { CheckFamily, Holder } from './domains/reconcile/kinds.ts';
 import { createReconciler, type ReconcileSweep } from './domains/reconcile/service.ts';
 import type { Books } from './chain/rpc.ts';
 import { createShopService } from './domains/shop/service.ts';
-import { createStreakReminder } from './domains/reward/reminder.ts';
-import { createRewardService } from './domains/reward/service.ts';
-import type { RewardFinishEffects } from './domains/reward/progress.ts';
 import { createReportsService } from './domains/admin/reports.ts';
 import { createSupportService } from './domains/support/service.ts';
 import { createStaffService, record, staffRefusal } from './domains/admin/staff.ts';
@@ -135,7 +130,7 @@ export interface WriteListener
     chatSeen(conversationId: string, userId: string): void;
     socialChanged(...userIds: string[]): void;
     edgesChanged(...userIds: string[]): void;
-    selfChanged(userId: string, what: 'notifications' | 'devices' | 'profile' | 'party' | 'calls' | 'vault' | 'shop' | 'donations' | 'markets' | 'channels' | 'rewards'): void;
+    selfChanged(userId: string, what: 'notifications' | 'devices' | 'profile' | 'party' | 'calls' | 'vault' | 'shop' | 'donations' | 'markets' | 'channels'): void;
     callChanged(callId: string, people: readonly string[]): void;
     voiceChatChanged(conversationId: string): void;
     gamePushed(pushes: readonly { userId: string; match: MatchView; events: MatchEventLog[] }[]): void;
@@ -201,10 +196,6 @@ export interface Services extends Ports
         sweepShop(forMs: number): Promise<ShopSweep>;
         sweepDonations(forMs: number): Promise<DonateSweep>;
         sweepMarkets(forMs: number): Promise<MarketSweep>;
-        sweepRewards(forMs: number): Promise<import('./domains/reward/payout.ts').RewardPayoutSweep>;
-
-        /** Tells players whose streak today's check-in would keep, in the reward day's last hours; nothing while rewards are off. */
-        remindStreaks(forMs: number): Promise<{ told: number; missed: number }>;
 
         /** Owed NFTs written down and a few asked of the chain and sent; nothing when the minter is not configured. */
         sweepNfts(): Promise<NftSweep>;
@@ -240,7 +231,7 @@ const WAITING_SEATS = 500;
 
 const IDLE_TABLES = 200;
 
-export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteListener, presence?: PresenceReader, note?: Note, vault?: Vault, ops?: OpsReader, shopChain?: ShopChain, tipsChain?: TipsChain, marketsChain?: MarketsChain, nftChain?: NftChain, sponsorChain?: ProfileSponsor, rewardChain?: RewardWallet, aiFigures?: () => AiFigures): Services
+export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteListener, presence?: PresenceReader, note?: Note, vault?: Vault, ops?: OpsReader, shopChain?: ShopChain, tipsChain?: TipsChain, marketsChain?: MarketsChain, nftChain?: NftChain, sponsorChain?: ProfileSponsor, aiFigures?: () => AiFigures): Services
 {
     const here = (userIds: readonly string[]) => presence?.present(userIds) ?? new Set(userIds);
 
@@ -290,9 +281,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
     const table = createTableService(db, social);
     const catalogue = createCatalogueService(db);
     const notify = createNotifyService(db, social);
-    const rewardWallet = rewardChain ?? createRewardWallet({ rpcUrl: config.rpcUrl, chainId: config.chainId, rewardsKey: config.rewardsKey });
-    const reward = createRewardService(db, rewardWallet, { mined: (userId) => live?.selfChanged(userId, 'rewards') });
-    const rewardAdmin = createRewardAdmin(db, rewardWallet);
     const systemAdmin = createSystemAdmin(db, aiFigures ?? (() => ai.figures()), strategiesOf(AGENTS, OPENNESS));
     const shop = createShopService(db);
 
@@ -360,7 +348,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         actorId: string | null;
         ref: Record<string, string>;
         dedupeKey: string;
-        once?: boolean;
     }) =>
     {
         if (await notify.tell(input))
@@ -369,43 +356,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             wake(input.userId);
         }
     };
-
-    const rewardEffects = async (effects: RewardFinishEffects) =>
-    {
-        for (const userId of new Set(effects.changed))
-        {
-            live?.selfChanged(userId, 'rewards');
-        }
-
-        for (const ready of effects.ready)
-        {
-            await courtesy('reward ready notice', () => tell({
-                userId: ready.userId,
-                kind: 'reward-ready',
-                actorId: null,
-                ref: {},
-                dedupeKey: `reward-ready:${ ready.periodKey }:${ ready.questId }`,
-                once: true
-            }));
-        }
-    };
-
-    const streakReminder = createStreakReminder(db, {
-        switchedOn: () => reward.switchedOn(),
-
-        async tell(userId, dedupeKey)
-        {
-            const told = await notify.tell({ userId, kind: 'reward-streak', actorId: null, ref: {}, dedupeKey, once: true });
-
-            if (told)
-            {
-                live?.selfChanged(userId, 'notifications');
-                wake(userId);
-            }
-
-            return told;
-        }
-    });
 
     const retract = async (userId: string, kind: Notification['kind'], dedupeKey: string) =>
     {
@@ -1047,7 +997,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         live?.tableChanged(row.id, [...await table.peopleAt(row.id), ...also]);
     };
 
-    const match = createMatchService(db, achieve, ENGINES, shop.looksAt, reward);
+    const match = createMatchService(db, achieve, ENGINES, shop.looksAt);
 
     /**
      * The board as a client is allowed to see it.
@@ -1535,14 +1485,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         {
             await db.transaction((tx) => achieve.record(tx, one.inviterId, matchId, game));
             await tell({ userId: one.inviterId, kind: 'invite-played', actorId: one.inviteeId, ref: {}, dedupeKey: `invite-played:${ one.inviteeId }` });
-            await courtesy('invite reward', async () =>
-            {
-                for (const look of await invites.reward(one))
-                {
-                    live?.selfChanged(look.userId, 'shop');
-                    await tell({ userId: look.userId, kind: 'invite-reward', actorId: look.actorId, ref: { item: look.itemId }, dedupeKey: `invite-reward:${ look.id }` });
-                }
-            });
         }
     };
 
@@ -1815,11 +1757,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         holders.set('markets', () => forecasts.books());
     }
 
-    if (rewardWallet.configured && reward.audit !== undefined)
-    {
-        auditors.set('reward', (ask) => reward.audit!(ask));
-    }
-
     const reconciler = createReconciler(db, auditors, holders, { said: (event, fields) => note?.(event, fields, 'warn') });
 
     const sampleWork = createSampler(db, {
@@ -1827,16 +1764,11 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         shop: looksShop.configured,
         gifts: tipping.configured,
         markets: forecasts.configured,
-        checks: reconciler.watching.length > 0,
-        rewards: {
-            switchedOn: () => reward.switchedOn(),
-            balance: rewardWallet.address === null ? null : () => rewardWallet.balanceOf(rewardWallet.address!)
-        }
+        checks: reconciler.watching.length > 0
     });
 
     const afterWalkout = async (me: string, walked: MatchWalkout) =>
     {
-        await rewardEffects(walked.rewardEffects);
         await courtesy('game push', () => pushMatch(walked.matchId, walked.before));
 
         const load = await match.peek(walked.matchId);
@@ -1947,7 +1879,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         if (answer.applied === 'now')
         {
-            await rewardEffects(answer.rewardEffects);
             await courtesy('game push', () => pushMatch(matchId, answer.before));
             await courtesy('turn notice', () => nudgeTurn(answer.load, me));
 
@@ -2048,7 +1979,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
             stuckMatches.delete(expired.matchId);
             played += 1;
-            await rewardEffects(expired.rewardEffects);
             await courtesy('game push', () => pushMatch(expired.matchId, expired.before));
 
             const load = await match.peek(expired.matchId);
@@ -2373,7 +2303,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         address: string | null;
         created_at: Date;
         staff_role: GrantedRole | null;
-    } & ProfileLooks, rewardsOn: boolean): Account =>
+    } & ProfileLooks): Account =>
     {
         const role = roleOf(row);
 
@@ -2391,8 +2321,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             ...worn('deco', row.deco),
             ...worn('nameplate', row.nameplate),
             ...worn('theme', row.theme),
-            ...worn('effect', row.effect),
-            ...(rewardsOn ? { rewards: true as const } : {})
+            ...worn('effect', row.effect)
         };
     };
 
@@ -2467,8 +2396,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             sweepShop: (forMs) => orders.sweep(forMs),
             sweepDonations: (forMs) => donations.sweep(forMs),
             sweepMarkets: (forMs) => markets.sweep(forMs),
-            sweepRewards: (forMs) => reward.sweep(forMs),
-            remindStreaks: (forMs) => streakReminder.sweep(forMs),
             sweepNfts: () => mirror.pass(),
             reconcile: (forMs) => reconciler.sweep(forMs),
             sample: sampleWork,
@@ -2549,7 +2476,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             async me(userId)
             {
                 const row = await identity.profileFor(userId);
-                return row === null ? null : present(row, await reward.switchedOn());
+                return row === null ? null : present(row);
             },
 
             async challenge(address, deviceId)
@@ -2597,7 +2524,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
                 }
 
                 const row = await identity.profileFor(userId);
-                return { token: result.token, account: present(row!, await reward.switchedOn()) };
+                return { token: result.token, account: present(row!) };
             },
 
             async signOut(sessionId)
@@ -2626,7 +2553,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             {
                 const row = await identity.setProfile(userId, input);
                 await ringProfile(userId);
-                return present(row, await reward.switchedOn());
+                return present(row);
             },
 
             async uploadAvatar(data)
@@ -2697,59 +2624,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             },
 
             visit: (code, visitor, viewer) => invites.visit(code, visitor, viewer)
-        },
-
-        reward: {
-            state: (me) => reward.state(me),
-
-            balance: (me) => reward.balance(me),
-
-            async checkIn(me)
-            {
-                // Read after the write has committed: read beside it, the state could be the one before.
-                const made = await reward.checkIn(me);
-                const state = await reward.state(me);
-
-                if (made.claimed)
-                {
-                    live?.selfChanged(me, 'rewards');
-                }
-
-                // The reason the check-in paid less NURA than its day: a refusal of rule 7, the cap or the day's budget.
-                return made.claimed && made.reason !== undefined ? { ...state, reason: made.reason } : state;
-            },
-            async claimQuest(me, period, id)
-            {
-                const result = await reward.claimQuest(me, period, id);
-                if (result.claimed)
-                {
-                    live?.selfChanged(me, 'rewards');
-                }
-                return result;
-            },
-            async withdraw(me)
-            {
-                const result = await reward.withdraw(me);
-                if (result.status !== 'none')
-                {
-                    live?.selfChanged(me, 'rewards');
-                }
-                return result;
-            },
-            history: (me, cursor) => reward.history(me, cursor ?? null),
-            async claimAll(me)
-            {
-                const result = await reward.claimAll(me);
-                if (result.claimed.length > 0)
-                {
-                    live?.selfChanged(me, 'rewards');
-                }
-                return result;
-            },
-            async activity(me)
-            {
-                return await reward.activity(me);
-            }
         },
 
         shop: {
@@ -3161,15 +3035,14 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
                     return null;
                 }
 
-                const [people, games, reports, stuck, money, checks, shop, invites] = await Promise.all([
+                const [people, games, reports, stuck, money, checks, shop] = await Promise.all([
                     accounts.counts(),
                     plays.games(),
                     desk.waiting(),
                     stuckNow(),
                     may(actor.role, 'money') && vaults.configured ? vaultAdmin.counts() : null,
                     may(actor.role, 'money') && reconciler.watching.length > 0 ? reconciler.openCount() : null,
-                    may(actor.role, 'money') && looksShop.configured ? shopFunds.sales() : null,
-                    may(actor.role, 'invites') ? inviteAdmin.waiting() : null
+                    may(actor.role, 'money') && looksShop.configured ? shopFunds.sales() : null
                 ]);
 
                 const health = may(actor.role, 'health');
@@ -3186,7 +3059,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
                     ...(money === null ? {} : { money }),
                     ...(checks === null ? {} : { checks }),
                     ...(shop === null ? {} : { shop }),
-                    ...(invites === null ? {} : { invites: { waiting: invites } }),
                     alerts: (watch?.alertsFor({ health, money: funds }) ?? []).map((one) => ({ ...one, since: new Date(one.since).toISOString() })),
                     ...(health && ops !== undefined
                         ? { health: { ...ops.health(), pool: poolOf(db), sockets: presence?.sockets?.() ?? 0, ...(watch === undefined ? {} : { watch: watch.server() }) } }
@@ -3492,148 +3364,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             async invites(me)
             {
                 return await ableTo(me, 'invites') === null ? null : await inviteAdmin.overview();
-            },
-
-            async campaigns(me, query)
-            {
-                return await ableTo(me, 'invites') === null ? null : await inviteAdmin.campaigns(query.cursor ?? null);
-            },
-
-            async writeCampaign(me, input)
-            {
-                const actor = await ableTo(me, 'invites');
-
-                return actor === null ? null : await inviteAdmin.write(actor, input, input.reason);
-            },
-
-            async changeCampaign(me, id, input)
-            {
-                const actor = await ableTo(me, 'invites');
-
-                return actor === null ? null : await inviteAdmin.change(actor, id, input, input.reason);
-            },
-
-            async moveCampaign(me, id, input)
-            {
-                const actor = await ableTo(me, 'invites');
-
-                return actor === null ? null : await inviteAdmin.move(actor, id, input.to, input.reason);
-            },
-
-            async rewards(me, query)
-            {
-                return await ableTo(me, 'invites') === null ? null : await inviteAdmin.rewards(query.list ?? 'review', query.cursor ?? null, query.person ?? null);
-            },
-
-            async decideReward(me, id, input)
-            {
-                const actor = await ableTo(me, 'invites');
-                const held = actor === null ? null : await inviteAdmin.held(id);
-
-                if (actor === null || held === null)
-                {
-                    return null;
-                }
-
-                await accounts.reachable(actor, held.handle);
-
-                const decided = await inviteAdmin.decide(actor, id, input.to, input.reason);
-
-                if (decided === null)
-                {
-                    return null;
-                }
-
-                if (decided.given || decided.taken)
-                {
-                    live?.selfChanged(held.userId, 'shop');
-                }
-
-                if (decided.given)
-                {
-                    await courtesy('invite reward', () => tell({ userId: held.userId, kind: 'invite-reward', actorId: decided.actorId, ref: { item: decided.item }, dedupeKey: `invite-reward:${ id }` }));
-                }
-
-                if (decided.worn.some((slot) => slot.startsWith('profile.')))
-                {
-                    await courtesy('profile look', () => ringProfile(held.userId));
-                }
-
-                return decided.reward;
-            },
-
-            async rewardConfig(me)
-            {
-                return await ableTo(me, 'rewards') === null ? null : await rewardAdmin.config();
-            },
-
-            async rewardOverview(me)
-            {
-                return await ableTo(me, 'rewards') === null ? null : await rewardAdmin.overview();
-            },
-
-            async rewardDays(me, query)
-            {
-                return await ableTo(me, 'rewards') === null ? null : await rewardAdmin.days(query.cycle === undefined ? null : Number(query.cycle));
-            },
-
-            async rewardDay(me, day, query)
-            {
-                // A day that is not whole digits names no day, the way an unknown id names no row.
-                return await ableTo(me, 'rewards') === null || !/^\d{1,9}$/.test(day) ? null : await rewardAdmin.day(Number(day), query.cursor);
-            },
-
-            async rewardFrozen(me, query)
-            {
-                return await ableTo(me, 'rewards') === null ? null : await rewardAdmin.frozen(query.cursor);
-            },
-
-            async switchRewards(me, input)
-            {
-                const actor = await ableTo(me, 'wallet');
-
-                return actor === null ? null : await rewardAdmin.switchTo(actor, input.on, input.reason);
-            },
-
-            async setRewardAmounts(me, input)
-            {
-                const actor = await ableTo(me, 'wallet');
-
-                return actor === null ? null : await rewardAdmin.setAmounts(actor, input.amounts, input.reason);
-            },
-
-            async setRewardLooks(me, input)
-            {
-                const actor = await ableTo(me, 'wallet');
-
-                return actor === null ? null : await rewardAdmin.setLooks(actor, input.pool, input.exclusive ?? null, input.reason);
-            },
-
-            async setRewardBudget(me, input)
-            {
-                const actor = await ableTo(me, 'wallet');
-
-                return actor === null ? null : await rewardAdmin.setBudget(actor, input.budget, input.reason);
-            },
-
-            async freezeRewards(me, handle, input)
-            {
-                const actor = await ableTo(me, 'rewards');
-
-                if (actor === null)
-                {
-                    return null;
-                }
-
-                const target = await accounts.reachable(actor, handle);
-                const person = { id: target.id, handle: target.handle };
-
-                if (await rewardAdmin.freeze(actor, person, input.frozen, input.reason))
-                {
-                    live?.selfChanged(target.id, 'rewards');
-                }
-
-                return await rewardAdmin.freezeState(target.id, target.handle);
             },
 
             async system(me)

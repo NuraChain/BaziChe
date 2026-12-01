@@ -64,7 +64,6 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.page.tab.link': 'Seu link',
     'invite.page.tab.top': 'Quem mais convidou',
     'invite.top.title': 'Quem mais convidou',
-    'invite.top.inCampaign': 'Amigos que jogaram durante “{campaign}”',
     'invite.top.allTime': 'Amigos que jogaram, desde sempre',
     'invite.top.friends': {
         one: 'amigo',
@@ -77,20 +76,5 @@ export const invite: Pick<Dictionary, keyof typeof reference> = {
     'invite.top.settings': 'Mude nas Configurações',
     'invite.top.minor': 'Jogadores com menos de 18 anos não aparecem aqui.',
     'invite.top.empty': 'Ainda não há ninguém.',
-    'invite.top.failed': 'Não foi possível ler a lista de quem mais convidou.',
-    'invite.campaign.title': '“{campaign}” está rolando',
-    'invite.campaign.forYou': 'Seu a cada amigo que jogar',
-    'invite.campaign.forFriend': 'Do seu amigo quando ele jogar uma partida',
-    'invite.campaign.milestone': {
-        one: 'Seu quando {friends} amigo tiver jogado',
-        many: 'Seu quando {friends} amigos tiverem jogado',
-        other: 'Seu quando {friends} amigos tiverem jogado'
-    },
-    'invite.campaign.most': {
-        one: 'Até {looks} visual por pessoa',
-        many: 'Até {looks} visuais por pessoa',
-        other: 'Até {looks} visuais por pessoa'
-    },
-    'invite.campaign.review': 'Nossa equipe confere cada recompensa antes de entregá-la.',
-    'invite.campaign.until': 'Até {when}'
+    'invite.top.failed': 'Não foi possível ler a lista de quem mais convidou.'
 };

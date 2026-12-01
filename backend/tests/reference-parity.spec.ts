@@ -203,7 +203,7 @@ describe('notices: the kinds a person can switch off hold together', () =>
 
     it('puts everything about inviting friends under a notice of its own, and nothing else there', () =>
     {
-        expect(Object.entries(NOTICE_OF).filter(([, notice]) => notice === 'inviting').map(([kind]) => kind).sort()).toEqual(['invite-joined', 'invite-played', 'invite-reward']);
+        expect(Object.entries(NOTICE_OF).filter(([, notice]) => notice === 'inviting').map(([kind]) => kind).sort()).toEqual(['invite-joined', 'invite-played']);
     });
 
     it('puts everything a group or a channel tells somebody under the groups notice, so one switch silences all of it', () =>

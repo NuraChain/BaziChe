@@ -169,7 +169,7 @@ export const settingsOf = (said: { wait: number; skill: string; most: number }) 
  * The staff's side of system players. Reading (`system`): the config, the figures and the pool.
  * Writing: the switch, the games and the settings (the owner's, through `wallet`), and retiring
  * one (`system`). Each change is its staff action in the transaction that makes it, with the
- * setting's row locked, on the model of the rewards config.
+ * setting's row locked.
  */
 export function createSystemAdmin(db: DataSource, aiFigures: () => AiFigures = noAiFigures, strategies: Readonly<Record<string, Strategy>> = {})
 {

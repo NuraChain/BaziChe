@@ -86,28 +86,7 @@ import {
     adminShopOrders,
     adminShopOrdersQuery,
     adminShopRefundInput,
-    adminCampaignInput,
-    adminCampaignMove,
-    adminCampaignsQuery,
-    adminInviteCampaign,
-    adminInviteCampaigns,
-    adminInviteReward,
-    adminInviteRewards,
     adminInvites,
-    adminRewardDecision,
-    adminRewardsQuery,
-    adminRewardAmountsInput,
-    adminRewardBudgetInput,
-    adminRewardConfig,
-    adminRewardDayEntries,
-    adminRewardDayQuery,
-    adminRewardDays,
-    adminRewardDaysQuery,
-    adminRewardFrozen,
-    adminRewardFrozenQuery,
-    adminRewardOverview,
-    adminRewardFreeze,
-    adminRewardFreezeInput,
     adminSystem,
     adminSystemGames,
     adminSystemPlayer,
@@ -116,8 +95,6 @@ import {
     adminSystemRetire,
     adminSystemSettings,
     adminSystemSwitch,
-    adminRewardLooksInput,
-    adminRewardSwitch,
     adminPlay,
     adminGameInput,
     adminMatches,
@@ -178,13 +155,6 @@ import {
     profileSponsorInput,
     nftPage,
     nftQuery,
-    rewardState,
-    rewardQuestClaim,
-    rewardClaimAll,
-    rewardActivity,
-    rewardBalance,
-    rewardWithdraw,
-    rewardHistoryPage,
     challenge,
     challengeInput,
     langQuery,
@@ -849,54 +819,6 @@ export function buildApi(ports: Ports)
             invites: routes.get('/invites', { output: adminInvites },
                 async (context) => onlyAdmin(await ports.admin.invites(context.principal.userId))),
 
-            campaigns: routes.get('/invites/campaigns', { query: adminCampaignsQuery, output: adminInviteCampaigns },
-                async (context) => onlyAdmin(await ports.admin.campaigns(context.principal.userId, context.query))),
-
-            writeCampaign: routes.post('/invites/campaigns', { input: adminCampaignInput, output: adminInviteCampaign },
-                async (context) => onlyAdmin(await ports.admin.writeCampaign(context.principal.userId, context.input))),
-
-            changeCampaign: routes.post('/invites/campaigns/:id', { input: adminCampaignInput, output: adminInviteCampaign },
-                async (context) => onlyAdmin(await ports.admin.changeCampaign(context.principal.userId, context.params.id, context.input))),
-
-            moveCampaign: routes.post('/invites/campaigns/:id/state', { input: adminCampaignMove, output: adminInviteCampaign },
-                async (context) => onlyAdmin(await ports.admin.moveCampaign(context.principal.userId, context.params.id, context.input))),
-
-            rewards: routes.get('/invites/rewards', { query: adminRewardsQuery, output: adminInviteRewards },
-                async (context) => onlyAdmin(await ports.admin.rewards(context.principal.userId, context.query))),
-
-            decideReward: routes.post('/invites/rewards/:id', { input: adminRewardDecision, output: adminInviteReward },
-                async (context) => onlyAdmin(await ports.admin.decideReward(context.principal.userId, context.params.id, context.input))),
-
-            rewardConfig: routes.get('/rewards', { output: adminRewardConfig },
-                async (context) => onlyAdmin(await ports.admin.rewardConfig(context.principal.userId))),
-
-            rewardOverview: routes.get('/rewards/overview', { output: adminRewardOverview },
-                async (context) => onlyAdmin(await ports.admin.rewardOverview(context.principal.userId))),
-
-            rewardDays: routes.get('/rewards/days', { query: adminRewardDaysQuery, output: adminRewardDays },
-                async (context) => onlyAdmin(await ports.admin.rewardDays(context.principal.userId, context.query))),
-
-            rewardDay: routes.get('/rewards/days/:day', { query: adminRewardDayQuery, output: adminRewardDayEntries },
-                async (context) => onlyAdmin(await ports.admin.rewardDay(context.principal.userId, context.params.day, context.query))),
-
-            rewardFrozen: routes.get('/rewards/frozen', { query: adminRewardFrozenQuery, output: adminRewardFrozen },
-                async (context) => onlyAdmin(await ports.admin.rewardFrozen(context.principal.userId, context.query))),
-
-            switchRewards: routes.post('/rewards/switch', { input: adminRewardSwitch, output: adminRewardConfig },
-                async (context) => onlyAdmin(await ports.admin.switchRewards(context.principal.userId, context.input))),
-
-            setRewardAmounts: routes.post('/rewards/amounts', { input: adminRewardAmountsInput, output: adminRewardConfig },
-                async (context) => onlyAdmin(await ports.admin.setRewardAmounts(context.principal.userId, context.input))),
-
-            setRewardLooks: routes.post('/rewards/looks', { input: adminRewardLooksInput, output: adminRewardConfig },
-                async (context) => onlyAdmin(await ports.admin.setRewardLooks(context.principal.userId, context.input))),
-
-            setRewardBudget: routes.post('/rewards/budget', { input: adminRewardBudgetInput, output: adminRewardConfig },
-                async (context) => onlyAdmin(await ports.admin.setRewardBudget(context.principal.userId, context.input))),
-
-            freezeRewards: routes.post('/rewards/people/:handle/freeze', { input: adminRewardFreezeInput, output: adminRewardFreeze },
-                async (context) => onlyAdmin(await ports.admin.freezeRewards(context.principal.userId, context.params.handle, context.input))),
-
             system: routes.get('/system', { output: adminSystem },
                 async (context) => onlyAdmin(await ports.admin.system(context.principal.userId))),
 
@@ -978,29 +900,6 @@ export function buildApi(ports: Ports)
 
             list: routes.post('/listed', { input: inviteListedInput, output: inviteListed },
                 (context) => ports.invites.list(context.principal.userId, context.input.on))
-        })),
-
-        rewards: feature('/rewards', [session], (routes) => ({
-            state: routes.get('/', { output: rewardState }, (context) => ports.reward.state(context.principal.userId)),
-
-            checkIn: routes.post('/check-in', { output: rewardState }, (context) => ports.reward.checkIn(context.principal.userId)),
-
-            claimQuest: routes.post('/quests/:period/:id/claim', { output: rewardQuestClaim }, (context) =>
-                ports.reward.claimQuest(context.principal.userId, context.params.period === 'daily' ? 'daily' : 'weekly', context.params.id)),
-
-            withdraw: routes.post('/withdraw', { output: rewardWithdraw }, (context) => ports.reward.withdraw(context.principal.userId)),
-
-            // Not behind the switch: what was earned is the player's to withdraw while rewards are off.
-            balance: routes.get('/balance', { output: rewardBalance }, (context) => ports.reward.balance(context.principal.userId)),
-
-            history: routes.get('/history', { query: historyQuery, output: rewardHistoryPage },
-                (context) => ports.reward.history(context.principal.userId, context.query.cursor ?? null)),
-
-            claimAll: routes.post('/quests/claim-all', { output: rewardClaimAll },
-                (context) => ports.reward.claimAll(context.principal.userId)),
-
-            activity: routes.get('/activity', { output: rewardActivity },
-                (context) => ports.reward.activity(context.principal.userId))
         })),
 
         shop: feature('/shop', [session], (routes) => ({

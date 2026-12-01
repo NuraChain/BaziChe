@@ -4,16 +4,6 @@ import { gameList, leaderboard, leaderboardQuery, liveCounts } from './games.sch
 import type { CataloguePort } from './games.types.ts';
 
 /**
- * The whole API, declared once.
- *
- * Every route name is written exactly once: it keys this object, the manifest, the browser's
- * `client.<feature>.<route>`, and the OpenAPI operation.
- *
- * Handlers are taken from `ports` rather than imported, which is what keeps this file - and
- * therefore the browser's typed client - clear of the server's decorated entities. See
- * `./ports.ts` for why that matters.
- */
-/**
  * The leaderboard's cursor, which arrives as text because every query parameter does.
  *
  * Anything that is not a non-negative whole number is treated as no cursor at all rather than as an

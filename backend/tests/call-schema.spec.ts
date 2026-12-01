@@ -3,7 +3,7 @@ import 'reflect-metadata';
 import { getMetadataArgsStorage } from 'typeorm';
 import { describe, expect, it } from 'vitest';
 
-import '../src/entities/index.ts';
+import '../src/core/db/entities.ts';
 import { CALL_ENDINGS, CALL_KINDS, CALL_STATES } from '../src/api/calls/calls.rules.ts';
 
 const wordsIn = (check: string) =>

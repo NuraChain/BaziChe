@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { getMetadataArgsStorage } from 'typeorm';
 import { describe, expect, it } from 'vitest';
 
-import '../src/entities/index.ts';
+import '../src/core/db/entities.ts';
 import { VOICE_SCOPES, callOf, scopeFor } from '../src/api/tables/tables.voices.ts';
 import { tableCreateInput } from '../src/api/tables/tables.schema.ts';
 import { voiceSwitch } from '../src/api/tables/tables.schema.ts';

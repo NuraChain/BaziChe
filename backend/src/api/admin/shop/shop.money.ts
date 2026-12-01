@@ -3,7 +3,8 @@ import type { DataSource } from 'typeorm';
 import { getAddress, isAddress, type Address } from 'viem';
 
 import { orderIdOf, type ShopAsked, type ShopChain } from '../../../core/chain/shop.ts';
-import { ShopOrder, User } from '../../../entities/index.ts';
+import { User } from '../../auth/entities/user.entity.ts';
+import { ShopOrder } from '../../shop/entities/shop-order.entity.ts';
 import type { AdminShopMoney } from '../admin.types.ts';
 import { refundAsked } from '../../shop/shop.orders.ts';
 import { weiOf } from '../../vault/vault.policy.ts';

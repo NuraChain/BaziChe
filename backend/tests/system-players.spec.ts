@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ForbiddenError } from '@azerothjs/http';
 import { getMetadataArgsStorage } from 'typeorm';
 
-import '../src/entities/index.ts';
+import '../src/core/db/entities.ts';
 import { ACTION_KINDS } from '../src/api/admin/admin.roles.ts';
 
 import { face, type PersonRow } from '../src/api/admin/people/people.service.ts';

@@ -12,3 +12,4 @@ export {
     type IdentityPort,
     type SessionState
 } from './auth.types.ts';
+export { deviceText, signInText, type VerifyInput, type VerifyResult, verifySignature } from './auth.signature.ts';

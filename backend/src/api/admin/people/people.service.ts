@@ -1,6 +1,12 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Avatar, Device, PaidAccount, Report, Session, User, Wallet } from '../../../entities/index.ts';
+import { Session } from '../../auth/entities/session.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
+import { Wallet } from '../../auth/entities/wallet.entity.ts';
+import { Device } from '../../devices/entities/device.entity.ts';
+import { Report } from '../../friends/entities/report.entity.ts';
+import { Avatar } from '../../profile/entities/avatar.entity.ts';
+import { PaidAccount } from '../../vault/entities/paid-account.entity.ts';
 import { Suspension } from '../entities/suspension.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../../core/lib/keyset.ts';
 import type { AdminPeople } from '../admin.types.ts';

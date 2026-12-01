@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { DataSource } from 'typeorm';
 
-import { entities } from '../src/entities/index.ts';
+import { entities } from '../src/core/db/entities.ts';
 import { syncSchema } from '../src/core/db/schema.ts';
 import { seedReference } from '../src/core/db/seed-reference.ts';
 

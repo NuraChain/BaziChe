@@ -33,6 +33,45 @@ export {
     type TableLookView
 } from './shop.types.ts';
 export {
+    BUNDLE_OFF_BPS,
+    type BundleId,
+    bundleOf,
+    bundlePriceFor,
+    BUNDLES,
+    CELEBRATION_SLOT,
+    COLLECTION_BLURBS,
+    COLLECTION_NAMES,
+    FEATURED_FIRST,
+    fitsSlot,
+    GAME_SLOTS,
+    isItemId,
+    isSlot,
+    type ItemId,
+    LEGENDARY_COLLECTIONS,
+    LEGENDARY_TIER_OF,
+    type LookId,
+    lookOf,
+    LOOKS,
+    NURA,
+    PROFILE_SLOTS,
+    SHOP_COLLECTIONS,
+    SHOP_KINDS,
+    SHOP_SLOTS,
+    SHOP_TIERS,
+    type ShopBundle,
+    type ShopCollection,
+    type ShopGame,
+    type ShopKind,
+    type ShopLook,
+    type ShopSlot,
+    type ShopTier,
+    SLOT_IDS,
+    tableSlotsOf,
+    TIER_OF,
+    TIER_PRICE,
+    tierOf
+} from './shop.catalogue.ts';
+export {
     ORDER_STATES,
     type OrderState,
     OWNED_VIA,
@@ -43,3 +82,4 @@ export {
     type ShopMay
 } from './shop.policy.ts';
 export { isShopRefusal, SHOP_REFUSALS, type ShopRefusal } from './shop.refusals.ts';
+export { isRepricePercent, movedBy, type Priced, REPRICE_LEAST, REPRICE_MOST, repriced } from './shop.reprice.ts';

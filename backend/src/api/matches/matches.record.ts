@@ -1,6 +1,6 @@
 import { In, IsNull, Not, type EntityManager } from 'typeorm';
 
-import { Table } from '../../entities/index.ts';
+import { Table } from '../tables/entities/table.entity.ts';
 import { Match } from './entities/match.entity.ts';
 import { MatchAction } from './entities/match-action.entity.ts';
 import { MatchPlayer } from './entities/match-player.entity.ts';

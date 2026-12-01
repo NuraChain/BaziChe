@@ -1,7 +1,7 @@
 import type { DataSource, EntityManager, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 import { HttpError } from '@azerothjs/http';
 
-import { User } from '../../../entities/index.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 import { StaffAction } from '../entities/staff-action.entity.ts';
 import { StaffMember } from '../entities/staff-member.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../../core/lib/keyset.ts';

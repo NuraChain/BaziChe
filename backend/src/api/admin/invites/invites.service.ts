@@ -1,6 +1,8 @@
 import type { DataSource, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 
-import { InviteVisit, Referral, User } from '../../../entities/index.ts';
+import { User } from '../../auth/entities/user.entity.ts';
+import { InviteVisit } from '../../invites/entities/invite-visit.entity.ts';
+import { Referral } from '../../invites/entities/referral.entity.ts';
 import type { AdminInvites, AdminPersonInvites } from '../admin.types.ts';
 import type { InviteFlag } from '../../invites/invites.policy.ts';
 import { face } from '../reports/reports.service.ts';

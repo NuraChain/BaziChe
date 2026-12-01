@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 
 import { DataSource } from 'typeorm';
 
-import { entities } from '../../entities/index.ts';
+import { entities } from './entities.ts';
 import { queueRunners } from '../lib/one-at-a-time.ts';
 
 /**

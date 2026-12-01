@@ -5,7 +5,7 @@ import { syncSchema } from '../src/core/db/schema.ts';
 import { seedReference } from '../src/core/db/seed-reference.ts';
 import { createSocialService } from '../src/api/friends/friends.service.ts';
 import { createTableService } from '../src/api/tables/tables.service.ts';
-import { entities } from '../src/entities/index.ts';
+import { entities } from '../src/core/db/entities.ts';
 import { User } from '../src/api/auth/entities/user.entity.ts';
 
 /** Opt-in Postgres integration tests create and remove their own database on this server. */

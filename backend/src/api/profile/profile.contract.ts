@@ -56,3 +56,10 @@ export {
     type Progress,
     type PublicPerson
 } from './profile.types.ts';
+export {
+    candidatesFor,
+    checkHandle,
+    handleFromAddress,
+    type HandleRefusal,
+    normalizeHandle
+} from './profile.handle.ts';

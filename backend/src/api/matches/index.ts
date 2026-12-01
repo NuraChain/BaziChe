@@ -9,6 +9,7 @@ export { createAiSource, createSeatLogs, type Feed, follows, LOGS_MOST, turnOf }
 export { endingOf } from './matches.declare.ts';
 export { envelopeOf } from './matches.envelope.ts';
 export { createMatchPort, type MatchPortDeps } from './matches.port.ts';
+export { matchFrames, refusalOf } from './matches.realtime.ts';
 export { apartOf, createRecorder, playedOf, type Recorder, streakOf, talliesApartOf } from './matches.record.ts';
 export { matchesRoutes } from './matches.routes.ts';
 export {

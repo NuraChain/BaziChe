@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { expect, it } from 'vitest';
 
-import { SystemPlayer, Table, User } from '../src/entities/index.ts';
+import { User } from '../src/api/auth/entities/user.entity.ts';
+import { SystemPlayer } from '../src/api/system/entities/system-player.entity.ts';
+import { Table } from '../src/api/tables/entities/table.entity.ts';
 import { createSocialService } from '../src/api/friends/friends.service.ts';
 import { createTableService } from '../src/api/tables/tables.service.ts';
-import { buildPorts } from '../src/services.ts';
+import { buildPorts } from '../src/core/compose.ts';
 import type { ServerConfig } from '../src/core/env.ts';
 import { testPostgres, withPostgres } from './test-postgres.ts';
 

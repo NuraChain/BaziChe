@@ -4,7 +4,7 @@ import type { DataSource } from 'typeorm';
 import { buildApp } from '../src/app.ts';
 import type { Principal } from '../src/core/http/auth.ts';
 import type { ServerConfig } from '../src/core/env.ts';
-import type { Ports } from '../src/ports.ts';
+import type { Ports } from '../src/api.ts';
 
 /**
  * A guest session is signed in with a key the browser holds, and has nothing on chain: every

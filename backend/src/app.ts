@@ -11,9 +11,9 @@ import { avatarFile } from './api/profile/profile.avatar.ts';
 import { achievementMedal, achievementMetadata, lookMetadata } from './api/nfts/nfts.metadata.ts';
 import { sameSiteWrites } from './core/http/origin.ts';
 import { wellFormed } from './core/http/well-formed.ts';
-import type { Ports } from './ports.ts';
+import type { Ports } from './api.ts';
 import type { ServerConfig } from './core/env.ts';
-import { buildPorts } from './services.ts';
+import { buildPorts } from './core/compose.ts';
 
 export interface AppDeps
 {

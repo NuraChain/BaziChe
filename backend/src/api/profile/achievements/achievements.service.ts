@@ -1,6 +1,11 @@
 import { In, IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 
-import { Match, MatchPlayer, PlayerStats, Referral, Table, User } from '../../../entities/index.ts';
+import { User } from '../../auth/entities/user.entity.ts';
+import { Referral } from '../../invites/entities/referral.entity.ts';
+import { MatchPlayer } from '../../matches/entities/match-player.entity.ts';
+import { Match } from '../../matches/entities/match.entity.ts';
+import { PlayerStats } from '../../matches/entities/player-stats.entity.ts';
+import { Table } from '../../tables/entities/table.entity.ts';
 import { UserAchievement } from '../entities/user-achievement.entity.ts';
 import type { Leaderboard, LeaderboardWindow, Standing } from '../../games/games.types.ts';
 import type { AchievementFamily, AchievementLadder, AchievementSummary, EarnedAchievement, PersonRecord } from '../profile.types.ts';

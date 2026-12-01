@@ -46,13 +46,6 @@ export {
     recordValue,
     REGISTRY_ABI
 } from './profile.chain.ts';
-export {
-    candidatesFor,
-    checkHandle,
-    handleFromAddress,
-    type HandleRefusal,
-    normalizeHandle
-} from './profile.handle.ts';
 export { type ChainPortDeps, createChainPort } from './profile.port.ts';
 export { profileRoutes } from './profile.routes.ts';
 export {

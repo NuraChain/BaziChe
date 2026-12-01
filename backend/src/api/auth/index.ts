@@ -15,7 +15,6 @@ export {
     type SignedIn,
     type WalletProof
 } from './auth.service.ts';
-export { deviceText, signInText, type VerifyInput, type VerifyResult, verifySignature } from './auth.signature.ts';
 export { Session, SiweNonce, User, Wallet };
 
 /** The module's entities, for the data source. */

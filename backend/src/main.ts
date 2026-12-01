@@ -11,7 +11,7 @@ import type { PageRenderer, PageRoute } from '@azerothjs/kit';
 
 import { buildApi } from './api.ts';
 import { buildApp, requestLog } from './app.ts';
-import { buildPorts } from './services.ts';
+import { buildPorts } from './core/compose.ts';
 import { dataSource } from './core/db/data-source.ts';
 import { seedWalletFixtures } from './core/db/seed-wallets.ts';
 import { seedReference } from './core/db/seed-reference.ts';

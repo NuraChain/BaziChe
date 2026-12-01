@@ -4,7 +4,12 @@ import { expect, it } from 'vitest';
 import { createAchieveService } from '../src/api/profile/achievements/achievements.service.ts';
 import { createMatchService } from '../src/api/matches/matches.service.ts';
 import { createSeatFiller } from '../src/api/system/system.fill.ts';
-import { Match, MatchPlayer, Setting, SystemPlayer, Table, TableSeat } from '../src/entities/index.ts';
+import { MatchPlayer } from '../src/api/matches/entities/match-player.entity.ts';
+import { Match } from '../src/api/matches/entities/match.entity.ts';
+import { SystemPlayer } from '../src/api/system/entities/system-player.entity.ts';
+import { TableSeat } from '../src/api/tables/entities/table-seat.entity.ts';
+import { Table } from '../src/api/tables/entities/table.entity.ts';
+import { Setting } from '../src/core/db/entities/setting.entity.ts';
 import { postgres, tableDatabase } from './table-database.ts';
 
 it.skipIf(!postgres).each([2, 40])('reuses a pool capped at %i across closed games, restarts and competing workers', async (most) =>

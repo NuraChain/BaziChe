@@ -4,6 +4,7 @@ import { Call } from './entities/call.entity.ts';
 
 export * from './calls.contract.ts';
 export { type CallPortDeps, createCallPort } from './calls.port.ts';
+export { callFrames } from './calls.realtime.ts';
 export { callMoved, callOfRoom, callRoom, roomOf } from './calls.rooms.ts';
 export { callsRoutes } from './calls.routes.ts';
 export {

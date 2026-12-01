@@ -1,6 +1,7 @@
 /** Reconcile: the books held against the chain, and the disagreements between them. The module's public surface. */
 import { Discrepancy } from './entities/discrepancy.entity.ts';
 
+export * from './reconcile.contract.ts';
 export {
     type Audit,
     AUDIT_PAGE,
@@ -12,19 +13,6 @@ export {
     RECENT,
     type Words
 } from './reconcile.audit.ts';
-export {
-    CHECK_FAMILIES,
-    CHECK_KINDS,
-    CHECK_LISTS,
-    CHECK_RESOLUTIONS,
-    type CheckFamily,
-    type CheckKind,
-    type CheckList,
-    type CheckResolution,
-    CHECKS_PAGE,
-    type Holder,
-    HOLDERS
-} from './reconcile.kinds.ts';
 export { createSampler, poolOf, type Sampling } from './reconcile.sample.ts';
 export { createReconciler, type ReconcileHooks, type ReconcileSweep } from './reconcile.service.ts';
 export {

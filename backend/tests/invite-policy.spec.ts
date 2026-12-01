@@ -3,7 +3,7 @@ import 'reflect-metadata';
 import { describe, expect, it } from 'vitest';
 import { getMetadataArgsStorage } from 'typeorm';
 
-import '../src/entities/index.ts';
+import '../src/core/db/entities.ts';
 import { CODE_ALPHABET, CODE_LENGTH, INVITE_FLAGS, VISITOR_SHAPE, codeFrom } from '../src/api/invites/invites.policy.ts';
 
 const expressionOf = (name: string) => getMetadataArgsStorage().checks.find((one) => one.name === name)?.expression ?? '';

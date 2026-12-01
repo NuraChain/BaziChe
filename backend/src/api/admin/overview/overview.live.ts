@@ -1,6 +1,8 @@
 import type { DataSource } from 'typeorm';
 
-import { Table, TableSeat, User } from '../../../entities/index.ts';
+import { User } from '../../auth/entities/user.entity.ts';
+import { TableSeat } from '../../tables/entities/table-seat.entity.ts';
+import { Table } from '../../tables/entities/table.entity.ts';
 import type { AdminLive } from '../admin.types.ts';
 import { STAFF_OF } from '../play/play.service.ts';
 import { LIVE_PAGE, type StaffRole } from '../admin.roles.ts';

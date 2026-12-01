@@ -18,7 +18,7 @@ import { partyRefusal, partyRefused } from '../src/api/tables/party/party.refusa
 import { PARTY_REFUSALS, type PartyRefusal } from '../src/api/tables/party/party.rules.ts';
 import { tableRefusal } from '../src/api/tables/tables.service.ts';
 import type { ServerConfig } from '../src/core/env.ts';
-import type { Ports } from '../src/ports.ts';
+import type { Ports } from '../src/api.ts';
 import type { MatchProof } from '../src/api/matches/matches.types.ts';
 import { sourceText } from './sources.ts';
 

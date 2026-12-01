@@ -5,7 +5,7 @@ import { User } from '../../auth/entities/user.entity.ts';
  * Who can find a group. Two levels, because a third would need a query behind it.
  *
  * The database-facing union. `schemas.ts` declares the wire-facing one, and `asGroup` in
- * `services.ts` assigns one into the other - so if the two ever drift by a member, that assignment
+ * `core/compose.ts` assigns one into the other - so if the two ever drift by a member, that assignment
  * stops compiling rather than shipping a value one half has never heard of.
  */
 export type GroupPrivacy = 'private' | 'public';

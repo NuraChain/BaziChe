@@ -26,7 +26,7 @@ export type GroupReports = Infer<typeof groupReports>;
 
 /**
  * Every group route names its group by SLUG and its people by HANDLE, because that is what the
- * url carries and what the browser keys by. The uuids stay behind `services.ts`.
+ * url carries and what the browser keys by. The uuids stay behind `core/compose.ts`.
  *
  * Every write answers with the group as it now stands, so a caller never has to guess what the
  * server did with what it sent.

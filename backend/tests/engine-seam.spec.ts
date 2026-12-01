@@ -37,13 +37,13 @@ const read = (name: string) => sourceText(name)
 /**
  * The files a match passes through that must not know which game it is.
  *
- * `services.ts` composes the payload, a watcher's included, `record.ts` writes what the match did
+ * `core/compose.ts` composes the payload, a watcher's included, `record.ts` writes what the match did
  * to everybody's record, and `judge.ts` decides it. Each one used to name ludo - a grid cell, a
  * cast to `LudoState`, an event name counted in SQL - and each is one place a second engine would
  * have had to be added to rather than plugged in. `service.ts` is deliberately absent: it names
  * `ludoEngine` once, as the default engine list, which is composition rather than coupling.
  */
-const SHARED = ['services.ts', 'api/matches/matches.record.ts', 'engines/shared/judge.ts'];
+const SHARED = ['core/compose.ts', 'api/matches/matches.record.ts', 'engines/shared/judge.ts'];
 
 const importsOf = (name: string) => [...read(name).matchAll(/from '([^']+)'/g)].map(([, specifier]) => specifier);
 
@@ -99,7 +99,7 @@ describe('the shared path', () =>
 
 describe('the projector', () =>
 {
-    const source = read('services.ts');
+    const source = read('core/compose.ts');
 
     /**
      * The three words a ludo seat is made of. `asMatch` built all of them; a payload that names any

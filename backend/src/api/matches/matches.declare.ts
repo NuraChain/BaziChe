@@ -1,6 +1,6 @@
 import type { DataSource } from 'typeorm';
 
-import { Conversation } from '../../entities/index.ts';
+import { Conversation } from '../chat/entities/conversation.entity.ts';
 import { Match } from './entities/match.entity.ts';
 
 /**

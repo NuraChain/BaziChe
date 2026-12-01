@@ -146,7 +146,7 @@ export const ludoEngine: Engine<LudoState, EngineAction> = {
      * worth stating rather than leaving implicit: the next engine's `view` will not look like this,
      * and a reader who assumes ludo is the pattern will build a hokm hand every seat can read.
      *
-     * The projection moved here from `services.ts`, which used to walk `state.players` itself -
+     * The projection moved here from `core/compose.ts`, which used to walk `state.players` itself -
      * turning pieces into grid cells and colours on a route every game shares.
      */
     view: (state: LudoState, seat: number | null): MatchBoard =>

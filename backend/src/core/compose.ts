@@ -3,110 +3,108 @@ import { NotFoundError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 import { getAddress } from 'viem';
 
-import { createCatalogueService } from './api/games/games.service.ts';
-import { createChatService } from './api/chat/chat.service.ts';
-import { createFranking } from './api/chat/chat.franking.ts';
-import { affectedBy } from './core/lib/rows.ts';
-import { createDeviceService } from './api/devices/devices.service.ts';
-import { createNftService, type NftSweep } from './api/nfts/nfts.service.ts';
-import { createGroupService, type GroupRow } from './api/groups/groups.service.ts';
-import { createNotifyService } from './api/notifications/notifications.service.ts';
-import { type Notice } from './api/notifications/notifications.notices.ts';
-import { sendPush, type VapidKeys } from './api/notifications/notifications.push.ts';
-import { pushKeys } from './api/notifications/notifications.push-keys.ts';
-import { createAchieveService } from './api/profile/achievements/achievements.service.ts';
-import { endingOf } from './api/matches/matches.declare.ts';
-import { ENGINES, createMatchService, voidedOf, type MatchLoad, type MatchWalkout } from './api/matches/matches.service.ts';
-import { createCallService, type CallChange, type CallRow } from './api/calls/calls.service.ts';
-import { RING_SECONDS, type CallEnding } from './api/calls/calls.rules.ts';
-import { createParties } from './api/tables/party/party.parties.ts';
-import { createRegistry } from './api/tables/party/party.registry.ts';
-import { createTableService, type TableRow } from './api/tables/tables.service.ts';
-import { strikes } from './api/tables/tables.sweep.ts';
-import { teamsOf } from './api/tables/tables.teams.ts';
-import { createShopChain, type ShopChain } from './core/chain/shop.ts';
-import { createMarketsChain, type MarketsChain } from './core/chain/markets.ts';
-import { createNftChain, type NftChain } from './core/chain/minting.ts';
-import { type ProfileSponsor } from './core/chain/sponsor.ts';
-import { createTipsChain, type TipsChain } from './core/chain/tips.ts';
-import { createVault, type Vault } from './core/chain/vault.ts';
-import { PAID_GAMES } from './core/db/seed-reference.ts';
-import { createStakeService, type StakeSweep } from './api/vault/vault.service.ts';
-import { createIdentityService } from './api/auth/auth.service.ts';
-import { createInviteService } from './api/invites/invites.service.ts';
-import { isAdminAddress } from './api/auth/auth.admin.ts';
-import { may, ownersOf, shownOwnersOf, type Ability, type GrantedRole, type AbleTo } from './api/admin/admin.roles.ts';
-import { createPeopleService } from './api/admin/people/people.service.ts';
-import { stuckKindOf, type Stuck } from './api/admin/play/play.service.ts';
-import { createNoticeService } from './api/admin/notices/notices.service.ts';
-import { AGENTS } from './engines/ai/agents.ts';
-import { createSeatFiller, type FillSweep } from './api/system/system.fill.ts';
-import type { AiFigures } from './api/system/system.rules.ts';
-import { createWorkerBrain } from './engines/ai/brain.ts';
-import { createAiRuntime, type AiError } from './engines/ai/runtime.ts';
-import { createAiSource } from './api/matches/matches.ai-source.ts';
-import { worn } from './api/shop/shop.looks.ts';
-import { createOrderService, type ShopSweep } from './api/shop/shop.orders.ts';
-import { donationLineOf } from './api/donations/donations.line.ts';
-import { createDonationService, type DonateSweep } from './api/donations/donations.service.ts';
-import { createMarketService, type MarketSweep } from './api/markets/markets.service.ts';
-import type { Auditor } from './api/reconcile/reconcile.audit.ts';
-import type { CheckFamily, Holder } from './api/reconcile/reconcile.kinds.ts';
-import { createReconciler, type ReconcileSweep } from './api/reconcile/reconcile.service.ts';
-import type { Books } from './core/chain/rpc.ts';
-import { createShopService } from './api/shop/shop.service.ts';
-import { maySeeOnline } from './api/friends/friends.policy.ts';
-import { createSocialService, type PersonRow } from './api/friends/friends.service.ts';
-import type { ServerConfig } from './core/env.ts';
-import { SESSION_TTL_SECONDS } from './core/http/auth.ts';
-import type { OpsReader } from './core/http/ops.ts';
-import type { Sampled } from './core/ops/monitor.ts';
-import { createSampler } from './api/reconcile/reconcile.sample.ts';
-import type { Ports } from './ports.ts';
-import type { MatchEventLog } from './api/matches/matches.types.ts';
-import type { MatchView } from './api/matches/matches.types.ts';
-import type { PersonSummary } from './api/friends/friends.types.ts';
-import type { Notification } from './api/notifications/notifications.types.ts';
-import type { Pulse } from './api/meta/meta.types.ts';
-import type { MatchPlay } from './engines/engines.schema.ts';
-import { matchView } from './api/matches/matches.schema.ts';
-import { createSupportPort } from './api/support/support.port.ts';
-import { createMetaPort } from './api/meta/meta.port.ts';
-import { createIdentityPort } from './api/auth/auth.port.ts';
-import type { WriteListener, PresenceReader } from './core/realtime/live.ts';
-import type { Note } from './core/logger.ts';
-import { createDevicePort } from './api/devices/devices.port.ts';
-import { createNotifyPort } from './api/notifications/notifications.port.ts';
-import { createSocialPort } from './api/friends/friends.port.ts';
-import { createChainPort } from './api/profile/profile.port.ts';
-import { createGroupPort } from './api/groups/groups.port.ts';
-import { createChannelPort } from './api/channels/channels.port.ts';
-import { createChatPort } from './api/chat/chat.port.ts';
-import { createCallPort } from './api/calls/calls.port.ts';
-import { createShopPort } from './api/shop/shop.port.ts';
-import { createVaultPort } from './api/vault/vault.port.ts';
-import { createDonatePort } from './api/donations/donations.port.ts';
-import { createMarketPort } from './api/markets/markets.port.ts';
-import { createInvitePort } from './api/invites/invites.port.ts';
-import { createCataloguePort } from './api/games/games.port.ts';
-import { createTablePort } from './api/tables/tables.port.ts';
-import { createPartyPort } from './api/tables/party/party.port.ts';
-import { createMatchPort } from './api/matches/matches.port.ts';
-import { createAdminPort } from './api/admin/admin.port.ts';
+import { createCatalogueService } from '../api/games/games.service.ts';
+import { createChatService } from '../api/chat/chat.service.ts';
+import { createFranking } from '../api/chat/chat.franking.ts';
+import { affectedBy } from './lib/rows.ts';
+import { createDeviceService } from '../api/devices/devices.service.ts';
+import { createNftService, type NftSweep } from '../api/nfts/nfts.service.ts';
+import { createGroupService, type GroupRow } from '../api/groups/groups.service.ts';
+import { createNotifyService } from '../api/notifications/notifications.service.ts';
+import { type Notice } from '../api/notifications/notifications.notices.ts';
+import { sendPush, type VapidKeys } from '../api/notifications/notifications.push.ts';
+import { pushKeys } from '../api/notifications/notifications.push-keys.ts';
+import { createAchieveService } from '../api/profile/achievements/achievements.service.ts';
+import { endingOf } from '../api/matches/matches.declare.ts';
+import { ENGINES, createMatchService, voidedOf, type MatchLoad, type MatchWalkout } from '../api/matches/matches.service.ts';
+import { createCallService, type CallChange, type CallRow } from '../api/calls/calls.service.ts';
+import { RING_SECONDS, type CallEnding } from '../api/calls/calls.rules.ts';
+import { createParties } from '../api/tables/party/party.parties.ts';
+import { createRegistry } from '../api/tables/party/party.registry.ts';
+import { createTableService, type TableRow } from '../api/tables/tables.service.ts';
+import { strikes } from '../api/tables/tables.sweep.ts';
+import { teamsOf } from '../api/tables/tables.teams.ts';
+import { createShopChain, type ShopChain } from './chain/shop.ts';
+import { createMarketsChain, type MarketsChain } from './chain/markets.ts';
+import { createNftChain, type NftChain } from './chain/minting.ts';
+import { type ProfileSponsor } from './chain/sponsor.ts';
+import { createTipsChain, type TipsChain } from './chain/tips.ts';
+import { createVault, type Vault } from './chain/vault.ts';
+import { PAID_GAMES } from './db/seed-reference.ts';
+import { createStakeService, type StakeSweep } from '../api/vault/vault.service.ts';
+import { createIdentityService } from '../api/auth/auth.service.ts';
+import { createInviteService } from '../api/invites/invites.service.ts';
+import { isAdminAddress } from '../api/auth/auth.admin.ts';
+import { may, ownersOf, shownOwnersOf, type Ability, type GrantedRole, type AbleTo } from '../api/admin/admin.roles.ts';
+import { createPeopleService } from '../api/admin/people/people.service.ts';
+import { stuckKindOf, type Stuck } from '../api/admin/play/play.service.ts';
+import { createNoticeService } from '../api/admin/notices/notices.service.ts';
+import { AGENTS } from '../engines/ai/agents.ts';
+import { createSeatFiller, type FillSweep } from '../api/system/system.fill.ts';
+import type { AiFigures } from '../api/system/system.rules.ts';
+import { createWorkerBrain } from '../engines/ai/brain.ts';
+import { createAiRuntime, type AiError } from '../engines/ai/runtime.ts';
+import { createAiSource } from '../api/matches/matches.ai-source.ts';
+import { worn } from '../api/shop/shop.looks.ts';
+import { createOrderService, type ShopSweep } from '../api/shop/shop.orders.ts';
+import { donationLineOf } from '../api/donations/donations.line.ts';
+import { createDonationService, type DonateSweep } from '../api/donations/donations.service.ts';
+import { createMarketService, type MarketSweep } from '../api/markets/markets.service.ts';
+import type { Auditor } from '../api/reconcile/reconcile.audit.ts';
+import type { CheckFamily, Holder } from '../api/reconcile/reconcile.kinds.ts';
+import { createReconciler, type ReconcileSweep } from '../api/reconcile/reconcile.service.ts';
+import type { Books } from './chain/rpc.ts';
+import { createShopService } from '../api/shop/shop.service.ts';
+import { maySeeOnline } from '../api/friends/friends.policy.ts';
+import { createSocialService, type PersonRow } from '../api/friends/friends.service.ts';
+import type { ServerConfig } from './env.ts';
+import { SESSION_TTL_SECONDS } from './http/auth.ts';
+import type { OpsReader } from './http/ops.ts';
+import type { Sampled } from './ops/monitor.ts';
+import { createSampler } from '../api/reconcile/reconcile.sample.ts';
+import type { Ports } from '../api.ts';
+import type { MatchEventLog } from '../api/matches/matches.types.ts';
+import type { MatchView } from '../api/matches/matches.types.ts';
+import type { PersonSummary } from '../api/friends/friends.types.ts';
+import type { Notification } from '../api/notifications/notifications.types.ts';
+import type { Pulse } from '../api/meta/meta.types.ts';
+import type { MatchPlay } from '../engines/engines.schema.ts';
+import { matchView } from '../api/matches/matches.schema.ts';
+import { createSupportPort } from '../api/support/support.port.ts';
+import { createMetaPort } from '../api/meta/meta.port.ts';
+import { createIdentityPort } from '../api/auth/auth.port.ts';
+import type { WriteListener, PresenceReader } from './realtime/live.ts';
+import type { Note } from './logger.ts';
+import { createDevicePort } from '../api/devices/devices.port.ts';
+import { createNotifyPort } from '../api/notifications/notifications.port.ts';
+import { createSocialPort } from '../api/friends/friends.port.ts';
+import { createChainPort } from '../api/profile/profile.port.ts';
+import { createGroupPort } from '../api/groups/groups.port.ts';
+import { createChannelPort } from '../api/channels/channels.port.ts';
+import { createChatPort } from '../api/chat/chat.port.ts';
+import { createCallPort } from '../api/calls/calls.port.ts';
+import { createShopPort } from '../api/shop/shop.port.ts';
+import { createVaultPort } from '../api/vault/vault.port.ts';
+import { createDonatePort } from '../api/donations/donations.port.ts';
+import { createMarketPort } from '../api/markets/markets.port.ts';
+import { createInvitePort } from '../api/invites/invites.port.ts';
+import { createCataloguePort } from '../api/games/games.port.ts';
+import { createTablePort } from '../api/tables/tables.port.ts';
+import { createPartyPort } from '../api/tables/party/party.port.ts';
+import { createMatchPort } from '../api/matches/matches.port.ts';
+import { createAdminPort } from '../api/admin/admin.port.ts';
 
 /**
- * Builds the real implementations behind `Ports`.
+ * The composition root: builds every module's services and port, and wires them to one another.
  *
- * SERVER-ONLY. This is the first file in the chain that may touch the DataSource and the
- * entities, and nothing the browser imports may ever reach it.
- */
-/**
- * Everything the composition root gets: the ports the API may call, plus the periodic work.
+ * Each module's port is made by its own `create<Module>Port` from what this file hands it; what
+ * stays here is what several modules share (the notifications told, the rings sent to sockets, the
+ * staff check), the chain clients, and the periodic work.
  *
- * `Ports` is the CLIENT-SAFE contract - `api.ts` imports it as a type and the browser's typecheck
- * program follows - so a sweep that only the server runs does not belong in it. It belongs here,
- * where `main.ts` already reaches, and the api still takes the narrower thing.
+ * SERVER-ONLY, and one of the two files under `core/` that may import modules (the other is
+ * `db/entities.ts`). Nothing the browser imports may ever reach it.
  */
+
 export interface TurnSweep
 {
     played: number;
@@ -123,6 +121,11 @@ export interface TableSweep
     failed: { tableId: string; reason: string }[];
 }
 
+/**
+ * Everything the composition root gives `main.ts`: the ports the API may call, plus the periodic
+ * work. `Ports` is what `api.ts` takes, and the browser's typecheck follows it, so a sweep only the
+ * server runs does not belong in it; it belongs here.
+ */
 export interface Services extends Ports
 {
     jobs: {

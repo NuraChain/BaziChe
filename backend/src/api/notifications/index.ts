@@ -3,7 +3,6 @@ import { Notification } from './entities/notification.entity.ts';
 import { PushSubscription } from './entities/push-subscription.entity.ts';
 
 export * from './notifications.contract.ts';
-export { isNotice, type Notice, NOTICE_OF, NOTICES } from './notifications.notices.ts';
 export { createNotifyPort, type NotifyPortDeps } from './notifications.port.ts';
 export { makePushKeys, pushKeys, subjectOf } from './notifications.push-keys.ts';
 export { PUSH_TIMEOUT_MS, type PushOutcome, sendPush, type VapidKeys, vapidToken } from './notifications.push.ts';

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { getMetadataArgsStorage } from 'typeorm';
 import { describe, expect, it } from 'vitest';
 
-import '../src/entities/index.ts';
+import '../src/core/db/entities.ts';
 import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { variantOf, type Variant } from '../src/engines/shared/sides.ts';
 import { PARTNERS, teamsOf } from '../src/api/tables/tables.teams.ts';

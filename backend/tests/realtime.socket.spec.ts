@@ -12,7 +12,7 @@ import { FrameParser, OPCODE, serializeFrame } from '@azerothjs/ws';
 import { attachRealtime } from '../src/core/realtime/gateway.ts';
 import { createHub } from '../src/core/realtime/hub.ts';
 import type { ServerConfig } from '../src/core/env.ts';
-import type { Ports } from '../src/ports.ts';
+import type { Ports } from '../src/api.ts';
 import type { Principal } from '../src/core/http/auth.ts';
 import { SEE_MOST, type ServerFrame } from '../src/core/realtime/frames.ts';
 import { callFrames } from '../src/api/calls/calls.realtime.ts';

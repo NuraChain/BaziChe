@@ -112,7 +112,7 @@ export interface MatchLoad
  *
  * `log` is already COMPOSED - the engine turned its own events into the wire shape for this
  * viewer's seat before the entry was built. It used to be the raw `GameEvent[]` off the row, which
- * left `services.ts` casting it into the wire type and therefore deciding what an event looks like
+ * left `core/compose.ts` casting it into the wire type and therefore deciding what an event looks like
  * on a route every game shares. Handing the projector a finished value is what stops it having an
  * opinion, exactly as `asMatch` stopped having one about the board.
  */

@@ -835,7 +835,7 @@ describe('a party refusal', () =>
 
         expect(WORDS.filter((word) => !answering.includes(`refused('${ word }')`))).toEqual([]);
 
-        for (const path of [['api', 'tables', 'party', 'party.refusals.ts'], ['services.ts'], ['api.ts']])
+        for (const path of [['api', 'tables', 'party', 'party.refusals.ts'], ['core/compose.ts'], ['api.ts']])
         {
             expect(sourceOf(...path).match(/\bcode:\s*['"`][^'"`]*['"`]/g) ?? [], path.join('/')).toEqual([]);
         }

@@ -1,6 +1,6 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { User } from '../../../entities/index.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 import { Notice } from '../entities/notice.entity.ts';
 import type { AdminNotice } from '../admin.types.ts';
 import type { SiteNotice } from '../../games/games.types.ts';

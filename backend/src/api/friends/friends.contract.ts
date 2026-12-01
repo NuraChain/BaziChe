@@ -40,6 +40,16 @@ export {
     type SocialPort
 } from './friends.types.ts';
 export {
+    folded,
+    LETTERS_READ,
+    LETTERS_TYPED,
+    likeLiteral,
+    NAMES_MAX,
+    PEOPLE_FOUND_MAX,
+    SEARCH_FROM,
+    searchNeedle
+} from './friends.names.ts';
+export {
     clampPrivacy,
     mayDiscover,
     mayMessage,

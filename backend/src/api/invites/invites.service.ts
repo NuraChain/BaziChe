@@ -3,7 +3,9 @@ import { randomInt } from 'node:crypto';
 import { HttpError } from '@azerothjs/http';
 import { IsNull, type DataSource, type EntityManager } from 'typeorm';
 
-import { Match, MatchPlayer, User } from '../../entities/index.ts';
+import { User } from '../auth/entities/user.entity.ts';
+import { MatchPlayer } from '../matches/entities/match-player.entity.ts';
+import { Match } from '../matches/entities/match.entity.ts';
 import { EstablishedPlayer } from './entities/established-player.entity.ts';
 import { InviteBoardOff } from './entities/invite-board-off.entity.ts';
 import { InviteCode } from './entities/invite-code.entity.ts';

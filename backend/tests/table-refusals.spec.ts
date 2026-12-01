@@ -16,7 +16,7 @@ const FRAMEWORK = [400, 401, 403, 404, 405, 409, 413, 415, 422, 429, 499, 500, 5
     .concat(new ValidationError({}).code);
 
 
-const THROWERS = ['api/tables/tables.service.ts', 'api/matches/matches.service.ts', 'api/vault/vault.service.ts', 'api/vault/vault.admin.ts', 'services.ts'];
+const THROWERS = ['api/tables/tables.service.ts', 'api/matches/matches.service.ts', 'api/vault/vault.service.ts', 'api/vault/vault.admin.ts', 'core/compose.ts'];
 
 const sourceOf = (path: string) => sourceText(path);
 
@@ -156,6 +156,6 @@ describe('nobody to invite', () =>
         const source = sourceOf('api/tables/tables.service.ts');
 
         expect(['You cannot reach that account.', 'They are not taking invitations'].filter((old) => source.includes(old))).toEqual([]);
-        expect(sourceOf('services.ts').includes('throw noInvitee()')).toBe(true);
+        expect(sourceOf('core/compose.ts').includes('throw noInvitee()')).toBe(true);
     });
 });

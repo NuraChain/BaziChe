@@ -6,16 +6,6 @@ import { Mute } from './entities/mute.entity.ts';
 import { Report } from './entities/report.entity.ts';
 
 export * from './friends.contract.ts';
-export {
-    folded,
-    LETTERS_READ,
-    LETTERS_TYPED,
-    likeLiteral,
-    NAMES_MAX,
-    PEOPLE_FOUND_MAX,
-    SEARCH_FROM,
-    searchNeedle
-} from './friends.names.ts';
 export { createSocialPort, type SocialPortDeps } from './friends.port.ts';
 export { friendsRoutes } from './friends.routes.ts';
 export { createSocialService, type PersonRow, type RequestRow, type SocialService } from './friends.service.ts';

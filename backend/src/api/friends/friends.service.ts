@@ -423,7 +423,7 @@ export function createSocialService(db: DataSource)
          * `handlesOf` is enough when the wire only needs an identifier. A friend request needs the
          * whole person: the browser renders the row from `people.store`, which holds only what the
          * server has actually sent, so a request whose sender was never sent renders as nothing at
-         * all - see the graph payload in `services.ts`.
+         * all - see the graph payload in `core/compose.ts`.
          */
         async peopleOf(ids: readonly string[]): Promise<PersonRow[]>
         {

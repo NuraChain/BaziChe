@@ -10,7 +10,7 @@ import { manifestOf } from '@azerothjs/http/api';
 import { buildApi } from '../src/api.ts';
 import { buildApp } from '../src/app.ts';
 import type { ServerConfig } from '../src/core/env.ts';
-import type { Ports } from '../src/ports.ts';
+import type { Ports } from '../src/api.ts';
 import { matchPlayInput } from '../src/api/matches/matches.schema.ts';
 import { partyInput } from '../src/api/tables/tables.schema.ts';
 import { tableCreateInput, tableQuickInput } from '../src/api/tables/tables.schema.ts';

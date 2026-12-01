@@ -3,7 +3,7 @@ import { In, type DataSource } from 'typeorm';
 import { encodeFunctionData, getAddress, isAddressEqual, type Address, type Hex } from 'viem';
 
 import { NFT_ABI, type NftChain, type NftContract, type NftStanding, type NftTransaction } from '../../../core/chain/minting.ts';
-import { MinterChange } from '../../../entities/index.ts';
+import { MinterChange } from '../../nfts/entities/minter-change.entity.ts';
 import type { AdminMinters, AdminMinterAsked } from '../admin.types.ts';
 import { wireCall } from '../../vault/vault.service.ts';
 import { MINTER_CHANGES_PAGE, type MinterContractState, type MinterOperation } from '../admin.roles.ts';

@@ -1,6 +1,8 @@
 import type { DataSource } from 'typeorm';
 
-import { Match, Table, TableSeat } from '../../entities/index.ts';
+import { Match } from '../matches/entities/match.entity.ts';
+import { TableSeat } from '../tables/entities/table-seat.entity.ts';
+import { Table } from '../tables/entities/table.entity.ts';
 import { Game } from './entities/game.entity.ts';
 
 import type { CataloguePort } from './games.types.ts';

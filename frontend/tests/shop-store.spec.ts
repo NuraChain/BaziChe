@@ -508,26 +508,3 @@ describe('buying a look', () =>
         expect(useShop().buying()).toBeNull();
     });
 });
-
-describe('what the shop owes for the people the reader invited', () =>
-{
-    it('claims it through the wallet and reads it again', async () =>
-    {
-        server.shop.earnings = { ...server.shop.earnings, earnings: '1200000000000000000' };
-        const wallet = walletAt(OWNER);
-        await signIn(wallet);
-        useShop().want('earnings');
-        await settle();
-
-        expect(useShop().earnings()?.earnings).toBe('1200000000000000000');
-        expect(await useShop().claim()).toBeNull();
-        expect(wallet.held.calls.find((call) => call.method === 'eth_sendTransaction')?.params).toEqual([{ from: OWNER, to: NURA_SHOP, data: '0x4e71d92d', value: '0x0' }]);
-    });
-
-    it('says there is nothing to claim in the shop\'s word', async () =>
-    {
-        await signIn(walletAt(OWNER));
-
-        expect(await useShop().claim()).toBe('shop.refused.shop-nothing');
-    });
-});

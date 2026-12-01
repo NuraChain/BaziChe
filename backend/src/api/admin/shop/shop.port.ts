@@ -2,7 +2,7 @@ import type { AdminPort } from '../admin.types.ts';
 import type { AdminKit } from '../admin.port.ts';
 
 /** The admin port's part for the shop's items, orders, money and seller. */
-export function createAdminShopPort({ ableTo, looksShop, shopFunds, shopAdmin }: AdminKit): Pick<AdminPort, 'shop' | 'shopItem' | 'shopFeature' | 'shopReprice' | 'shopOrders' | 'shopMoney' | 'shopWithdraw' | 'shopShare' | 'shopSeller' | 'shopPause' | 'shopRefund'>
+export function createAdminShopPort({ ableTo, looksShop, shopFunds, shopAdmin }: AdminKit): Pick<AdminPort, 'shop' | 'shopItem' | 'shopFeature' | 'shopReprice' | 'shopOrders' | 'shopMoney' | 'shopWithdraw' | 'shopSeller' | 'shopPause' | 'shopRefund'>
 {
     return {
         async shop(me)
@@ -61,12 +61,6 @@ export function createAdminShopPort({ ableTo, looksShop, shopFunds, shopAdmin }:
             const actor = await ableTo(me, 'wallet');
 
             return actor === null || actor.address === null ? null : await shopFunds.withdraw(actor.address, amount);
-        },
-        async shopShare(me, bps)
-        {
-            const actor = await ableTo(me, 'wallet');
-
-            return actor === null || actor.address === null ? null : await shopFunds.share(actor.address, bps);
         },
         async shopSeller(me, address)
         {

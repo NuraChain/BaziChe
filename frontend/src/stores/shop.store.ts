@@ -5,7 +5,6 @@ import {
     client,
     type ShopBalance,
     type ShopCollectionView,
-    type ShopEarnings,
     type ShopOrderView,
     type ShopState
 } from '../api.ts';
@@ -91,11 +90,8 @@ export interface ShopApi
     ordersLoading: Getter<boolean>;
     hasOlder: Getter<boolean>;
     older(): Promise<void>;
-    earnings: Getter<ShopEarnings | null>;
-    claiming: Getter<boolean>;
-    claim(): Promise<MessageKey | null>;
     balance: Getter<ShopBalance | null>;
-    want(what: 'balance' | 'earnings' | 'orders'): void;
+    want(what: 'balance' | 'orders'): void;
     listen(): () => void;
     refresh(): Promise<void>;
     reset(): void;
@@ -132,8 +128,6 @@ export const useShop = createStore((): ShopApi =>
 
     const firstOrders = createResource(wants('orders'), () => client.shop.orders({ query: {} }), { name: 'shop.orders' });
 
-    const earnings = createResource(wants('earnings'), () => client.shop.earnings(), { name: 'shop.earnings' });
-
     const balance = createResource(() => (state.data()?.open === true ? wants('balance')() : null), () => client.shop.balance(), { name: 'shop.balance' });
 
     const guesses = createGuesses<ShopCollectionView | null>();
@@ -151,8 +145,6 @@ export const useShop = createStore((): ShopApi =>
     };
 
     const [buying, setBuying] = createSignal<Buying | null>(null);
-
-    const [claiming, setClaiming] = createSignal(false);
 
     let age = 0;
 
@@ -214,11 +206,6 @@ export const useShop = createStore((): ShopApi =>
             setOlderPages([]);
             setOlderCursor(undefined);
             void firstOrders.refetch();
-        }
-
-        if (untrack(wanted).includes('earnings'))
-        {
-            void earnings.refetch();
         }
     };
 
@@ -529,52 +516,6 @@ export const useShop = createStore((): ShopApi =>
             setOlderCursor(page.cursor ?? null);
         },
 
-        earnings: () => earnings.data() ?? null,
-
-        claiming,
-
-        async claim()
-        {
-            if (untrack(claiming))
-            {
-                return 'vault.asking';
-            }
-
-            setClaiming(true);
-
-            try
-            {
-                const call = await client.shop.claim();
-                const blocked = await readyToSend(wallet, account.address(), call.chainId);
-
-                if (blocked !== null)
-                {
-                    return SEND_COPY[blocked];
-                }
-
-                const hash = await wallet.send(call.to, call.data, { value: call.value, ...(call.gasPrice === undefined ? {} : { gasPrice: call.gasPrice }) });
-
-                if (hash === null)
-                {
-                    return SEND_COPY[REFUSAL_OF[wallet.failure() ?? 'unknown']];
-                }
-
-                const ok = await receipt(hash, age);
-
-                await earnings.refetch();
-
-                return ok === false ? 'shop.failure.other' : null;
-            }
-            catch (error)
-            {
-                return whyShop(error);
-            }
-            finally
-            {
-                setClaiming(false);
-            }
-        },
-
         balance: () => balance.data() ?? null,
 
         want(what)
@@ -641,7 +582,6 @@ export const useShop = createStore((): ShopApi =>
             quiet();
             guesses.clear();
             setBuying(null);
-            setClaiming(false);
             setOlderPages([]);
             setOlderCursor(undefined);
             setWanted([]);

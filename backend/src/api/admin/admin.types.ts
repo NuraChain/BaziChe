@@ -1,5 +1,5 @@
 import type { Infer } from '@azerothjs/schema';
-import { adminVault, staffList, staffLog, adminShopMoney, adminMarkets, adminMinters, adminMinterAsked, adminPeople, adminReports, adminReport, adminPlay, adminOverview, adminInvites, adminPersonInvites, adminPerson, adminCheck, adminChecks, adminCheckClosed, adminRate, adminNotice, seasonView, adminSeasons, adminSystem, adminSystemPlayer, adminSystemPlayers, adminMatches, adminTables, adminShop, adminShopOrders, adminLive, type staffLogQuery, type staffInput, type adminVoidInput, type adminTakeInput, type adminTablesQuery, type adminSystemSwitch, type adminSystemSettings, type adminSystemRetire, type adminSystemPlayersQuery, type adminSystemGames, type adminSuspendInput, type adminSignOutInput, type adminShopRepriceInput, type adminShopRefundInput, type adminShopOrdersQuery, type adminShopItemInput, type adminShopFeatureInput, type adminSeasonStart, type adminReviewInput, type adminReportsQuery, type adminRateInput, type adminPeopleQuery, type adminNoticeInput, type adminNoticeEnd, type adminNoteInput, type adminMinterSentInput, type adminMinterInput, type adminMinorInput, type adminMatchesQuery, type adminLiveQuery, type adminLiftInput, type adminGiveInput, type adminGameInput, type adminCloseInput, type adminClearInput, type adminChecksQuery, type adminCheckClose } from './admin.schema.ts';
+import { adminVault, staffList, staffLog, adminShopMoney, adminMarkets, adminMinters, adminMinterAsked, adminPeople, adminReports, adminReport, adminPlay, adminOverview, adminPerson, adminCheck, adminChecks, adminCheckClosed, adminRate, adminNotice, seasonView, adminSeasons, adminSystem, adminSystemPlayer, adminSystemPlayers, adminMatches, adminTables, adminShop, adminShopOrders, adminLive, type staffLogQuery, type staffInput, type adminVoidInput, type adminTakeInput, type adminTablesQuery, type adminSystemSwitch, type adminSystemSettings, type adminSystemRetire, type adminSystemPlayersQuery, type adminSystemGames, type adminSuspendInput, type adminSignOutInput, type adminShopRepriceInput, type adminShopRefundInput, type adminShopOrdersQuery, type adminShopItemInput, type adminShopFeatureInput, type adminSeasonStart, type adminReviewInput, type adminReportsQuery, type adminRateInput, type adminPeopleQuery, type adminNoticeInput, type adminNoticeEnd, type adminNoteInput, type adminMinterSentInput, type adminMinterInput, type adminMinorInput, type adminMatchesQuery, type adminLiveQuery, type adminLiftInput, type adminGiveInput, type adminGameInput, type adminCloseInput, type adminClearInput, type adminChecksQuery, type adminCheckClose } from './admin.schema.ts';
 import type { WalletCall } from '../../core/lib/wire.ts';
 
 export type AdminVault = Infer<typeof adminVault>;
@@ -26,9 +26,7 @@ export type AdminPlay = Infer<typeof adminPlay>;
 
 export type AdminOverview = Infer<typeof adminOverview>;
 
-export type AdminInvites = Infer<typeof adminInvites>;
 
-export type AdminPersonInvites = Infer<typeof adminPersonInvites>;
 
 export type AdminPerson = Infer<typeof adminPerson>;
 
@@ -67,9 +65,6 @@ export interface AdminPort
     vault(me: string): Promise<AdminVault | null>;
 
     fee(me: string, feeBps: number): Promise<WalletCall | null>;
-
-    /** The part of each seat's fee its inviter is paid, as a call for the owner's wallet to send. */
-    share(me: string, shareBps: number): Promise<WalletCall | null>;
 
     gameFee(me: string, game: string, feeBps: number): Promise<WalletCall | null>;
 
@@ -179,8 +174,6 @@ export interface AdminPort
     /** Revenue to the owner's own wallet, composed for it and asked of the shop first: the owner's alone, as each call below is. */
     shopWithdraw(me: string, amount: string): Promise<WalletCall | null>;
 
-    shopShare(me: string, bps: number): Promise<WalletCall | null>;
-
     shopSeller(me: string, address: string): Promise<WalletCall | null>;
 
     /** Who operates the markets, for the money page; null to anybody who may not see money. */
@@ -204,9 +197,6 @@ export interface AdminPort
 
     /** A paid order's price asked back of NuraChain for its payer, written to the log as the request it is. */
     shopRefund(me: string, order: string, input: Infer<typeof adminShopRefundInput>): Promise<WalletCall | null>;
-
-    /** Inviting friends at a glance, for a role that opens Invites, as every call below is. */
-    invites(me: string): Promise<AdminInvites | null>;
 
     /** System players for a role holding `system`: the setting, the figures and the pool. */
     system(me: string): Promise<AdminSystem | null>;

@@ -7,8 +7,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.share': 'شارك الملف الشخصي',
     'me.looks': 'مجموعتك',
     'me.looksLead': 'مظاهر لملفك الشخصي وطاولاتك',
-    'me.invite': 'ادعُ أصدقاءك',
-    'me.inviteLead': 'رابطك، ومن انضمّ عبره',
 
     'list.separator': '، ',
     'record.title': 'السجل',
@@ -136,9 +134,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.safety.onlineHint': 'يرى أصدقاؤك نقطة خضراء وما تلعبه.',
     'settings.safety.donations': 'السماح للمشاهدين بإرسال NURA إليك',
     'settings.safety.donationsHint': 'عند الإيقاف لا يستطيع أحد ممن يشاهدون ألعابك إرسال NURA إليك.',
-    'settings.safety.inviteBoard': 'أظهرني بين أفضل الداعين',
-    'settings.safety.inviteBoardHint': 'إيقافه يُبقي اسمك خارج قائمة أفضل الداعين. أصدقاؤك يبقون كما هم.',
-    'settings.safety.inviteBoardLocked': 'لا يظهر اللاعبون دون 18 عامًا بين أفضل الداعين أبدًا.',
     'settings.safety.reports': 'بلاغاتي',
     'settings.safety.reportsLead': 'كل بلاغ أرسلته، وإلى أين وصل.',
 
@@ -148,7 +143,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.notifications.groups': 'إضافتي إلى مجموعة أو قناة',
     'settings.notifications.turns': 'الألعاب: دورك، وبدء لعبة',
     'settings.notifications.gifts': 'الهدايا و NURA التي تُرسل إليك',
-    'settings.notifications.inviting': 'الأصدقاء الذين دعوتهم',
     'settings.notifications.calls': 'المكالمات: مكالمة ترنّ، ومكالمة فاتتك، وبدء دردشة صوتية في مجموعة',
     'settings.notifications.haptics': 'الاهتزاز',
     'settings.notifications.hapticsHint': 'اهتزاز قصير حين تجهز طاولة، أو تُكسب يد، أو تنجح إيماءة.',

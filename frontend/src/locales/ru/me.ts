@@ -7,8 +7,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.share': 'Поделиться профилем',
     'me.looks': 'Твоя коллекция',
     'me.looksLead': 'Оформление для профиля и твоих столов',
-    'me.invite': 'Пригласить друзей',
-    'me.inviteLead': 'Твоя ссылка и кто по ней пришёл',
 
     'list.separator': ', ',
     'record.title': 'Статистика',
@@ -136,9 +134,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.safety.onlineHint': 'Друзья видят зелёную точку и во что ты играешь.',
     'settings.safety.donations': 'Разрешить зрителям отправлять тебе NURA',
     'settings.safety.donationsHint': 'Если выключено, никто из смотрящих твои игры не сможет отправить тебе NURA.',
-    'settings.safety.inviteBoard': 'Показывать меня среди лучших пригласивших',
-    'settings.safety.inviteBoardHint': 'Если выключить, вашего имени не будет среди лучших пригласивших. Друзья останутся как есть.',
-    'settings.safety.inviteBoardLocked': 'Игроки младше 18 лет никогда не показываются среди лучших пригласивших.',
     'settings.safety.reports': 'Мои жалобы',
     'settings.safety.reportsLead': 'Все отправленные тобой жалобы и что с ними стало.',
 
@@ -148,7 +143,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.notifications.groups': 'Добавление в группу или канал',
     'settings.notifications.turns': 'Игры: твой ход и начало игры',
     'settings.notifications.gifts': 'Подарки и NURA, которые тебе присылают',
-    'settings.notifications.inviting': 'Друзья по твоему приглашению',
     'settings.notifications.calls': 'Звонки: входящий, пропущенные и голосовой чат, начатый в группе',
     'settings.notifications.haptics': 'Вибрация',
     'settings.notifications.hapticsHint': 'Короткая вибрация, когда стол готов, раздача выиграна или жест сработал.',

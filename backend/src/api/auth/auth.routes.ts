@@ -74,7 +74,6 @@ export function authRoutes(ports: { identity: IdentityPort }, session: SessionGu
                         providerRdns: context.input.providerRdns,
                         userAgent: context.request.headers.get('user-agent') ?? '',
                         guest: context.input.guest,
-                        invite: context.input.invite,
                         device: context.input.device
                     });
 

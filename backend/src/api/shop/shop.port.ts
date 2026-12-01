@@ -40,8 +40,6 @@ export function createShopPort({ shop, live, courtesy, ringProfile, orders }: Sh
         purchase: (me, item, recipient) => orders.purchase(me, item, recipient),
         orders: (me, cursor) => orders.orders(me, cursor),
         one: (me, id) => orders.one(me, id),
-        sent: (me, id, hash) => orders.sent(me, id, hash),
-        earnings: (me) => orders.earnings(me),
-        claim: (me) => orders.claim(me)
+        sent: (me, id, hash) => orders.sent(me, id, hash)
     };
 }

@@ -77,8 +77,6 @@ export const walletSignIn = object({
      */
     guest: boolean().optional(),
 
-    /** The code in the invite link somebody followed here, kept by the browser until a wallet signs in. Anything that is no code is let go of. */
-    invite: string({ max: 32 }).optional(),
     device: object({
         id: string({ max: 22 }),
         exchangeKey: string({ max: 512 }),

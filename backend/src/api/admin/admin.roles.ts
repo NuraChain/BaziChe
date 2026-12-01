@@ -105,11 +105,6 @@ export type SaleHours = (typeof SALE_HOURS)[number];
 
 export const SHOP_ORDERS_PAGE = 50;
 
-/** How many days the overview of invites shows one by one, and how many inviters it names. */
-export const INVITE_DAYS = 14;
-
-export const INVITE_TOP = 10;
-
 export const ABILITIES = {
     overview: 'moderator',
     live: 'moderator',
@@ -118,7 +113,6 @@ export const ABILITIES = {
     support: 'moderator',
     play: 'admin',
     shop: 'admin',
-    invites: 'admin',
     notice: 'admin',
     seasons: 'admin',
     money: 'admin',

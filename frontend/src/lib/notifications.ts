@@ -13,8 +13,6 @@ export const NOTIFICATION_ICON: Record<NotificationKind, IconName> = {
     'table-removed': 'sign-out',
     'message': 'chats',
     'turn': 'dice',
-    'invite-joined': 'invite',
-    'invite-played': 'dice',
     'gift': 'gift',
     'donation': 'coins',
     'group-request': 'friend-add',
@@ -35,8 +33,6 @@ const SAYS: Record<NotificationKind, MessageKey> = {
     'table-removed': 'notify.tableRemoved',
     'turn': 'notify.turn',
     'message': 'notify.message',
-    'invite-joined': 'notify.inviteJoined',
-    'invite-played': 'notify.invitePlayed',
     'gift': 'notify.gift',
     'donation': 'notify.donation',
     'group-request': 'notify.groupRequest',
@@ -88,10 +84,6 @@ export function targetOf(item: Notification): string | null
     if (item.kind === 'gift')
     {
         return '/app/shop/collection';
-    }
-    if (item.kind === 'invite-joined' || item.kind === 'invite-played')
-    {
-        return '/app/invite';
     }
     if (item.kind === 'donation')
     {

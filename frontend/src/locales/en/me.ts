@@ -4,8 +4,6 @@ export const me = {
     'me.share': 'Share profile',
     'me.looks': 'Your collection',
     'me.looksLead': 'Looks for your profile and your tables',
-    'me.invite': 'Invite friends',
-    'me.inviteLead': 'Your link, and who joined through it',
 
     'list.separator': ', ',
     'record.title': 'Record',
@@ -133,9 +131,6 @@ export const me = {
     'settings.safety.onlineHint': 'Friends see a green dot and what you’re playing.',
     'settings.safety.donations': 'Let people watching send you NURA',
     'settings.safety.donationsHint': 'Off means nobody watching your games can send you NURA.',
-    'settings.safety.inviteBoard': 'Show me among the top inviters',
-    'settings.safety.inviteBoardHint': 'Off keeps your name off the top inviters. Your friends stay as they are.',
-    'settings.safety.inviteBoardLocked': 'Players under 18 are never shown among the top inviters.',
     'settings.safety.reports': 'My reports',
     'settings.safety.reportsLead': 'Every report you send, and where it got to.',
 
@@ -145,7 +140,6 @@ export const me = {
     'settings.notifications.groups': 'Being added to a group or a channel',
     'settings.notifications.turns': 'Games: your turn, and a game starting',
     'settings.notifications.gifts': 'Gifts and NURA sent to you',
-    'settings.notifications.inviting': 'Friends you invited',
     'settings.notifications.calls': 'Calls: one ringing, one you missed, and a group’s voice chat starting',
     'settings.notifications.haptics': 'Vibration',
     'settings.notifications.hapticsHint': 'A short buzz when a table is ready, a hand is won, or a gesture lands.',

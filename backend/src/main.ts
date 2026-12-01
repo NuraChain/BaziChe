@@ -26,7 +26,7 @@ import { createOps } from './core/http/ops.ts';
 import { SAMPLE_MS } from './core/ops/measures.ts';
 import { createMonitor } from './core/ops/monitor.ts';
 import { poolOf } from './api/reconcile/index.ts';
-import { apiRateLimit, publicInviteRateLimit, signInRateLimit } from './core/http/rate-limit.ts';
+import { apiRateLimit, signInRateLimit } from './core/http/rate-limit.ts';
 import { createServerLogger } from './core/logger.ts';
 import { createChatService } from './api/chat/index.ts';
 import { createFranking } from './api/chat/index.ts';
@@ -324,7 +324,6 @@ const handler = pipeline(
     // cold page load pulls, and a visitor would start taking 429s on their own JavaScript.
     apiRateLimit({ limit: config.apiRateMax, trustProxy: config.env === 'production' }),
     signInRateLimit({ apiLimit: config.apiRateMax, trustProxy: config.env === 'production' }),
-    publicInviteRateLimit({ apiLimit: config.apiRateMax, trustProxy: config.env === 'production' }),
 
     // Inside the limiters, so a guess at the token is metered like any other request.
     metricsAt(config.metricsToken, () => monitor.metrics())

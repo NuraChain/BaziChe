@@ -22,27 +22,22 @@ import { gasFloorOf, vaultIdOf, type Mined } from './vault.ts';
 export const SHOP_ABI = parseAbi([
     'struct Quote { bytes32 order; address buyer; bytes32 item; uint256 price; address referrer; uint64 deadline; }',
     'function buy(Quote quote, bytes signature) payable',
-    'function claim()',
     'function refund(bytes32 order)',
     'function withdraw(address to, uint256 amount)',
     'function fund() payable',
     'function setSeller(address newSeller)',
-    'function setReferralBps(uint16 newBps)',
     'function pause()',
     'function unpause()',
     'function saleOf(bytes32 order) view returns (address buyer, uint64 paidAt, bool refunded, address referrer, uint256 price, uint256 cut)',
     'function quoteDigest(Quote quote) view returns (bytes32)',
     'function revenue() view returns (uint256)',
     'function totalEarnings() view returns (uint256)',
-    'function earnings(address referrer) view returns (uint256)',
-    'function referralBps() view returns (uint16)',
     'function seller() view returns (address)',
     'function paused() view returns (bool)',
     'function solvent() view returns (bool)',
     'function hasRole(bytes32 role, address account) view returns (bool)',
     'error ZeroAddress()',
     'error ZeroAmount()',
-    'error ReferralBpsOutOfRange(uint16 bps)',
     'error OrderSold(bytes32 order)',
     'error NotBuyer(bytes32 order, address buyer)',
     'error WrongPrice(bytes32 order, uint256 price, uint256 sent)',
@@ -94,7 +89,6 @@ export interface Sale
     buyer: Address | null;
     paidAt: bigint;
     refunded: boolean;
-    referrer: Address | null;
     price: bigint;
     cut: bigint;
 }
@@ -122,7 +116,6 @@ export interface ShopLedger
     owed: bigint;
     held: bigint;
     solvent: boolean;
-    referralBps: number;
     paused: boolean;
     chainSeller: Address;
 
@@ -130,13 +123,6 @@ export interface ShopLedger
     sellerAllowed: boolean;
     ownerAllowed: boolean;
     pauserAllowed: boolean;
-}
-
-/** What an inviter can claim from the shop now, and the share of a sale an inviter is credited. */
-export interface ShopEarned
-{
-    earnings: bigint;
-    referralBps: number;
 }
 
 export interface ShopSettings
@@ -164,17 +150,14 @@ export interface ShopChain
 
     /** The NURA a wallet holds, in wei. */
     balanceOf(address: Address): Promise<bigint>;
-    earnedBy(address: Address): Promise<ShopEarned>;
-    claimCall(address: Address): Promise<ShopAsked>;
 
-    /** What the shop holds against its revenue and every inviter's unclaimed credit. */
+    /** What the shop holds against its revenue and the credit its contract still owes (`totalEarnings`). */
     books(): Promise<Books>;
     ledger(owner: Address): Promise<ShopLedger>;
     withdrawCall(owner: Address, to: Address, amount: bigint): Promise<ShopAsked>;
     fundCall(owner: Address, amount: bigint): Promise<ShopAsked>;
     refundCall(owner: Address, order: Hex): Promise<ShopAsked>;
     sellerCall(owner: Address, next: Address): Promise<ShopAsked>;
-    shareCall(owner: Address, bps: number): Promise<ShopAsked>;
     pauseCall(owner: Address, paused: boolean): Promise<ShopAsked>;
 }
 
@@ -324,13 +307,12 @@ export function createShopChain(settings: ShopSettings): ShopChain
 
         async saleOf(order)
         {
-            const [buyer, paidAt, refunded, referrer, price, cut] = await reached(read<readonly [Address, bigint, boolean, Address, bigint, bigint]>('saleOf', [order]));
+            const [buyer, paidAt, refunded, , price, cut] = await reached(read<readonly [Address, bigint, boolean, Address, bigint, bigint]>('saleOf', [order]));
 
             return {
                 buyer: buyer === zeroAddress ? null : getAddress(buyer),
                 paidAt,
                 refunded,
-                referrer: referrer === zeroAddress ? null : getAddress(referrer),
                 price,
                 cut
             };
@@ -356,26 +338,16 @@ export function createShopChain(settings: ShopSettings): ShopChain
 
         balanceOf: (address) => reached(reader().getBalance({ address })),
 
-        async earnedBy(address)
-        {
-            const [earnings, referralBps] = await reached(Promise.all([read<bigint>('earnings', [address]), read<number>('referralBps')]));
-
-            return { earnings, referralBps: Number(referralBps) };
-        },
-
-        claimCall: (address) => asked(address, encodeFunctionData({ abi: SHOP_ABI, functionName: 'claim' })),
-
         books: () => booksOf(settings.rpcUrl, ready().shop, SHOP_ABI, ['revenue', 'totalEarnings']),
 
         async ledger(owner)
         {
             const { shop: at, account: key } = ready();
-            const [revenue, owed, held, solvent, referralBps, paused, chainSeller, sellerAllowed, ownerAllowed, pauserAllowed] = await reached(Promise.all([
+            const [revenue, owed, held, solvent, paused, chainSeller, sellerAllowed, ownerAllowed, pauserAllowed] = await reached(Promise.all([
                 read<bigint>('revenue'),
                 read<bigint>('totalEarnings'),
                 reader().getBalance({ address: at }),
                 read<boolean>('solvent'),
-                read<number>('referralBps'),
                 read<boolean>('paused'),
                 read<Address>('seller'),
                 read<boolean>('hasRole', [SELLER_ROLE, key.address]),
@@ -383,7 +355,7 @@ export function createShopChain(settings: ShopSettings): ShopChain
                 read<boolean>('hasRole', [PAUSER_ROLE, owner])
             ]));
 
-            return { revenue, owed, held, solvent, referralBps: Number(referralBps), paused, chainSeller: getAddress(chainSeller), sellerAllowed, ownerAllowed, pauserAllowed };
+            return { revenue, owed, held, solvent, paused, chainSeller: getAddress(chainSeller), sellerAllowed, ownerAllowed, pauserAllowed };
         },
 
         withdrawCall: (owner, to, amount) => asked(owner, encodeFunctionData({ abi: SHOP_ABI, functionName: 'withdraw', args: [to, amount] })),
@@ -393,8 +365,6 @@ export function createShopChain(settings: ShopSettings): ShopChain
         refundCall: (owner, order) => asked(owner, encodeFunctionData({ abi: SHOP_ABI, functionName: 'refund', args: [order] })),
 
         sellerCall: (owner, next) => asked(owner, encodeFunctionData({ abi: SHOP_ABI, functionName: 'setSeller', args: [next] })),
-
-        shareCall: (owner, bps) => asked(owner, encodeFunctionData({ abi: SHOP_ABI, functionName: 'setReferralBps', args: [bps] })),
 
         pauseCall: (owner, paused) => asked(owner, encodeFunctionData({ abi: SHOP_ABI, functionName: paused ? 'pause' : 'unpause' }))
     };

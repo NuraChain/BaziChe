@@ -1,11 +1,8 @@
 import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import { offChain, type SessionGuard } from '../../core/http/auth.ts';
-import { ack, langQuery } from '../../core/lib/wire.ts';
+import { langQuery } from '../../core/lib/wire.ts';
 import type { MatchPort } from '../matches/matches.contract.ts';
-import type { InvitePort } from '../invites/invites.contract.ts';
-import { inviteVisitInput } from '../invites/invites.contract.ts';
-import { inviteCard } from '../invites/invites.contract.ts';
 import type { IdentityPort } from '../auth/auth.contract.ts';
 import type { SocialPort } from '../friends/friends.contract.ts';
 import { nftPage, nftQuery } from '../nfts/nfts.contract.ts';
@@ -24,7 +21,7 @@ import {
 import type { ChainPort } from './profile.types.ts';
 
 /** Profile: a person's public page, achievements, avatar and handle, and their profile on chain: the routes. */
-export function profileRoutes(ports: { chain: ChainPort; identity: IdentityPort; invites: InvitePort; match: MatchPort; social: SocialPort }, session: SessionGuard)
+export function profileRoutes(ports: { chain: ChainPort; identity: IdentityPort; match: MatchPort; social: SocialPort }, session: SessionGuard)
 {
     return {
         /**
@@ -65,19 +62,6 @@ export function profileRoutes(ports: { chain: ChainPort; identity: IdentityPort;
 
             return {
                 person: routes.get('/people/:handle', { output: publicPerson }, (context) => shown(context.params.handle)),
-
-                /** Who an invite link invites to. A link that no longer works is a page that is not there. */
-                invite: routes.get('/invites/:code', { output: inviteCard }, (context) => ports.invites.card(context.params.code)),
-
-                /** That a device opened a link: once a day, and never when its reader is the code's own owner. */
-                visit: routes.post('/invites/:code/visit', { input: inviteVisitInput, output: ack }, async (context) =>
-                {
-                    const reader = await ports.identity.principal(context.request);
-
-                    await ports.invites.visit(context.params.code, context.input.visitor, reader?.userId ?? null);
-
-                    return { ok: true };
-                }),
 
                 face: routes.get('/people/:handle/face', { output: chainPerson, query: langQuery }, async (context) =>
                 {

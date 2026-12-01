@@ -8,7 +8,6 @@ import { Donation, DonationsOff } from '../../api/donations/index.ts';
 import { Block, FriendRequest, Friendship, Mute, Report } from '../../api/friends/index.ts';
 import { Game, GameRule } from '../../api/games/index.ts';
 import { Group, GroupBan, GroupEvent, GroupInvite, GroupMember, GroupMute, GroupReport, GroupRequest } from '../../api/groups/index.ts';
-import { EstablishedPlayer, InviteBoardOff, InviteCode, InviteVisit, Referral } from '../../api/invites/index.ts';
 import { Market, MarketDisclosure, MarketPosition } from '../../api/markets/index.ts';
 import { Match, MatchAction, MatchPlayer, PlayerStats } from '../../api/matches/index.ts';
 import { MinterChange, NftToken } from '../../api/nfts/index.ts';
@@ -33,7 +32,7 @@ export const entities: Function[] = [
     User, Avatar, Wallet, Session, SiweNonce, Device, ProfileSponsorship,
     Friendship, FriendRequest, Block, Mute, Report, SupportTicket, SupportMessage,
     Conversation, ConversationMember, VoiceNote, ChatFile, Message, VoicePlay, ConversationPin, ConversationEpoch, EpochKey, EpochArchive,
-    RecoveryVault, RecoveryNonce, InviteCode, InviteVisit, InviteBoardOff, Referral, EstablishedPlayer,
+    RecoveryVault, RecoveryNonce,
     Group, GroupMember, GroupBan, GroupMute, GroupInvite, GroupRequest, GroupEvent, GroupReport,
     Channel, ChannelMember, ChannelPost, ChannelVote,
     Call, CallParticipant,

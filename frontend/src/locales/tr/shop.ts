@@ -117,7 +117,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.refused.shop-hash': 'Bu işlem zaten başka bir siparişi ödüyor.',
     'shop.refused.shop-funds': 'Cüzdanında bunun için yeterli NURA yok.',
     'shop.refused.shop-refused': 'NuraChain bu ödemeyi reddederdi, bu yüzden cüzdanına hiçbir şey sorulmadı.',
-    'shop.refused.shop-nothing': 'Henüz alınacak bir şey yok.',
     'shop.gift.title': 'Bir arkadaşa hediye et: {look}',
     'shop.gift.search': 'Arkadaşlarında ara',
     'shop.gift.none': 'Önce bir arkadaş ekle, sonra ona görünüm gönderebilirsin.',
@@ -195,9 +194,5 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.order.paid': 'Ödendi',
     'shop.order.expired': 'Süresi doldu',
     'shop.order.failed': 'Reddedildi',
-    'shop.order.refunded': 'İade edildi',
-    'shop.collection.earnings': 'Davet ettiğin kişilerden',
-    'shop.collection.earningsLead': 'Getirdiğin kişilerin mağazada harcadığının {share} kadarı senin.',
-    'shop.claim': '{amount} NURA al',
-    'shop.claimed': 'NURA’ların cüzdanına doğru yolda.'
+    'shop.order.refunded': 'İade edildi'
 };

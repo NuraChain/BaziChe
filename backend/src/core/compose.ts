@@ -33,7 +33,6 @@ import { createVault, type Vault } from './chain/vault.ts';
 import { PAID_GAMES } from '../api/games/games.contract.ts';
 import { createStakeService, type StakeSweep } from '../api/vault/index.ts';
 import { createIdentityService } from '../api/auth/index.ts';
-import { createInviteService } from '../api/invites/index.ts';
 import { isAdminAddress } from '../api/auth/auth.contract.ts';
 import { may, ownersOf, shownOwnersOf, type Ability, type GrantedRole, type AbleTo } from '../api/admin/admin.contract.ts';
 import { createPeopleService } from '../api/admin/index.ts';
@@ -87,7 +86,6 @@ import { createShopPort } from '../api/shop/index.ts';
 import { createVaultPort } from '../api/vault/index.ts';
 import { createDonatePort } from '../api/donations/index.ts';
 import { createMarketPort } from '../api/markets/index.ts';
-import { createInvitePort } from '../api/invites/index.ts';
 import { createCataloguePort } from '../api/games/index.ts';
 import { createTablePort } from '../api/tables/index.ts';
 import { createPartyPort } from '../api/tables/index.ts';
@@ -187,8 +185,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
     const achieve = createAchieveService(db);
 
     const owners = () => ownersOf(config.adminWallet);
-
-    const invites = createInviteService(db, owners);
 
     const table = createTableService(db, social);
     const catalogue = createCatalogueService(db);
@@ -715,28 +711,9 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         live?.chatChanged(ending.conversationId);
     };
 
-    /**
-     * The first game an invitee plays out with somebody who vouches for it is what makes their
-     * invite count, once whoever the game made established is: the inviter is told, and their ladder
-     * of people brought in is asked again. A courtesy, after the game is written.
-     */
-    const countInvites = async (matchId: string) =>
-    {
-        await invites.establish(matchId);
-
-        const { game, counted } = await invites.countedBy(matchId);
-
-        for (const one of counted)
-        {
-            await db.transaction((tx) => achieve.record(tx, one.inviterId, matchId, game));
-            await tell({ userId: one.inviterId, kind: 'invite-played', actorId: one.inviteeId, ref: {}, dedupeKey: `invite-played:${ one.inviteeId }` });
-        }
-    };
-
     const finished = async (matchId: string) =>
     {
         await courtesy('result line', () => declareResult(matchId));
-        await courtesy('invite counted', () => countInvites(matchId));
     };
 
     /**
@@ -1392,11 +1369,10 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         catalogue: createCataloguePort({ catalogue, liveNow }),
 
-        identity: createIdentityPort({ identity, live, device, courtesy, invites, tell, ringRooms, notify, ringProfile, config, roleOf }),
+        identity: createIdentityPort({ identity, live, device, courtesy, ringRooms, notify, ringProfile, config, roleOf }),
 
         vault: createVaultPort({ stakes }),
 
-        invites: createInvitePort({ invites, vaults, identity, social, config }),
 
         shop: createShopPort({ shop, live, courtesy, ringProfile, orders }),
 

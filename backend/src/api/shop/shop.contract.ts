@@ -9,7 +9,6 @@ export {
     shopBalance,
     shopChooseInput,
     shopCollection,
-    shopEarnings,
     shopOrder,
     shopOrderInput,
     shopOrders,
@@ -23,7 +22,6 @@ export {
 export {
     type ShopBalance,
     type ShopCollectionView,
-    type ShopEarnings,
     type ShopOrders,
     type ShopOrderView,
     type ShopPaying,

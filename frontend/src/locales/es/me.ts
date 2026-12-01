@@ -7,8 +7,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.share': 'Compartir perfil',
     'me.looks': 'Tu colección',
     'me.looksLead': 'Estilos para tu perfil y tus mesas',
-    'me.invite': 'Invita a tus amigos',
-    'me.inviteLead': 'Tu enlace y quién se unió con él',
 
     'list.separator': ', ',
     'record.title': 'Historial',
@@ -136,9 +134,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.safety.onlineHint': 'Tus amigos ven un punto verde y a qué estás jugando.',
     'settings.safety.donations': 'Que quien mira pueda enviarte NURA',
     'settings.safety.donationsHint': 'Si está desactivado, nadie que mire tus partidas podrá enviarte NURA.',
-    'settings.safety.inviteBoard': 'Mostrarme entre los mejores anfitriones',
-    'settings.safety.inviteBoardHint': 'Desactivado, tu nombre no sale entre los mejores anfitriones. Tus amigos siguen igual.',
-    'settings.safety.inviteBoardLocked': 'Los jugadores menores de 18 nunca aparecen entre los mejores anfitriones.',
     'settings.safety.reports': 'Mis denuncias',
     'settings.safety.reportsLead': 'Cada denuncia que envías y en qué ha quedado.',
 
@@ -148,7 +143,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.notifications.groups': 'Que te añadan a un grupo o un canal',
     'settings.notifications.turns': 'Partidas: tu turno y el inicio de una partida',
     'settings.notifications.gifts': 'Regalos y NURA que te envían',
-    'settings.notifications.inviting': 'Amigos que invitaste',
     'settings.notifications.calls': 'Llamadas: una que suena, las que perdiste y un chat de voz que empieza en un grupo',
     'settings.notifications.haptics': 'Vibración',
     'settings.notifications.hapticsHint': 'Una vibración corta cuando una mesa está lista, se gana una mano o llega un gesto.',

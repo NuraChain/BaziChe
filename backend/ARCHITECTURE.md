@@ -49,13 +49,13 @@ api/<module>/
 
 A module that grew from two features keeps the second as a subfolder with the same shape:
 `api/tables/party`, `api/profile/achievements`. `api/admin` is cut by area (`people/`, `staff/`,
-`reports/`, `play/`, `overview/`, `notices/`, `vault/`, `shop/`, `markets/`, `minters/`, `invites/`,
+`reports/`, `play/`, `overview/`, `notices/`, `vault/`, `shop/`, `markets/`, `minters/`,
 `system/`), each with its service and its part of the admin port; `admin.port.ts` builds the
 shared helpers once and spreads every area's part.
 
 Modules: `meta`, `auth`, `devices`, `profile`, `friends`, `notifications`, `chat`, `groups`,
 `channels`, `calls`, `games`, `tables`, `matches`, `shop`, `vault`, `donations`, `markets`,
-`invites`, `nfts`, `support`, `admin`, and two without routes of their own (the staff reach them
+`nfts`, `support`, `admin`, and two without routes of their own (the staff reach them
 through `/admin`): `system` (system players) and `reconcile` (the books against the chain).
 
 ## Why two public surfaces

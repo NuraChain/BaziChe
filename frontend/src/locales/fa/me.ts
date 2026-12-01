@@ -7,8 +7,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.share': 'اشتراک‌گذاری پروفایل',
     'me.looks': 'کلکسیون تو',
     'me.looksLead': 'استایل‌های پروفایلت و میزهات',
-    'me.invite': 'دعوت از دوستا',
-    'me.inviteLead': 'لینکت، و اینکه کیا باهاش اومدن',
 
     'list.separator': '، ',
     'record.title': 'کارنامه',
@@ -136,9 +134,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.safety.onlineHint': 'دوستات یه نقطه‌ی سبز می‌بینن و اینکه داری چی بازی می‌کنی.',
     'settings.safety.donations': 'تماشاچیا بتونن واسم NURA بفرستن',
     'settings.safety.donationsHint': 'اگه خاموش باشه، هیچ‌کس موقع تماشای بازی‌هات نمی‌تونه واست NURA بفرسته.',
-    'settings.safety.inviteBoard': 'اسمم بین بهترین دعوت‌کننده‌ها بیاد',
-    'settings.safety.inviteBoardHint': 'اگه خاموشش کنی، اسمت توی فهرست بهترین دعوت‌کننده‌ها نمیاد. دوست‌هات سر جاشون می‌مونن.',
-    'settings.safety.inviteBoardLocked': 'اسم بازیکن‌های زیر ۱۸ سال هیچ‌وقت بین بهترین دعوت‌کننده‌ها نمیاد.',
     'settings.safety.reports': 'گزارش‌های من',
     'settings.safety.reportsLead': 'هر گزارشی که فرستادی، و اینکه به کجا رسیده.',
 
@@ -148,7 +143,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.notifications.groups': 'اضافه شدن به گروه یا کانال',
     'settings.notifications.turns': 'بازی‌ها: نوبتت و شروع بازی',
     'settings.notifications.gifts': 'هدیه یا NURA گرفتن',
-    'settings.notifications.inviting': 'دوستایی که دعوت کردی',
     'settings.notifications.calls': 'تماس‌ها: وقتی یکی زنگ می‌زنه، تماس‌هایی که جواب ندادی و وقتی توی یه گروه چت صوتی شروع می‌شه',
     'settings.notifications.haptics': 'لرزش',
     'settings.notifications.hapticsHint': 'یه لرزش کوتاه وقتی میز آماده می‌شه، یه دست رو می‌بری یا یه حرکت می‌شینه.',

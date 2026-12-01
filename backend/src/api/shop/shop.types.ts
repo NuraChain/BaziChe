@@ -1,6 +1,5 @@
 import type { Infer } from '@azerothjs/schema';
-import type { shopCollection, shopState, shopOrder, shopPaying, shopPurchase, shopOrders, shopBalance, shopEarnings, tableLook } from './shop.schema.ts';
-import type { WalletCall } from '../../core/lib/wire.ts';
+import type { shopCollection, shopState, shopOrder, shopPaying, shopPurchase, shopOrders, shopBalance, tableLook } from './shop.schema.ts';
 import type { ShopSlot } from './shop.catalogue.ts';
 
 export type ShopCollectionView = Infer<typeof shopCollection>;
@@ -17,7 +16,6 @@ export type ShopOrders = Infer<typeof shopOrders>;
 
 export type ShopBalance = Infer<typeof shopBalance>;
 
-export type ShopEarnings = Infer<typeof shopEarnings>;
 
 export type TableLookView = Infer<typeof tableLook>;
 
@@ -52,10 +50,4 @@ export interface ShopPort
 
     /** The transaction the reader's wallet sent for an order. */
     sent(me: string, id: string, hash: string): Promise<ShopOrderView>;
-
-    /** What the shop owes the reader for the people they brought in. */
-    earnings(me: string): Promise<Infer<typeof shopEarnings>>;
-
-    /** The claim of those earnings, for the reader's wallet to send. */
-    claim(me: string): Promise<WalletCall>;
 }

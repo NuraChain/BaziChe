@@ -54,13 +54,8 @@ export type {
     GroupRole,
     GroupSummary,
     ChannelPost,
-    ChannelSummary,
-    InviteBoard,
-    InviteEarnings,
-    ProfileSponsorAsk,
-    InvitedPeople,
-    InviteListed,
-    InviteSummary,
+    ChannelSummary,
+    ProfileSponsorAsk,
     LeaderboardWindow,
     Standing,
     MatchHistory,
@@ -90,8 +85,7 @@ export type {
     ServerInfo,
     SessionState,
     ShopBalance,
-    ShopCollectionView,
-    ShopEarnings,
+    ShopCollectionView,
     ShopOrders,
     ShopOrderView,
     ShopPurchase,

@@ -10,7 +10,7 @@ export type { Api } from './api.ts';
 
 // api/admin
 export { ACTION_KINDS, outranks as adminOutranks, GRANTED_ROLES, isStaffRefusal, LIVE_PAGE, LOG_PAGE, may, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, PEOPLE_PAGE, PLAY_PAGE, REPORT_LISTS, REPORTS_PAGE, SALE_HOURS, SEASON_NAME_MOST, SHOP_ORDERS_PAGE, STAFF_REFUSALS, STAFF_ROLES, SUSPEND_CATEGORIES } from './api/admin/admin.contract.ts';
-export type { Ability, ActionKind, AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, ClearPart, GrantedRole, MatchList, MinterState, NoticeHours, PeopleList, ReportList, ReportOutcome, ReportStatus, SaleHours, SeasonView, StaffList, StaffLog, StaffRefusal, StaffRole, StuckKind, SuspendCategory, SuspendDays } from './api/admin/admin.contract.ts';
+export type { Ability, ActionKind, AdminCheck, AdminChecks, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, ClearPart, GrantedRole, MatchList, MinterState, NoticeHours, PeopleList, ReportList, ReportOutcome, ReportStatus, SaleHours, SeasonView, StaffList, StaffLog, StaffRefusal, StaffRole, StuckKind, SuspendCategory, SuspendDays } from './api/admin/admin.contract.ts';
 
 // api/auth
 export { deviceText, signInText, verifySignature } from './api/auth/auth.contract.ts';
@@ -47,10 +47,6 @@ export type { GameSummary, LeaderboardWindow, LiveCounts, SiteNotice, Standing }
 export { FACES, FIRST_MEMBERS_MOST, GROUP_LOG_PAGE, GROUP_REFUSALS, GROUP_REPORTS_PAGE, GROUP_RIGHTS, outranks as groupOutranks, LINK_HOURS, LINK_USES, mayIn, mayOn, MEMBERS_PAGE, MUTE_HOURS, PINS_MOST, RANK, SWITCH_DEFAULTS, SWITCHES } from './api/groups/groups.contract.ts';
 export type { GroupAct, GroupEventKind, GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupRefusal, GroupReport, GroupReports, GroupRequests, GroupRight, GroupRole, GroupSummary, GroupSwitch, GroupSwitches } from './api/groups/groups.contract.ts';
 
-// api/invites
-export { codeFrom, TOP_INVITERS, VISITOR_SHAPE } from './api/invites/invites.contract.ts';
-export type { InviteBoard, InvitedPeople, InviteEarnings, InviteFlag, InviteListed, InviteSummary } from './api/invites/invites.contract.ts';
-
 // api/markets
 export { isMarketRefusal } from './api/markets/markets.contract.ts';
 export type { MarketChoice, MarketPaying, MarketPositions, MarketPositionView, MarketsState, MarketView } from './api/markets/markets.contract.ts';
@@ -79,7 +75,7 @@ export type { CheckFamily, CheckKind, CheckList, CheckResolution } from './api/r
 
 // api/shop
 export { bundleOf, bundlePriceFor, BUNDLES, CELEBRATION_SLOT, COLLECTION_BLURBS, COLLECTION_NAMES, FEATURED_FIRST, GAME_SLOTS, isItemId, isRepricePercent, isShopRefusal, LEGENDARY_COLLECTIONS, lookOf, LOOKS, movedBy, OWNED_VIA, PROFILE_SLOTS, REPRICE_LEAST, REPRICE_MOST, repriced, SHOP_COLLECTIONS, SHOP_ITEM_STATUSES, SHOP_KINDS, SHOP_SLOTS, tableSlotsOf } from './api/shop/shop.contract.ts';
-export type { LookId, OrderState, OwnedVia, ShopBalance, ShopCollection, ShopCollectionView, ShopEarnings, ShopGame, ShopItemStatus, ShopKind, ShopOrders, ShopOrderView, ShopPurchase, ShopSlot, ShopState } from './api/shop/shop.contract.ts';
+export type { LookId, OrderState, OwnedVia, ShopBalance, ShopCollection, ShopCollectionView, ShopGame, ShopItemStatus, ShopKind, ShopOrders, ShopOrderView, ShopPurchase, ShopSlot, ShopState } from './api/shop/shop.contract.ts';
 
 // api/support
 export { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES } from './api/support/support.contract.ts';

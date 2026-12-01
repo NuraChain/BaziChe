@@ -11,16 +11,11 @@ import { weiOf } from '../../vault/vault.contract.ts';
 import { wireCall } from '../../vault/index.ts';
 import { record, staffRefusal, type Actor } from '../staff/staff.service.ts';
 
-/** The most of a sale an inviter may be credited, in basis points: the contract's own ceiling. */
-export const MAX_SHARE_BPS = 3_000;
-
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const off = () => staffRefusal('staff-shop-off', 'The shop is not open here.');
 
 const unpaid = () => staffRefusal('staff-order-unpaid', 'Only a paid order can be refunded.');
-
-const noShare = () => staffRefusal('staff-shop-share', 'The inviters’ share is from 0% to 30%.');
 
 const noAddress = () => staffRefusal('staff-shop-address', 'That is not an address the shop can name.');
 
@@ -33,7 +28,6 @@ const REFUSED: Partial<Record<string, () => HttpError>> = {
     InsufficientRevenue: () => staffRefusal('staff-shop-revenue', 'The shop does not hold that much revenue.'),
     AlreadyRefunded: () => staffRefusal('staff-shop-refunded', 'NuraChain has refunded that order already.'),
     NotSold: unpaid,
-    ReferralBpsOutOfRange: noShare,
     ZeroAddress: noAddress,
     ZeroAmount: noAmount
 };
@@ -104,8 +98,6 @@ export function createShopMoney(db: DataSource, shop: ShopChain)
                 owed: ledger.owed.toString(),
                 held: ledger.held.toString(),
                 solvent: ledger.solvent,
-                share: ledger.referralBps,
-                maxShare: MAX_SHARE_BPS,
                 paused: ledger.paused,
                 seller: { address: shop.seller, allowed: ledger.sellerAllowed, named: ledger.chainSeller },
                 roles: { owner: ledger.ownerAllowed, pauser: ledger.pauserAllowed },
@@ -127,18 +119,6 @@ export function createShopMoney(db: DataSource, shop: ShopChain)
             }
 
             return answered(owner, await shop.withdrawCall(owner, owner, wei));
-        },
-
-        async share(owner: Address, bps: number)
-        {
-            open();
-
-            if (!Number.isInteger(bps) || bps < 0 || bps > MAX_SHARE_BPS)
-            {
-                throw noShare();
-            }
-
-            return answered(owner, await shop.shareCall(owner, bps));
         },
 
         async seller(owner: Address, address: string)

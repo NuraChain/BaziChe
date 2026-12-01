@@ -34,7 +34,6 @@ import { REPORT_TONES } from '../../lib/report-status.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useAccount } from '../../stores/account.store.ts';
 import { useDonations } from '../../stores/donations.store.ts';
-import { useInviteListed } from '../../stores/invite-listed.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { pagingFor, visible } from '../../lib/pagination.ts';
 import { usePageParams } from '../../lib/page-param.ts';
@@ -73,7 +72,6 @@ export default component SettingsPage()
     const voice = useVoice();
     const vaults = useVault();
     const donations = useDonations();
-    const inviteListed = useInviteListed();
 
     useHead({ title: () => locale.t('settings.title') });
 
@@ -139,10 +137,6 @@ export default component SettingsPage()
     derived donating = donations.state()?.open === true;
 
     derived donationsOff = donations.state()?.open === false;
-
-    derived boardKnown = inviteListed.listed() !== null;
-
-    derived onBoard = inviteListed.listed() === true && !privacy.isMinor;
 
     derived muted = visible(allMuted, SAFETY_PAGE, mutedPage, paging);
 
@@ -375,15 +369,6 @@ export default component SettingsPage()
                                 </Show>
                                 <Show when={ donationsOff }>
                                     <FeatureOff feature="donations" brief />
-                                </Show>
-                                <Show when={ boardKnown }>
-                                    <Toggle
-                                        checked={ onBoard }
-                                        disabled={ privacy.isMinor }
-                                        label={ locale.t('settings.safety.inviteBoard') }
-                                        description={ privacy.isMinor ? locale.t('settings.safety.inviteBoardLocked') : locale.t('settings.safety.inviteBoardHint') }
-                                        onChange={ (checked) => void inviteListed.list(checked) }
-                                    />
                                 </Show>
                             </div>
 

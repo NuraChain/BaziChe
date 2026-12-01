@@ -20,7 +20,6 @@ import { tableRefusal } from '../src/api/tables/tables.service.ts';
 import type { ServerConfig } from '../src/core/env.ts';
 import type { Ports } from '../src/api.ts';
 import type { MatchProof } from '../src/api/matches/matches.types.ts';
-import { sourceText } from './sources.ts';
 
 /**
  * Every server test drives the App through `app.handle(new Request(...))`.
@@ -126,191 +125,6 @@ describe('a profile for somebody signed out', () =>
         expect(record.status).toBe(404);
         expect(await record.text()).toBe(await (await call(app(), '/api/public/people/nobody')).text());
         expect(asked).toEqual([]);
-    });
-});
-
-describe('inviting friends', () =>
-{
-    const SUMMARY = { code: 'ABCD2345', link: 'http://localhost:3100/join/ABCD2345', since: '2026-10-30T10:00:00.000Z', visits: 3, joined: 2, played: 1 };
-
-    const RENEWED = { code: 'WXYZ6789', link: 'http://localhost:3100/join/WXYZ6789', since: '2026-10-30T11:00:00.000Z', next: '2026-10-31T11:00:00.000Z', visits: 3, joined: 2, played: 1 };
-
-    const FACE = { handle: 'sara.k', displayName: 'Sara', hue: 40, avatar: 'http://localhost:3100/avatars/abc.webp', deco: 'decoration.jade' };
-
-    const PEOPLE = { people: [{ person: FACE, joinedAt: '2026-10-30T12:00:00.000Z', played: true }], cursor: '1792540800000000|00000000-0000-4000-8000-000000000001' };
-
-    const BOARD = { listed: true, rows: [{ place: 1, person: FACE, friends: 3 }], me: { place: 1, friends: 3 } };
-
-    const VISITOR = 'Ab3_-xyzAb3_-xyzAb3_-x';
-
-    const invitesAs = (told: unknown[][], who: unknown = { userId: 'somebody', handle: 'somebody', isMinor: false, sessionId: 'a-session' }) => buildApp({
-        db: fakeDb({ initialized: true }),
-        config,
-        log: silent,
-        ports: {
-            identity: { principal: () => Promise.resolve(who) },
-            invites: {
-                summary: (...said: unknown[]) =>
-                {
-                    told.push(['summary', ...said]);
-                    return Promise.resolve(SUMMARY);
-                },
-                people: (...said: unknown[]) =>
-                {
-                    told.push(['people', ...said]);
-                    return Promise.resolve({
-                        ...PEOPLE,
-                        people: PEOPLE.people.map((one) => ({ ...one, inviteeId: 'a-uuid', person: { ...one.person, id: 'a-uuid', bio: 'Plays Hokm', isMinor: false, lastSeenAt: 'now' } }))
-                    });
-                },
-                renew: (...said: unknown[]) =>
-                {
-                    told.push(['renew', ...said]);
-                    return Promise.resolve(RENEWED);
-                },
-                board: (...said: unknown[]) =>
-                {
-                    told.push(['board', ...said]);
-                    return Promise.resolve({ ...BOARD, rows: BOARD.rows.map((row) => ({ ...row, id: 'a-uuid', person: { ...row.person, id: 'a-uuid', isMinor: false, bio: 'Plays Hokm' } })) });
-                },
-                listed: (...said: unknown[]) =>
-                {
-                    told.push(['listed', ...said]);
-                    return Promise.resolve({ listed: true });
-                },
-                list: (...said: unknown[]) =>
-                {
-                    told.push(['list', ...said]);
-                    return Promise.resolve({ listed: said[1] });
-                },
-                card: (...said: unknown[]) =>
-                {
-                    told.push(['card', ...said]);
-
-                    if (said[0] === 'NOPE2345')
-                    {
-                        return Promise.reject(new NotFoundError('That invite link no longer works.'));
-                    }
-
-                    return Promise.resolve(said[0] === 'MINR2345' ? {} : { inviter: { ...FACE, isMinor: false, bio: 'Plays Hokm', lastSeenAt: 'now', id: 'a-uuid' } });
-                },
-                visit: (...said: unknown[]) =>
-                {
-                    told.push(['visit', ...said]);
-                    return Promise.resolve();
-                }
-            }
-        } as unknown as Ports
-    });
-
-    const post = (app: ReturnType<typeof buildApp>, path: string, body?: unknown) =>
-        app.handle(new Request(`http://local/api${ path }`, {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify(body ?? {})
-        }));
-
-    it('is the reader\'s own code for somebody signed in, and its page and its visits for anybody', async () =>
-    {
-        const told: unknown[][] = [];
-        const manifest = await (await invitesAs(told).handle(new Request('http://local/api/_manifest'))).json() as Record<string, Record<string, { method: string; path: string }>>;
-
-        expect(Object.entries(manifest.invites).map(([name, route]) => `${ name } ${ route.method } ${ route.path }`).sort()).toEqual([
-            'board GET /invites/top',
-            'earnings GET /invites/earnings',
-            'list POST /invites/listed',
-            'listed GET /invites/listed',
-            'people GET /invites/people',
-            'renew POST /invites/code',
-            'summary GET /invites'
-        ]);
-        expect(Object.entries(manifest.public).filter(([name]) => name.startsWith('invit') || name === 'visit').map(([name, route]) => `${ name } ${ route.method } ${ route.path }`).sort()).toEqual([
-            'invite GET /public/invites/:code',
-            'visit POST /public/invites/:code/visit'
-        ]);
-    });
-
-    it('answers the reader their code with what came of it, a new one, and whom they invited, and nobody who is not signed in', async () =>
-    {
-        const told: unknown[][] = [];
-
-        expect(await (await call(invitesAs(told), '/api/invites')).json()).toEqual(SUMMARY);
-        expect(await (await post(invitesAs(told), '/invites/code')).json()).toEqual(RENEWED);
-        expect(await (await call(invitesAs(told), '/api/invites/people')).json(), 'nothing of a person the page does not draw').toEqual(PEOPLE);
-        expect(await (await call(invitesAs(told), `/api/invites/people?cursor=${ encodeURIComponent(PEOPLE.cursor) }`)).json()).toEqual(PEOPLE);
-        expect((await call(invitesAs(told), `/api/invites/people?cursor=${ 'x'.repeat(81) }`)).status).toBe(422);
-        expect(told).toEqual([['summary', 'somebody'], ['renew', 'somebody'], ['people', 'somebody', null], ['people', 'somebody', PEOPLE.cursor]]);
-
-        const nobody: unknown[][] = [];
-
-        expect((await call(invitesAs(nobody, null), '/api/invites')).status).toBe(401);
-        expect((await post(invitesAs(nobody, null), '/invites/code')).status).toBe(401);
-        expect((await call(invitesAs(nobody, null), '/api/invites/people')).status).toBe(401);
-        expect(nobody).toEqual([]);
-    });
-
-    it('shows the top inviters with nothing of a person the list does not draw, and the reader on them or off them, to nobody who is not signed in', async () =>
-    {
-        const told: unknown[][] = [];
-
-        expect(await (await call(invitesAs(told), '/api/invites/top')).json()).toEqual(BOARD);
-        expect(await (await call(invitesAs(told), '/api/invites/listed')).json()).toEqual({ listed: true });
-        expect(await (await post(invitesAs(told), '/invites/listed', { on: false })).json()).toEqual({ listed: false });
-        expect(await (await post(invitesAs(told), '/invites/listed', { on: true })).json()).toEqual({ listed: true });
-
-        for (const body of [{}, { on: 'no' }, { on: 1 }])
-        {
-            expect((await post(invitesAs(told), '/invites/listed', body)).status, JSON.stringify(body)).toBe(422);
-        }
-
-        expect(told).toEqual([['board', 'somebody'], ['listed', 'somebody'], ['list', 'somebody', false], ['list', 'somebody', true]]);
-
-        const nobody: unknown[][] = [];
-
-        expect((await call(invitesAs(nobody, null), '/api/invites/top')).status).toBe(401);
-        expect((await call(invitesAs(nobody, null), '/api/invites/listed')).status).toBe(401);
-        expect((await post(invitesAs(nobody, null), '/invites/listed', { on: false })).status).toBe(401);
-        expect(nobody).toEqual([]);
-    });
-
-    it('shows a link\'s inviter to anybody with nothing the page does not draw, and a link that no longer works as a missing page', async () =>
-    {
-        const told: unknown[][] = [];
-        const app = invitesAs(told, null);
-        const shown = await call(app, '/api/public/invites/ABCD2345');
-
-        expect(shown.status).toBe(200);
-        expect(await shown.json()).toEqual({ inviter: FACE });
-        expect(await (await call(app, '/api/public/invites/MINR2345')).json()).toEqual({});
-
-        const gone = await call(app, '/api/public/invites/NOPE2345');
-
-        expect(gone.status).toBe(404);
-        expect(told.map((one) => one[1])).toEqual(['ABCD2345', 'MINR2345', 'NOPE2345']);
-    });
-
-    it('counts a visit with the reader when there is one, and a visitor that is no token not at all', async () =>
-    {
-        const told: unknown[][] = [];
-
-        expect(await (await post(invitesAs(told), '/public/invites/ABCD2345/visit', { visitor: VISITOR })).json()).toEqual({ ok: true });
-        expect(await (await post(invitesAs(told, null), '/public/invites/ABCD2345/visit', { visitor: VISITOR })).json()).toEqual({ ok: true });
-        expect(told).toEqual([['visit', 'ABCD2345', VISITOR, 'somebody'], ['visit', 'ABCD2345', VISITOR, null]]);
-
-        for (const visitor of ['short', `${ VISITOR }x`, 'Ab3_-xyzAb3_-xyzAb3_-!', ''])
-        {
-            expect((await post(invitesAs(told), '/public/invites/ABCD2345/visit', { visitor })).status, visitor).toBe(422);
-        }
-
-        expect(told).toHaveLength(2);
-    });
-
-    it('takes an invite with a wallet sign-in, and no handle under the name it had', () =>
-    {
-        const api = sourceText('api.ts');
-
-        expect(api).toContain('invite: context.input.invite,');
-        expect(api).not.toContain('ref: context.input.ref');
     });
 });
 
@@ -1421,9 +1235,7 @@ describe('the shop', () =>
         purchase: { order: ORDER, call: CALL },
         orders: { orders: [ORDER] },
         one: ORDER,
-        sent: { ...ORDER, state: 'sent', hash: SENT.toLowerCase() },
-        earnings: { address: CALL.from, earnings: '3', share: 1000 },
-        claim: CALL
+        sent: { ...ORDER, state: 'sent', hash: SENT.toLowerCase() }
     };
 
     const shopAs = (told: unknown[][], who: unknown = { userId: 'somebody', handle: 'somebody', isMinor: false, sessionId: 'a-session' }, answers = ANSWERS) => buildApp({
@@ -1448,7 +1260,7 @@ describe('the shop', () =>
             body: JSON.stringify(body)
         }));
 
-    it('is the shop, a reader\'s collection, their orders and their earnings, for somebody signed in', async () =>
+    it('is the shop, a reader\'s collection and their orders, for somebody signed in', async () =>
     {
         const told: unknown[][] = [];
         const app = shopAs(told, null);
@@ -1458,9 +1270,7 @@ describe('the shop', () =>
         expect(Object.entries(manifest.shop).map(([name, route]) => `${ name } ${ route.method } ${ route.path }`).sort()).toEqual([
             'balance GET /shop/balance',
             'choose POST /shop/chosen',
-            'claim POST /shop/earnings/claim',
             'collection GET /shop/collection',
-            'earnings GET /shop/earnings',
             'one GET /shop/orders/:id',
             'order POST /shop/orders',
             'orders GET /shop/orders',
@@ -1479,7 +1289,7 @@ describe('the shop', () =>
         expect(told).toEqual([]);
     });
 
-    it('orders a look, hands in its transaction and reads the orders, the wallet and the earnings, telling the port who asked', async () =>
+    it('orders a look, hands in its transaction and reads the orders and the wallet, telling the port who asked', async () =>
     {
         const told: unknown[][] = [];
         const app = shopAs(told);
@@ -1493,8 +1303,6 @@ describe('the shop', () =>
         expect(await read('/shop/orders')).toEqual(ANSWERS.orders);
         expect(await read(`/shop/orders/${ ORDER.id }`)).toEqual(ORDER);
         expect(await read('/shop/balance')).toEqual(ANSWERS.balance);
-        expect(await read('/shop/earnings')).toEqual(ANSWERS.earnings);
-        expect(await (await post(app, '/shop/earnings/claim', {})).json()).toEqual(CALL);
 
         expect(told).toEqual([
             ['state', 'somebody'],
@@ -1504,9 +1312,7 @@ describe('the shop', () =>
             ['orders', 'somebody', 'abc'],
             ['orders', 'somebody', null],
             ['one', 'somebody', ORDER.id],
-            ['balance', 'somebody'],
-            ['earnings', 'somebody'],
-            ['claim', 'somebody']
+            ['balance', 'somebody']
         ]);
     });
 
@@ -1765,7 +1571,7 @@ describe('the owner\'s view of the vault', () =>
             identity: {
                 principal: () => Promise.resolve({ userId: 'somebody', handle: 'somebody', isMinor: false, sessionId: 'a-session' })
             },
-            admin: Object.fromEntries(['vault', 'fee', 'ceiling', 'fees', 'pause', 'staff', 'setStaff', 'log', 'people', 'person', 'history', 'note', 'suspend', 'lift', 'clear', 'signOut', 'minor', 'reports', 'reportsWaiting', 'report', 'review', 'play', 'switchGame', 'liveMatches', 'waitingTables', 'voidMatch', 'closeTable', 'overview', 'checks', 'closeCheck', 'live', 'notice', 'putNotice', 'endNotice', 'shop', 'shopItem', 'shopFeature', 'shopOrders', 'giveLook', 'takeLook', 'shopMoney', 'shopWithdraw', 'shopShare', 'shopSeller', 'shopPause', 'shopRefund', 'minters', 'minterGrant', 'minterRevoke', 'minterSent', 'invites', 'system', 'systemPlayers', 'switchSystem', 'setSystemGames', 'setSystemSettings', 'retireSystemPlayer'].map((verb) => [verb, (...said: unknown[]) =>
+            admin: Object.fromEntries(['vault', 'fee', 'ceiling', 'fees', 'pause', 'staff', 'setStaff', 'log', 'people', 'person', 'history', 'note', 'suspend', 'lift', 'clear', 'signOut', 'minor', 'reports', 'reportsWaiting', 'report', 'review', 'play', 'switchGame', 'liveMatches', 'waitingTables', 'voidMatch', 'closeTable', 'overview', 'checks', 'closeCheck', 'live', 'notice', 'putNotice', 'endNotice', 'shop', 'shopItem', 'shopFeature', 'shopOrders', 'giveLook', 'takeLook', 'shopMoney', 'shopWithdraw', 'shopSeller', 'shopPause', 'shopRefund', 'minters', 'minterGrant', 'minterRevoke', 'minterSent', 'system', 'systemPlayers', 'switchSystem', 'setSystemGames', 'setSystemSettings', 'retireSystemPlayer'].map((verb) => [verb, (...said: unknown[]) =>
             {
                 told.push([verb, ...said]);
 
@@ -2181,7 +1987,6 @@ describe('the owner\'s view of the vault', () =>
         const answers = [
             await sent(app, '/shop/money'),
             await sent(app, '/shop/money/withdraw', { amount: '5000000000000000000' }),
-            await sent(app, '/shop/money/share', { bps: 1500 }),
             await sent(app, '/shop/money/seller', { address: '0x00000000000000000000000000000000000000aa' }),
             await sent(app, '/shop/money/pause', { paused: true }),
             await sent(app, `/shop/orders/${ order }/refund`, { reason: 'It delivered nothing' })
@@ -2197,15 +2002,13 @@ describe('the owner\'s view of the vault', () =>
         expect(told).toEqual([
             ['shopMoney', 'somebody'],
             ['shopWithdraw', 'somebody', '5000000000000000000'],
-            ['shopShare', 'somebody', 1500],
             ['shopSeller', 'somebody', '0x00000000000000000000000000000000000000aa'],
             ['shopPause', 'somebody', true],
             ['shopRefund', 'somebody', order, { reason: 'It delivered nothing' }]
         ]);
         expect((await sent(app, `/shop/orders/${ order }/refund`, { reason: 'no' })).status).toBe(422);
-        expect((await sent(app, '/shop/money/share', { bps: 'all' })).status).toBe(422);
         expect((await sent(app, '/shop/money/pause', {})).status).toBe(422);
-        expect(told).toHaveLength(6);
+        expect(told).toHaveLength(5);
     });
 
     it('answers anybody who may not see or change the NFT minter\'s roles as a page that is not there, and takes a change only in the shapes the wire offers', async () =>
@@ -2251,17 +2054,6 @@ describe('the owner\'s view of the vault', () =>
 
         expect(response.status).toBe(200);
         expect(await response.json()).toEqual({ change: id, call });
-    });
-
-    it('answers anybody who may not run invites as a page that is not there', async () =>
-    {
-        const told: unknown[][] = [];
-        const app = owned(told, null);
-        const response = await sent(app, '/invites');
-        const body = await response.json() as { error: { code: string; message: string } };
-
-        expect([response.status, body.error.code, body.error.message]).toEqual([404, 'not-found', 'Nothing there.']);
-        expect(told).toEqual([['invites', 'somebody']]);
     });
 
     it('hands the owner\'s wallet the shop\'s call as the port composed it', async () =>

@@ -18,8 +18,6 @@ import type { CataloguePort } from './api/games/games.contract.ts';
 import { gamesRoutes } from './api/games/games.contract.ts';
 import type { GroupPort } from './api/groups/groups.contract.ts';
 import { groupsRoutes } from './api/groups/groups.contract.ts';
-import type { InvitePort } from './api/invites/invites.contract.ts';
-import { invitesRoutes } from './api/invites/invites.contract.ts';
 import type { MarketPort } from './api/markets/markets.contract.ts';
 import { marketsRoutes } from './api/markets/markets.contract.ts';
 import type { MatchPort } from './api/matches/matches.contract.ts';
@@ -60,7 +58,6 @@ export type Ports =
     & { vault: VaultPort }
     & { donate: DonatePort }
     & { markets: MarketPort }
-    & { invites: InvitePort }
     & { table: TablePort; party: PartyPort }
     & { match: MatchPort }
     & { support: SupportPort }
@@ -88,7 +85,6 @@ export function buildApi(ports: Ports)
         ...profileRoutes(ports, session),
         ...adminRoutes(ports, session),
         ...vaultRoutes(ports, session),
-        ...invitesRoutes(ports, session),
         ...shopRoutes(ports, session),
         ...donationsRoutes(ports, session),
         ...marketsRoutes(ports, session),

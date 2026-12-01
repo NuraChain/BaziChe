@@ -107,7 +107,6 @@ describe('a guest session', () =>
         expect(await (await get(app, '/vault')).json()).toEqual({ configured: false });
         expect(await (await get(app, '/donations')).json()).toEqual({ open: false });
         expect(await (await get(app, '/markets')).json()).toEqual({ open: false });
-        expect(await (await get(app, '/invites/earnings')).json()).toEqual({ tables: false });
         expect(await (await get(app, '/chain/profile')).json()).toEqual({ configured: false, registry: '', chainId: '', record: '' });
         expect(await (await get(app, '/shop')).json()).toEqual({ open: false, items: [], featured: 'glow', may: 'yes' });
         expect(reached).toEqual(['shop.state']);
@@ -120,7 +119,6 @@ describe('a guest session', () =>
         const asks: [string, unknown][] = [
             ['/vault/deposit', { amount: '1' }],
             ['/vault/withdraw', { amount: '1' }],
-            ['/shop/earnings/claim', {}],
             ['/chain/profile/publish', {}],
             ['/tables/a-table/stake', {}],
             ['/tables/quick/stake', { game: 'ludo', stake: '1' }]

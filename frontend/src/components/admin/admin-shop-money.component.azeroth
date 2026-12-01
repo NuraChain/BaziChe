@@ -2,7 +2,7 @@ import { createResource, Link } from 'azerothjs';
 
 import { may } from '../../../../backend/src/contract.ts';
 import { client, type WalletCall } from '../../api.ts';
-import { bpsOf, nuraOf, parseNura } from '../../lib/nura.ts';
+import { nuraOf, parseNura } from '../../lib/nura.ts';
 import { ownerSends } from '../../lib/owner-call.ts';
 import { shortAddress } from '../../lib/wallet.ts';
 import { useLocale } from '../../stores/locale.store.ts';
@@ -34,17 +34,11 @@ export default component AdminShopMoney()
 
     state withdrawTold = null as string | null;
 
-    state shareText = '';
-
-    state shareTold = null as string | null;
-
     state sellerText = '';
 
     state sellerTold = null as string | null;
 
     const nura = (wei: string | bigint) => locale.n(nuraOf(wei), { maximumFractionDigits: 4 });
-
-    const percent = (bps: number) => locale.n(bps / 10_000, { style: 'percent', maximumFractionDigits: 2 });
 
     derived held = money.data() ?? null;
 
@@ -67,10 +61,6 @@ export default component AdminShopMoney()
     derived holds = open === null ? '' : nura(open.held);
 
     derived solvent = open?.solvent ?? true;
-
-    derived share = open === null ? '' : percent(open.share);
-
-    derived maxShare = open === null ? '' : percent(open.maxShare);
 
     derived paused = open?.paused ?? false;
 
@@ -123,12 +113,6 @@ export default component AdminShopMoney()
         withdrawTold = null;
     };
 
-    const typedShare = (value: string) =>
-    {
-        shareText = value;
-        shareTold = null;
-    };
-
     const typedSeller = (value: string) =>
     {
         sellerText = value;
@@ -155,22 +139,6 @@ export default component AdminShopMoney()
     {
         withdrawText = open === null ? '' : String(nuraOf(open.revenue));
         withdrawTold = null;
-    };
-
-    const changeShare = async () =>
-    {
-        const bps = bpsOf(shareText);
-
-        if (bps === null || open === null || bps > open.maxShare)
-        {
-            shareTold = locale.t('admin.shopMoney.shareBad', { max: maxShare });
-            return;
-        }
-
-        if (await act(() => client.admin.shopShare({ input: { bps } }), locale.t('admin.shopMoney.shareDone', { share: percent(bps) })))
-        {
-            shareText = '';
-        }
     };
 
     const changeSeller = async () =>
@@ -250,10 +218,6 @@ export default component AdminShopMoney()
                         <dd class="flex" data-solvent={ solvent ? 'yes' : 'no' }>
                             <Badge dot text={ solvent ? locale.t('admin.shopMoney.solvent') : locale.t('admin.shopMoney.short') } tone={ solvent ? 'live' : 'danger' } />
                         </dd>
-                    </div>
-                    <div class="flex flex-col gap-1 rounded-tile border border-line bg-field p-3" data-fact="share">
-                        <dt class="text-ui-xs text-muted">{ locale.t('admin.shopMoney.share') }</dt>
-                        <dd class="text-ui-lg font-semibold text-text"><span class="tally">{ share }</span></dd>
                     </div>
                 </dl>
 
@@ -336,23 +300,6 @@ export default component AdminShopMoney()
                                 />
                                 <Button variant="ghost" onClick={ allRevenue }>{ locale.t('vault.max') }</Button>
                                 <Button variant="outline" loading={ vaults.busy() } onClick={ () => void withdraw() }>{ locale.t('admin.shopMoney.withdrawSend') }</Button>
-                            </div>
-                        </Field>
-                        <Field id="admin-shop-share" label={ locale.t('admin.shopMoney.shareLabel') } hint={ locale.t('admin.shopMoney.shareHint', { max: maxShare }) } error={ shareTold }>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <Input
-                                    id="admin-shop-share"
-                                    class="min-w-40 flex-1"
-                                    value={ shareText }
-                                    inputmode="decimal"
-                                    autocomplete="off"
-                                    enterkeyhint="send"
-                                    invalid={ shareTold !== null }
-                                    describedBy={ shareTold !== null ? 'admin-shop-share-error' : 'admin-shop-share-hint' }
-                                    onInput={ typedShare }
-                                    onEnter={ () => void changeShare() }
-                                />
-                                <Button variant="outline" loading={ vaults.busy() } onClick={ () => void changeShare() }>{ locale.t('admin.shopMoney.shareSend') }</Button>
                             </div>
                         </Field>
                     </Panel>

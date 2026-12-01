@@ -1,13 +1,11 @@
 import { BadRequestError, ConflictError } from '@azerothjs/http';
 import type { ServerConfig } from '../../core/env.ts';
 import { readSessionToken } from '../../core/http/auth.ts';
-import type { Notification } from '../notifications/notifications.contract.ts';
 import type { WriteListener } from '../../core/realtime/live.ts';
 import type { GrantedRole, StaffRole } from '../admin/admin.contract.ts';
 import { isDeviceId } from '../devices/index.ts';
 import { namesDevice } from '../devices/devices.contract.ts';
 import type { createDeviceService } from '../devices/index.ts';
-import type { createInviteService } from '../invites/index.ts';
 import type { createNotifyService } from '../notifications/index.ts';
 import { worn, type ProfileLooks } from '../shop/shop.contract.ts';
 import type { createIdentityService } from './auth.service.ts';
@@ -20,8 +18,6 @@ export interface IdentityPortDeps
     live?: WriteListener;
     device: ReturnType<typeof createDeviceService>;
     courtesy: (what: string, run: () => Promise<void>) => Promise<void>;
-    invites: ReturnType<typeof createInviteService>;
-    tell: (input: { userId: string; kind: Notification['kind']; actorId: string | null; ref: Record<string, string>; dedupeKey: string }) => Promise<void>;
     ringRooms: (userId: string) => Promise<void>;
     notify: ReturnType<typeof createNotifyService>;
     ringProfile: (userId: string) => Promise<void>;
@@ -30,7 +26,7 @@ export interface IdentityPortDeps
 }
 
 /** The identity port: signing in and out, the session's account, and changing one's own profile. */
-export function createIdentityPort({ identity, live, device, courtesy, invites, tell, ringRooms, notify, ringProfile, config, roleOf }: IdentityPortDeps): IdentityPort
+export function createIdentityPort({ identity, live, device, courtesy, ringRooms, notify, ringProfile, config, roleOf }: IdentityPortDeps): IdentityPort
 {
     // Secure cookies require TLS, and the browser silently drops a Secure cookie on plain http -
     // which in development is every request. Decided from configuration, never from a header a
@@ -112,19 +108,6 @@ export function createIdentityPort({ identity, live, device, courtesy, invites, 
         {
             const result = await identity.signInWithWallet(input);
             const { userId, sessionId } = result.principal;
-
-            if (result.created)
-            {
-                await courtesy('referral', async () =>
-                {
-                    const inviterId = await invites.refer(userId, input.invite);
-
-                    if (inviterId !== null)
-                    {
-                        await tell({ userId: inviterId, kind: 'invite-joined', actorId: userId, ref: {}, dedupeKey: `invite-joined:${ userId }` });
-                    }
-                });
-            }
 
             if (input.device !== undefined && namesDevice(result.proof.message, input.device.id))
             {

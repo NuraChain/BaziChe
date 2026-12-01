@@ -114,7 +114,6 @@ export const shop = {
     'shop.refused.shop-hash': 'That transaction is already paying for another order.',
     'shop.refused.shop-funds': 'Your wallet does not hold enough NURA for this.',
     'shop.refused.shop-refused': 'NuraChain would refuse that payment, so your wallet was not asked.',
-    'shop.refused.shop-nothing': 'There is nothing to claim yet.',
     'shop.gift.title': 'Send {look} to a friend',
     'shop.gift.search': 'Search your friends',
     'shop.gift.none': 'Add a friend first, and then you can send them looks.',
@@ -192,9 +191,5 @@ export const shop = {
     'shop.order.paid': 'Paid',
     'shop.order.expired': 'Ran out',
     'shop.order.failed': 'Refused',
-    'shop.order.refunded': 'Refunded',
-    'shop.collection.earnings': 'From people you invited',
-    'shop.collection.earningsLead': 'You get {share} of what the people you brought in spend in the shop.',
-    'shop.claim': 'Claim {amount} NURA',
-    'shop.claimed': 'Your NURA is on its way to your wallet.'
+    'shop.order.refunded': 'Refunded'
 };

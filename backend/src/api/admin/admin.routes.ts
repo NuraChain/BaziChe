@@ -17,7 +17,6 @@ import {
     adminGameInput,
     adminGiveInput,
     adminHistoryQuery,
-    adminInvites,
     adminLiftInput,
     adminLive,
     adminLiveQuery,
@@ -97,9 +96,6 @@ export function adminRoutes(ports: { admin: AdminPort; support: SupportPort }, s
 
             fee: routes.post('/vault/fee', { input: adminFeeInput, output: walletCall },
                 async (context) => onlyAdmin(await ports.admin.fee(context.principal.userId, context.input.bps))),
-
-            share: routes.post('/vault/share', { input: adminFeeInput, output: walletCall },
-                async (context) => onlyAdmin(await ports.admin.share(context.principal.userId, context.input.bps))),
 
             gameFee: routes.post('/vault/game-fee', { input: adminGameFeeInput, output: walletCall },
                 async (context) => onlyAdmin(await ports.admin.gameFee(context.principal.userId, context.input.game, context.input.bps))),
@@ -244,9 +240,6 @@ export function adminRoutes(ports: { admin: AdminPort; support: SupportPort }, s
             shopWithdraw: routes.post('/shop/money/withdraw', { input: vaultAmountInput, output: walletCall },
                 async (context) => onlyAdmin(await ports.admin.shopWithdraw(context.principal.userId, context.input.amount))),
 
-            shopShare: routes.post('/shop/money/share', { input: adminFeeInput, output: walletCall },
-                async (context) => onlyAdmin(await ports.admin.shopShare(context.principal.userId, context.input.bps))),
-
             shopSeller: routes.post('/shop/money/seller', { input: adminRefereeInput, output: walletCall },
                 async (context) => onlyAdmin(await ports.admin.shopSeller(context.principal.userId, context.input.address))),
 
@@ -270,9 +263,6 @@ export function adminRoutes(ports: { admin: AdminPort; support: SupportPort }, s
 
             shopPause: routes.post('/shop/money/pause', { input: adminPauseInput, output: walletCall },
                 async (context) => onlyAdmin(await ports.admin.shopPause(context.principal.userId, context.input.paused))),
-
-            invites: routes.get('/invites', { output: adminInvites },
-                async (context) => onlyAdmin(await ports.admin.invites(context.principal.userId))),
 
             system: routes.get('/system', { output: adminSystem },
                 async (context) => onlyAdmin(await ports.admin.system(context.principal.userId))),

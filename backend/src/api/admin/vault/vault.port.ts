@@ -3,8 +3,8 @@ import { record, staffRefusal } from '../staff/staff.service.ts';
 import type { AdminPort } from '../admin.types.ts';
 import type { AdminKit } from '../admin.port.ts';
 
-/** The admin port's part for the vault's fees, shares, referee, ceilings and pause, and the stake rate. */
-export function createAdminVaultPort({ ableTo, db, vaultAdmin }: AdminKit): Pick<AdminPort, 'vault' | 'fee' | 'share' | 'gameFee' | 'referee' | 'ceiling' | 'fees' | 'pause' | 'stakeRate' | 'setStakeRate'>
+/** The admin port's part for the vault's fees, referee, ceilings and pause, and the stake rate. */
+export function createAdminVaultPort({ ableTo, db, vaultAdmin }: AdminKit): Pick<AdminPort, 'vault' | 'fee' | 'gameFee' | 'referee' | 'ceiling' | 'fees' | 'pause' | 'stakeRate' | 'setStakeRate'>
 {
     return {
         async vault(me)
@@ -18,12 +18,6 @@ export function createAdminVaultPort({ ableTo, db, vaultAdmin }: AdminKit): Pick
             const actor = await ableTo(me, 'wallet');
 
             return actor === null || actor.address === null ? null : await vaultAdmin.fee(actor.address, feeBps);
-        },
-        async share(me, shareBps)
-        {
-            const actor = await ableTo(me, 'wallet');
-
-            return actor === null || actor.address === null ? null : await vaultAdmin.share(actor.address, shareBps);
         },
         async gameFee(me, game, feeBps)
         {

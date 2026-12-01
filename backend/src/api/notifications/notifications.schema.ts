@@ -18,12 +18,6 @@ export const notificationKind = enumOf([
      */
     'turn',
 
-    /** Somebody's account was made through the reader's link. */
-    'invite-joined',
-
-    /** Somebody who came in through the reader's link has played a first game, and the invite counts. */
-    'invite-played',
-
     /** A friend bought the reader a look, and it is theirs now. */
     'gift',
 

@@ -17,7 +17,6 @@ import type { createParties } from '../tables/tables.contract.ts';
 import type { createTableService } from '../tables/index.ts';
 import { createVaultAdmin } from '../vault/index.ts';
 import type { createStakeService } from '../vault/index.ts';
-import { createInviteAdmin } from './invites/invites.service.ts';
 import { createLiveService } from './overview/overview.live.ts';
 import { createMarketsMoney } from './markets/markets.money.ts';
 import { createMintersAdmin } from './minters/minters.service.ts';
@@ -42,7 +41,6 @@ import { createAdminNoticesPort } from './notices/notices.port.ts';
 import { createAdminShopPort } from './shop/shop.port.ts';
 import { createAdminMarketsPort } from './markets/markets.port.ts';
 import { createAdminMintersPort } from './minters/minters.port.ts';
-import { createAdminInvitesPort } from './invites/invites.port.ts';
 import { createAdminSystemPort } from './system/system.port.ts';
 
 /** What createAdminPort is given by the composition root. */
@@ -101,8 +99,6 @@ function adminKit(deps: AdminPortDeps)
     const seasons = createSeasonService(db);
 
     const shopAdmin = createShopAdmin(db);
-
-    const inviteAdmin = createInviteAdmin(db, shownOwners);
 
     const stuckNow = async () =>
     {
@@ -168,12 +164,11 @@ function adminKit(deps: AdminPortDeps)
             return null;
         }
 
-        const [history, games, paid, looks, invites] = await Promise.all([
+        const [history, games, paid, looks] = await Promise.all([
             team.about(found.id, null),
             match.history(found.id, null),
             vaults.configured ? stakes.games(found.id, null) : { games: [] },
-            shopAdmin.looksOf(found.id),
-            inviteAdmin.ofPerson(found.id)
+            shopAdmin.looksOf(found.id)
         ]);
 
         return {
@@ -182,12 +177,11 @@ function adminKit(deps: AdminPortDeps)
             ...(history.cursor === undefined ? {} : { historyCursor: history.cursor }),
             games: games.matches,
             paidGames: paid.games,
-            looks,
-            invites
+            looks
         };
     };
 
-    return { ...deps, systemAdmin, vaultAdmin, shopFunds, team, desk, plays, onlineNow, seasons, shopAdmin, inviteAdmin, stuckNow, playNow, marketsFunds, minterDesk, afterVoid, reportOf, personOf };
+    return { ...deps, systemAdmin, vaultAdmin, shopFunds, team, desk, plays, onlineNow, seasons, shopAdmin, stuckNow, playNow, marketsFunds, minterDesk, afterVoid, reportOf, personOf };
 }
 
 /** What every area of the admin port is built from. */
@@ -209,7 +203,6 @@ export function createAdminPort(deps: AdminPortDeps): AdminPort
         ...createAdminShopPort(kit),
         ...createAdminMarketsPort(kit),
         ...createAdminMintersPort(kit),
-        ...createAdminInvitesPort(kit),
         ...createAdminSystemPort(kit)
     };
 }

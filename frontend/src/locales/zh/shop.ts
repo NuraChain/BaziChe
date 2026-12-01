@@ -117,7 +117,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.refused.shop-hash': '这笔交易已经在为另一个订单付款。',
     'shop.refused.shop-funds': '你的钱包里没有足够的 NURA。',
     'shop.refused.shop-refused': 'NuraChain 会拒绝这笔付款，所以没有询问你的钱包。',
-    'shop.refused.shop-nothing': '暂时没有可以领取的。',
     'shop.gift.title': '把{look}送给朋友',
     'shop.gift.search': '搜索你的好友',
     'shop.gift.none': '先添加一位好友，然后就能送他外观了。',
@@ -195,9 +194,5 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.order.paid': '已付款',
     'shop.order.expired': '已过期',
     'shop.order.failed': '已拒绝',
-    'shop.order.refunded': '已退款',
-    'shop.collection.earnings': '来自你邀请的人',
-    'shop.collection.earningsLead': '你邀请来的人在商店的消费中，有 {share} 归你。',
-    'shop.claim': '领取 {amount} NURA',
-    'shop.claimed': '你的 NURA 正在转入钱包。'
+    'shop.order.refunded': '已退款'
 };

@@ -13,8 +13,7 @@ export const SHOP_REFUSALS = {
     'shop-order': 404,
     'shop-hash': 409,
     'shop-funds': 409,
-    'shop-refused': 409,
-    'shop-nothing': 409
+    'shop-refused': 409
 } as const satisfies Record<string, 404 | 409 | 422>;
 
 export type ShopRefusal = keyof typeof SHOP_REFUSALS;

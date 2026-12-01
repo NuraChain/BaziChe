@@ -28,11 +28,6 @@ export const routes: PageRoute[] = [
         guard: signedOutPerson
     },
     {
-        path: '/join/:code',
-        lazy: chunk(() => import('./pages/join.page.azeroth')),
-        render: 'client'
-    },
-    {
         path: '/admin',
         lazy: chunk(() => import('./components/admin/admin-shell.component.azeroth')),
         render: 'client',
@@ -49,7 +44,6 @@ export const routes: PageRoute[] = [
             { path: 'reports/:id', lazy: chunk(() => import('./pages/admin/report.page.azeroth')), guard: requireAbility('reports') },
             { path: 'play', lazy: chunk(() => import('./pages/admin/play.page.azeroth')), guard: requireAbility('play') },
             { path: 'shop', lazy: chunk(() => import('./pages/admin/shop.page.azeroth')), guard: requireAbility('shop') },
-            { path: 'invites', lazy: chunk(() => import('./pages/admin/invites.page.azeroth')), guard: requireAbility('invites') },
             { path: 'system', lazy: chunk(() => import('./pages/admin/system.page.azeroth')), guard: requireAbility('system') },
             { path: 'notice', lazy: chunk(() => import('./pages/admin/notice.page.azeroth')), guard: requireAbility('notice') },
             { path: 'seasons', lazy: chunk(() => import('./pages/admin/seasons.page.azeroth')), guard: requireAbility('seasons') },
@@ -75,7 +69,6 @@ export const routes: PageRoute[] = [
             { path: 'play/:id', lazy: chunk(() => import('./pages/app/play.page.azeroth')), meta: defineMeta({ tab: 'games', parent: '/app/games', immersive: true }) },
             { path: 'friends', lazy: chunk(() => import('./pages/app/friends.page.azeroth')), meta: defineMeta({ title: 'app.nav.friends', tab: 'friends' }) },
             { path: 'people/:handle', lazy: chunk(() => import('./pages/app/person.page.azeroth')), meta: defineMeta({ tab: 'friends', parent: '/app/friends' }) },
-            { path: 'invite', lazy: chunk(() => import('./pages/app/invite.page.azeroth')), meta: defineMeta({ title: 'invite.page.title', tab: 'friends', parent: '/app/friends' }) },
             { path: 'chats', lazy: chunk(() => import('./pages/app/chats.page.azeroth')), meta: defineMeta({ title: 'app.nav.chats', tab: 'chats', messenger: true }) },
             { path: 'chats/:id', lazy: chunk(() => import('./pages/app/chat.page.azeroth')), meta: defineMeta({ tab: 'chats', parent: '/app/chats', immersive: true, messenger: true }) },
             { path: 'channels/:slug', lazy: chunk(() => import('./pages/app/channel.page.azeroth')), meta: defineMeta({ tab: 'chats', parent: '/app/chats' }) },

@@ -7,8 +7,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.share': 'प्रोफ़ाइल शेयर करो',
     'me.looks': 'तुम्हारा कलेक्शन',
     'me.looksLead': 'तुम्हारी प्रोफ़ाइल और मेज़ों के लिए लुक',
-    'me.invite': 'दोस्तों को बुलाओ',
-    'me.inviteLead': 'तुम्हारा लिंक, और उससे कौन जुड़ा',
 
     'list.separator': ', ',
     'record.title': 'रिकॉर्ड',
@@ -136,9 +134,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.safety.onlineHint': 'दोस्तों को हरा डॉट दिखता है और यह कि तुम क्या खेल रहे हो।',
     'settings.safety.donations': 'देखने वाले तुम्हें NURA भेज सकें',
     'settings.safety.donationsHint': 'बंद रहने पर तुम्हारे गेम देखने वाला कोई भी तुम्हें NURA नहीं भेज पाएगा।',
-    'settings.safety.inviteBoard': 'मुझे सबसे ज़्यादा न्योते देने वालों में दिखाओ',
-    'settings.safety.inviteBoardHint': 'बंद करने पर तुम्हारा नाम इस सूची में नहीं आएगा। तुम्हारे दोस्त जैसे हैं वैसे रहेंगे।',
-    'settings.safety.inviteBoardLocked': '18 से कम उम्र के खिलाड़ी कभी इस सूची में नहीं दिखते।',
     'settings.safety.reports': 'मेरी रिपोर्ट',
     'settings.safety.reportsLead': 'तुम्हारी भेजी हर रिपोर्ट, और वह कहाँ तक पहुँची।',
 
@@ -148,7 +143,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.notifications.groups': 'किसी ग्रुप या चैनल में जोड़ा जाना',
     'settings.notifications.turns': 'गेम्स: तुम्हारी बारी, और गेम शुरू होना',
     'settings.notifications.gifts': 'तुम्हें भेजे गए तोहफ़े और NURA',
-    'settings.notifications.inviting': 'जिन दोस्तों को तुमने बुलाया',
     'settings.notifications.calls': 'कॉल: बजती हुई कॉल, छूटी हुई कॉल और किसी ग्रुप में शुरू होती वॉइस चैट',
     'settings.notifications.haptics': 'वाइब्रेशन',
     'settings.notifications.hapticsHint': 'जब टेबल तैयार हो, हाथ जीता जाए या कोई इशारा पहुँचे, तो एक छोटी-सी थरथराहट।',

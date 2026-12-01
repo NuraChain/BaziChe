@@ -14,7 +14,6 @@ import { Table } from '../tables/index.ts';
 import { User } from '../auth/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import type { VaultState } from './vault.types.ts';
-import { inviterWalletOf } from '../invites/index.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/reconcile.contract.ts';
 import { escrowVerdict } from '../reconcile/index.ts';
 import { gameOff, gameOn, lockTable, lockingAt, stillLocking, tableRefusal } from '../tables/index.ts';
@@ -962,9 +961,7 @@ export function createStakeService(db: DataSource, vault: Vault, hooks: StakeHoo
                 throw halted();
             }
 
-            const inviter = await inviterWalletOf(db, me, owner);
-
-            return wireCall(owner, await vault.depositCall(wei, inviter === null ? null : getAddress(inviter)));
+            return wireCall(owner, await vault.depositCall(wei));
         },
 
         async withdraw(me: string, amount: string)

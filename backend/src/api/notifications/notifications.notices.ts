@@ -1,4 +1,4 @@
-export const NOTICES = ['invites', 'requests', 'messages', 'groups', 'turns', 'gifts', 'inviting', 'calls'] as const;
+export const NOTICES = ['invites', 'requests', 'messages', 'groups', 'turns', 'gifts', 'calls'] as const;
 
 export type Notice = typeof NOTICES[number];
 
@@ -13,8 +13,6 @@ export const NOTICE_OF: Readonly<Record<string, Notice>> = {
     'table-removed': 'invites',
     'message': 'messages',
     'turn': 'turns',
-    'invite-joined': 'inviting',
-    'invite-played': 'inviting',
     'gift': 'gifts',
     'donation': 'gifts',
     'channel-invite': 'groups',

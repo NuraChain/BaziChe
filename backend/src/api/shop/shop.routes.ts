@@ -1,12 +1,9 @@
 import { feature } from '@azerothjs/http/api';
 import { offChain, type SessionGuard } from '../../core/http/auth.ts';
-import { walletCall } from '../../core/lib/wire.ts';
 import {
     shopBalance,
     shopChooseInput,
-    shopCollection,
-    shopEarnings,
-    shopOrder,
+    shopCollection, shopOrder,
     shopOrderInput,
     shopOrders,
     shopOrdersQuery,
@@ -55,15 +52,7 @@ export function shopRoutes(ports: { shop: ShopPort }, session: SessionGuard)
             one: routes.get('/orders/:id', { output: shopOrder }, (context) => ports.shop.one(context.principal.userId, context.params.id)),
 
             sent: routes.post('/orders/:id/sent', { input: shopSentInput, output: shopOrder },
-                (context) => ports.shop.sent(context.principal.userId, context.params.id, context.input.hash)),
-
-            earnings: routes.get('/earnings', { output: shopEarnings }, (context) => ports.shop.earnings(context.principal.userId)),
-
-            claim: routes.post('/earnings/claim', { output: walletCall }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.shop.claim(context.principal.userId);
-            })
+                (context) => ports.shop.sent(context.principal.userId, context.params.id, context.input.hash))
         }))
     };
 }

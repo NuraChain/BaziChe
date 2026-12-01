@@ -1,7 +1,6 @@
 import { ApiError } from '../api.ts';
 import { isStaffRefusal } from '../../../backend/src/contract.ts';
 import { STAFF_ROLES, type ReportStatus, type StaffRole } from '../../../backend/src/contract.ts';
-import type { InviteFlag } from '../../../backend/src/contract.ts';
 import { SHOP_COLLECTIONS } from '../../../backend/src/contract.ts';
 import { isSkill, type Skill } from '../../../backend/src/contract.ts';
 import { normalizeName } from '../../../backend/src/contract.ts';
@@ -28,13 +27,6 @@ export const SKILL_WORDS: Record<Skill, MessageKey> = {
     intermediate: 'admin.systemPage.skill.intermediate',
     advanced: 'admin.systemPage.skill.advanced',
     'semi-pro': 'admin.systemPage.skill.semi-pro'
-};
-
-/** What a counted invite's flag says it saw. */
-export const FLAG_WORDS: Record<InviteFlag, MessageKey> = {
-    quick: 'admin.reward.flag.quick',
-    ring: 'admin.reward.flag.ring',
-    many: 'admin.reward.flag.many'
 };
 
 export const ROLE_IN: Record<StaffRole, MessageKey> = {

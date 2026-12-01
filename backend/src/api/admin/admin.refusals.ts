@@ -17,7 +17,6 @@ export const STAFF_REFUSALS = {
     'staff-look-kept': 409,
     'staff-shop-off': 409,
     'staff-order-unpaid': 409,
-    'staff-shop-share': 422,
     'staff-shop-address': 422,
     'staff-shop-amount': 422,
     'staff-shop-role': 409,

@@ -7,8 +7,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.share': 'Partager le profil',
     'me.looks': 'Ta collection',
     'me.looksLead': 'Des styles pour ton profil et tes tables',
-    'me.invite': 'Inviter des amis',
-    'me.inviteLead': 'Ton lien, et qui l’a suivi',
 
     'list.separator': ', ',
     'record.title': 'Bilan',
@@ -136,9 +134,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.safety.onlineHint': 'Tes amis voient un point vert et à quoi tu joues.',
     'settings.safety.donations': 'Laisser ceux qui regardent t’envoyer des NURA',
     'settings.safety.donationsHint': 'Désactivé, personne qui regarde tes parties ne peut t’envoyer de NURA.',
-    'settings.safety.inviteBoard': 'M’afficher parmi les meilleurs parrains',
-    'settings.safety.inviteBoardHint': 'Désactivé, votre nom n’apparaît pas parmi les meilleurs parrains. Vos amis restent tels quels.',
-    'settings.safety.inviteBoardLocked': 'Les joueurs de moins de 18 ans n’apparaissent jamais parmi les meilleurs parrains.',
     'settings.safety.reports': 'Mes signalements',
     'settings.safety.reportsLead': 'Chaque signalement que tu envoies, et où il en est.',
 
@@ -148,7 +143,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.notifications.groups': 'Ajout à un groupe ou une chaîne',
     'settings.notifications.turns': 'Parties : ton tour, et une partie qui commence',
     'settings.notifications.gifts': 'Cadeaux et NURA qu’on t’envoie',
-    'settings.notifications.inviting': 'Les amis que tu as invités',
     'settings.notifications.calls': 'Appels : un appel qui sonne, ceux que vous avez manqués et un chat vocal qui commence dans un groupe',
     'settings.notifications.haptics': 'Vibration',
     'settings.notifications.hapticsHint': 'Une petite vibration quand une table est prête, qu’une main est gagnée ou qu’un geste aboutit.',

@@ -1,7 +1,6 @@
-import { In, IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
+import { In, type DataSource, type EntityManager } from 'typeorm';
 
 import { User } from '../../auth/index.ts';
-import { Referral } from '../../invites/index.ts';
 import { MatchPlayer } from '../../matches/index.ts';
 import { Match } from '../../matches/index.ts';
 import { PlayerStats } from '../../matches/index.ts';
@@ -131,8 +130,6 @@ async function factsOf(runner: EntityManager, userId: string): Promise<Facts>
         .where(`t.host_id = :userId and ${ PLAYED_OUT } and ${ own }`, { userId })
         .getRawOne<{ count: number }>();
 
-    const invited = await runner.getRepository(Referral).count({ where: { inviterId: userId, countedAt: Not(IsNull()) } });
-
     const games = new Map<string, LadderFacts>();
     const of = (game: string) =>
     {
@@ -192,8 +189,7 @@ async function factsOf(runner: EntityManager, userId: string): Promise<Facts>
             wonFull: wins((row) => row.seats >= 4),
             wonTurns: wins((row) => row.mode === 'turns'),
             wonLive: wins((row) => row.mode === 'live'),
-            wonDuel: wins((row) => row.seats === 2),
-            invited
+            wonDuel: wins((row) => row.seats === 2)
         }
     };
 }

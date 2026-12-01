@@ -11,7 +11,6 @@ import type { OrderState } from '../shop.policy.ts';
 @Check('shop_orders_state_known', `state in ('quoted', 'sent', 'paid', 'expired', 'failed', 'refunded')`)
 @Check('shop_orders_price_positive', `price > 0`)
 @Check('shop_orders_buyer_shape', `buyer_address ~ '^0x[0-9a-f]{40}$'`)
-@Check('shop_orders_referrer_shape', `referrer_address is null or referrer_address ~ '^0x[0-9a-f]{40}$'`)
 @Check('shop_orders_hash_shape', `tx_hash is null or tx_hash ~ '^0x[0-9a-f]{64}$'`)
 @Check('shop_orders_sent_has_hash', `state <> 'sent' or tx_hash is not null`)
 @Check('shop_orders_paid_when', `(state in ('paid', 'refunded')) = (paid_at is not null)`)
@@ -44,9 +43,6 @@ export class ShopOrder
     /** The wallet the quote names, the only one that may pay it. */
     @Column({ name: 'buyer_address', type: 'varchar', length: 42 })
     buyerAddress!: string;
-
-    @Column({ name: 'referrer_address', type: 'varchar', length: 42, nullable: true })
-    referrerAddress!: string | null;
 
     @Column({ type: 'timestamptz' })
     deadline!: Date;

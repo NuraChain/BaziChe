@@ -3,7 +3,6 @@ import { ApiError, applyFieldErrors } from '@azerothjs/http/api/shared';
 import { FILE_ALBUM_LEAST, FILE_ALBUM_MOST } from '../../backend/src/contract.ts';
 import { MEDIA_PAGE, threadSize, type MediaKind } from '../../backend/src/contract.ts';
 import { WATCH_TAIL } from '../../backend/src/contract.ts';
-import { codeFrom } from '../../backend/src/contract.ts';
 import { NOTICE_OF } from '../../backend/src/contract.ts';
 import { FACES, FIRST_MEMBERS_MOST, GROUP_LOG_PAGE, GROUP_REPORTS_PAGE, GROUP_RIGHTS, MEMBERS_PAGE, PINS_MOST, RANK, SWITCH_DEFAULTS, mayIn, groupOutranks as outranksInGroup, type GroupAct, type GroupEventKind, type GroupRight, type GroupRole, type GroupSwitches } from '../../backend/src/contract.ts';
 import { PEOPLE_FOUND_MAX, SEARCH_FROM, searchNeedle } from '../../backend/src/contract.ts';
@@ -16,7 +15,7 @@ import { chairFor, quickOf, type QuickAsk } from '../../backend/src/contract.ts'
 import { TABLE_REFUSALS, type TableRefusal } from '../../backend/src/contract.ts';
 import { guestChairs, teamsOf } from '../../backend/src/contract.ts';
 import type { VoiceScope } from '../../backend/src/contract.ts';
-import type { Account, CallHistory, CallView, AdminInvites, AdminPeople, AdminPerson, AdminLive, AdminMatches, AdminNotice, AdminCheck, AdminOverview, AdminPlay, AdminTables, AdminReport, AdminReports, AdminShop, AdminMarkets, AdminShopMoney, AdminShopOrders, AdminVault, AdminMinters, ChainProfile, ChatMessage, ConversationDevices, ConversationSummary, Device, DonationsState, DonationView, InviteBoard, InviteEarnings, ProfileSponsorAsk, InvitedPeople, InviteSummary, MarketPositionView, MarketsState, MarketView, MatchHistoryEntry, MuteSubject, NftItem, PersonSummary, Privacy, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopState, Standing, StaffList, StaffLog, StakeTerms, TableMoney, VaultGames, VaultState, WalletCall } from '../../backend/src/contract.ts';
+import type { Account, CallHistory, CallView, AdminPeople, AdminPerson, AdminLive, AdminMatches, AdminNotice, AdminCheck, AdminOverview, AdminPlay, AdminTables, AdminReport, AdminReports, AdminShop, AdminMarkets, AdminShopMoney, AdminShopOrders, AdminVault, AdminMinters, ChainProfile, ChatMessage, ConversationDevices, ConversationSummary, Device, DonationsState, DonationView, ProfileSponsorAsk, MarketPositionView, MarketsState, MarketView, MatchHistoryEntry, MuteSubject, NftItem, PersonSummary, Privacy, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, ShopBalance, ShopCollectionView, ShopOrderView, ShopState, Standing, StaffList, StaffLog, StakeTerms, TableMoney, VaultGames, VaultState, WalletCall } from '../../backend/src/contract.ts';
 import { BUNDLES, FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, bundleOf, lookOf } from '../../backend/src/contract.ts';
 import { repriced } from '../../backend/src/contract.ts';
 import { ESCROW_STATES, STAKE_LADDER } from '../../backend/src/contract.ts';
@@ -122,7 +121,7 @@ interface GroupLogWire
 interface NotificationWire
 {
     id: string;
-    kind: 'friend-request' | 'friend-accepted' | 'group-added' | 'table-invite' | 'table-removed' | 'message' | 'turn' | 'invite-joined' | 'invite-played' | 'gift' | 'donation' | 'group-request' | 'group-approved' | 'group-owner' | 'channel-invite' | 'group-report' | 'call' | 'call-missed' | 'group-call';
+    kind: 'friend-request' | 'friend-accepted' | 'group-added' | 'table-invite' | 'table-removed' | 'message' | 'turn' | 'gift' | 'donation' | 'group-request' | 'group-approved' | 'group-owner' | 'channel-invite' | 'group-report' | 'call' | 'call-missed' | 'group-call';
     actor?: string;
     ref: Record<string, string>;
     count: number;
@@ -639,9 +638,6 @@ export const adminState = (): AdminVault => ({
     fee: 500,
     minFee: 100,
     maxFee: 1500,
-    share: 2000,
-    minShare: 100,
-    maxShare: 7500,
     games: [
         { game: 'hokm', fee: 700, own: true },
         { game: 'poker', fee: 500, own: false },
@@ -738,8 +734,6 @@ export const shopMoneyState = (): AdminShopMoney => ({
     owed: '3000000000000000000',
     held: '15000000000000000000',
     solvent: true,
-    share: 1_000,
-    maxShare: 3_000,
     paused: false,
     seller: { address: '0xa0Ee7A142d267C1f36714E4a8F75612F20a79720', allowed: true, named: '0xa0Ee7A142d267C1f36714E4a8F75612F20a79720' },
     roles: { owner: true, pauser: true },
@@ -798,13 +792,6 @@ const pageOf = <T extends { id: string }>(rows: readonly T[], cursor: string | u
 
     return { rows: structuredClone(page), ...(rows.length > from + size && last !== undefined ? { cursor: last.id } : {}) };
 };
-
-const funnelFresh = () => ({ visits: 0, joined: 0, played: 0, flagged: 0 });
-
-/** Inviting friends as the staff read it: nothing yet. */
-const invitesAdminFresh = () => ({
-    overview: { today: funnelFresh(), week: funnelFresh(), all: funnelFresh(), days: [], top: [] } as AdminInvites
-});
 
 const staffRoleOf = (handle: string) => (server.staff.owners.includes(handle) ? 'owner' : server.staff.members.find((one) => one.handle === handle)?.role ?? null);
 
@@ -912,7 +899,6 @@ const accountView = (handle: string): AdminPerson =>
         games: [],
         paidGames: [],
         looks: [],
-        invites: { invited: { joined: 0, played: 0, flagged: 0 } },
         ...structuredClone(server.accounts.about[handle] ?? {})
     };
 };
@@ -1050,7 +1036,6 @@ const shopFresh = () => ({
     chosen: [] as ShopCollectionView['chosen'],
     orders: [] as ShopOrderView[],
     balance: { address: SHOP_BUYER, wallet: '20000000000000000000' } as ShopBalance,
-    earnings: { address: SHOP_BUYER, earnings: '0', share: 1000 } as ShopEarnings,
     refuse: null as { status: number; code: string; details?: Record<string, string> } | null,
 
     /** A promise a choice waits on before it is answered, so a spec can look between the press and the answer. */
@@ -1136,39 +1121,10 @@ const donateFresh = () => ({
     seq: 0
 });
 
-/** The reader's own invite link as the server keeps it, and everybody it brought in, newest first. */
-const invitesFresh = () => ({
-    summary: { code: 'ABCD2345', link: 'http://localhost:3100/join/ABCD2345', since: '2026-10-30T10:00:00.000Z', visits: 0, joined: 0, played: 0 } as InviteSummary,
-    people: [] as InvitedPeople['people'],
-
-    /** The code the next renewal makes. */
-    next: 'WXYZ6789',
-
-    /** When the next code may be made, which refuses a renewal as `invite-code-soon` while it is set. */
-    soon: null as string | null,
-
-    /** The top inviters; `listed` on it is the reader's own switch below, as the server reads it. */
-    board: { listed: true, rows: [] } as InviteBoard,
-
-    /** Whether the reader lets themselves be shown among the top inviters. */
-    listed: true,
-
-    /** What the reader's invites earned at the tables, as the vault says. */
-    earnings: { tables: true, share: 2000, fee: 500, earned: '0' } as InviteEarnings,
-
-    /** A read that fails, so a page can be shown and either part of it refused. */
-    refuse: null as 'summary' | 'people' | 'renew' | 'board' | 'listed' | 'list' | 'earnings' | null,
-
-    /** A promise every read and the renewal wait on before they are answered. */
-    hold: null as Promise<void> | null
-});
-
 const sponsorFresh = () => ({
     ask: { sponsored: false, why: 'off' } as ProfileSponsorAsk,
     sent: [] as { gas: string; deadline: number; signature: string }[]
 });
-
-const INVITED_PAGE = 20;
 
 const donateRefusal = () =>
 {
@@ -1530,7 +1486,6 @@ export const server =
 
     /** What the money page's markets panel is answered. */
     marketsAdmin: marketsMoneyState(),
-    invitesAdmin: invitesAdminFresh(),
 
     /** The notice everybody sees, as the staff put it up: none until a spec or a press puts one there. */
     notice: null as NoticeShown | null,
@@ -1658,15 +1613,6 @@ export const server =
     /** The decoration and nameplate each person wears, by handle, carried on every person as the server carries them. */
     looks: {} as Record<string, { deco?: string; nameplate?: string }>,
 
-    /** The invite links the server knows, by code, with what each one's page shows; a code not here no longer works. */
-    invites: {} as Record<string, { inviter?: { handle: string; displayName: string; hue: number; avatar?: string; deco?: string } }>,
-
-    /** The reader's own invite link and the people it brought in. */
-    myInvites: invitesFresh(),
-
-    /** Every visit a link's page told the server of, in order. */
-    visits: [] as { code: string; visitor: string }[],
-
     /** When each person was last seen, by handle, as the server would send it to the reader: absent where it would not. */
     seen: {} as Record<string, string>,
 
@@ -1759,10 +1705,7 @@ export const server =
         server.effects = {};
         server.looks = {};
         server.seen = {};
-        server.invites = {};
-        server.myInvites = invitesFresh();
         server.sponsor = sponsorFresh();
-        server.visits = [];
         server.asked = [];
         server.sought = [];
         server.searched = [];
@@ -1789,7 +1732,6 @@ export const server =
         server.checks = checksFresh();
         server.shopAdmin = shopAdminFresh();
         server.marketsAdmin = marketsMoneyState();
-        server.invitesAdmin = invitesAdminFresh();
         server.notice = null;
         server.noticeSeq = 0;
         server.usdRate = null;
@@ -2184,12 +2126,6 @@ export const client =
             server.calls.push(`admin.fee ${ input.bps }`);
             adminRefusal();
             return { ...server.nura.call, data: '0xfee' };
-        },
-        async share({ input }: { input: { bps: number } })
-        {
-            server.calls.push(`admin.share ${ input.bps }`);
-            adminRefusal();
-            return { ...server.nura.call, data: '0xshare' };
         },
         async gameFee({ input }: { input: { game: string; bps: number } })
         {
@@ -3016,13 +2952,6 @@ export const client =
             return shopCall('0xwithdraw');
         },
 
-        async shopShare({ input }: { input: { bps: number } })
-        {
-            server.calls.push(`admin.shopShare ${ input.bps }`);
-            staffGate('wallet');
-            return shopCall('0xshare');
-        },
-
         async shopSeller({ input }: { input: { address: string } })
         {
             server.calls.push(`admin.shopSeller ${ input.address }`);
@@ -3076,14 +3005,6 @@ export const client =
             order.refundAsked = at;
 
             return call;
-        },
-
-        async invites(): Promise<AdminInvites>
-        {
-            server.calls.push('admin.invites');
-            staffGate('invites');
-
-            return structuredClone(server.invitesAdmin.overview);
         }
 
     },
@@ -3204,24 +3125,6 @@ export const client =
             }
 
             return { ...order };
-        },
-        async earnings()
-        {
-            server.calls.push('shop.earnings');
-            shopRefusal();
-            return { ...server.shop.earnings };
-        },
-        async claim()
-        {
-            server.calls.push('shop.claim');
-            shopRefusal();
-
-            if (BigInt(server.shop.earnings.earnings) === 0n)
-            {
-                throw new ApiError(409, 'shop-nothing', 'There is nothing to claim yet.', undefined);
-            }
-
-            return { from: SHOP_BUYER, to: NURA_SHOP, data: '0x4e71d92d', value: '0x0', chainId: 31337 } as WalletCall;
         }
     },
 
@@ -3431,122 +3334,6 @@ export const client =
             }
 
             return { positions: structuredClone(server.markets.positions.filter((one) => input.positions.includes(one.id))) };
-        }
-    },
-
-    invites:
-    {
-        async summary()
-        {
-            server.calls.push('invites.summary');
-            await server.myInvites.hold;
-
-            if (server.myInvites.refuse === 'summary')
-            {
-                throw new ApiError(503, 'unavailable', 'Not now.', undefined);
-            }
-
-            return structuredClone(server.myInvites.summary);
-        },
-
-        async renew()
-        {
-            server.calls.push('invites.renew');
-            await server.myInvites.hold;
-
-            if (server.myInvites.refuse === 'renew')
-            {
-                throw new ApiError(503, 'unavailable', 'Not now.', undefined);
-            }
-
-            const soon = server.myInvites.soon;
-
-            if (soon !== null)
-            {
-                server.myInvites.summary.next = soon;
-                throw new ApiError(409, 'invite-code-soon', 'A new code can be made once a day.', { at: soon });
-            }
-
-            const code = server.myInvites.next;
-
-            server.myInvites.summary = { ...server.myInvites.summary, code, link: `http://localhost:3100/join/${ code }`, since: '2026-10-30T12:00:00.000Z', next: '2026-10-31T12:00:00.000Z' };
-            server.myInvites.soon = '2026-10-31T12:00:00.000Z';
-
-            return structuredClone(server.myInvites.summary);
-        },
-
-        /** Twenty a page, newest first; the cursor is where the next page starts, as opaque to the page as the server's. */
-        async people({ query }: { query: { cursor?: string } })
-        {
-            server.calls.push(query.cursor === undefined ? 'invites.people' : `invites.people ${ query.cursor }`);
-            await server.myInvites.hold;
-
-            if (server.myInvites.refuse === 'people')
-            {
-                throw new ApiError(503, 'unavailable', 'Not now.', undefined);
-            }
-
-            const from = Number(query.cursor ?? 0);
-            const to = from + INVITED_PAGE;
-
-            return {
-                people: structuredClone(server.myInvites.people.slice(from, to)),
-                ...(to < server.myInvites.people.length ? { cursor: String(to) } : {})
-            };
-        },
-
-        async board()
-        {
-            server.calls.push('invites.board');
-            await server.myInvites.hold;
-
-            if (server.myInvites.refuse === 'board')
-            {
-                throw new ApiError(503, 'unavailable', 'Not now.', undefined);
-            }
-
-            return structuredClone({ ...server.myInvites.board, listed: server.myInvites.listed });
-        },
-
-        async earnings()
-        {
-            server.calls.push('invites.earnings');
-            await server.myInvites.hold;
-
-            if (server.myInvites.refuse === 'earnings')
-            {
-                throw new ApiError(503, 'chain-unreachable', 'We could not reach the network. Try again in a moment.', undefined);
-            }
-
-            return structuredClone(server.myInvites.earnings);
-        },
-
-        async listed()
-        {
-            server.calls.push('invites.listed');
-            await server.myInvites.hold;
-
-            if (server.myInvites.refuse === 'listed')
-            {
-                throw new ApiError(503, 'unavailable', 'Not now.', undefined);
-            }
-
-            return { listed: server.myInvites.listed };
-        },
-
-        async list({ input }: { input: { on: boolean } })
-        {
-            server.calls.push(`invites.list ${ input.on }`);
-            await server.myInvites.hold;
-
-            if (server.myInvites.refuse === 'list')
-            {
-                throw new ApiError(503, 'unavailable', 'Not now.', undefined);
-            }
-
-            server.myInvites.listed = input.on;
-
-            return { listed: input.on };
         }
     },
 
@@ -5589,35 +5376,6 @@ export const client =
         {
             server.calls.push(`public.record ${ params.handle }`);
             return { handle: params.handle, progress: { ...server.progress }, games: [], achievements: server.achievements };
-        },
-
-        /** Read as the server reads a code: in capitals, and a link that no longer works for anything that is not one it holds. */
-        async invite({ params }: { params: { code: string } })
-        {
-            server.calls.push(`public.invite ${ params.code }`);
-            const card = server.invites[codeFrom(params.code) ?? ''];
-
-            if (card === undefined)
-            {
-                throw new ApiError(404, 'invite-missing', 'That invite link no longer works.', undefined);
-            }
-
-            return structuredClone(card);
-        },
-
-        async visit({ params, input }: { params: { code: string }; input: { visitor: string } })
-        {
-            server.calls.push(`public.visit ${ params.code }`);
-            const code = codeFrom(params.code);
-
-            if (code === null || server.invites[code] === undefined)
-            {
-                throw new ApiError(404, 'invite-missing', 'That invite link no longer works.', undefined);
-            }
-
-            server.visits.push({ code, visitor: input.visitor });
-
-            return { ok: true };
         },
 
         async ladder({ params, query }: { params: { handle: string; family: string }; query: { game?: string } })

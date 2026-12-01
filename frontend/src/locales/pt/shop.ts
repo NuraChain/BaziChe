@@ -117,7 +117,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.refused.shop-hash': 'Essa transação já está pagando outro pedido.',
     'shop.refused.shop-funds': 'Sua carteira não tem NURA suficiente para isso.',
     'shop.refused.shop-refused': 'A NuraChain recusaria esse pagamento, então a sua carteira não foi consultada.',
-    'shop.refused.shop-nothing': 'Ainda não há nada para resgatar.',
     'shop.gift.title': 'Enviar {look} para um amigo',
     'shop.gift.search': 'Busque entre os seus amigos',
     'shop.gift.none': 'Adicione um amigo primeiro e depois você poderá enviar estilos para ele.',
@@ -195,9 +194,5 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.order.paid': 'Pago',
     'shop.order.expired': 'Expirado',
     'shop.order.failed': 'Recusado',
-    'shop.order.refunded': 'Reembolsado',
-    'shop.collection.earnings': 'Das pessoas que você convidou',
-    'shop.collection.earningsLead': 'Você recebe {share} do que as pessoas que você trouxe gastam na loja.',
-    'shop.claim': 'Resgatar {amount} NURA',
-    'shop.claimed': 'Seus NURA estão a caminho da sua carteira.'
+    'shop.order.refunded': 'Reembolsado'
 };

@@ -7,8 +7,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.share': '分享资料',
     'me.looks': '我的收藏',
     'me.looksLead': '你的个人资料和牌桌外观',
-    'me.invite': '邀请好友',
-    'me.inviteLead': '你的链接，以及谁通过它加入',
 
     'list.separator': '、',
     'record.title': '战绩',
@@ -136,9 +134,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.safety.onlineHint': '好友会看到一个绿点，以及你正在玩什么。',
     'settings.safety.donations': '允许观看的人给你送 NURA',
     'settings.safety.donationsHint': '关闭后，观看你对局的人都不能给你送 NURA。',
-    'settings.safety.inviteBoard': '在邀请排行中显示我',
-    'settings.safety.inviteBoardHint': '关闭后，你的名字不会出现在邀请排行中。你的朋友保持不变。',
-    'settings.safety.inviteBoardLocked': '未满 18 岁的玩家永远不会显示在邀请排行中。',
     'settings.safety.reports': '我的举报',
     'settings.safety.reportsLead': '你提交的每一条举报，以及处理进度。',
 
@@ -148,7 +143,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.notifications.groups': '被加入群组或频道',
     'settings.notifications.turns': '游戏：轮到你，以及对局开始',
     'settings.notifications.gifts': '别人送你的礼物和 NURA',
-    'settings.notifications.inviting': '你邀请的好友',
     'settings.notifications.calls': '通话：来电、未接来电和群组中开始的语音聊天',
     'settings.notifications.haptics': '振动',
     'settings.notifications.hapticsHint': '牌桌就绪、赢下一手或手势生效时短暂振动一下。',

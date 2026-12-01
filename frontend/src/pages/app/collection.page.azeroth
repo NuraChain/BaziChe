@@ -14,7 +14,6 @@ import { GAMES } from '../../data/games.ts';
 import { burstOver } from '../../game/looks/equip.ts';
 import { createVoices, type SoundHandle } from '../../game/sound.ts';
 import Icon from '../../icons/icon.component.azeroth';
-import { nuraOf } from '../../lib/nura.ts';
 import { itemName } from '../../lib/shop.ts';
 import '../../locales/shop-catalogue.ts';
 import type { MessageKey } from '../../locales/en.ts';
@@ -22,7 +21,6 @@ import { useLocale } from '../../stores/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
 import { useShop } from '../../stores/shop.store.ts';
-import { useToasts } from '../../stores/toasts.store.ts';
 
 interface Area
 {
@@ -37,7 +35,6 @@ export default component CollectionPage()
     const locale = useLocale();
     const shop = useShop();
     const people = usePeople();
-    const toasts = useToasts();
     const settings = useSettings();
 
     let voices: SoundHandle | null = null;
@@ -70,8 +67,6 @@ export default component CollectionPage()
     /** The looks minted, or being minted, into the reader's wallet: nothing until the minter runs. */
     derived chained = held?.owned.filter((one) => one.nft !== undefined) ?? [];
 
-    derived open = shop.state()?.open === true;
-
     derived orders = [...shop.orders()];
 
     derived ordered = orders.length > 0;
@@ -79,16 +74,6 @@ export default component CollectionPage()
     derived quiet = !ordered && !shop.ordersLoading();
 
     derived older = shop.hasOlder();
-
-    derived earnings = shop.earnings();
-
-    derived earning = open && earnings !== null;
-
-    derived owed = earnings !== null && BigInt(earnings.earnings) > 0n;
-
-    derived owedFigure = locale.n(nuraOf(earnings?.earnings ?? '0'), { maximumFractionDigits: 4 });
-
-    derived share = locale.n((earnings?.share ?? 0) / 10_000, { style: 'percent', maximumFractionDigits: 2 });
 
     const choices = (slot: ShopSlot) => (held?.owned ?? []).filter((one) => !one.item.startsWith('bundle.') && SHOP_SLOTS[slot] === one.item.split('.')[0]).map((one) => one.item);
 
@@ -101,13 +86,6 @@ export default component CollectionPage()
             burstOver(drawing, item, voices);
         }
         void shop.choose(slot, item);
-    };
-
-    const claim = async () =>
-    {
-        const said = await shop.claim();
-
-        toasts.show(said === null ? { kind: 'success', text: locale.t('shop.claimed') } : { kind: 'warning', text: locale.t(said) });
     };
 
     const when = (at: string) => locale.date(Date.parse(at), { dateStyle: 'medium' });
@@ -132,15 +110,6 @@ export default component CollectionPage()
         const on = settings.settings().sound;
 
         untrack(() => voices?.setEnabled(on));
-    }
-
-    // What the shop owes for the people the reader invited is the contract's to say, and a closed shop has none to ask.
-    effect
-    {
-        if (open)
-        {
-            untrack(() => shop.want('earnings'));
-        }
     }
 
     <Page width="narrow" label={ locale.t('shop.collection.title') } onRefresh={ () => void shop.refresh() }>
@@ -259,19 +228,6 @@ export default component CollectionPage()
                         <LoadMore label={ locale.t('shop.collection.older') } onMore={ () => void shop.older() } />
                     </Show>
                 </Panel>
-
-                <Show when={ earning }>
-                    <Panel section stack="md" labelledBy="collection-earnings">
-                        <h2 id="collection-earnings" class="text-ui-lg font-semibold text-text">{ locale.t('shop.collection.earnings') }</h2>
-                        <p class="text-ui-sm text-muted">{ locale.t('shop.collection.earningsLead', { share }) }</p>
-                        <p class="text-ui-2xl font-bold text-text"><span class="tally">{ owedFigure }</span> NURA</p>
-                        <Show when={ owed }>
-                            <Button variant="primary" class="self-start" leading="coins" loading={ shop.claiming() } onClick={ () => void claim() }>
-                                { locale.t('shop.claim', { amount: owedFigure }) }
-                            </Button>
-                        </Show>
-                    </Panel>
-                </Show>
             </div>
         </Show>
     </Page>

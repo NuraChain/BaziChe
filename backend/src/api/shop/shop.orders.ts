@@ -11,7 +11,6 @@ import { ShopOrder } from './entities/shop-order.entity.ts';
 import { User } from '../auth/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { ShopOrderView, ShopPaying, ShopPurchase, ShopState } from './shop.types.ts';
-import { inviterWalletOf } from '../invites/index.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/reconcile.contract.ts';
 import { orderVerdict, type OrderAfter, type Sold } from '../reconcile/index.ts';
 import { FEATURED_FIRST, SHOP_COLLECTIONS, bundleOf, bundlePriceFor, isItemId } from './shop.catalogue.ts';
@@ -75,7 +74,6 @@ interface OrderRow
     item_id: string;
     price: string;
     buyer_address: string;
-    referrer_address: string | null;
     deadline: Date;
     state: OrderState;
     tx_hash: string | null;
@@ -114,7 +112,6 @@ const orderQuery = (from: DataSource | EntityManager) => from.getRepository(Shop
     .addSelect('o.item_id', 'item_id')
     .addSelect('o.price::text', 'price')
     .addSelect('o.buyer_address', 'buyer_address')
-    .addSelect('o.referrer_address', 'referrer_address')
     .addSelect('o.deadline', 'deadline')
     .addSelect('o.state', 'state')
     .addSelect('o.tx_hash', 'tx_hash')
@@ -146,7 +143,8 @@ const quoteOf = (row: OrderRow): Quote => ({
     buyer: getAddress(row.buyer_address),
     item: itemOf(row.item_id),
     price: BigInt(row.price),
-    referrer: row.referrer_address === null ? zeroAddress : getAddress(row.referrer_address),
+    // The contract's quote keeps a referrer slot; nobody is credited from a sale any more.
+    referrer: zeroAddress,
     deadline: BigInt(Math.floor(new Date(row.deadline).getTime() / 1000))
 });
 
@@ -338,7 +336,6 @@ export function createOrderService(db: DataSource, shop: ShopChain, hooks: Order
             itemId: item,
             price: price.toString(),
             buyerAddress: buyer.toLowerCase(),
-            referrerAddress: await inviterWalletOf(tx, me, buyer),
             deadline: () => `date_trunc('second', now() + ${ QUOTE_LIFE })`,
             state: 'quoted'
         });
@@ -820,51 +817,6 @@ export function createOrderService(db: DataSource, shop: ShopChain, hooks: Order
             hooks.changed([me]);
 
             return order;
-        },
-
-        async earnings(me: string)
-        {
-            if (!shop.configured)
-            {
-                throw notOpen();
-            }
-
-            const { address } = await buyerOf(me);
-
-            if (address === null)
-            {
-                throw shopRefusal('shop-wallet', 'Earning from the shop needs a wallet account.');
-            }
-
-            const earned = await shop.earnedBy(address);
-
-            return { address, earnings: earned.earnings.toString(), share: earned.referralBps };
-        },
-
-        async claim(me: string)
-        {
-            if (!shop.configured)
-            {
-                throw notOpen();
-            }
-
-            const { address } = await buyerOf(me);
-
-            if (address === null)
-            {
-                throw shopRefusal('shop-wallet', 'Earning from the shop needs a wallet account.');
-            }
-
-            const asked = await shop.claimCall(address);
-
-            if (!asked.ok)
-            {
-                throw asked.refusal.error === 'NothingToClaim'
-                    ? shopRefusal('shop-nothing', 'There is nothing to claim yet.')
-                    : shopRefusal('shop-refused', 'NuraChain would not take this claim.', { error: asked.refusal.error });
-            }
-
-            return wireOf(address, asked.call);
         },
 
         /** Every order no worker is moving, against what the shop holds: one paid whatever its age, any other made in the last week, and those with a disagreement open. */

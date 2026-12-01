@@ -11,7 +11,6 @@ import { QUEUES, WORKERS } from '../../core/ops/measures.ts';
 import { SKILLS } from '../../engines/ai/skills.ts';
 import { SHOP_COLLECTIONS } from '../shop/shop.contract.ts';
 import { ALERT_KINDS, ALERT_LEVELS, FAMILIES } from '../../core/ops/measures.ts';
-import { INVITE_FLAGS } from '../invites/invites.contract.ts';
 import { matchHistoryEntry } from '../profile/profile.contract.ts';
 import { vaultGame } from '../vault/vault.contract.ts';
 import { CHECK_FAMILIES, CHECK_KINDS, CHECK_RESOLUTIONS } from '../reconcile/reconcile.contract.ts';
@@ -40,11 +39,6 @@ export const adminVault = union([
         fee: number(),
         minFee: number(),
         maxFee: number(),
-
-        /** The part of each seat's fee its inviter is paid, in basis points of the fee, and the bounds the vault holds it to. */
-        share: number(),
-        minShare: number(),
-        maxShare: number(),
 
         /** Every game with the fee it is played at, and whether that is a fee of its own. */
         games: array(object({ game: string(), fee: number(), own: boolean() })),
@@ -130,8 +124,6 @@ export const adminShopMoney = union([
         owed: string(),
         held: string(),
         solvent: boolean(),
-        share: number(),
-        maxShare: number(),
         paused: boolean(),
 
         /** This server's quote key, whether it holds the seller role, and the seller the contract names. */
@@ -363,38 +355,6 @@ export const adminOverview = object({
     payouts: payoutsWatch.optional()
 });
 
-/** What inviting friends came to in a window: devices that opened a link, friends who joined, played and were flagged. */
-const inviteFunnel = object({
-    visits: number(),
-    joined: number(),
-    played: number(),
-    flagged: number()
-});
-
-/** Inviting friends at a glance, by UTC days: today, the last seven days and all, each of the last fourteen days, and the inviters whose friends played most. */
-export const adminInvites = object({
-    today: inviteFunnel,
-    week: inviteFunnel,
-    all: inviteFunnel,
-    days: array(object({ day: string(), visits: number(), joined: number(), played: number() })),
-    top: array(object({ person: staffFace, joined: number(), played: number(), flagged: number() }))
-});
-
-/**
- * Inviting friends as one person's page reads it: who invited them, by which code and when, when their invite
- * counted and its flags; and what came of their own invites.
- */
-export const adminPersonInvites = object({
-    by: object({
-        person: staffFace.optional(),
-        code: string().optional(),
-        at: string(),
-        countedAt: string().optional(),
-        flags: array(enumOf(INVITE_FLAGS)).optional()
-    }).optional(),
-    invited: object({ joined: number(), played: number(), flagged: number() })
-});
-
 export const adminPerson = object({
     ...adminFace,
     bio: string(),
@@ -433,8 +393,7 @@ export const adminPerson = object({
     historyCursor: string().optional(),
     games: array(matchHistoryEntry),
     paidGames: array(vaultGame),
-    looks: array(adminLook),
-    invites: adminPersonInvites
+    looks: array(adminLook)
 });
 
 export const adminChecksQuery = object({ list: enumOf(CHECK_LISTS).optional(), cursor: string({ max: 80 }).optional() });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { saidOf } from '../src/domains/group/reports.ts';
+import { saidOf } from '../src/api/groups/groups.reports.ts';
 
 describe('what a group\'s staff are shown of a line reported in its room', () =>
 {

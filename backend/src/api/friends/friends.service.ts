@@ -11,7 +11,7 @@ import { isNotice } from '../notifications/notifications.notices.ts';
 import { isSystem, notSystem } from '../../domains/system/sql.ts';
 import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from './friends.names.ts';
 import { PROFILE_LOOKS, chosenIn, profileLookColumns, type ProfileLooks } from '../../domains/shop/looks.ts';
-import { GroupReport } from '../../entities/group-report.entity.ts';
+import { GroupReport } from '../groups/entities/group-report.entity.ts';
 import { Report, type ReportCategory } from './entities/report.entity.ts';
 import { clampPrivacy, mayDiscover, mayMessage, maySeeOnline, maySendRequest, type Party, type Relation } from './friends.policy.ts';
 

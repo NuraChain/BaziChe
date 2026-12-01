@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { GROUP_REPORT_STATES, type GroupReportState } from '../domains/group/roles.ts';
+import { GROUP_REPORT_STATES, type GroupReportState } from '../groups.roles.ts';
 import { Group } from './group.entity.ts';
-import { Report } from '../api/friends/entities/report.entity.ts';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { Report } from '../../friends/entities/report.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
 const listed = (values: readonly string[]) => values.map((value) => `'${ value }'`).join(', ');
 

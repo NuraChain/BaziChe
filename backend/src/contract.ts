@@ -79,12 +79,12 @@ export { deviceLine, namesDevice } from './api/devices/devices.resource.ts';
 export { isDonateRefusal } from './domains/donate/refusals.ts';
 
 // domains/group/refusals
-export { GROUP_REFUSALS } from './domains/group/refusals.ts';
-export type { GroupRefusal } from './domains/group/refusals.ts';
+export { GROUP_REFUSALS } from './api/groups/groups.refusals.ts';
+export type { GroupRefusal } from './api/groups/groups.refusals.ts';
 
 // domains/group/roles
-export { FACES, FIRST_MEMBERS_MOST, GROUP_LOG_PAGE, GROUP_REPORTS_PAGE, GROUP_RIGHTS, LINK_HOURS, LINK_USES, MEMBERS_PAGE, MUTE_HOURS, PINS_MOST, RANK, SWITCHES, SWITCH_DEFAULTS, mayIn, mayOn, outranks as groupOutranks } from './domains/group/roles.ts';
-export type { GroupAct, GroupEventKind, GroupRight, GroupRole, GroupSwitch, GroupSwitches } from './domains/group/roles.ts';
+export { FACES, FIRST_MEMBERS_MOST, GROUP_LOG_PAGE, GROUP_REPORTS_PAGE, GROUP_RIGHTS, LINK_HOURS, LINK_USES, MEMBERS_PAGE, MUTE_HOURS, PINS_MOST, RANK, SWITCHES, SWITCH_DEFAULTS, mayIn, mayOn, outranks as groupOutranks } from './api/groups/groups.roles.ts';
+export type { GroupAct, GroupEventKind, GroupRight, GroupRole, GroupSwitch, GroupSwitches } from './api/groups/groups.roles.ts';
 
 // domains/identity/handle
 export { checkHandle, handleFromAddress, normalizeHandle } from './api/profile/profile.handle.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, ChannelPost, ChannelSummary, ChatMessage, ConversationSummary, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EpochState, GameSummary, GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, ChannelPost, ChannelSummary, ChatMessage, ConversationSummary, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EpochState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -294,3 +294,5 @@ export type { MuteSubject, PersonSummary, PersonView, Privacy, SocialGraph } fro
 export type { NftItem, NftPage } from './api/nfts/nfts.types.ts';
 
 export type { AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, EarnedAchievement, MatchHistory, MatchHistoryEntry, PersonRecord, PlayerRecord, ProfileSponsorAsk, Progress } from './api/profile/profile.types.ts';
+
+export type { GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary } from './api/groups/groups.types.ts';

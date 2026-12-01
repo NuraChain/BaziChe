@@ -9,7 +9,7 @@ import { cursorFor, instantOf, keyOf, keysetAfter } from '../../core/lib/keyset.
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { FILE_REACHED_BY_ME, fileNamed } from '../chat/file-rules.ts';
 import { sentFileOf, type SentFile } from '../chat/files.ts';
-import { candidatesFor, checkSlug, slugFromName } from '../group/slug.ts';
+import { candidatesFor, checkSlug, slugFromName } from '../../api/groups/groups.slug.ts';
 import { avatarHashOf, avatarUrl, type AvatarType } from '../../api/profile/profile.avatar.ts';
 import type { SocialService } from '../../api/friends/friends.service.ts';
 import {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { GROUP_ACTS, GROUP_RIGHTS, SWITCH_DEFAULTS, mayIn, mayOn, outranks, type GroupAct, type GroupRight, type GroupStanding } from '../src/domains/group/roles.ts';
+import { GROUP_ACTS, GROUP_RIGHTS, SWITCH_DEFAULTS, mayIn, mayOn, outranks, type GroupAct, type GroupRight, type GroupStanding } from '../src/api/groups/groups.roles.ts';
 
 /**
  * Who may do what in a group, as one pure function the server asks before every act and the page asks

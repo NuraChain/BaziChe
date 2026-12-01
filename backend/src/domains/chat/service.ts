@@ -42,8 +42,8 @@ import { VoiceNote } from '../../entities/voice-note.entity.ts';
 import { VoicePlay } from '../../entities/voice-play.entity.ts';
 import type { MessageRefusal } from '../../api/friends/friends.policy.ts';
 import type { SocialService } from '../../api/friends/friends.service.ts';
-import { GROUP_REFUSALS } from '../group/refusals.ts';
-import { PINS_MOST, SWITCH_COLUMNS, SWITCHES, mayIn, type GroupRight, type GroupRole } from '../group/roles.ts';
+import { GROUP_REFUSALS } from '../../api/groups/groups.refusals.ts';
+import { PINS_MOST, SWITCH_COLUMNS, SWITCHES, mayIn, type GroupRight, type GroupRole } from '../../api/groups/groups.roles.ts';
 
 export interface ConversationRow
 {

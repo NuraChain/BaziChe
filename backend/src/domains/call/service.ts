@@ -9,7 +9,7 @@ import { Conversation } from '../../entities/conversation.entity.ts';
 import { ConversationMember } from '../../entities/conversation-member.entity.ts';
 import { User } from '../../api/auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
-import { FACES, mayIn, outranks, type GroupRight, type GroupRole, type GroupStanding, type GroupSwitches } from '../group/roles.ts';
+import { FACES, mayIn, outranks, type GroupRight, type GroupRole, type GroupStanding, type GroupSwitches } from '../../api/groups/groups.roles.ts';
 import type { SocialService } from '../../api/friends/friends.service.ts';
 import { CALL_REFUSALS, type CallRefusal } from './refusals.ts';
 import { callMoved } from './rooms.ts';

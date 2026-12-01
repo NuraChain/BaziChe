@@ -1,5 +1,5 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Group } from './group.entity.ts';
+import { Group } from '../api/groups/entities/group.entity.ts';
 import { Table } from './table.entity.ts';
 
 export type ConversationKind = 'direct' | 'group' | 'game';

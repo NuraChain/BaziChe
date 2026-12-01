@@ -5,27 +5,27 @@ import type { DataSource, EntityManager } from 'typeorm';
 
 import { ConversationMember } from '../../entities/conversation-member.entity.ts';
 import { Conversation } from '../../entities/conversation.entity.ts';
-import { Friendship } from '../../api/friends/entities/friendship.entity.ts';
-import { GroupBan } from '../../entities/group-ban.entity.ts';
-import { GroupEvent } from '../../entities/group-event.entity.ts';
-import { GroupInvite } from '../../entities/group-invite.entity.ts';
-import { GroupMember } from '../../entities/group-member.entity.ts';
-import { GroupMute } from '../../entities/group-mute.entity.ts';
-import { GroupReport } from '../../entities/group-report.entity.ts';
-import { GroupRequest } from '../../entities/group-request.entity.ts';
-import { Group, type GroupPrivacy } from '../../entities/group.entity.ts';
-import { Report, type ReportCategory } from '../../api/friends/entities/report.entity.ts';
-import { User } from '../../api/auth/entities/user.entity.ts';
+import { Friendship } from '../friends/entities/friendship.entity.ts';
+import { GroupBan } from './entities/group-ban.entity.ts';
+import { GroupEvent } from './entities/group-event.entity.ts';
+import { GroupInvite } from './entities/group-invite.entity.ts';
+import { GroupMember } from './entities/group-member.entity.ts';
+import { GroupMute } from './entities/group-mute.entity.ts';
+import { GroupReport } from './entities/group-report.entity.ts';
+import { GroupRequest } from './entities/group-request.entity.ts';
+import { Group, type GroupPrivacy } from './entities/group.entity.ts';
+import { Report, type ReportCategory } from '../friends/entities/report.entity.ts';
+import { User } from '../auth/entities/user.entity.ts';
 import { instantOf, keysetAfter } from '../../core/lib/keyset.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
-import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../../api/friends/friends.names.ts';
-import type { SocialService } from '../../api/friends/friends.service.ts';
-import { GROUP_REFUSALS, type GroupRefusal } from './refusals.ts';
+import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../friends/friends.names.ts';
+import type { SocialService } from '../friends/friends.service.ts';
+import { GROUP_REFUSALS, type GroupRefusal } from './groups.refusals.ts';
 import {
     FIRST_MEMBERS_MOST, GROUP_LOG_PAGE, GROUP_REPORTS_PAGE, GROUP_RIGHTS, LINK_TOKEN, MEMBERS_PAGE, RANK, SWITCH_COLUMNS, SWITCH_DEFAULTS, SWITCHES, mayIn, outranks,
     type GroupAct, type GroupEventKind, type GroupReportState, type GroupRight, type GroupRole, type GroupSwitches
-} from './roles.ts';
-import { candidatesFor, checkSlug, slugFromName } from './slug.ts';
+} from './groups.roles.ts';
+import { candidatesFor, checkSlug, slugFromName } from './groups.slug.ts';
 
 export interface GroupRow
 {

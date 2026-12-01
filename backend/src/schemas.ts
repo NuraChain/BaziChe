@@ -2,7 +2,7 @@ import { array, boolean, enumOf, literal, number, object, record, union, type In
 import { ACTION_KINDS, CLEAR_PARTS, GRANTED_ROLES, MATCH_LISTS, MINTER_CONTRACT_STATES, MINTER_OPERATIONS, MINTER_STATES, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, REPORT_LISTS, REPORT_OUTCOMES, REPORT_STATUSES, SALE_HOURS, STAFF_ROLES, STUCK_KINDS, SUSPEND_CATEGORIES, SUSPEND_DAYS, SEASON_NAME_MOST } from './domains/admin/roles.ts';
 import { PARTY_ENDS, PARTY_STAGES } from './domains/party/rules.ts';
 import { SHOP_COLLECTIONS } from './api/shop/shop.catalogue.ts';
-import { INVITE_FLAGS, VISITOR_SHAPE } from './domains/invite/policy.ts';
+import { INVITE_FLAGS } from './api/invites/invites.policy.ts';
 import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from './api/shop/shop.policy.ts';
 import { CHECK_FAMILIES, CHECK_KINDS, CHECK_LISTS, CHECK_RESOLUTIONS } from './domains/reconcile/kinds.ts';
 import { ESCROW_STATES } from './api/vault/vault.policy.ts';
@@ -455,83 +455,6 @@ export const leaderboard = object({
 });
 
 export type Leaderboard = Infer<typeof leaderboard>;
-
-/**
- * The reader's own code and the link that carries it (`next` is when a new one may be made, while
- * that is still ahead), what came of their links over every code they have had (the devices that
- * opened one, a device a day, the friends who joined and those who played).
- */
-export const inviteSummary = object({
-    code: string(),
-    link: string(),
-    since: string(),
-    next: string().optional(),
-    visits: number(),
-    joined: number(),
-    played: number()
-});
-
-export type InviteSummary = Infer<typeof inviteSummary>;
-
-const inviteFace = object({
-    handle: string(),
-    displayName: string(),
-    avatar: string().optional(),
-    hue: number(),
-    deco: string().optional()
-});
-
-/**
- * What a link's page shows of whoever invited: their face as their public profile shows it, and
- * nothing where that profile shows nothing (a minor), though the link still works.
- */
-export const inviteCard = object({ inviter: inviteFace.optional() });
-
-export type InviteCard = Infer<typeof inviteCard>;
-
-/** Somebody the reader invited: their face, when they joined and whether they have played, and nothing else of them. */
-export const invitedPeople = object({
-    people: array(object({ person: inviteFace, joinedAt: string(), played: boolean() })),
-    cursor: string().optional()
-});
-
-export type InvitedPeople = Infer<typeof invitedPeople>;
-
-export const invitedQuery = object({ cursor: string({ max: 80 }).optional() });
-
-/**
- * The top inviters: friends whose invite counted, all time, each in a place of their own; and the reader's own place when they are on it. `listed`
- * says whether the reader let themselves be shown.
- */
-export const inviteBoard = object({
-    listed: boolean(),
-    rows: array(object({ place: number(), person: inviteFace, friends: number() })),
-    me: object({ place: number(), friends: number() }).optional()
-});
-
-export type InviteBoard = Infer<typeof inviteBoard>;
-
-/** Whether the reader is shown among the top inviters. */
-export const inviteListed = object({ listed: boolean() });
-
-export type InviteListed = Infer<typeof inviteListed>;
-
-/**
- * What the reader's invites have earned them at tables played for NURA: the part of each seat's fee
- * the vault pays whoever brought that player in, the fee it is a part of, and everything the vault
- * has paid the reader's wallet so far, which already sits in their balance there. Off where the server
- * keeps no vault, or the reader has no wallet.
- */
-export const inviteEarnings = union([
-    object({ tables: literal(false) }),
-    object({ tables: literal(true), share: number(), fee: number(), earned: string() })
-]);
-
-export type InviteEarnings = Infer<typeof inviteEarnings>;
-
-export const inviteListedInput = object({ on: boolean() });
-
-export const inviteVisitInput = object({ visitor: string({ pattern: VISITOR_SHAPE }) });
 
 export const voiceScope = enumOf(VOICE_SCOPES);
 

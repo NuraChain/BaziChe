@@ -1,6 +1,6 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Referral } from '../../entities/referral.entity.ts';
+import { Referral } from './entities/referral.entity.ts';
 
 /**
  * The wallet of whoever brought `me` in, once that invite counted and while they are not suspended,

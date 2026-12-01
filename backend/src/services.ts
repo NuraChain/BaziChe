@@ -37,7 +37,7 @@ import { GAME_SEEDS } from './core/db/seed-reference.ts';
 import { seatsOfMask } from './api/vault/vault.policy.ts';
 import { createStakeService, type StakeSweep } from './api/vault/vault.service.ts';
 import { createIdentityService } from './api/auth/auth.service.ts';
-import { createInviteService, noInvite } from './domains/invite/service.ts';
+import { createInviteService } from './api/invites/invites.service.ts';
 import { isAdminAddress } from './api/auth/auth.admin.ts';
 import { may, ownersOf, shownOwnersOf, type Ability, type GrantedRole, type AbleTo } from './domains/admin/roles.ts';
 import { createPeopleService } from './domains/admin/people.ts';
@@ -106,6 +106,7 @@ import { createShopPort } from './api/shop/shop.port.ts';
 import { createVaultPort } from './api/vault/vault.port.ts';
 import { createDonatePort } from './api/donations/donations.port.ts';
 import { createMarketPort } from './api/markets/markets.port.ts';
+import { createInvitePort } from './api/invites/invites.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -203,9 +204,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
     const owners = () => ownersOf(config.adminWallet);
 
     const invites = createInviteService(db, owners);
-
-    /** A code with the link that carries it, on the origin the browser is served from. */
-    const linked = <T extends { code: string }>(view: T) => ({ ...view, link: `${ config.origin }/join/${ view.code }` });
 
     const table = createTableService(db, social);
     const catalogue = createCatalogueService(db);
@@ -1616,57 +1614,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         vault: createVaultPort({ stakes }),
 
-        invites: {
-            summary: async (me) => linked(await invites.summary(me)),
-
-            renew: async (me) => linked(await invites.renew(me)),
-
-            people: (me, cursor) => invites.people(me, cursor),
-
-            board: (me) => invites.board(me),
-
-            listed: (me) => invites.listed(me),
-
-            list: (me, on) => invites.list(me, on),
-
-            async earnings(me)
-            {
-                const row = vaults.configured ? await identity.profileFor(me) : null;
-
-                if (row === null || row.address === null)
-                {
-                    return { tables: false as const };
-                }
-
-                const [earned, share, terms] = await Promise.all([vaults.earned(getAddress(row.address)), vaults.share(), vaults.terms()]);
-
-                return { tables: true as const, share, fee: terms.fee, earned: earned.toString() };
-            },
-
-            /** A link's page shows its inviter only where their public profile would, so a minor's link works with no face. */
-            async card(code)
-            {
-                const owner = await invites.ownerOf(code);
-                const person = owner === null ? null : await social.person(owner.userId);
-
-                if (person === null)
-                {
-                    throw noInvite();
-                }
-
-                return person.is_minor ? {} : {
-                    inviter: {
-                        handle: person.handle,
-                        displayName: person.display_name,
-                        ...(person.avatar === null ? {} : { avatar: person.avatar }),
-                        hue: person.hue,
-                        ...worn('deco', person.deco)
-                    }
-                };
-            },
-
-            visit: (code, visitor, viewer) => invites.visit(code, visitor, viewer)
-        },
+        invites: createInvitePort({ invites, vaults, identity, social, config }),
 
         shop: createShopPort({ shop, live, courtesy, ringProfile, orders }),
 

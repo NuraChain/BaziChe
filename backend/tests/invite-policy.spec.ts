@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { getMetadataArgsStorage } from 'typeorm';
 
 import '../src/entities/index.ts';
-import { CODE_ALPHABET, CODE_LENGTH, INVITE_FLAGS, VISITOR_SHAPE, codeFrom } from '../src/domains/invite/policy.ts';
+import { CODE_ALPHABET, CODE_LENGTH, INVITE_FLAGS, VISITOR_SHAPE, codeFrom } from '../src/api/invites/invites.policy.ts';
 
 const expressionOf = (name: string) => getMetadataArgsStorage().checks.find((one) => one.name === name)?.expression ?? '';
 

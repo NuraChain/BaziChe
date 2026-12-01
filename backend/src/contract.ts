@@ -94,8 +94,8 @@ export type { HandleRefusal } from './api/profile/profile.handle.ts';
 export { deviceText, signInText, verifySignature } from './api/auth/auth.signature.ts';
 
 // domains/invite/policy
-export { TOP_INVITERS, VISITOR_SHAPE, codeFrom } from './domains/invite/policy.ts';
-export type { InviteFlag } from './domains/invite/policy.ts';
+export { TOP_INVITERS, VISITOR_SHAPE, codeFrom } from './api/invites/invites.policy.ts';
+export type { InviteFlag } from './api/invites/invites.policy.ts';
 
 // domains/market/refusals
 export { isMarketRefusal } from './api/markets/markets.refusals.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, SiteNotice, StaffList, StaffLog, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, GameSummary, LeaderboardWindow, LiveCounts, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, SiteNotice, StaffList, StaffLog, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -312,3 +312,5 @@ export type { StakeTerms, VaultGame, VaultGames, VaultState } from './api/vault/
 export type { DonationPaying, DonationPlayers, DonationView, Donations, DonationsState } from './api/donations/donations.contract.ts';
 
 export type { MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState } from './api/markets/markets.contract.ts';
+
+export type { InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople } from './api/invites/invites.contract.ts';

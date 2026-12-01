@@ -1,5 +1,5 @@
 import { CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
 /**
  * A player an invite may count through: their account a week old, and games finished with somebody

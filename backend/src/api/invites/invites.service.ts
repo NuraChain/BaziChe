@@ -3,12 +3,17 @@ import { randomInt } from 'node:crypto';
 import { HttpError } from '@azerothjs/http';
 import { IsNull, type DataSource, type EntityManager } from 'typeorm';
 
-import { EstablishedPlayer, InviteBoardOff, InviteCode, InviteVisit, Match, MatchPlayer, Referral, User } from '../../entities/index.ts';
+import { Match, MatchPlayer, User } from '../../entities/index.ts';
+import { EstablishedPlayer } from './entities/established-player.entity.ts';
+import { InviteBoardOff } from './entities/invite-board-off.entity.ts';
+import { InviteCode } from './entities/invite-code.entity.ts';
+import { InviteVisit } from './entities/invite-visit.entity.ts';
+import { Referral } from './entities/referral.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
-import { PROFILE_LOOKS, chosenIn, worn } from '../../api/shop/shop.looks.ts';
-import { CODE_ALPHABET, CODE_LENGTH, ESTABLISHED_DAYS, ESTABLISHED_GAMES, MANY_A_DAY, QUICK_MINUTES, TOP_INVITERS, codeFrom, type InviteFlag } from './policy.ts';
-import { INVITE_REFUSALS, type InviteRefusal } from './refusals.ts';
-import { hasSystemSeat, notSystem } from '../system/sql.ts';
+import { PROFILE_LOOKS, chosenIn, worn } from '../shop/shop.looks.ts';
+import { CODE_ALPHABET, CODE_LENGTH, ESTABLISHED_DAYS, ESTABLISHED_GAMES, MANY_A_DAY, QUICK_MINUTES, TOP_INVITERS, codeFrom, type InviteFlag } from './invites.policy.ts';
+import { INVITE_REFUSALS, type InviteRefusal } from './invites.refusals.ts';
+import { hasSystemSeat, notSystem } from '../../domains/system/sql.ts';
 
 export const inviteRefusal = (word: InviteRefusal, message: string, details?: Record<string, string>) =>
     new HttpError(INVITE_REFUSALS[word], message, { code: word, ...(details === undefined ? {} : { details }) });

@@ -7,7 +7,7 @@ import type { GrantedRole, StaffRole } from '../../domains/admin/roles.ts';
 import { isDeviceId } from '../devices/devices.id.ts';
 import { namesDevice } from '../devices/devices.resource.ts';
 import type { createDeviceService } from '../devices/devices.service.ts';
-import type { createInviteService } from '../../domains/invite/service.ts';
+import type { createInviteService } from '../invites/invites.service.ts';
 import type { createNotifyService } from '../notifications/notifications.service.ts';
 import { worn, type ProfileLooks } from '../shop/shop.looks.ts';
 import type { createIdentityService } from './auth.service.ts';

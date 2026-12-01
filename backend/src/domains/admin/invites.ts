@@ -2,7 +2,7 @@ import type { DataSource, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 
 import { InviteVisit, Referral, User } from '../../entities/index.ts';
 import type { AdminInvites, AdminPersonInvites } from '../../schemas.ts';
-import type { InviteFlag } from '../invite/policy.ts';
+import type { InviteFlag } from '../../api/invites/invites.policy.ts';
 import { face } from './reports.ts';
 import { INVITE_DAYS, INVITE_TOP, type GrantedRole } from './roles.ts';
 

@@ -82,12 +82,7 @@ import {
     staffLog,
     staffLogQuery,
     gameList,
-    inviteBoard, inviteEarnings,
-    inviteListed,
-    inviteListedInput,
-    inviteSummary,
-    invitedPeople,
-    invitedQuery, openQuery,
+    openQuery,
     leaveInput,
     readyInput,
     seatResult,
@@ -130,6 +125,7 @@ import { shopRoutes } from './api/shop/shop.routes.ts';
 import { vaultRoutes } from './api/vault/vault.routes.ts';
 import { donationsRoutes } from './api/donations/donations.routes.ts';
 import { marketsRoutes } from './api/markets/markets.routes.ts';
+import { invitesRoutes } from './api/invites/invites.routes.ts';
 
 /**
  * The whole API, declared once.
@@ -404,30 +400,7 @@ export function buildApi(ports: Ports)
                 async (context) => onlyAdmin(await ports.admin.retireSystemPlayer(context.principal.userId, context.params.handle, context.input)))
         })),
         ...vaultRoutes(ports, session),
-
-        /**
-         * The reader's own invite code with what came of it, a new code in its place, the people they
-         * invited, the top inviters, and whether the reader is shown among them.
-         */
-        invites: feature('/invites', [session], (routes) => ({
-            summary: routes.get('/', { output: inviteSummary }, (context) => ports.invites.summary(context.principal.userId)),
-
-            renew: routes.post('/code', { output: inviteSummary }, (context) => ports.invites.renew(context.principal.userId)),
-
-            people: routes.get('/people', { query: invitedQuery, output: invitedPeople },
-                (context) => ports.invites.people(context.principal.userId, context.query.cursor ?? null)),
-
-            board: routes.get('/top', { output: inviteBoard }, (context) => ports.invites.board(context.principal.userId)),
-
-            listed: routes.get('/listed', { output: inviteListed }, (context) => ports.invites.listed(context.principal.userId)),
-
-            earnings: routes.get('/earnings', { output: inviteEarnings }, (context) => context.principal.guest === true
-                ? { tables: false as const }
-                : ports.invites.earnings(context.principal.userId)),
-
-            list: routes.post('/listed', { input: inviteListedInput, output: inviteListed },
-                (context) => ports.invites.list(context.principal.userId, context.input.on))
-        })),
+        ...invitesRoutes(ports, session),
         ...shopRoutes(ports, session),
         ...donationsRoutes(ports, session),
         ...marketsRoutes(ports, session),

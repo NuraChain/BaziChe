@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { InviteCode } from './invite-code.entity.ts';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
-import type { InviteFlag } from '../domains/invite/policy.ts';
+import type { InviteFlag } from '../invites.policy.ts';
 
 @Check('referrals_not_self', `invitee_id <> inviter_id`)
 @Check('referrals_flags_counted', `counted_at is not null or flags is null`)

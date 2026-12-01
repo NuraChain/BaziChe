@@ -11,7 +11,7 @@ import { ShopOrder } from './entities/shop-order.entity.ts';
 import { User } from '../auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { ShopOrderView, ShopPaying, ShopPurchase, ShopState } from './shop.types.ts';
-import { inviterWalletOf } from '../../domains/invite/inviter.ts';
+import { inviterWalletOf } from '../invites/invites.inviter.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../../domains/reconcile/audit.ts';
 import { orderVerdict, type OrderAfter, type Sold } from '../../domains/reconcile/verdicts.ts';
 import { FEATURED_FIRST, SHOP_COLLECTIONS, bundleOf, bundlePriceFor, isItemId } from './shop.catalogue.ts';

@@ -14,7 +14,7 @@ import { Table } from '../../entities/table.entity.ts';
 import { User } from '../auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import type { VaultState } from './vault.types.ts';
-import { inviterWalletOf } from '../../domains/invite/inviter.ts';
+import { inviterWalletOf } from '../invites/invites.inviter.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../../domains/reconcile/audit.ts';
 import { escrowVerdict } from '../../domains/reconcile/verdicts.ts';
 import { gameOff, gameOn, lockTable, lockingAt, stillLocking, tableRefusal } from '../../domains/table/service.ts';

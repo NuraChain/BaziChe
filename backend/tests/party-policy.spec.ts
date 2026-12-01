@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpError, ValidationError, errorResponse } from '@azerothjs/http';
 
-import { REFUSALS } from '../src/domains/match/refusals.ts';
+import { REFUSALS } from '../src/api/matches/matches.refusals.ts';
 import { createParties, type Parties } from '../src/api/tables/party/party.parties.ts';
 import { partyRefusal, partyRefused } from '../src/api/tables/party/party.refusals.ts';
 import { createRegistry, type Registry } from '../src/api/tables/party/party.registry.ts';

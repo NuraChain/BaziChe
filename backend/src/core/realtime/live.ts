@@ -1,6 +1,6 @@
 import type { Online, Call } from '../../domains/admin/live.ts';
-import type { MatchEventLog } from '../../ports.ts';
-import type { MatchView } from '../../schemas.ts';
+import type { MatchEventLog } from '../../api/matches/matches.types.ts';
+import type { MatchView } from '../../api/matches/matches.types.ts';
 
 /**
  * What the realtime layer needs to be told, and nothing about how it says it.

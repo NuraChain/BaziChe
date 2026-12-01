@@ -1,8 +1,12 @@
 import { In, IsNull, Not, type EntityManager } from 'typeorm';
 
-import { Match, MatchAction, MatchPlayer, PlayerStats, Table } from '../../entities/index.ts';
-import type { AchieveService } from '../../api/profile/achievements/achievements.service.ts';
-import { isSystem } from '../system/sql.ts';
+import { Table } from '../../entities/index.ts';
+import { Match } from './entities/match.entity.ts';
+import { MatchAction } from './entities/match-action.entity.ts';
+import { MatchPlayer } from './entities/match-player.entity.ts';
+import { PlayerStats } from './entities/player-stats.entity.ts';
+import type { AchieveService } from '../profile/achievements/achievements.service.ts';
+import { isSystem } from '../../domains/system/sql.ts';
 import type { Ending, Engine } from '../../engines/shared/engine.ts';
 import { movesOf, planOf, type Verdict } from '../../engines/shared/judge.ts';
 import { XP_FINISH, xpFor } from '../../engines/shared/levels.ts';

@@ -1,4 +1,4 @@
-import type { MatchEvent, MatchView } from '../../schemas.ts';
+import type { MatchEvent, MatchView } from '../../api/matches/matches.types.ts';
 import type { Pulse } from '../../api/meta/meta.types.ts';
 
 export type PresenceState = 'online' | 'away';

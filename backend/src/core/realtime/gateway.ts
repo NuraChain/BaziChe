@@ -9,7 +9,7 @@ import type { ServerConfig } from '../env.ts';
 import type { Ports } from '../../ports.ts';
 import { admit, toWebRequest } from './admit.ts';
 import { createHandshakeLimit } from './handshake-limit.ts';
-import { matchPlayInput } from '../../schemas.ts';
+import { matchPlayInput } from '../../api/matches/matches.schema.ts';
 import { ack, BUDGET_WINDOW_MS, FRAME_BUDGETS, FRAME_FLOORS, parseClientFrame, pong, refused, SIGNAL_DATA_MAX, type ClientFrame } from './frames.ts';
 import type { Connection, Hub } from './hub.ts';
 

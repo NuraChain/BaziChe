@@ -199,7 +199,7 @@ export { HANDS_PER_LEVEL, STACK } from './engines/poker/rules/state.ts';
 export type { PokerAction, PokerState, Street } from './engines/poker/rules/state.ts';
 
 // domains/match/refusals
-export { REFUSALS as MATCH_REFUSALS, isRefusal } from './domains/match/refusals.ts';
+export { REFUSALS as MATCH_REFUSALS, isRefusal } from './api/matches/matches.refusals.ts';
 
 // domains/match/sides
 export { partnerOf, sideOf, variantOf } from './engines/shared/sides.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './api/tables/tables.voices.ts';
 export type { VoiceScope } from './api/tables/tables.voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, MatchProof, MatchView, MatchWatch, SeasonView, StaffList, StaffLog, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, SeasonView, StaffList, StaffLog } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -319,3 +319,5 @@ export type { GameSummary, LeaderboardWindow, LiveCounts, SiteNotice } from './a
 export type { Standing } from './api/games/games.contract.ts';
 
 export type { PartyInvite, PartyState, PartyView, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary } from './api/tables/tables.contract.ts';
+
+export type { MatchProof, MatchView, MatchWatch, WatchableTables } from './api/matches/matches.contract.ts';

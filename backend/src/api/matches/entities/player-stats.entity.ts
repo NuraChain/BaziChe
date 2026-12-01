@@ -1,6 +1,6 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
-import { Game } from '../api/games/entities/game.entity.ts';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { Game } from '../../games/entities/game.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
 /**
  * A person's record at one game, and every number in it is something that happened.

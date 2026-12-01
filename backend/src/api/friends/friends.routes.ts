@@ -2,7 +2,7 @@ import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
 import { ack } from '../../core/lib/wire.ts';
-import type { MatchPort } from '../../ports.ts';
+import type { MatchPort } from '../matches/matches.types.ts';
 import { answerInput } from '../calls/calls.schema.ts';
 import { ladderQuery, personRecord } from '../profile/profile.schema.ts';
 import { achievementLadder } from '../profile/profile.schema.ts';

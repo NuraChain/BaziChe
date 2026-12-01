@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 import { ConflictError, ForbiddenError, HttpError, NotFoundError, ValidationError } from '@azerothjs/http';
 
-import { REFUSALS, isRefusal } from '../src/domains/match/refusals.ts';
-import { refuse } from '../src/domains/match/service.ts';
+import { REFUSALS, isRefusal } from '../src/api/matches/matches.refusals.ts';
+import { refuse } from '../src/api/matches/matches.service.ts';
 import { refused } from '../src/core/realtime/frames.ts';
 import { refusalOf } from '../src/core/realtime/gateway.ts';
 

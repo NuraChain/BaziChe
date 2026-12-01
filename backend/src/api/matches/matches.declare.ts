@@ -1,6 +1,7 @@
 import type { DataSource } from 'typeorm';
 
-import { Conversation, Match } from '../../entities/index.ts';
+import { Conversation } from '../../entities/index.ts';
+import { Match } from './entities/match.entity.ts';
 
 /**
  * The line that tells the table how its game ended.

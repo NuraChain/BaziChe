@@ -1,5 +1,5 @@
 import { feature } from '@azerothjs/http/api';
-import type { MatchPort } from '../../ports.ts';
+import type { MatchPort } from '../matches/matches.types.ts';
 import { gameList, leaderboard, leaderboardQuery, liveCounts } from './games.schema.ts';
 import type { CataloguePort } from './games.types.ts';
 

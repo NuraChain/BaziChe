@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Engine } from '../src/engines/shared/engine.ts';
-import { ENGINES } from '../src/domains/match/service.ts';
+import { ENGINES } from '../src/api/matches/matches.service.ts';
 import type { Variant } from '../src/engines/shared/sides.ts';
 import { BEHIND_MOST_MS, choicesOf, outcomeOf, verdictOf, type Ended } from '../src/api/markets/markets.outcomes.ts';
 

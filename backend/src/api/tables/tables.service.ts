@@ -6,7 +6,7 @@ import { Conversation } from '../chat/entities/conversation.entity.ts';
 import { Escrow } from '../vault/entities/escrow.entity.ts';
 import { Game } from '../games/entities/game.entity.ts';
 import { GameRule } from '../games/entities/game-rule.entity.ts';
-import { Match } from '../../entities/match.entity.ts';
+import { Match } from '../matches/entities/match.entity.ts';
 import { Table } from './entities/table.entity.ts';
 import type { TableMode } from './entities/table.entity.ts';
 import type { TableLinkAudience, TablePrivacy, TableStatus } from './tables.types.ts';

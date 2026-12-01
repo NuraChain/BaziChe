@@ -7,7 +7,7 @@ import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
 import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
 import { deckFor } from '../src/engines/hokm/rules/cards.ts';
 import { DECK } from '../src/engines/shared/cards.ts';
-import { matchPlayInput } from '../src/schemas.ts';
+import { matchPlayInput } from '../src/api/matches/matches.schema.ts';
 
 const TABLE = { target: 1, cube: false, blinds: 'low', variant: 'standard' } as const;
 
@@ -131,7 +131,7 @@ describe('authoritative randomness', () =>
 
         expect(adapters.length).toBeGreaterThan(0);
 
-        for (const file of ['domains/match/service.ts', 'engines/shared/randomness.ts', 'engines/shared/fair.ts', ...adapters])
+        for (const file of ['api/matches/matches.service.ts', 'engines/shared/randomness.ts', 'engines/shared/fair.ts', ...adapters])
         {
             const source = readFileSync(new URL(file, src), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
 

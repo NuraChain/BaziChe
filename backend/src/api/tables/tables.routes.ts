@@ -2,8 +2,9 @@ import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import { offChain, type SessionGuard } from '../../core/http/auth.ts';
 import { ack } from '../../core/lib/wire.ts';
-import type { MatchPort } from '../../ports.ts';
-import { matchView, watchableTables } from '../../schemas.ts';
+import type { MatchPort } from '../matches/matches.types.ts';
+import { watchableTables } from '../matches/matches.schema.ts';
+import { matchView } from '../matches/matches.schema.ts';
 import { personRef } from '../friends/friends.schema.ts';
 import { stakeTerms } from '../vault/vault.schema.ts';
 import {

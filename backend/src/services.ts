@@ -15,9 +15,8 @@ import { type Notice } from './api/notifications/notifications.notices.ts';
 import { sendPush, type VapidKeys } from './api/notifications/notifications.push.ts';
 import { pushKeys } from './api/notifications/notifications.push-keys.ts';
 import { createAchieveService } from './api/profile/achievements/achievements.service.ts';
-import { endingOf } from './domains/match/declare.ts';
-import { ENGINES, createMatchService, voidedOf, type MatchLoad, type MatchWalkout } from './domains/match/service.ts';
-import { WATCH_TAIL } from './engines/shared/turns.ts';
+import { endingOf } from './api/matches/matches.declare.ts';
+import { ENGINES, createMatchService, voidedOf, type MatchLoad, type MatchWalkout } from './api/matches/matches.service.ts';
 import { createCallService, type CallChange, type CallRow } from './api/calls/calls.service.ts';
 import { RING_SECONDS, type CallEnding } from './api/calls/calls.rules.ts';
 import { createParties } from './api/tables/party/party.parties.ts';
@@ -51,7 +50,7 @@ import { createSeatFiller, type FillSweep } from './domains/system/fill.ts';
 import type { AiFigures } from './domains/system/rules.ts';
 import { createWorkerBrain } from './engines/ai/brain.ts';
 import { createAiRuntime, type AiError } from './engines/ai/runtime.ts';
-import { createAiSource } from './domains/match/ai-source.ts';
+import { createAiSource } from './api/matches/matches.ai-source.ts';
 import { createMarketsMoney } from './domains/admin/markets-money.ts';
 import { createMintersAdmin } from './domains/admin/minters.ts';
 import { createShopMoney } from './domains/admin/shop-money.ts';
@@ -76,15 +75,14 @@ import { SESSION_TTL_SECONDS } from './core/http/auth.ts';
 import type { OpsReader } from './core/http/ops.ts';
 import type { Sampled } from './core/ops/monitor.ts';
 import { createSampler, poolOf } from './core/ops/sample.ts';
-import type { MatchEventLog, Ports } from './ports.ts';
-import type {
-    MatchView
-} from './schemas.ts';
+import type { Ports } from './ports.ts';
+import type { MatchEventLog } from './api/matches/matches.types.ts';
+import type { MatchView } from './api/matches/matches.types.ts';
 import type { PersonSummary } from './api/friends/friends.types.ts';
 import type { Notification } from './api/notifications/notifications.types.ts';
 import type { Pulse } from './api/meta/meta.types.ts';
 import type { MatchPlay } from './engines/engines.schema.ts';
-import { matchView } from './schemas.ts';
+import { matchView } from './api/matches/matches.schema.ts';
 import { createSupportPort } from './api/support/support.port.ts';
 import { createMetaPort } from './api/meta/meta.port.ts';
 import { createIdentityPort } from './api/auth/auth.port.ts';
@@ -106,6 +104,7 @@ import { createInvitePort } from './api/invites/invites.port.ts';
 import { createCataloguePort } from './api/games/games.port.ts';
 import { createTablePort } from './api/tables/tables.port.ts';
 import { createPartyPort } from './api/tables/party/party.port.ts';
+import { createMatchPort } from './api/matches/matches.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -183,8 +182,6 @@ export interface Services extends Ports
 const PUSH_AT_ONCE = 64;
 
 const PAID_GAMES = GAME_SEEDS.map((game) => game.id);
-
-const WATCHABLE_MAX = 48;
 
 const WAITING_SEATS = 500;
 
@@ -368,7 +365,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
      * viewer only and is empty unless it is their turn - a client is told what it may do, never
      * left to work it out, so an older client renders fewer options rather than an illegal one.
      */
-    const asMatch = (load: MatchLoad) =>
+    const asMatch = (load: MatchLoad): MatchView =>
     {
         const state = load.state;
         const turn = load.match.finishedAt === null ? match.turnOf(load.match.game, state) : null;
@@ -2261,150 +2258,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         party: createPartyPort({ party }),
 
-        match: {
-            view: async (me, matchId) =>
-            {
-                const load = await match.view(me, matchId);
-
-                return load === null ? null : asMatch(load);
-            },
-
-            since: async (me, matchId, rev) =>
-            {
-                const found = await match.since(me, matchId, rev);
-
-                if (found === null)
-                {
-                    return null;
-                }
-
-                return { match: asMatch(found.load), events: logged(found.events) };
-            },
-
-            start: async (me, tableId) =>
-            {
-                const load = await startPushed(me, tableId);
-
-                await courtesy('turn notice', () => nudgeTurn(load, me));
-
-                return asMatch(load);
-            },
-
-            play: async (me, matchId, input) =>
-                await played(me, matchId, { play: input.play, key: input.key, rev: input.rev }),
-
-            resign: async (me, matchId, input) => await played(me, matchId, { play: null, key: input.key, rev: input.rev }),
-
-            history: (me, cursor) => match.history(me, cursor),
-
-            record: (handle) => achieve.recordOf(handle),
-            ladder: (handle, game, family) => achieve.ladderOf(handle, game, family),
-
-            leaderboard: (game, window, after) => achieve.leaderboardOf(game, window, after),
-
-            /**
-             * The game as it stands, for nobody's seat. What a watcher may see is the engine's view
-             * and log for no seat, never a matter of when they look: a live board tells a watcher
-             * strictly less than it tells any player, and anybody who wanted to coach a player could
-             * watch that player's own screen, so the thirty seconds watchers were held back protected
-             * nothing (`docs/design/2026-10-28-live-watch-donations-markets-design.md`).
-             */
-            async watch(me, matchId, rev)
-            {
-                const load = await match.peek(matchId);
-
-                if (load === null)
-                {
-                    return null;
-                }
-
-                /**
-                 * Checked whether or not the game is still going.
-                 *
-                 * It used to be `found.live && ...`, which read as an optimisation and was a hole:
-                 * a match that had FINISHED skipped the table check entirely, so any signed-in
-                 * caller holding a match id could read the final board of a game played at a
-                 * private room table they were never in - the players, the positions and who won.
-                 * A game being over does not make the room it was played in public.
-                 */
-                if (!await table.watchableTable(me, load.match.tableId))
-                {
-                    return null;
-                }
-
-                const shown = load.match.rev;
-                const from = rev === null || !Number.isFinite(rev) ? shown : Math.min(Math.max(Math.trunc(rev), 0), shown);
-                const events = shown - from > WATCH_TAIL ? [] : await match.told(load, from);
-
-                return { match: asMatch(load), live: load.match.finishedAt === null, events: logged(events) };
-            },
-
-            async proof(me, matchId)
-            {
-                const played = await match.proof(me, matchId);
-                const paid = played === null ? null : await stakes.proofOf(matchId);
-
-                if (played === null || paid === null)
-                {
-                    return null;
-                }
-
-                const who = new Map(played.players.map((player) => [player.seat, player.who]));
-
-                return {
-                    randomness: {
-                        protocol: 'stake-v2',
-                        matchId: played.match.id,
-                        lastRev: played.match.rev,
-                        voided: voidedOf(played.match.state)
-                    },
-                    game: played.match.game,
-                    seats: played.players.map((player) => player.seat),
-                    chainId: paid.chainId,
-                    vault: paid.vault,
-                    amount: paid.escrow.amount,
-                    feeBps: paid.escrow.feeBps,
-                    state: paid.escrow.state,
-                    players: paid.seats.map((seat) => ({
-                        seat: seat.seat,
-                        who: who.get(seat.seat) ?? '',
-                        address: seat.address,
-                        commit: seat.commitment,
-                        secret: seat.secret,
-                        nonce: seat.nonce,
-                        deadline: Math.floor(seat.deadline.getTime() / 1000),
-                        signature: seat.signature
-                    })),
-                    actions: played.actions.map((action) => ({
-                        rev: action.rev,
-                        seat: action.seat,
-                        kind: action.kind,
-                        payload: JSON.stringify(action.payload),
-                        events: JSON.stringify(action.events),
-                        randomness: JSON.stringify(action.randomness ?? null)
-                    })),
-                    ...(paid.escrow.openTx === null ? {} : { openTx: paid.escrow.openTx }),
-                    ...(paid.escrow.closeTx === null ? {} : { closeTx: paid.escrow.closeTx })
-                };
-            },
-
-            async watchable(me, game)
-            {
-                const rows = await table.watchable(me, game, WATCHABLE_MAX);
-
-                return {
-                    tables: rows.map((row) => ({
-                        id: row.id,
-                        code: row.code,
-                        game: row.game,
-                        seats: row.seats,
-                        players: row.players ?? [],
-                        ...(row.ai_players == null ? {} : { aiPlayers: row.ai_players }),
-                        startedAt: row.started_at.toISOString()
-                    }))
-                };
-            }
-        },
+        match: createMatchPort({ match, asMatch, logged, startPushed, courtesy, nudgeTurn, played, achieve, table, stakes }),
 
         notify: createNotifyPort({ notify, live, keys }),
 

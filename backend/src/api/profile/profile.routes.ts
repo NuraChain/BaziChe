@@ -2,7 +2,7 @@ import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import { offChain, type SessionGuard } from '../../core/http/auth.ts';
 import { ack, langQuery } from '../../core/lib/wire.ts';
-import type { MatchPort } from '../../ports.ts';
+import type { MatchPort } from '../matches/matches.types.ts';
 import type { InvitePort } from '../invites/invites.types.ts';
 import { inviteVisitInput } from '../invites/invites.schema.ts';
 import { inviteCard } from '../invites/invites.schema.ts';

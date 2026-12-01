@@ -8,7 +8,7 @@ import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
 import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
 import { FINISHED, TOKENS_PER_PLAYER } from '../src/engines/ludo/rules/board.ts';
 import { partnerOf, sideOf, type Format } from '../src/engines/shared/sides.ts';
-import { matchPlayer, matchView } from '../src/schemas.ts';
+import { matchPlayer, matchView } from '../src/api/matches/matches.schema.ts';
 import { matchLog } from '../src/engines/engines.schema.ts';
 import { matchBoard } from '../src/engines/engines.schema.ts';
 import { seeded } from './poker-table.ts';
@@ -43,7 +43,7 @@ const read = (name: string) => sourceText(name)
  * have had to be added to rather than plugged in. `service.ts` is deliberately absent: it names
  * `ludoEngine` once, as the default engine list, which is composition rather than coupling.
  */
-const SHARED = ['services.ts', 'domains/match/record.ts', 'engines/shared/judge.ts'];
+const SHARED = ['services.ts', 'api/matches/matches.record.ts', 'engines/shared/judge.ts'];
 
 const importsOf = (name: string) => [...read(name).matchAll(/from '([^']+)'/g)].map(([, specifier]) => specifier);
 
@@ -69,7 +69,7 @@ describe('the ways a seat stops', () =>
 {
     it('are each written by the match service, leaving included', () =>
     {
-        const source = read('domains/match/service.ts');
+        const source = read('api/matches/matches.service.ts');
 
         for (const reason of ['resign', 'timeout', 'left'])
         {
@@ -219,7 +219,7 @@ describe('what a player asked for', () =>
 {
     it('is written to the ledger and read back for its verb alone, so the cards put face down stay there', () =>
     {
-        const readers = ['domains/match/service.ts', 'domains/match/record.ts', 'engines/shared/levels.ts', 'api/profile/achievements/achievements.service.ts', 'core/db/schema.ts'];
+        const readers = ['api/matches/matches.service.ts', 'api/matches/matches.record.ts', 'engines/shared/levels.ts', 'api/profile/achievements/achievements.service.ts', 'core/db/schema.ts'];
 
         for (const name of readers)
         {

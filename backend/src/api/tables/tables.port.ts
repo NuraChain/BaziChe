@@ -1,6 +1,6 @@
 import type { Note } from '../../core/logger.ts';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import type { MatchLoad, createMatchService } from '../../domains/match/service.ts';
+import type { MatchLoad, createMatchService } from '../matches/matches.service.ts';
 import type { createChatService } from '../chat/chat.service.ts';
 import type { createSocialService } from '../friends/friends.service.ts';
 import type { Notification } from '../notifications/notifications.types.ts';

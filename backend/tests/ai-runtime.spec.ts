@@ -25,7 +25,7 @@ import {
     type Turn
 } from '../src/engines/ai/runtime.ts';
 import { hashOf, inputOf, seededRandom } from '../src/engines/ai/agent.ts';
-import { createSeatLogs, follows, type Feed } from '../src/domains/match/ai-source.ts';
+import { createSeatLogs, follows, type Feed } from '../src/api/matches/matches.ai-source.ts';
 import type { MatchPlay } from '../src/engines/engines.schema.ts';
 import type { MatchLog } from '../src/engines/engines.schema.ts';
 

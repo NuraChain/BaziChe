@@ -5,7 +5,7 @@ import { getAddress, toHex, type Address, type Hex } from 'viem';
 import { commitOf, freshBytes, vaultIdOf, type Refusal, type Stake, type Vault, type VaultCall, type VaultGame } from '../../core/chain/vault.ts';
 import { EscrowSeat } from './entities/escrow-seat.entity.ts';
 import { Escrow } from './entities/escrow.entity.ts';
-import { Match } from '../../entities/match.entity.ts';
+import { Match } from '../matches/entities/match.entity.ts';
 import { PaidAccount } from './entities/paid-account.entity.ts';
 import { StakeConsent } from './entities/stake-consent.entity.ts';
 import { TableSeat } from '../tables/entities/table-seat.entity.ts';

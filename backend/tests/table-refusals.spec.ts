@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { HttpError, NotFoundError, ValidationError, errorResponse } from '@azerothjs/http';
 
-import { REFUSALS } from '../src/domains/match/refusals.ts';
+import { REFUSALS } from '../src/api/matches/matches.refusals.ts';
 import { TABLE_REFUSALS, isTableRefusal, type TableRefusal } from '../src/api/tables/tables.refusals.ts';
 import { noInvitee, tableRefusal } from '../src/api/tables/tables.service.ts';
 import { sourceText } from './sources.ts';
@@ -16,7 +16,7 @@ const FRAMEWORK = [400, 401, 403, 404, 405, 409, 413, 415, 422, 429, 499, 500, 5
     .concat(new ValidationError({}).code);
 
 
-const THROWERS = ['api/tables/tables.service.ts', 'domains/match/service.ts', 'api/vault/vault.service.ts', 'api/vault/vault.admin.ts', 'services.ts'];
+const THROWERS = ['api/tables/tables.service.ts', 'api/matches/matches.service.ts', 'api/vault/vault.service.ts', 'api/vault/vault.admin.ts', 'services.ts'];
 
 const sourceOf = (path: string) => sourceText(path);
 

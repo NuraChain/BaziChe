@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { envelopeOf } from '../src/domains/match/envelope.ts';
+import { envelopeOf } from '../src/api/matches/matches.envelope.ts';
 import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
 import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
 import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
 import { FINISHED } from '../src/engines/ludo/rules/board.ts';
 import type { PokerAction, PokerState } from '../src/engines/poker/rules/state.ts';
 import { sideOf, type Format } from '../src/engines/shared/sides.ts';
-import { matchPlayer, matchView } from '../src/schemas.ts';
+import { matchPlayer, matchView } from '../src/api/matches/matches.schema.ts';
 import { seeded } from './poker-table.ts';
 
 const draws = (seed: number) => ({ die: seeded(seed) });

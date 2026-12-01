@@ -87,7 +87,7 @@ describe('the wire', () =>
 
     it('says nothing anywhere about provable fairness', () =>
     {
-        for (const name of ['schemas.ts', 'api.ts', 'domains/match/service.ts', 'core/lib/crypto.ts'])
+        for (const name of ['schemas.ts', 'api.ts', 'api/matches/matches.service.ts', 'core/lib/crypto.ts'])
         {
             const source = read(name).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
 

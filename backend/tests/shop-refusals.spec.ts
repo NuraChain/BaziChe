@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 
 import { HttpError, ValidationError } from '@azerothjs/http';
 
-import { REFUSALS } from '../src/domains/match/refusals.ts';
+import { REFUSALS } from '../src/api/matches/matches.refusals.ts';
 import { SHOP_REFUSALS, isShopRefusal, type ShopRefusal } from '../src/api/shop/shop.refusals.ts';
 import { shopRefusal } from '../src/api/shop/shop.service.ts';
 import { TABLE_REFUSALS } from '../src/api/tables/tables.refusals.ts';

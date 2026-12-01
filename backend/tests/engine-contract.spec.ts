@@ -2,9 +2,9 @@ import 'reflect-metadata';
 import { describe, expect, it } from 'vitest';
 
 import type { Draws, Engine, ForfeitReason } from '../src/engines/shared/engine.ts';
-import { ENGINES, FOLD_MAX, sameTurn } from '../src/domains/match/service.ts';
+import { ENGINES, FOLD_MAX, sameTurn } from '../src/api/matches/matches.service.ts';
 import { partnerOf, sideOf, variantOf, type Format, type Variant } from '../src/engines/shared/sides.ts';
-import type { RefusalWord } from '../src/domains/match/refusals.ts';
+import type { RefusalWord } from '../src/api/matches/matches.refusals.ts';
 import type { BackgammonRefusal } from '../src/engines/backgammon/rules/state.ts';
 import type { ChessRefusal } from '../src/engines/chess/rules/state.ts';
 import type { HokmRefusal } from '../src/engines/hokm/rules/state.ts';

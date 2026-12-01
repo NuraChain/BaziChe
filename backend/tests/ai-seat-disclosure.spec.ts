@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 
-import { matchPlayer } from '../src/schemas.ts';
+import { matchPlayer } from '../src/api/matches/matches.schema.ts';
 import { tableSeat } from '../src/api/tables/tables.schema.ts';
-import { envelopeOf } from '../src/domains/match/envelope.ts';
+import { envelopeOf } from '../src/api/matches/matches.envelope.ts';
 
 it('exposes only the public AI marker on AI seats, through both waiting and match wire schemas', () =>
 {

@@ -242,7 +242,7 @@ function talk(path: string, headers: Record<string, string>): Conversation
 
     let seen = 0;
 
-    socket.on('data', (chunk) =>
+    socket.on('data', (chunk: Buffer) =>
     {
         seen += chunk.length;
         buffer = Buffer.concat([buffer, chunk]);

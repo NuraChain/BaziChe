@@ -7,6 +7,7 @@
  *   file, and a build that shares a `.tsbuildinfo` with a check that emits nothing can believe it
  *   is already up to date (`backend/tsconfig.json` says so beside `useDefineForClassFields`).
  * - The browser's typecheck (`azeroth-tsc`) keeps nothing, so it runs whole, beside the server.
+ * - The server's module boundaries (`backend/.dependency-cruiser.cjs`) are checked after its typechecks.
  *
  * Each half runs its steps in turn, so no more than two TypeScript programs are in memory at once.
  * What a step printed is held and shown under its name once it ends, so two halves never interleave.
@@ -23,11 +24,13 @@ mkdirSync(cache, { recursive: true });
 
 const TSC = at('node_modules/typescript/bin/tsc');
 const AZEROTH_TSC = at('node_modules/@azerothjs/language-server/dist/tsc-cli.js');
+const DEPCRUISE = at('node_modules/dependency-cruiser/bin/dependency-cruiser.mjs');
 
 const LANES = [
     [
         { label: 'api typecheck', cwd: 'backend', script: TSC, args: ['--noEmit', '-p', 'tsconfig.json', '--incremental', '--tsBuildInfoFile', `${ cache }backend.tsbuildinfo`] },
-        { label: 'api specs typecheck', cwd: 'backend', script: TSC, args: ['--noEmit', '-p', 'tsconfig.test.json', '--incremental', '--tsBuildInfoFile', `${ cache }backend-tests.tsbuildinfo`] }
+        { label: 'api specs typecheck', cwd: 'backend', script: TSC, args: ['--noEmit', '-p', 'tsconfig.test.json', '--incremental', '--tsBuildInfoFile', `${ cache }backend-tests.tsbuildinfo`] },
+        { label: 'api module boundaries', cwd: 'backend', script: DEPCRUISE, args: ['src', '--config', '.dependency-cruiser.cjs', '--output-type', 'err'] }
     ],
     [
         { label: 'web typecheck', cwd: 'frontend', script: AZEROTH_TSC, args: [] }

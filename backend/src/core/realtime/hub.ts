@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 
-import { maySeeOnline, type Party, type Relation } from '../../domains/social/policy.ts';
+import { maySeeOnline, type Party, type Relation } from '../../api/friends/friends.policy.ts';
 import { CALL_ROOM } from '../../domains/call/rules.ts';
 import type { Principal } from '../http/auth.ts';
 import { keyedQueue } from '../lib/keyed-queue.ts';

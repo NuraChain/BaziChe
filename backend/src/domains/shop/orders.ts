@@ -2,7 +2,7 @@ import { In, type DataSource, type EntityManager } from 'typeorm';
 import { getAddress, toHex, zeroAddress, type Address, type Hex } from 'viem';
 
 import { itemOf, orderIdOf, type Quote, type ShopAsked, type ShopCall, type ShopChain } from '../../core/chain/shop.ts';
-import { Friendship } from '../../entities/friendship.entity.ts';
+import { Friendship } from '../../api/friends/entities/friendship.entity.ts';
 import { EquippedItem } from '../../entities/equipped-item.entity.ts';
 import { OwnedItem } from '../../entities/owned-item.entity.ts';
 import { ShopCollection } from '../../entities/shop-collection.entity.ts';

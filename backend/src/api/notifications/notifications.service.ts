@@ -3,11 +3,11 @@ import { IsNull, type DataSource } from 'typeorm';
 import type { NotificationKind } from './entities/notification.entity.ts';
 import { cursorOf, instantOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import { rowsOf } from '../../core/lib/rows.ts';
-import { Mute } from '../../entities/mute.entity.ts';
+import { Mute } from '../friends/entities/mute.entity.ts';
 import { NOTICE_OF } from './notifications.notices.ts';
 import { Notification } from './entities/notification.entity.ts';
 import { PushSubscription } from './entities/push-subscription.entity.ts';
-import type { SocialService } from '../../domains/social/service.ts';
+import type { SocialService } from '../friends/friends.service.ts';
 import { notSystem } from '../../domains/system/sql.ts';
 
 export interface NotificationRow

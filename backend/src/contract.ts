@@ -240,7 +240,7 @@ export { isShopRefusal } from './domains/shop/refusals.ts';
 export { REPRICE_LEAST, REPRICE_MOST, isRepricePercent, movedBy, repriced } from './domains/shop/reprice.ts';
 
 // domains/social/names
-export { NAMES_MAX, PEOPLE_FOUND_MAX, SEARCH_FROM, searchNeedle } from './domains/social/names.ts';
+export { NAMES_MAX, PEOPLE_FOUND_MAX, SEARCH_FROM, searchNeedle } from './api/friends/friends.names.ts';
 
 // domains/stake/policy
 export { ESCROW_STATES, MAX_STAKE_NURA, MAX_STAKE_WEI, MIN_TABLE_STAKE_WEI, STAKE_LADDER, STAKE_STEP_WEI, cutOf, feeFor, potOf, shareOf } from './domains/stake/policy.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, ChannelPost, ChannelSummary, ChatMessage, ConversationSummary, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EarnedAchievement, EpochState, GameSummary, GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchHistory, MatchHistoryEntry, MatchProof, MatchView, MatchWatch, MuteSubject, NftItem, NftPage, PartyInvite, PartyState, PartyView, PersonRecord, PersonSummary, PersonView, PlayerRecord, Privacy, ProfileSponsorAsk, Progress, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, SocialGraph, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
+export type { AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, ChannelPost, ChannelSummary, ChatMessage, ConversationSummary, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EarnedAchievement, EpochState, GameSummary, GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchHistory, MatchHistoryEntry, MatchProof, MatchView, MatchWatch, NftItem, NftPage, PartyInvite, PartyState, PartyView, PersonRecord, PlayerRecord, ProfileSponsorAsk, Progress, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -288,3 +288,5 @@ export type { ArchiveList, ConversationDevices, ConversationSigners, DeviceList,
 export type { Attestation, Device } from './api/devices/devices.contract.ts';
 
 export type { Notification, NotificationKind } from './api/notifications/notifications.types.ts';
+
+export type { MuteSubject, PersonSummary, PersonView, Privacy, SocialGraph } from './api/friends/friends.types.ts';

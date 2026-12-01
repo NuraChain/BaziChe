@@ -10,7 +10,7 @@ import { ConversationMember } from '../../entities/conversation-member.entity.ts
 import { User } from '../../api/auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import { FACES, mayIn, outranks, type GroupRight, type GroupRole, type GroupStanding, type GroupSwitches } from '../group/roles.ts';
-import type { SocialService } from '../social/service.ts';
+import type { SocialService } from '../../api/friends/friends.service.ts';
 import { CALL_REFUSALS, type CallRefusal } from './refusals.ts';
 import { callMoved } from './rooms.ts';
 import { ALONE_SECONDS, EMPTY_SECONDS, GROUP_CALL_MOST, RING_SECONDS, type CallEnding, type CallKind, type CallState } from './rules.ts';

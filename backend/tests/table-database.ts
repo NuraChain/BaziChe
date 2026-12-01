@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { DataSource } from 'typeorm';
 import { syncSchema } from '../src/core/db/schema.ts';
 import { seedReference } from '../src/core/db/seed-reference.ts';
-import { createSocialService } from '../src/domains/social/service.ts';
+import { createSocialService } from '../src/api/friends/friends.service.ts';
 import { createTableService } from '../src/domains/table/service.ts';
 import { entities } from '../src/entities/index.ts';
 import { User } from '../src/api/auth/entities/user.entity.ts';

@@ -40,8 +40,8 @@ import { Message, type MessageKind } from '../../entities/message.entity.ts';
 import { User } from '../../api/auth/entities/user.entity.ts';
 import { VoiceNote } from '../../entities/voice-note.entity.ts';
 import { VoicePlay } from '../../entities/voice-play.entity.ts';
-import type { MessageRefusal } from '../social/policy.ts';
-import type { SocialService } from '../social/service.ts';
+import type { MessageRefusal } from '../../api/friends/friends.policy.ts';
+import type { SocialService } from '../../api/friends/friends.service.ts';
 import { GROUP_REFUSALS } from '../group/refusals.ts';
 import { PINS_MOST, SWITCH_COLUMNS, SWITCHES, mayIn, type GroupRight, type GroupRole } from '../group/roles.ts';
 

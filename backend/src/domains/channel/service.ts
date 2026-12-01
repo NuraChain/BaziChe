@@ -11,7 +11,7 @@ import { FILE_REACHED_BY_ME, fileNamed } from '../chat/file-rules.ts';
 import { sentFileOf, type SentFile } from '../chat/files.ts';
 import { candidatesFor, checkSlug, slugFromName } from '../group/slug.ts';
 import { avatarHashOf, avatarUrl, type AvatarType } from '../identity/avatar.ts';
-import type { SocialService } from '../social/service.ts';
+import type { SocialService } from '../../api/friends/friends.service.ts';
 import {
     CHANNEL_BIO_MOST,
     CHANNEL_NAME_LEAST,

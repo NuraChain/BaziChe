@@ -8,7 +8,7 @@ import {
     maySendRequest,
     type Party,
     type Relation
-} from '../src/domains/social/policy.ts';
+} from '../src/api/friends/friends.policy.ts';
 
 /**
  * The privacy rules, exercised directly.

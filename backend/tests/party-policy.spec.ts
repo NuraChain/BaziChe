@@ -9,7 +9,7 @@ import { createParties, type Parties } from '../src/domains/party/parties.ts';
 import { partyRefusal, partyRefused } from '../src/domains/party/refusal.ts';
 import { createRegistry, type Registry } from '../src/domains/party/registry.ts';
 import { COOLDOWN_MS, ENDED_MS, IDLE_MS, INVITE_MS, PARTY_ENDS, PARTY_REFUSALS, PARTY_STAGES, isPartyRefusal, type PartyRefusal } from '../src/domains/party/rules.ts';
-import { mayMessage, type Party as Account, type Relation } from '../src/domains/social/policy.ts';
+import { mayMessage, type Party as Account, type Relation } from '../src/api/friends/friends.policy.ts';
 import { TABLE_REFUSALS } from '../src/domains/table/refusals.ts';
 import { noInvitee } from '../src/domains/table/service.ts';
 import { partyInput, partyState } from '../src/schemas.ts';

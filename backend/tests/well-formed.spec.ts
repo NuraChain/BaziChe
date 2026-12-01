@@ -12,9 +12,12 @@ import { buildApp } from '../src/app.ts';
 import type { ServerConfig } from '../src/core/env.ts';
 import type { Ports } from '../src/ports.ts';
 import {
-    answerInput, conversationRef, groupCreateInput, matchPlayInput, muteInput, namesQuery, peopleQuery, personRef,
-    partyInput, reportInput, sendInput, tableCreateInput, tableQuickInput
+    answerInput, conversationRef, groupCreateInput, matchPlayInput, 
+    partyInput, sendInput, tableCreateInput, tableQuickInput
 } from '../src/schemas.ts';
+import { muteInput, reportInput } from '../src/api/friends/friends.schema.ts';
+import { personRef } from '../src/api/friends/friends.schema.ts';
+import { namesQuery, peopleQuery } from '../src/api/friends/friends.schema.ts';
 import { pushEndpoint } from '../src/api/notifications/notifications.schema.ts';
 import { schemaSources } from './sources.ts';
 

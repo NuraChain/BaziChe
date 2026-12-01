@@ -31,7 +31,7 @@ import { createServerLogger } from './core/logger.ts';
 import { createChatService } from './domains/chat/service.ts';
 import { createFranking } from './domains/chat/franking.ts';
 import { createIdentityService } from './api/auth/auth.service.ts';
-import { createSocialService } from './domains/social/service.ts';
+import { createSocialService } from './api/friends/friends.service.ts';
 import { attachRealtime } from './core/realtime/gateway.ts';
 import { voiceCall } from './domains/table/voice.ts';
 import { callRoom } from './domains/call/rooms.ts';

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, it } from 'vitest';
 
 import { SystemPlayer, Table, User } from '../src/entities/index.ts';
-import { createSocialService } from '../src/domains/social/service.ts';
+import { createSocialService } from '../src/api/friends/friends.service.ts';
 import { createTableService } from '../src/domains/table/service.ts';
 import { buildPorts } from '../src/services.ts';
 import type { ServerConfig } from '../src/core/env.ts';

@@ -4,7 +4,7 @@ import { Avatar, Device, PaidAccount, Report, Session, Suspension, User, Wallet 
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import type { AdminPeople } from '../../schemas.ts';
 import { avatarHashOf } from '../identity/avatar.ts';
-import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../social/names.ts';
+import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../../api/friends/friends.names.ts';
 import { isSystem, notSystem } from '../system/sql.ts';
 import { agentOf } from './agent.ts';
 import { outranks, PEOPLE_PAGE, type ClearPart, type GrantedRole, type PeopleList, type ReportStatus, type SuspendCategory, type SuspendDays } from './roles.ts';

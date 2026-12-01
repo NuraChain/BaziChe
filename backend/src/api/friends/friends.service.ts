@@ -2,18 +2,18 @@ import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from '@
 import { In, IsNull, type DataSource } from 'typeorm';
 
 import { affectedBy, firstRow, rowsOf } from '../../core/lib/rows.ts';
-import { Block } from '../../entities/block.entity.ts';
-import { User } from '../../api/auth/entities/user.entity.ts';
-import { FriendRequest } from '../../entities/friend-request.entity.ts';
-import { Friendship } from '../../entities/friendship.entity.ts';
-import { Mute, type MuteSubject } from '../../entities/mute.entity.ts';
-import { isNotice } from '../../api/notifications/notifications.notices.ts';
-import { isSystem, notSystem } from '../system/sql.ts';
-import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from './names.ts';
-import { PROFILE_LOOKS, chosenIn, profileLookColumns, type ProfileLooks } from '../shop/looks.ts';
+import { Block } from './entities/block.entity.ts';
+import { User } from '../auth/entities/user.entity.ts';
+import { FriendRequest } from './entities/friend-request.entity.ts';
+import { Friendship } from './entities/friendship.entity.ts';
+import { Mute, type MuteSubject } from './entities/mute.entity.ts';
+import { isNotice } from '../notifications/notifications.notices.ts';
+import { isSystem, notSystem } from '../../domains/system/sql.ts';
+import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from './friends.names.ts';
+import { PROFILE_LOOKS, chosenIn, profileLookColumns, type ProfileLooks } from '../../domains/shop/looks.ts';
 import { GroupReport } from '../../entities/group-report.entity.ts';
-import { Report, type ReportCategory } from '../../entities/report.entity.ts';
-import { clampPrivacy, mayDiscover, mayMessage, maySeeOnline, maySendRequest, type Party, type Relation } from './policy.ts';
+import { Report, type ReportCategory } from './entities/report.entity.ts';
+import { clampPrivacy, mayDiscover, mayMessage, maySeeOnline, maySendRequest, type Party, type Relation } from './friends.policy.ts';
 
 export interface PersonRow extends ProfileLooks
 {

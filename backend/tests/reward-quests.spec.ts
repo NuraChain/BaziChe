@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { GAME_FAMILIES } from '../src/domains/achieve/families.ts';
 import { AVAILABLE_GAMES, QUEST_TEMPLATES, drawnGames, metricOf, mostInPeriod, questView, questsFor, templateOf, type GameId } from '../src/domains/reward/quests.ts';
 
-const PLAIN_METRICS = ['played', 'won', 'played-with-friend', 'tournament-played', 'distinct-games'];
+const PLAIN_METRICS = ['played', 'won', 'played-with-friend', 'distinct-games'];
 
 /** The tally names an achievement family of that game counts: the ones its engine is known to produce. */
 const talliesOf = (game: string) => GAME_FAMILIES[game]
@@ -56,11 +56,10 @@ describe('reward quests', () =>
         }
     });
 
-    it('asks daily for no tournament and no tally a day of play may not make, and sizes each tally on its own', () =>
+    it('asks daily for no tally a day of play may not make, and sizes each tally on its own', () =>
     {
         const daily = QUEST_TEMPLATES.filter((quest) => quest.period === 'daily');
 
-        expect(daily.filter((quest) => quest.metric === 'tournament-played')).toEqual([]);
         expect(daily.map((quest) => quest.id)).not.toContain('chess-enPassants-daily');
         expect(daily.map((quest) => quest.id)).not.toContain('backgammon-backgammons-daily');
         expect(templateOf('daily', 'hokm-kots-daily')?.target).toBe(1);

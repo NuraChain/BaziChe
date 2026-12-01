@@ -11,7 +11,6 @@ export type QuestMetric =
     | 'played'
     | 'won'
     | 'played-with-friend'
-    | 'tournament-played'
     | 'distinct-games'
     | { tally: string };
 
@@ -54,8 +53,7 @@ const TALLY_METRICS: Record<GameId, readonly QuestMetric[]> = {
 /**
  * The daily tally quests and their targets, each sized to about 30 minutes of that game (reward.md
  * section 3): a few matches at the least turns that count. A tally so rare that a day of play may
- * not make it (an en passant, a backgammon) is not asked for daily, and neither is a tournament,
- * which a day may not have.
+ * not make it (an en passant, a backgammon) is not asked for daily.
  */
 const DAILY_TALLY_TARGETS: Record<GameId, Readonly<Record<string, number>>> = {
     hokm: { hands: 6, tricks: 25, kots: 1, trumps: 2 },

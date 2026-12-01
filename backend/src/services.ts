@@ -33,7 +33,6 @@ import { createParties, type PartyWhy } from './domains/party/parties.ts';
 import { partyRefused } from './domains/party/refusal.ts';
 import { createRegistry } from './domains/party/registry.ts';
 import { createTableService, noInvitee, type TableRow } from './domains/table/service.ts';
-import { createTournamentService, type Advanced, type TournamentCreate } from './domains/tournament/service.ts';
 import { strikes } from './domains/table/sweep.ts';
 import { isClock } from './domains/table/clocks.ts';
 import { teamsOf } from './domains/table/teams.ts';
@@ -88,9 +87,8 @@ import { createRewardService } from './domains/reward/service.ts';
 import type { RewardFinishEffects } from './domains/reward/progress.ts';
 import { createReportsService } from './domains/admin/reports.ts';
 import { createSupportService } from './domains/support/service.ts';
-import { createStaffService, record, staffRefusal, type Actor } from './domains/admin/staff.ts';
+import { createStaffService, record, staffRefusal } from './domains/admin/staff.ts';
 import { rateOf, setUsdRate, usdRate } from './domains/stake/rate.ts';
-import { createTournamentStaff } from './domains/admin/tournaments.ts';
 import { createVaultAdmin } from './domains/stake/admin.ts';
 import { avatarHashOf } from './domains/identity/avatar.ts';
 import { maySeeOnline } from './domains/social/policy.ts';
@@ -199,8 +197,6 @@ export interface Services extends Ports
         /** Cancels what the AI runtime has scheduled and ends its worker. */
         stopSeats(): Promise<void>;
 
-        /** Starts what is due and moves every running tournament on; each is its own transaction. */
-        sweepTournaments(): Promise<{ failed: { tournamentId: string; reason: string }[] }>;
         sweepStakes(forMs: number): Promise<StakeSweep>;
         sweepShop(forMs: number): Promise<ShopSweep>;
         sweepDonations(forMs: number): Promise<DonateSweep>;
@@ -243,8 +239,6 @@ const WATCHABLE_MAX = 48;
 const WAITING_SEATS = 500;
 
 const IDLE_TABLES = 200;
-
-const ADMIN_TOURNAMENTS = 100;
 
 export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteListener, presence?: PresenceReader, note?: Note, vault?: Vault, ops?: OpsReader, shopChain?: ShopChain, tipsChain?: TipsChain, marketsChain?: MarketsChain, nftChain?: NftChain, sponsorChain?: ProfileSponsor, rewardChain?: RewardWallet, aiFigures?: () => AiFigures): Services
 {
@@ -983,15 +977,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
                 summary.conversationId = row.conversation_id;
             }
         }
-        if (row.ready_by !== null)
-        {
-            summary.readyBy = new Date(row.ready_by).toISOString();
-        }
-
-        if (row.tournament !== null)
-        {
-            summary.tournament = row.tournament;
-        }
         if (row.match_id !== null)
         {
             summary.matchId = row.match_id;
@@ -1063,12 +1048,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
     };
 
     const match = createMatchService(db, achieve, ENGINES, shop.looksAt, reward);
-
-    const tournaments = createTournamentService(db, {
-        seat: table.seatForTournament, deal: match.dealTournament,
-        forfeit: (tx, userId, tableId) => match.walkOut(tx, userId, tableId, true)
-    });
-    const tournamentStaff = createTournamentStaff(db, tournaments, owners);
 
     /**
      * The board as a client is allowed to see it.
@@ -1567,93 +1546,10 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         }
     };
 
-    /** What a tournament moving on owes everybody, once it is written. A courtesy: the rows are the fact. */
-    const tournamentFollowUp = async (done: Advanced | null) =>
-    {
-        if (done === null || !done.changed)
-        {
-            return;
-        }
-
-        for (const one of done.dealt)
-        {
-            await courtesy('game push', async () =>
-            {
-                const load = await match.peek(one.matchId);
-
-                if (load !== null)
-                {
-                    await pushMatch(one.matchId, load.match.rev - 1);
-                }
-            });
-            live?.tableChanged(one.tableId, one.players);
-        }
-
-        // A table opened to wait for its players, or closed when the wait ran out.
-        for (const one of done.rung)
-        {
-            live?.tableChanged(one.tableId, one.players);
-        }
-
-        for (const notice of done.notices)
-        {
-            for (const userId of notice.userIds)
-            {
-                await courtesy('tournament notice', () => tell({
-                    userId,
-                    kind: notice.kind,
-                    actorId: null,
-                    ref: { tournament: done.code, game: done.game, ...(notice.tableId === undefined ? {} : { tableId: notice.tableId }) },
-                    dedupeKey: `${ notice.kind }:${ done.id }:${ notice.tableId ?? '' }`
-                }));
-            }
-        }
-
-        live?.tableChanged(done.id, done.entrants);
-    };
-
-    /** A Ready at a tournament table deals its game at once, rather than at the next sweep. */
-    const nudgeTournamentTable = async (tableId: string) =>
-    {
-        const tournamentId = await tournaments.ofTable(tableId);
-
-        if (tournamentId !== null)
-        {
-            await tournamentFollowUp(await tournaments.advance(tournamentId));
-        }
-    };
-
-    /** Only a nudge, so a bracket does not wait for the sweep: the sweep is what guarantees it moves. */
-    const nudgeTournament = async (matchId: string) =>
-    {
-        const tournamentId = await tournaments.ofMatch(matchId);
-
-        if (tournamentId !== null)
-        {
-            await tournamentFollowUp(await tournaments.advance(tournamentId));
-        }
-    };
-
-    const sweepTournaments = async () =>
-    {
-        const failed: { tournamentId: string; reason: string }[] = [];
-
-        for (const tournamentId of await tournaments.sweep())
-        {
-            await tournaments.advance(tournamentId).then(tournamentFollowUp).catch((error: unknown) =>
-            {
-                failed.push({ tournamentId, reason: error instanceof Error ? error.message : String(error) });
-            });
-        }
-
-        return { failed };
-    };
-
     const finished = async (matchId: string) =>
     {
         await courtesy('result line', () => declareResult(matchId));
         await courtesy('invite counted', () => countInvites(matchId));
-        await courtesy('tournament', () => nudgeTournament(matchId));
     };
 
     /**
@@ -1797,28 +1693,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         const actor = await staffOf(me);
 
         return actor !== null && may(actor.role, ability) ? actor : null;
-    };
-
-    const tournamentView = async (me: string, code: string) =>
-    {
-        const view = await tournaments.staff.view(me, code);
-
-        return view === null ? null : { ...view, log: await team.ofTournament(view.tournament.id) };
-    };
-
-    /** One thing the staff do to a tournament, answered with the page as it now stands. */
-    const staffOnTournament = async (me: string, code: string, work: (actor: Actor) => Promise<unknown>) =>
-    {
-        const actor = await ableTo(me, 'tournaments');
-
-        if (actor === null)
-        {
-            return null;
-        }
-
-        await work(actor);
-
-        return await tournamentView(me, code);
     };
 
     const stakes = createStakeService(db, vaults, {
@@ -2589,7 +2463,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             fillSeats,
             driveSeats: (forMs) => ai.drive(forMs),
             stopSeats: () => ai.stop(),
-            sweepTournaments,
             sweepStakes: (forMs) => stakes.sweep(forMs),
             sweepShop: (forMs) => orders.sweep(forMs),
             sweepDonations: (forMs) => donations.sweep(forMs),
@@ -3259,61 +3132,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
                 return await playNow();
             },
-
-            async tournaments(me, query)
-            {
-                return await ableTo(me, 'tournaments') === null ? null : { tournaments: await tournaments.staff.list(query, ADMIN_TOURNAMENTS) };
-            },
-
-            async tournament(me, code)
-            {
-                return await ableTo(me, 'tournaments') === null ? null : await tournamentView(me, code);
-            },
-
-            cancelTournament: (me, code, input) => staffOnTournament(me, code, async (actor) =>
-            {
-                await tournamentFollowUp(await tournamentStaff.cancel(actor, code, input.reason));
-            }),
-
-            startTournament: (me, code, input) => staffOnTournament(me, code, async (actor) =>
-            {
-                await tournamentFollowUp(await tournamentStaff.start(actor, code, input.reason));
-            }),
-
-            moveTournament: (me, code, input) => staffOnTournament(me, code, (actor) => tournamentStaff.move(actor, code, input.startsAt, input.reason)),
-
-            featureTournament: (me, code, input) => staffOnTournament(me, code, (actor) => tournamentStaff.feature(actor, code, input.on, input.reason)),
-
-            hideTournament: (me, code, input) => staffOnTournament(me, code, (actor) => tournamentStaff.hide(actor, code, input.on, input.reason)),
-
-            removeFromTournament: (me, code, input) => staffOnTournament(me, code, async (actor) =>
-            {
-                const out = await tournamentStaff.remove(actor, code, input.player, input.reason);
-
-                if (out.walked !== null)
-                {
-                    await afterWalkout(out.userId, out.walked);
-                }
-
-                // The game they were in is already lost by walkover, so ending its table is a courtesy
-                // to the other player: one the staff may not be able to do, if they sit at it.
-                if (out.match !== null)
-                {
-                    const matchId = out.match;
-
-                    await courtesy('tournament void', async () =>
-                    {
-                        const ended = await plays.voidMatch(actor, matchId, input.reason, match.voidIn);
-
-                        if (ended !== null)
-                        {
-                            await afterVoid(matchId, ended);
-                        }
-                    });
-                }
-
-                await tournamentFollowUp(await tournaments.advance(out.id));
-            }),
 
             async closeTable(me, id, input)
             {
@@ -5037,51 +4855,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             }
         },
 
-        tournament: {
-            async list(me, query)
-            {
-                return { tournaments: await tournaments.list(me, query) };
-            },
-
-            detail: (me, code) => tournaments.detail(me, code),
-
-            async create(me, input)
-            {
-                return await tournaments.create(me, input as TournamentCreate);
-            },
-
-            async join(me, code)
-            {
-                const { started, view } = await tournaments.join(me, code);
-
-                await tournamentFollowUp(started);
-
-                return view;
-            },
-
-            leave: (me, code) => tournaments.leave(me, code),
-
-            async cancel(me, code)
-            {
-                const { done, view } = await tournaments.cancel(me, code);
-
-                await tournamentFollowUp(done);
-
-                return view;
-            },
-
-            kick: (me, code, handle) => tournaments.kick(me, code, handle),
-
-            async startNow(me, code)
-            {
-                const { done, view } = await tournaments.startNow(me, code);
-
-                await tournamentFollowUp(done);
-
-                return view;
-            }
-        },
-
         table: {
             async quick(me, input)
             {
@@ -5263,11 +5036,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
                 if (seen.stake === null)
                 {
                     await table.setReady(me, seen.id, ready);
-
-                    if (ready && seen.tournament !== null)
-                    {
-                        await courtesy('tournament ready', () => nudgeTournamentTable(seen.id));
-                    }
                 }
                 else if (ready)
                 {

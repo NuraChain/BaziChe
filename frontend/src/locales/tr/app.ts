@@ -22,11 +22,6 @@ export const app: Pick<Dictionary, keyof typeof reference> = {
     'support.logClosed': '{staff} bir destek talebini kapattı.',
     'support.logReply': '{staff} bir destek talebini yanıtladı.',
     'app.title': 'Baziche',
-    'app.nav.tournaments': 'Turnuvalar',
-    'notify.tournamentStart': 'Katıldığın bir turnuva başladı',
-    'notify.tournamentGame': 'Turnuva oyunun hazır',
-    'notify.tournamentCancelled': 'Katıldığın bir turnuva iptal edildi',
-    'notify.tournamentOver': 'Katıldığın bir turnuva bitti',
 
     'app.nav.home': 'Ana sayfa',
     'app.nav.games': 'Oyunlar',

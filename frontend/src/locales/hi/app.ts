@@ -22,11 +22,6 @@ export const app: Pick<Dictionary, keyof typeof reference> = {
     'support.logClosed': '{staff} ने सहायता टिकट बंद किया।',
     'support.logReply': '{staff} ने सहायता टिकट का जवाब दिया।',
     'app.title': 'बाज़ीचे',
-    'app.nav.tournaments': 'टूर्नामेंट',
-    'notify.tournamentStart': 'जिस टूर्नामेंट में आप हैं वह शुरू हो गया',
-    'notify.tournamentGame': 'आपका टूर्नामेंट गेम तैयार है',
-    'notify.tournamentCancelled': 'जिस टूर्नामेंट में आप थे वह रद्द हो गया',
-    'notify.tournamentOver': 'जिस टूर्नामेंट में आप थे वह ख़त्म हो गया',
 
     'app.nav.home': 'होम',
     'app.nav.games': 'गेम्स',

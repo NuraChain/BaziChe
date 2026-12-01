@@ -28,7 +28,6 @@ import { TABLE_REFUSALS, type TableRefusal } from './refusals.ts';
 import { clockFor, isClock } from './clocks.ts';
 import { guestChairs, teamsOf, type Partners } from './teams.ts';
 import { scopeFor, type VoiceScope } from './voices.ts';
-import { readyBySql } from '../tournament/ready.ts';
 import { isSystem, notSystem } from '../system/sql.ts';
 
 /**
@@ -101,12 +100,6 @@ export interface TableRow
     status: TableStatus;
     host: string | null;
     created_at: Date;
-
-    /** The code of the tournament this table was dealt for, if any. */
-    tournament: string | null;
-
-    /** Until when a tournament table waits for its two players to say they are ready; null once dealt, and at any other table. */
-    ready_by: Date | null;
     chairs: SeatRow[];
     taken: number;
 
@@ -203,13 +196,6 @@ const tableQuery = (db: DataSource, me: string) => db.getRepository(Table)
     .addSelect('t.teams', 'teams')
     .addSelect('t.room_id', 'room_id')
     .addSelect('t.created_at', 'created_at')
-    .addSelect('(select k.code::text from tournaments k where k.id = t.tournament_id)', 'tournament')
-    .addSelect(
-        `(case when t.tournament_id is not null and t.status <> 'closed'
-                 and not exists (select 1 from matches m where m.table_id = t.id)
-            then ${ readyBySql('t.created_at') } end)`,
-        'ready_by'
-    )
 
     /**
      * Derived, never stored. A closed table is a decision somebody made and lives in the column;
@@ -340,7 +326,7 @@ const visibleTo = (viewer: string) => `(
 // A share URL authorizes this read or seat claim only. Raw IDs, codes and listings
 // continue to use visibleTo. Friendship, removal and blocks are evaluated at use.
 const linkAccess = `t.link_token = :token and t.status = 'open'
-    and t.room_id is null and t.tournament_id is null and t.host_id is not null
+    and t.room_id is null and t.host_id is not null
     and (t.link_audience = 'everyone' or t.host_id = :me or exists (
         select 1 from friendships f where f.user_id = :me and f.friend_id = t.host_id))
     and not exists (select 1 from table_removals r where r.table_id = t.id and r.user_id = :me)
@@ -353,9 +339,7 @@ const watchable = (viewer: string) => `t.status <> 'closed' and ${ visibleTo(vie
                       where (b.user_id = ${ viewer } and b.blocked_id = t.host_id)
                          or (b.user_id = t.host_id and b.blocked_id = ${ viewer }))`;
 
-/** A game of a link-only tournament is for whoever holds the link, so the list of live games leaves it out. */
-const ON_SHOW = `t.status <> 'closed' and t.privacy = 'public'
-    and not exists (select 1 from tournaments k where k.id = t.tournament_id and not k.listed)`;
+const ON_SHOW = `t.status <> 'closed' and t.privacy = 'public'`;
 
 export const SEATED_MAX = 50;
 
@@ -500,7 +484,7 @@ const passedOver = (away: number, missed: number) => away + missed === 0 ? {} : 
 
 const compatible = (tx: EntityManager, lead: string, game: string, filter: QuickFilter, stake: string | null, humansOnly: boolean) => tx.getRepository(Table)
     .createQueryBuilder('t')
-    .where(`t.game = :game and t.status = 'open' and t.mode = :mode and t.tournament_id is null`, { game, mode: filter.mode })
+    .where(`t.game = :game and t.status = 'open' and t.mode = :mode`, { game, mode: filter.mode })
     .andWhere(
         `(t.privacy = 'public'
           or (t.privacy = 'friends' and exists (select 1 from friendships f
@@ -536,7 +520,7 @@ const compatible = (tx: EntityManager, lead: string, game: string, filter: Quick
 
 const waitingChairs = (from: DataSource | EntityManager) => from.getRepository(TableSeat)
     .createQueryBuilder('s')
-    .innerJoin(Table, 't', `t.id = s.table_id and t.status = 'open' and t.mode = 'live' and t.privacy in ('public', 'friends') and t.tournament_id is null`)
+    .innerJoin(Table, 't', `t.id = s.table_id and t.status = 'open' and t.mode = 'live' and t.privacy in ('public', 'friends')`)
     .where('s.user_id is not null')
     .andWhere('not exists (select 1 from matches m where m.table_id = t.id and m.finished_at is null)')
     .andWhere(NOT_LOCKING);
@@ -1268,11 +1252,6 @@ export function createTableService(db: DataSource, social: SocialService)
                 throw tableRefusal('playing', 'A game is being played at that table.');
             }
 
-            if (table.tournament !== null)
-            {
-                throw tableRefusal('table-closed', 'That table is part of a tournament.');
-            }
-
             await mustHaveRoom(me);
 
             if (table.host !== null)
@@ -1419,7 +1398,7 @@ export function createTableService(db: DataSource, social: SocialService)
         {
             return await db.getRepository(TableSeat)
                 .createQueryBuilder('s')
-                .innerJoin(Table, 't', `t.id = s.table_id and t.status = 'open' and t.privacy in ('public', 'friends') and t.tournament_id is null`)
+                .innerJoin(Table, 't', `t.id = s.table_id and t.status = 'open' and t.privacy in ('public', 'friends')`)
                 .select('t.game', 'game')
                 .addSelect('t.mode', 'mode')
                 .addSelect('count(*)::int', 'players')
@@ -1471,49 +1450,6 @@ export function createTableService(db: DataSource, social: SocialService)
 
                 return stood.left ? { closed: stood.closed, conversationId: waiting.conversation_id } : null;
             });
-        },
-
-        /**
-         * Opens the table a tournament game is played at, with the drawn players sitting and
-         * waiting to confirm readiness. The tournament deals once everyone confirms, or settles
-         * it when `READY_MS` runs out (`tournament/ready.ts`). Public so anybody can watch; no chat
-         * and no voice, because the players were assigned by a draw and may have blocked one another.
-         */
-        async seatForTournament(tx: EntityManager, tournamentId: string, game: string, players: readonly string[])
-        {
-            const rules = await rulesOf(game);
-
-            if (rules === null)
-            {
-                throw new ValidationError({ game: 'No such game.' }, 'That game cannot be opened.');
-            }
-
-            const inserted = await tx.getRepository(Table).insert({
-                code: newCode(),
-                game,
-                seats: players.length,
-                mode: 'live',
-                privacy: 'public',
-                target: rules.targets[0] ?? 0,
-                cube: false,
-                blinds: 'low',
-                clock: clockFor(rules.clocks, 'live'),
-                chat: false,
-                voice: 'off',
-                teams: false,
-                hostId: null,
-                roomId: null,
-                tournamentId
-            });
-            const id = inserted.identifiers[0].id as string;
-
-            await tx.getRepository(TableSeat).insert(players.map((userId, seat) => ({ tableId: id, seat, userId, joinedAt: () => 'now()', ready: false })));
-
-            const conversation = await tx.getRepository(Conversation).insert({ kind: 'game', tableId: id, game });
-
-            await tx.getRepository(ConversationMember).insert(players.map((userId) => ({ conversationId: conversation.identifiers[0].id as string, userId })));
-
-            return id;
         },
 
         /** Tables idle for an hour, oldest first: empty, never started, or left after a game. */

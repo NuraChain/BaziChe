@@ -49,8 +49,6 @@ export const rewards = {
     'app.rewards.quest.wonIn': { one: 'Win a game of {game}', other: 'Win {count} games of {game}' },
     'app.rewards.quest.friend': { one: 'Play a game with a friend', other: 'Play {count} games with friends' },
     'app.rewards.quest.friendIn': { one: 'Play a game of {game} with a friend', other: 'Play {count} games of {game} with friends' },
-    'app.rewards.quest.tournament': { one: 'Play a tournament game', other: 'Play {count} tournament games' },
-    'app.rewards.quest.tournamentIn': { one: 'Play a {game} tournament game', other: 'Play {count} {game} tournament games' },
     'app.rewards.quest.distinct': { one: 'Play any game', other: 'Play {count} different games' },
     'app.rewards.tally.hokm.hands': { one: 'Take a hand of Hokm', other: 'Take {count} hands of Hokm' },
     'app.rewards.tally.hokm.tricks': { one: 'Take a trick in Hokm', other: 'Take {count} tricks in Hokm' },

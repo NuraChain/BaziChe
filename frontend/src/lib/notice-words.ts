@@ -30,11 +30,7 @@ export const CUE_KEYS: Record<NotificationKind, MessageKey> = {
     'group-report': 'notify.groupReport',
     'call': 'notify.call',
     'call-missed': 'notify.callMissed',
-    'group-call': 'notify.groupCall',
-    'tournament-start': 'notify.tournamentStart',
-    'tournament-game': 'notify.tournamentGame',
-    'tournament-cancelled': 'notify.tournamentCancelled',
-    'tournament-over': 'notify.tournamentOver'
+    'group-call': 'notify.groupCall'
 };
 
 export interface NoticeWords
@@ -85,11 +81,7 @@ export function wordsOf(lang: Locale): NoticeWords
             'group-report': said('group-report'),
             'call': said('call'),
             'call-missed': said('call-missed'),
-            'group-call': said('group-call'),
-            'tournament-start': said('tournament-start'),
-            'tournament-game': said('tournament-game'),
-            'tournament-cancelled': said('tournament-cancelled'),
-            'tournament-over': said('tournament-over')
+            'group-call': said('group-call')
         },
         games: Object.fromEntries(GAMES.map((game) => [game.id, messageText(messageOf(lang, game.nameKey))]))
     };

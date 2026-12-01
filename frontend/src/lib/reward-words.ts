@@ -9,7 +9,6 @@ const METRIC_WORDS: Readonly<Record<string, { any: MessageKey; one: MessageKey }
     played: { any: 'app.rewards.quest.played', one: 'app.rewards.quest.playedIn' },
     won: { any: 'app.rewards.quest.won', one: 'app.rewards.quest.wonIn' },
     'played-with-friend': { any: 'app.rewards.quest.friend', one: 'app.rewards.quest.friendIn' },
-    'tournament-played': { any: 'app.rewards.quest.tournament', one: 'app.rewards.quest.tournamentIn' },
     'distinct-games': { any: 'app.rewards.quest.distinct', one: 'app.rewards.quest.distinct' }
 };
 

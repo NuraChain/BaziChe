@@ -52,8 +52,6 @@ export const rewards: Pick<Dictionary, keyof typeof reference> = {
     'app.rewards.quest.wonIn': { one: '{game}: выиграй {count} партию', few: '{game}: выиграй {count} партии', many: '{game}: выиграй {count} партий', other: '{game}: выиграй {count} партии' },
     'app.rewards.quest.friend': { one: 'Сыграй {count} партию с другом', few: 'Сыграй {count} партии с друзьями', many: 'Сыграй {count} партий с друзьями', other: 'Сыграй {count} партии с друзьями' },
     'app.rewards.quest.friendIn': { one: '{game}: сыграй {count} партию с другом', few: '{game}: сыграй {count} партии с друзьями', many: '{game}: сыграй {count} партий с друзьями', other: '{game}: сыграй {count} партии с друзьями' },
-    'app.rewards.quest.tournament': { one: 'Сыграй {count} турнирную партию', few: 'Сыграй {count} турнирные партии', many: 'Сыграй {count} турнирных партий', other: 'Сыграй {count} турнирной партии' },
-    'app.rewards.quest.tournamentIn': { one: '{game}: сыграй {count} турнирную партию', few: '{game}: сыграй {count} турнирные партии', many: '{game}: сыграй {count} турнирных партий', other: '{game}: сыграй {count} турнирной партии' },
     'app.rewards.quest.distinct': { one: 'Сыграй в любую игру', few: 'Сыграй в {count} разные игры', many: 'Сыграй в {count} разных игр', other: 'Сыграй в {count} разных игры' },
     'app.rewards.tally.hokm.hands': { one: 'Хокм: возьми {count} раздачу', few: 'Хокм: возьми {count} раздачи', many: 'Хокм: возьми {count} раздач', other: 'Хокм: возьми {count} раздачи' },
     'app.rewards.tally.hokm.tricks': { one: 'Хокм: возьми {count} взятку', few: 'Хокм: возьми {count} взятки', many: 'Хокм: возьми {count} взяток', other: 'Хокм: возьми {count} взятки' },

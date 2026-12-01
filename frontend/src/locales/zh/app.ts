@@ -22,11 +22,6 @@ export const app: Pick<Dictionary, keyof typeof reference> = {
     'support.logClosed': '{staff} 关闭了一个支持工单。',
     'support.logReply': '{staff} 回复了一个支持工单。',
     'app.title': 'Baziche',
-    'app.nav.tournaments': '锦标赛',
-    'notify.tournamentStart': '你参加的锦标赛开始了',
-    'notify.tournamentGame': '你的锦标赛比赛已就绪',
-    'notify.tournamentCancelled': '你参加的锦标赛已取消',
-    'notify.tournamentOver': '你参加的锦标赛已结束',
 
     'app.nav.home': '首页',
     'app.nav.games': '游戏',

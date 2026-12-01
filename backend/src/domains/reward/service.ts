@@ -340,7 +340,7 @@ export function createRewardService(db: DataSource, wallet?: RewardWallet, hooks
         };
     };
 
-    const onFinish: NonNullable<QuestProgressHook['onFinish']> = async (tx, match, game, players) =>
+    const onFinish: NonNullable<QuestProgressHook['onFinish']> = async (tx, _match, game, players) =>
     {
         const effects: RewardFinishEffects = { changed: [], ready: [] };
 
@@ -405,12 +405,11 @@ export function createRewardService(db: DataSource, wallet?: RewardWallet, hooks
                             'friend', k.friend,
                             'established', k.established,
                             'count', case when $4::boolean then coalesce(b.count, k.previous) else k.previous end
-                        )), '[]'::jsonb) as opponents,
-                        exists (select 1 from tables t where t.id = $5 and t.tournament_id is not null) as tournament
+                        )), '[]'::jsonb) as opponents
                  from known k
                  left join bumped b on b.opponent_id = k.opponent_id`,
-                [player.userId, opponents, today, mayCountOpponent, match.tableId]
-            ) as [{ opponents: { id: string; friend: boolean; established: boolean; count: number }[]; tournament: boolean }];
+                [player.userId, opponents, today, mayCountOpponent]
+            ) as [{ opponents: { id: string; friend: boolean; established: boolean; count: number }[] }];
 
             const opponentCounts = Object.fromEntries(facts.opponents.map((opponent) => [opponent.id, Number(opponent.count)]));
             const friendOpponentIds = facts.opponents.filter((opponent) => opponent.friend).map((opponent) => opponent.id);
@@ -425,7 +424,6 @@ export function createRewardService(db: DataSource, wallet?: RewardWallet, hooks
                 sameOpponentCounts: opponentCounts,
                 friendOpponentIds,
                 establishedOpponents,
-                tournament: facts.tournament,
                 tally: player.tally
             };
             let counts = countsForQuests(input);

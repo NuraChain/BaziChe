@@ -35,7 +35,6 @@ const LOOK: Record<AdminSection, { icon: IconName; label: MessageKey }> = {
     support: { icon: 'chats', label: 'support.title' },
     reports: { icon: 'flag', label: 'admin.section.reports' },
     play: { icon: 'games', label: 'admin.section.play' },
-    tournaments: { icon: 'medal', label: 'admin.section.tournaments' },
     shop: { icon: 'bag', label: 'admin.section.shop' },
     invites: { icon: 'invite', label: 'admin.section.invites' },
     rewards: { icon: 'gift', label: 'admin.section.rewards' },

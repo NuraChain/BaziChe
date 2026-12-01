@@ -16,7 +16,6 @@ export interface QuestCountInput
     sameOpponentCounts?: Record<string, number>;
     friendOpponentIds?: readonly string[];
     establishedOpponents?: readonly string[];
-    tournament?: boolean;
     tally?: Record<string, number | null | undefined>;
     distinctGames?: number;
 }
@@ -99,11 +98,6 @@ export const countsForQuests = (facts: QuestCountInput): Record<string, number> 
     if (counted && playedWithFriend(facts))
     {
         counts['played-with-friend'] = 1;
-    }
-
-    if (counted && facts.tournament === true)
-    {
-        counts['tournament-played'] = 1;
     }
 
     if (counted && typeof facts.distinctGames === 'number' && facts.distinctGames > 0)

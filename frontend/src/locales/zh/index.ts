@@ -11,7 +11,6 @@ import { shop } from './shop.ts';
 import { donate } from './donate.ts';
 import { market } from './market.ts';
 import { invite } from './invite.ts';
-import { tournament } from './tournament.ts';
 import { rules } from './rules.ts';
 import { helpers } from './helpers.ts';
 import { helpersLudo } from './helpers-ludo.ts';
@@ -21,4 +20,4 @@ import { helpersPoker } from './helpers-poker.ts';
 import { helpersChess } from './helpers-chess.ts';
 import { rewards } from './rewards.ts';
 
-export const zh: Dictionary = { ...landing, ...app, ...play, ...social, ...wallet, ...vault, ...admin, ...shop, ...donate, ...market, ...invite, ...tournament, ...rules, ...me, ...helpers, ...helpersLudo, ...helpersHokm, ...helpersBackgammon, ...helpersPoker, ...helpersChess, ...rewards };
+export const zh: Dictionary = { ...landing, ...app, ...play, ...social, ...wallet, ...vault, ...admin, ...shop, ...donate, ...market, ...invite, ...rules, ...me, ...helpers, ...helpersLudo, ...helpersHokm, ...helpersBackgammon, ...helpersPoker, ...helpersChess, ...rewards };

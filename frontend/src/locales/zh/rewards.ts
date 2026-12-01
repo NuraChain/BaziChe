@@ -52,8 +52,6 @@ export const rewards: Pick<Dictionary, keyof typeof reference> = {
     'app.rewards.quest.wonIn': { other: '赢 {count} 局{game}' },
     'app.rewards.quest.friend': { other: '和好友玩 {count} 局' },
     'app.rewards.quest.friendIn': { other: '和好友玩 {count} 局{game}' },
-    'app.rewards.quest.tournament': { other: '玩 {count} 局锦标赛' },
-    'app.rewards.quest.tournamentIn': { other: '玩 {count} 局{game}锦标赛' },
     'app.rewards.quest.distinct': { other: '玩 {count} 种不同的游戏' },
     'app.rewards.tally.hokm.hands': { other: '在霍克姆中赢下 {count} 轮' },
     'app.rewards.tally.hokm.tricks': { other: '在霍克姆中赢下 {count} 墩' },

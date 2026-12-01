@@ -52,8 +52,6 @@ export const rewards: Pick<Dictionary, keyof typeof reference> = {
     'app.rewards.quest.wonIn': { one: '{game} : gagne une partie', other: '{game} : gagne {count} parties' },
     'app.rewards.quest.friend': { one: 'Joue une partie avec un ami', other: 'Joue {count} parties avec des amis' },
     'app.rewards.quest.friendIn': { one: '{game} : joue une partie avec un ami', other: '{game} : joue {count} parties avec des amis' },
-    'app.rewards.quest.tournament': { one: 'Joue une partie de tournoi', other: 'Joue {count} parties de tournoi' },
-    'app.rewards.quest.tournamentIn': { one: '{game} : joue une partie de tournoi', other: '{game} : joue {count} parties de tournoi' },
     'app.rewards.quest.distinct': { one: 'Joue à n’importe quel jeu', other: 'Joue à {count} jeux différents' },
     'app.rewards.tally.hokm.hands': { one: 'Remporte une donne au Hokm', other: 'Remporte {count} donnes au Hokm' },
     'app.rewards.tally.hokm.tricks': { one: 'Remporte un pli au Hokm', other: 'Remporte {count} plis au Hokm' },

@@ -555,7 +555,7 @@ export function createMarketService(
             .addSelect(`extract(epoch from date_trunc('second', m.started_at + make_interval(secs => :window)))::bigint::text`, 'closes_s')
             .addSelect('m.started_at + make_interval(secs => :window) > now() + make_interval(secs => :margin)', 'taking')
             .where('m.id = :matchId and m.finished_at is null')
-            .andWhere(`t.privacy = 'public' and t.mode = 'live' and t.status <> 'closed' and t.tournament_id is null`)
+            .andWhere(`t.privacy = 'public' and t.mode = 'live' and t.status <> 'closed'`)
             // A bettor could know more about how the server plays than about how a person does.
             .andWhere(`not ${ hasSystemSeat('m.id') }`)
             .setParameters({ matchId, window: MARKET_WINDOW_MS / 1000, margin: CLOSE_MARGIN_S })

@@ -10,17 +10,6 @@ import {
     leaderboardQuery,
     adminRate,
     adminRateInput,
-    adminTournament,
-    adminTournamentRemove,
-    adminTournamentSwitch,
-    adminTournamentTime,
-    adminTournaments,
-    adminTournamentsQuery,
-    tournamentCreateInput,
-    tournamentKickInput,
-    tournamentDetail,
-    tournamentList,
-    tournamentsQuery,
     liveCounts,
     matchHistory,
     personRecord,
@@ -769,30 +758,6 @@ export function buildApi(ports: Ports)
 
             voidMatch: routes.post('/play/matches/:id/void', { input: adminVoidInput, output: adminPlay },
                 async (context) => onlyAdmin(await ports.admin.voidMatch(context.principal.userId, context.params.id, context.input))),
-
-            tournaments: routes.get('/tournaments', { query: adminTournamentsQuery, output: adminTournaments },
-                async (context) => onlyAdmin(await ports.admin.tournaments(context.principal.userId, context.query))),
-
-            tournament: routes.get('/tournaments/:code', { output: adminTournament },
-                async (context) => onlyAdmin(await ports.admin.tournament(context.principal.userId, context.params.code))),
-
-            cancelTournament: routes.post('/tournaments/:code/cancel', { input: adminCloseInput, output: adminTournament },
-                async (context) => onlyAdmin(await ports.admin.cancelTournament(context.principal.userId, context.params.code, context.input))),
-
-            startTournament: routes.post('/tournaments/:code/start', { input: adminCloseInput, output: adminTournament },
-                async (context) => onlyAdmin(await ports.admin.startTournament(context.principal.userId, context.params.code, context.input))),
-
-            moveTournament: routes.post('/tournaments/:code/time', { input: adminTournamentTime, output: adminTournament },
-                async (context) => onlyAdmin(await ports.admin.moveTournament(context.principal.userId, context.params.code, context.input))),
-
-            featureTournament: routes.post('/tournaments/:code/feature', { input: adminTournamentSwitch, output: adminTournament },
-                async (context) => onlyAdmin(await ports.admin.featureTournament(context.principal.userId, context.params.code, context.input))),
-
-            hideTournament: routes.post('/tournaments/:code/hide', { input: adminTournamentSwitch, output: adminTournament },
-                async (context) => onlyAdmin(await ports.admin.hideTournament(context.principal.userId, context.params.code, context.input))),
-
-            removeFromTournament: routes.post('/tournaments/:code/remove', { input: adminTournamentRemove, output: adminTournament },
-                async (context) => onlyAdmin(await ports.admin.removeFromTournament(context.principal.userId, context.params.code, context.input))),
 
             closeTable: routes.post('/play/tables/:id/close', { input: adminCloseInput, output: adminPlay },
                 async (context) => onlyAdmin(await ports.admin.closeTable(context.principal.userId, context.params.id, context.input))),
@@ -1596,45 +1561,6 @@ export function buildApi(ports: Ports)
          * Guarded at the feature. Reads are open to any signed-in account for a public table,
          * and a table this caller cannot see answers exactly as one that does not exist.
          */
-        tournaments: feature('/tournaments', [session], (routes) =>
-        {
-            const found = <T>(view: T | null) =>
-            {
-                if (view === null)
-                {
-                    throw new NotFoundError('No tournament there.');
-                }
-
-                return view;
-            };
-
-            return {
-                list: routes.get('/', { query: tournamentsQuery, output: tournamentList }, (context) =>
-                    ports.tournament.list(context.principal.userId, context.query)),
-
-                create: routes.post('/', { input: tournamentCreateInput, output: tournamentDetail }, async (context) =>
-                    found(await ports.tournament.create(context.principal.userId, context.input))),
-
-                view: routes.get('/:code', { output: tournamentDetail }, async (context) =>
-                    found(await ports.tournament.detail(context.principal.userId, context.params.code))),
-
-                join: routes.post('/:code/join', { output: tournamentDetail }, async (context) =>
-                    found(await ports.tournament.join(context.principal.userId, context.params.code))),
-
-                leave: routes.post('/:code/leave', { output: tournamentDetail }, async (context) =>
-                    found(await ports.tournament.leave(context.principal.userId, context.params.code))),
-
-                cancel: routes.post('/:code/cancel', { output: tournamentDetail }, async (context) =>
-                    found(await ports.tournament.cancel(context.principal.userId, context.params.code))),
-
-                kick: routes.post('/:code/kick', { input: tournamentKickInput, output: tournamentDetail }, async (context) =>
-                    found(await ports.tournament.kick(context.principal.userId, context.params.code, context.input.who))),
-
-                start: routes.post('/:code/start', { output: tournamentDetail }, async (context) =>
-                    found(await ports.tournament.startNow(context.principal.userId, context.params.code)))
-            };
-        }),
-
         tables: feature('/tables', [session], (routes) => ({
             /** Where this account is already sitting. Survives a reload and a second device. */
             mine: routes.get('/mine', { output: tableList }, async (context) => ({

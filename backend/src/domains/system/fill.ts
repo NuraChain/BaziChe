@@ -69,7 +69,6 @@ export interface Board
     quick: boolean;
     humansOnly: boolean;
     staked: boolean;
-    tournament: boolean;
     live: boolean;
 
     /** When the last game here started and finished, or null when none has. */
@@ -126,7 +125,6 @@ export const fillable = (config: SystemConfig, board: Board, here: ReadonlySet<s
         && board.open
         && !board.live
         && !board.staked
-        && !board.tournament
         && board.chairs.some((chair) => isPerson(chair) && chair.ready && here.has(chair.user!))
         && board.chairs.some(isFree)
         && since !== null
@@ -244,7 +242,6 @@ const BOARDS_SQL = `
            exists (select 1 from games g where g.id = t.game and g.status = 'available') as available,
            t.status = 'open' as open,
            t.privacy = 'public' as public,
-           t.tournament_id is not null as tournament,
            exists (select 1 from quick_tables q where q.table_id = t.id) as quick,
            exists (select 1 from quick_tables q where q.table_id = t.id and q.humans_only) as "humansOnly",
            exists (select 1 from table_stakes k where k.table_id = t.id) as staked,
@@ -266,8 +263,8 @@ const BOARDS_SQL = `
      where t.id = any($1::uuid[])`;
 
 /**
- * Open public quick tables a system player may sit at: no game running, no stake, no tournament, a
- * chair neither taken nor held for an invite, every person seated ready, and a wait of `$1` seconds
+ * Open public quick tables a system player may sit at: no game running, no stake, a chair
+ * neither taken nor held for an invite, every person seated ready, and a wait of `$1` seconds
  * since the longest-waiting one got ready or the last game here ended. Longest wait first. The
  * switch, the games that are off, the games with an agent (`$4`), the last stand-up here and
  * presence are asked by the caller.
@@ -283,7 +280,6 @@ const FILLABLE_SQL = `
                 where s.table_id = t.id and s.user_id is not null and ${ notSystem('s.user_id') }) w
      where t.status = 'open'
        and t.privacy = 'public'
-       and t.tournament_id is null
        and not (t.game::text = any($2::text[]))
        and t.game::text = any($4::text[])
        and w.ready

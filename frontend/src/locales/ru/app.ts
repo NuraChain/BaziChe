@@ -22,11 +22,6 @@ export const app: Pick<Dictionary, keyof typeof reference> = {
     'support.logClosed': '{staff} закрыл(а) обращение в поддержку.',
     'support.logReply': '{staff} ответил(а) на обращение в поддержку.',
     'app.title': 'Baziche',
-    'app.nav.tournaments': 'Турниры',
-    'notify.tournamentStart': 'Турнир, в котором ты участвуешь, начался',
-    'notify.tournamentGame': 'Твоя игра в турнире готова',
-    'notify.tournamentCancelled': 'Турнир, в котором ты участвовал, отменён',
-    'notify.tournamentOver': 'Турнир, в котором ты участвовал, завершён',
 
     'app.nav.home': 'Главная',
     'app.nav.games': 'Игры',

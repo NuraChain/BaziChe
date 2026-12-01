@@ -42,7 +42,6 @@ const boardOf = (chairs: Chair[], more: Partial<Board> = {}): Board => ({
     quick: true,
     humansOnly: false,
     staked: false,
-    tournament: false,
     live: false,
     started: null,
     finished: null,
@@ -139,11 +138,11 @@ describe('when a table may be filled', () =>
         expect(fillable(ON, { ...board, available: false }, everyone)).toBe(false);
     });
 
-    it('never fills a staked, tournament, private, non-quick, closed or playing table', () =>
+    it('never fills a staked, private, non-quick, closed or playing table', () =>
     {
         const board = boardOf([person(0, 'ann'), empty(1)]);
 
-        for (const more of [{ staked: true }, { tournament: true }, { public: false }, { quick: false }, { open: false }, { live: true }])
+        for (const more of [{ staked: true }, { public: false }, { quick: false }, { open: false }, { live: true }])
         {
             expect(fillable(ON, { ...board, ...more }, everyone)).toBe(false);
         }

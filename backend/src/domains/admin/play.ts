@@ -396,7 +396,7 @@ export function createPlayService(db: DataSource, owners: () => readonly string[
             return done;
         },
 
-        /** Calls a tournament off and logs why, in one transaction; games already at a table finish as ordinary games. */
+        /** Closes a table nobody is playing at and logs why, in one transaction. */
         async closeTable(actor: Actor, tableId: string, reason: string, shut: (tx: EntityManager, tableId: string) => Promise<Shut | 'closed' | 'playing' | null>)
         {
             if (!UUID.test(tableId))

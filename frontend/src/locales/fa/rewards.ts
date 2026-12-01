@@ -52,8 +52,6 @@ export const rewards: Pick<Dictionary, keyof typeof reference> = {
     'app.rewards.quest.wonIn': { one: 'یه بازی {game} ببر', other: '{count} تا بازی {game} ببر' },
     'app.rewards.quest.friend': { one: 'یه بازی با یکی از دوستات بکن', other: '{count} تا بازی با دوستات بکن' },
     'app.rewards.quest.friendIn': { one: 'یه بازی {game} با یکی از دوستات بکن', other: '{count} تا بازی {game} با دوستات بکن' },
-    'app.rewards.quest.tournament': { one: 'یه بازی توی تورنمنت بکن', other: '{count} تا بازی توی تورنمنت بکن' },
-    'app.rewards.quest.tournamentIn': { one: 'یه بازی {game} توی تورنمنت بکن', other: '{count} تا بازی {game} توی تورنمنت بکن' },
     'app.rewards.quest.distinct': { one: 'یه بازی بکن', other: '{count} تا بازی مختلف بکن' },
     'app.rewards.tally.hokm.hands': { one: 'یه دور حکم رو ببر', other: '{count} دور حکم رو ببر' },
     'app.rewards.tally.hokm.tricks': { one: 'توی حکم یه دست ببر', other: 'توی حکم {count} دست ببر' },

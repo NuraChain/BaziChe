@@ -123,7 +123,7 @@ import type {
 import type { Infer } from '@azerothjs/schema';
 import type { AdminSystem, AdminSystemPlayer, AdminSystemPlayers, adminSystemGames, adminSystemPlayersQuery, adminSystemRetire, adminSystemSettings, adminSystemSwitch } from './schemas.ts';
 import type { AdminRewardConfig, AdminRewardDayEntries, AdminRewardDays, AdminRewardFreeze, AdminRewardFrozen, AdminRewardOverview, adminRewardDayQuery, adminRewardDaysQuery, adminRewardFrozenQuery, adminRewardAmountsInput, adminRewardBudgetInput, adminRewardFreezeInput, adminRewardLooksInput, adminRewardSwitch } from './schemas.ts';
-import type { tournamentCreateInput, tournamentList, tournamentsQuery, AdminRate, adminRateInput, AdminTournament, AdminTournaments, TournamentDetail, adminTournamentRemove, adminTournamentSwitch, adminTournamentTime, adminTournamentsQuery, adminMinterInput, adminMinterSentInput, adminCampaignInput, adminCampaignMove, adminCampaignsQuery, adminRewardDecision, adminRewardsQuery, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, shopBalance, shopEarnings, shopOrders, staffInput, staffLogQuery } from './schemas.ts';
+import type { AdminRate, adminRateInput, adminMinterInput, adminMinterSentInput, adminCampaignInput, adminCampaignMove, adminCampaignsQuery, adminRewardDecision, adminRewardsQuery, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, shopBalance, shopEarnings, shopOrders, staffInput, staffLogQuery } from './schemas.ts';
 import type { BreakDays } from './domains/stake/policy.ts';
 import type { ShopSlot } from './domains/shop/catalogue.ts';
 import type { QuickAsk } from './domains/table/quick.ts';
@@ -384,22 +384,6 @@ export interface ChannelPort
  * Every route names people by handle and the table by its uuid - except `byCode`, which is how a
  * link somebody pasted into a chat resolves. Every write answers with the table as it now stands.
  */
-export interface TournamentPort
-{
-    list(me: string, query: Infer<typeof tournamentsQuery>): Promise<Infer<typeof tournamentList>>;
-    detail(me: string, code: string): Promise<TournamentDetail | null>;
-    create(me: string, input: Infer<typeof tournamentCreateInput>): Promise<TournamentDetail | null>;
-    join(me: string, code: string): Promise<TournamentDetail | null>;
-    leave(me: string, code: string): Promise<TournamentDetail | null>;
-    cancel(me: string, code: string): Promise<TournamentDetail | null>;
-
-    /** The creator, before the start only: frees the place and keeps that person out. */
-    kick(me: string, code: string, handle: string): Promise<TournamentDetail | null>;
-
-    /** The creator starts it before its time, once enough players have a place. */
-    startNow(me: string, code: string): Promise<TournamentDetail | null>;
-}
-
 export interface TablePort
 {
     quick(me: string, input: QuickAsk & { game: string; voice: VoiceScope; stake?: string; signature?: string }): Promise<TableSummary>;
@@ -1015,22 +999,6 @@ export interface AdminPort
 
     voidMatch(me: string, id: string, input: Infer<typeof adminVoidInput>): Promise<AdminPlay | null>;
 
-    tournaments(me: string, query: Infer<typeof adminTournamentsQuery>): Promise<AdminTournaments | null>;
-
-    tournament(me: string, code: string): Promise<AdminTournament | null>;
-
-    cancelTournament(me: string, code: string, input: Infer<typeof adminCloseInput>): Promise<AdminTournament | null>;
-
-    startTournament(me: string, code: string, input: Infer<typeof adminCloseInput>): Promise<AdminTournament | null>;
-
-    moveTournament(me: string, code: string, input: Infer<typeof adminTournamentTime>): Promise<AdminTournament | null>;
-
-    featureTournament(me: string, code: string, input: Infer<typeof adminTournamentSwitch>): Promise<AdminTournament | null>;
-
-    hideTournament(me: string, code: string, input: Infer<typeof adminTournamentSwitch>): Promise<AdminTournament | null>;
-
-    removeFromTournament(me: string, code: string, input: Infer<typeof adminTournamentRemove>): Promise<AdminTournament | null>;
-
     closeTable(me: string, id: string, input: Infer<typeof adminCloseInput>): Promise<AdminPlay | null>;
 
     overview(me: string): Promise<AdminOverview | null>;
@@ -1197,7 +1165,6 @@ export interface Ports
     group: GroupPort;
     channels: ChannelPort;
     table: TablePort;
-    tournament: TournamentPort;
     party: PartyPort;
     calls: CallPort;
     match: MatchPort;

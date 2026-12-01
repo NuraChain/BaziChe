@@ -2,7 +2,7 @@
  * Every look the shop sells, drawn from its collection's palette (`game/looks/palette.ts`) into
  * `frontend/public/looks/<id>.svg`: layered vector shapes under one light from the upper left, a
  * rim of light on each body, a cast shadow and the collection's own pattern behind it. Nothing is
- * taken from anybody else's art. `npm run looks` writes them; the build refuses a look without one.
+ * taken from anybody else's art. `npm run tools:looks` writes them; the build refuses a look without one.
  * A legendary collection's looks are drawn from its own art (`legendary/`): its frame round the
  * picture, its cover, its emblem, its pawns' crest and its real card back. Each collection's sigil,
  * its emblem in a medallion of its own light, goes to `frontend/public/sigils/<collection>.svg`.

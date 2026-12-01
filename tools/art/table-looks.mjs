@@ -9,7 +9,7 @@
  * a board (`public/checkers/<collection>-<light|dark>.svg`), on the board's own checker; its
  * home board (`public/homes/`), the six points of its owner's home on the board's own points; and
  * its chess set (`public/pieces/<collection>-<w|b><kind>.svg`, drawn by `chess-looks.mjs`) on the
- * classic set's footprint. `npm run looks` runs it.
+ * classic set's footprint. `npm run tools:looks` runs it.
  */
 
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';

@@ -71,7 +71,7 @@ size and the voice its board plays it with; a new moment at a table is a new ent
 
 ## The drawings
 
-`npm run looks` runs `tools/art/looks.mjs`, `profile-looks.mjs` and `table-looks.mjs`. Each writes
+`npm run tools:looks` runs `tools/art/looks.mjs`, `profile-looks.mjs` and `table-looks.mjs`. Each writes
 SVG into `frontend/public/<folder>/`, and the build (`tools/budgets.mjs`) refuses a file that is
 missing, one that no collection sells, and one over its folder's ceiling:
 
@@ -119,7 +119,7 @@ build holds to a file in their folders. A chess set is twelve custom properties 
 
 ## The voices
 
-`npm run voices` (`tools/art/look-sounds.mjs`) draws every take offline in Node, from nothing but
+`npm run tools:voices` (`tools/art/look-sounds.mjs`) draws every take offline in Node, from nothing but
 code: one module a collection in `tools/art/voices/` (`VOICES` in `index.mjs`), over `dsp.mjs`
 (oscillators and FM, filtered noise, plucked strings, bells, granular crackle, a reverb, an echo,
 drive, a bit-crusher, envelopes). Every take is seeded from its collection, its moment and its
@@ -157,7 +157,7 @@ are made by code here and are CC0.
    `LEGENDARY`, its `pattern` the one its palette names.
 6. Its voice: `tools/art/voices/<collection>.mjs` in `VOICES`, and its three packs in `LOOK_PACKS`.
 7. Its rules in `app.css` (*The stylesheet*); the sheet specs name each one missing.
-8. `npm run looks` and `npm run voices`, then look at every drawing large and at a table, and hear
+8. `npm run tools:looks` and `npm run tools:voices`, then look at every drawing large and at a table, and hear
    every take beside what it plays with.
 9. `npm run build`: every art folder, every pack and the budgets.
 

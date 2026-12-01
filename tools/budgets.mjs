@@ -578,7 +578,7 @@ const voiceSources = readdirSync(VOICE_SOURCES).filter((name) => name.endsWith('
 
 for (const voice of voiceNames.filter((name) => !voiceSources.includes(name)))
 {
-    problems.push(`the ${ voice } voices are missing from frontend/src/game/sound/looks; npm run voices draws them`);
+    problems.push(`the ${ voice } voices are missing from frontend/src/game/sound/looks; npm run tools:voices draws them`);
 }
 
 for (const stray of voiceSources.filter((name) => !voiceNames.includes(name)))
@@ -655,7 +655,7 @@ for (const id of lookIds)
 
     if (!existsSync(path))
     {
-        problems.push(`looks/${ id }.svg is missing - run npm run looks`);
+        problems.push(`looks/${ id }.svg is missing - run npm run tools:looks`);
     }
     else if (statSync(path).size > LOOK_BUDGET)
     {
@@ -687,7 +687,7 @@ const drawnIn = (folders) =>
 
             if (!existsSync(path))
             {
-                problems.push(`${ folder }/${ name }.svg is missing - run npm run looks`);
+                problems.push(`${ folder }/${ name }.svg is missing - run npm run tools:looks`);
             }
             else if (statSync(path).size > budget)
             {

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 /**
  * How every take sounds, measured, because a sound here is chosen and levelled without anybody
- * listening. With no arguments it reads every pack `npm run sound` built; given files, it reads those.
+ * listening. With no arguments it reads every pack `npm run tools:sound` built; given files, it reads those.
  * For each: its length, how long it is actually sounding, its peak, its loudest 10 ms, the same in the
  * band a phone's speaker plays (300 Hz to 4 kHz), that against the chess click as it sits in its pack
  * (`vs click`), where its energy sits (`centre`), and how many onsets it has a second (`onsets`): a step

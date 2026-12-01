@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
 import type { NftCollection, NftState } from '../domains/nft/rules.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 /**
  * One token on NuraChain that mirrors something a person owns here, or is owed to: a look in

@@ -1,11 +1,8 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
 import { gameRandomness } from '../src/engines/shared/randomness-server.ts';
-import { schemaSources } from './sources.ts';
+import { schemaSources, sourceText } from './sources.ts';
 
 /**
  * The client cannot choose a die, and that is structural rather than a rule somebody remembers.
@@ -16,9 +13,8 @@ import { schemaSources } from './sources.ts';
  * not support should be impossible to reintroduce quietly.
  */
 
-const HERE = dirname(fileURLToPath(import.meta.url));
 
-const read = (name: string) => readFileSync(join(HERE, '..', 'src', name), 'utf8');
+const read = (name: string) => sourceText(name);
 
 describe('the die', () =>
 {

@@ -1,6 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
@@ -15,6 +12,7 @@ import { matchPlayer, matchView } from '../src/schemas.ts';
 import { matchLog } from '../src/engines/engines.schema.ts';
 import { matchBoard } from '../src/engines/engines.schema.ts';
 import { seeded } from './poker-table.ts';
+import { sourceText } from './sources.ts';
 
 /**
  * The layer ABOVE the engine, and the two things that keep it a seam rather than a folder.
@@ -31,9 +29,8 @@ import { seeded } from './poker-table.ts';
  * has shipped is not the test to have.
  */
 
-const HERE = dirname(fileURLToPath(import.meta.url));
 
-const read = (name: string) => readFileSync(join(HERE, '..', 'src', name), 'utf8')
+const read = (name: string) => sourceText(name)
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\/\/.*$/gm, '');
 

@@ -2,7 +2,7 @@ import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, 
 
 import { GROUP_RIGHTS, GROUP_ROLES, type GroupRight, type GroupRole } from '../domains/group/roles.ts';
 import { Group } from './group.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 export type { GroupRole };
 

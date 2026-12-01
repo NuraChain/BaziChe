@@ -1,6 +1,6 @@
 import { CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { Table } from './table.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 @Entity('table_removals')
 export class TableRemoval

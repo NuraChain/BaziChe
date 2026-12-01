@@ -1,6 +1,6 @@
 import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { Group } from './group.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 /**
  * Somebody who may read a group and send it nothing, until `until` or until it is lifted.

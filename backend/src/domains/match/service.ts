@@ -11,7 +11,7 @@ import { Match } from '../../entities/match.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
 import { TableSeat } from '../../entities/table-seat.entity.ts';
 import { TableStake } from '../../entities/table-stake.entity.ts';
-import { User } from '../../entities/user.entity.ts';
+import { User } from '../../api/auth/entities/user.entity.ts';
 import { maskOf } from '../stake/policy.ts';
 import { isSystem } from '../system/sql.ts';
 import { clockOf } from '../table/clocks.ts';

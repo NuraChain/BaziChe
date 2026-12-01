@@ -4,19 +4,19 @@ import { BadRequestError, ConflictError, HttpError, UnauthorizedError } from '@a
 import type { DataSource } from 'typeorm';
 
 import type { Principal } from '../../core/http/auth.ts';
-import type { GrantedRole } from '../admin/roles.ts';
+import type { GrantedRole } from '../../domains/admin/roles.ts';
 import { hashToken, isAddress, mintNonce, mintToken, normalizeAddress } from '../../core/lib/crypto.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { Avatar } from '../../entities/avatar.entity.ts';
-import { SiweNonce } from '../../entities/siwe-nonce.entity.ts';
+import { SiweNonce } from './entities/siwe-nonce.entity.ts';
 import { Suspension } from '../../entities/suspension.entity.ts';
-import { User } from '../../entities/user.entity.ts';
-import { AVATAR_MAX_BYTES, avatarHashOf, avatarUrl, sniffAvatar } from './avatar.ts';
-import { candidatesFor, checkHandle, handleFromAddress, normalizeHandle } from './handle.ts';
-import { signInText, verifySignature } from './signature.ts';
-import { PROFILE_LOOKS, chosenIn, type ProfileLooks } from '../shop/looks.ts';
-import { systemRefusal, type Held } from '../system/guard.ts';
-import { isSystem } from '../system/sql.ts';
+import { User } from './entities/user.entity.ts';
+import { AVATAR_MAX_BYTES, avatarHashOf, avatarUrl, sniffAvatar } from '../../domains/identity/avatar.ts';
+import { candidatesFor, checkHandle, handleFromAddress, normalizeHandle } from '../../domains/identity/handle.ts';
+import { signInText, verifySignature } from './auth.signature.ts';
+import { PROFILE_LOOKS, chosenIn, type ProfileLooks } from '../../domains/shop/looks.ts';
+import { systemRefusal, type Held } from '../../domains/system/guard.ts';
+import { isSystem } from '../../domains/system/sql.ts';
 
 /** Five minutes. A signature older than this is refused however valid it is. */
 const NONCE_TTL_MS = 5 * 60 * 1000;

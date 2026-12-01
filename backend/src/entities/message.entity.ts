@@ -3,7 +3,7 @@ import type { FileAs } from '../domains/chat/files.ts';
 import { ChatFile } from './chat-file.entity.ts';
 import { Conversation } from './conversation.entity.ts';
 import { Device } from './device.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 import { VoiceNote } from './voice-note.entity.ts';
 
 export type MessageKind = 'text' | 'voice' | 'file' | 'reaction' | 'edit' | 'deleted' | 'system' | 'invite' | 'result';

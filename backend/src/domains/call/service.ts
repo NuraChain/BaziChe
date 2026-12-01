@@ -7,7 +7,7 @@ import { Call } from '../../entities/call.entity.ts';
 import { CallParticipant } from '../../entities/call-participant.entity.ts';
 import { Conversation } from '../../entities/conversation.entity.ts';
 import { ConversationMember } from '../../entities/conversation-member.entity.ts';
-import { User } from '../../entities/user.entity.ts';
+import { User } from '../../api/auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import { FACES, mayIn, outranks, type GroupRight, type GroupRole, type GroupStanding, type GroupSwitches } from '../group/roles.ts';
 import type { SocialService } from '../social/service.ts';

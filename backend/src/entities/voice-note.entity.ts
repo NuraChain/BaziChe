@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 
 import { VOICE_FILE_LEAST, VOICE_FILE_MOST } from '../domains/chat/voice.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 /**
  * A voice message's audio, as the ciphertext its sender's browser made. The key that opens it is

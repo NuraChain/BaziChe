@@ -4,7 +4,7 @@ import type { SentFile } from '../domains/chat/files.ts';
 import { CHANNEL_TEXT_MOST, type ChannelPostKind, type Poll } from '../domains/channel/rules.ts';
 import { Channel } from './channel.entity.ts';
 import { ChatFile } from './chat-file.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 /**
  * One post in a channel: words, a photo, a video or a file with its caption, or a poll.

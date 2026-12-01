@@ -37,7 +37,7 @@ import { Conversation } from '../../entities/conversation.entity.ts';
 import { Device } from '../../entities/device.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
 import { Message, type MessageKind } from '../../entities/message.entity.ts';
-import { User } from '../../entities/user.entity.ts';
+import { User } from '../../api/auth/entities/user.entity.ts';
 import { VoiceNote } from '../../entities/voice-note.entity.ts';
 import { VoicePlay } from '../../entities/voice-play.entity.ts';
 import type { MessageRefusal } from '../social/policy.ts';

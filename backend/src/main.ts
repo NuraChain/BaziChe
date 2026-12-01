@@ -30,7 +30,7 @@ import { apiRateLimit, publicInviteRateLimit, signInRateLimit } from './core/htt
 import { createServerLogger } from './core/logger.ts';
 import { createChatService } from './domains/chat/service.ts';
 import { createFranking } from './domains/chat/franking.ts';
-import { createIdentityService } from './domains/identity/service.ts';
+import { createIdentityService } from './api/auth/auth.service.ts';
 import { createSocialService } from './domains/social/service.ts';
 import { attachRealtime } from './core/realtime/gateway.ts';
 import { voiceCall } from './domains/table/voice.ts';

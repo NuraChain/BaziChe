@@ -2,7 +2,7 @@ import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, 
 
 import type { CallEnding, CallKind, CallState } from '../domains/call/rules.ts';
 import { Conversation } from './conversation.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 /**
  * A call in a conversation: between the two people of a direct one, or a group's voice chat

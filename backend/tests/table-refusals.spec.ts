@@ -1,7 +1,4 @@
 import 'reflect-metadata';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
@@ -10,6 +7,7 @@ import { HttpError, NotFoundError, ValidationError, errorResponse } from '@azero
 import { REFUSALS } from '../src/domains/match/refusals.ts';
 import { TABLE_REFUSALS, isTableRefusal, type TableRefusal } from '../src/domains/table/refusals.ts';
 import { noInvitee, tableRefusal } from '../src/domains/table/service.ts';
+import { sourceText } from './sources.ts';
 
 const WORDS = Object.keys(TABLE_REFUSALS) as TableRefusal[];
 
@@ -17,11 +15,10 @@ const FRAMEWORK = [400, 401, 403, 404, 405, 409, 413, 415, 422, 429, 499, 500, 5
     .map((status) => new HttpError(status, 'x').code)
     .concat(new ValidationError({}).code);
 
-const HERE = dirname(fileURLToPath(import.meta.url));
 
 const THROWERS = ['domains/table/service.ts', 'domains/match/service.ts', 'domains/stake/service.ts', 'domains/stake/admin.ts', 'services.ts'];
 
-const sourceOf = (path: string) => readFileSync(join(HERE, '..', 'src', path), 'utf8');
+const sourceOf = (path: string) => sourceText(path);
 
 const sent = async (refusal: HttpError) =>
 {

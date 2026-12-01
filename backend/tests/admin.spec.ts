@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { OWNER_WALLET } from '../src/domains/admin/roles.ts';
-import { isAdminAddress } from '../src/domains/identity/admin.ts';
+import { isAdminAddress } from '../src/api/auth/auth.admin.ts';
 
 const ADMIN = '0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc';
 

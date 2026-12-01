@@ -11,7 +11,7 @@ import { StakeConsent } from '../../entities/stake-consent.entity.ts';
 import { TableSeat } from '../../entities/table-seat.entity.ts';
 import { TableStake } from '../../entities/table-stake.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
-import { User } from '../../entities/user.entity.ts';
+import { User } from '../../api/auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import type { VaultState } from '../../schemas.ts';
 import { inviterWalletOf } from '../invite/inviter.ts';

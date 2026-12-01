@@ -2,7 +2,7 @@ import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, 
 import { GROUP_REPORT_STATES, type GroupReportState } from '../domains/group/roles.ts';
 import { Group } from './group.entity.ts';
 import { Report } from './report.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 const listed = (values: readonly string[]) => values.map((value) => `'${ value }'`).join(', ');
 

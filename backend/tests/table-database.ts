@@ -6,7 +6,7 @@ import { seedReference } from '../src/core/db/seed-reference.ts';
 import { createSocialService } from '../src/domains/social/service.ts';
 import { createTableService } from '../src/domains/table/service.ts';
 import { entities } from '../src/entities/index.ts';
-import { User } from '../src/entities/user.entity.ts';
+import { User } from '../src/api/auth/entities/user.entity.ts';
 
 /** Opt-in Postgres integration tests create and remove their own database on this server. */
 export const postgres = process.env.ARCADE_TEST_POSTGRES;

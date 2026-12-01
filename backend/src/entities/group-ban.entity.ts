@@ -1,6 +1,6 @@
 import { CreateDateColumn, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { Group } from './group.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 /** Somebody kept out of a group: no join, no link, no request and no add while the row stands. */
 @Entity('group_bans')

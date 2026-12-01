@@ -1,5 +1,5 @@
 import { Check, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 /**
  * One DIRECTION of a friendship. Both rows are written together, by one function.

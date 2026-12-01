@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { ShopItem } from './shop-item.entity.ts';
 import { ShopOrder } from './shop-order.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 import type { OwnedVia } from '../domains/shop/policy.ts';
 

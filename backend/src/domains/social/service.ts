@@ -3,7 +3,7 @@ import { In, IsNull, type DataSource } from 'typeorm';
 
 import { affectedBy, firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { Block } from '../../entities/block.entity.ts';
-import { User } from '../../entities/user.entity.ts';
+import { User } from '../../api/auth/entities/user.entity.ts';
 import { FriendRequest } from '../../entities/friend-request.entity.ts';
 import { Friendship } from '../../entities/friendship.entity.ts';
 import { Mute, type MuteSubject } from '../../entities/mute.entity.ts';

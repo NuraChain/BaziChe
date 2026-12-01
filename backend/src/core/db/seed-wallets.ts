@@ -3,7 +3,7 @@ import type { DataSource } from 'typeorm';
 import { privateKeyToAccount } from 'viem/accounts';
 
 import { pairKeyOf } from '../../domains/chat/service.ts';
-import { deviceText } from '../../domains/identity/signature.ts';
+import { deviceText } from '../../api/auth/auth.signature.ts';
 import { deviceIdFrom } from '../../domains/device/id.ts';
 import { SWITCH_COLUMNS, SWITCH_DEFAULTS, SWITCHES } from '../../domains/group/roles.ts';
 import { firstRow, rowsOf } from '../lib/rows.ts';

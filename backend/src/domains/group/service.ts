@@ -15,7 +15,7 @@ import { GroupReport } from '../../entities/group-report.entity.ts';
 import { GroupRequest } from '../../entities/group-request.entity.ts';
 import { Group, type GroupPrivacy } from '../../entities/group.entity.ts';
 import { Report, type ReportCategory } from '../../entities/report.entity.ts';
-import { User } from '../../entities/user.entity.ts';
+import { User } from '../../api/auth/entities/user.entity.ts';
 import { instantOf, keysetAfter } from '../../core/lib/keyset.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../social/names.ts';

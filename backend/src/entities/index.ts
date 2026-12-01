@@ -66,22 +66,22 @@ import { SupportTicket } from '../api/support/entities/support-ticket.entity.ts'
 import { SupportMessage } from '../api/support/entities/support-message.entity.ts';
 import { Report } from './report.entity.ts';
 import { Season } from './season.entity.ts';
-import { Session } from './session.entity.ts';
+import { Session } from '../api/auth/entities/session.entity.ts';
 import { ShopCollection } from './shop-collection.entity.ts';
 import { ShopItem } from './shop-item.entity.ts';
 import { ShopOrder } from './shop-order.entity.ts';
-import { SiweNonce } from './siwe-nonce.entity.ts';
+import { SiweNonce } from '../api/auth/entities/siwe-nonce.entity.ts';
 import { StaffAction } from './staff-action.entity.ts';
 import { StaffMember } from './staff-member.entity.ts';
 import { StakeConsent } from './stake-consent.entity.ts';
 import { Suspension } from './suspension.entity.ts';
 import { SystemPlayer } from './system-player.entity.ts';
 import { TableStake } from './table-stake.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 import { UserAchievement } from './user-achievement.entity.ts';
 import { VoiceNote } from './voice-note.entity.ts';
 import { VoicePlay } from './voice-play.entity.ts';
-import { Wallet } from './wallet.entity.ts';
+import { Wallet } from '../api/auth/entities/wallet.entity.ts';
 
 export {
     Achievement, Avatar, Block, Call, CallParticipant, Channel, ChannelMember, ChannelPost, ChannelVote, ChatFile, Conversation, ConversationEpoch, ConversationMember, ConversationPin, Device, Discrepancy, Donation, DonationsOff, EpochKey, EquippedItem, Escrow, EscrowSeat, EstablishedPlayer,

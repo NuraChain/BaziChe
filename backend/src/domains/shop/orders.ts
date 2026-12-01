@@ -8,7 +8,7 @@ import { OwnedItem } from '../../entities/owned-item.entity.ts';
 import { ShopCollection } from '../../entities/shop-collection.entity.ts';
 import { ShopItem } from '../../entities/shop-item.entity.ts';
 import { ShopOrder } from '../../entities/shop-order.entity.ts';
-import { User } from '../../entities/user.entity.ts';
+import { User } from '../../api/auth/entities/user.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { ShopOrderView, ShopPaying, ShopPurchase, ShopState } from '../../schemas.ts';
 import { inviterWalletOf } from '../invite/inviter.ts';

@@ -20,6 +20,7 @@ import { tableRefusal } from '../src/domains/table/service.ts';
 import type { ServerConfig } from '../src/core/env.ts';
 import type { Ports } from '../src/ports.ts';
 import type { MatchProof } from '../src/schemas.ts';
+import { sourceText } from './sources.ts';
 
 /**
  * Every server test drives the App through `app.handle(new Request(...))`.
@@ -306,7 +307,7 @@ describe('inviting friends', () =>
 
     it('takes an invite with a wallet sign-in, and no handle under the name it had', () =>
     {
-        const api = readFileSync(fileURLToPath(new URL('../src/api.ts', import.meta.url)), 'utf8');
+        const api = sourceText('api.ts');
 
         expect(api).toContain('invite: context.input.invite,');
         expect(api).not.toContain('ref: context.input.ref');

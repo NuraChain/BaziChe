@@ -1,5 +1,5 @@
 import { randomInt, randomUUID } from 'node:crypto';
-import { BadRequestError, ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@azerothjs/http';
+import { ForbiddenError, NotFoundError, ValidationError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 import { getAddress, type Hex } from 'viem';
 
@@ -9,9 +9,7 @@ import { createFranking, discloses } from './domains/chat/franking.ts';
 import { affectedBy } from './core/lib/rows.ts';
 import { createEpochService } from './domains/chat/epochs.ts';
 import { threadSize } from './domains/chat/pages.ts';
-import { isDeviceId } from './domains/device/id.ts';
 import { createPeerDevices, type PeerDeviceRow } from './domains/device/peers.ts';
-import { namesDevice } from './domains/device/resource.ts';
 import { createRecoveryService } from './domains/device/recovery-service.ts';
 import { createDeviceService, type DeviceRow } from './domains/device/service.ts';
 import { createChannelService } from './domains/channel/service.ts';
@@ -47,13 +45,13 @@ import { createVault, type Vault } from './core/chain/vault.ts';
 import { GAME_SEEDS } from './core/db/seed-reference.ts';
 import { seatsOfMask } from './domains/stake/policy.ts';
 import { createStakeService, type StakeSweep } from './domains/stake/service.ts';
-import { createIdentityService } from './domains/identity/service.ts';
+import { createIdentityService } from './api/auth/auth.service.ts';
 import { createInviteService, noInvite } from './domains/invite/service.ts';
-import { isAdminAddress } from './domains/identity/admin.ts';
+import { isAdminAddress } from './api/auth/auth.admin.ts';
 import { createProfileSponsorship } from './domains/identity/sponsor.ts';
 import { may, ownersOf, shownOwnersOf, type Ability, type GrantedRole, type AbleTo } from './domains/admin/roles.ts';
 import { createPeopleService } from './domains/admin/people.ts';
-import { createLiveService, type Call, type Online } from './domains/admin/live.ts';
+import { createLiveService } from './domains/admin/live.ts';
 import { createPlayService, stuckKindOf, type Stuck } from './domains/admin/play.ts';
 import { createNoticeService } from './domains/admin/notice.ts';
 import { createSeasonService } from './domains/admin/seasons.ts';
@@ -70,7 +68,7 @@ import { createAiSource } from './domains/match/ai-source.ts';
 import { createMarketsMoney } from './domains/admin/markets-money.ts';
 import { createMintersAdmin } from './domains/admin/minters.ts';
 import { createShopMoney } from './domains/admin/shop-money.ts';
-import { worn, type ProfileLooks } from './domains/shop/looks.ts';
+import { worn } from './domains/shop/looks.ts';
 import { createOrderService, type ShopSweep } from './domains/shop/orders.ts';
 import { donationLineOf } from './domains/donate/line.ts';
 import { createDonationService, type DonateSweep } from './domains/donate/service.ts';
@@ -88,13 +86,12 @@ import { avatarHashOf } from './domains/identity/avatar.ts';
 import { maySeeOnline } from './domains/social/policy.ts';
 import { createSocialService, type PersonRow } from './domains/social/service.ts';
 import type { ServerConfig } from './core/env.ts';
-import { readSessionToken, SESSION_TTL_SECONDS } from './core/http/auth.ts';
+import { SESSION_TTL_SECONDS } from './core/http/auth.ts';
 import type { OpsReader } from './core/http/ops.ts';
 import type { Sampled } from './core/ops/monitor.ts';
 import { createSampler, poolOf } from './core/ops/sample.ts';
 import type { MatchEventLog, Ports } from './ports.ts';
 import type {
-    Account,
     CallView,
     ChatMessage,
     ChatRelation,
@@ -112,6 +109,9 @@ import type { MatchPlay } from './engines/engines.schema.ts';
 import { matchView } from './schemas.ts';
 import { createSupportPort } from './api/support/support.port.ts';
 import { createMetaPort } from './api/meta/meta.port.ts';
+import { createIdentityPort } from './api/auth/auth.port.ts';
+import type { WriteListener, PresenceReader } from './core/realtime/live.ts';
+import type { Note } from './core/logger.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -119,39 +119,6 @@ import { createMetaPort } from './api/meta/meta.port.ts';
  * SERVER-ONLY. This is the first file in the chain that may touch the DataSource and the
  * entities, and nothing the browser imports may ever reach it.
  */
-/**
- * What the realtime layer needs to be told, and nothing about how it says it.
- *
- * A structural type rather than the `Hub` itself, so this file does not import the gateway and
- * the client-safe line stays where it is: `api.ts` never learns a socket exists.
- */
-export interface WriteListener
-{
-    chatChanged(conversationId: string, ...also: string[]): void;
-    chatSeen(conversationId: string, userId: string): void;
-    socialChanged(...userIds: string[]): void;
-    edgesChanged(...userIds: string[]): void;
-    selfChanged(userId: string, what: 'notifications' | 'devices' | 'profile' | 'party' | 'calls' | 'vault' | 'shop' | 'donations' | 'markets' | 'channels'): void;
-    callChanged(callId: string, people: readonly string[]): void;
-    voiceChatChanged(conversationId: string): void;
-    gamePushed(pushes: readonly { userId: string; match: MatchView; events: MatchEventLog[] }[]): void;
-    gameWatched(viewers: readonly string[], match: MatchView, events: MatchEventLog[]): void;
-    tableChanged(tableId: string, people: readonly string[]): void;
-    tableViewed(userId: string, tableId: string): void;
-    catalogueChanged(): void;
-    sessionsRevoked(sessionIds: readonly string[]): void;
-    seen(userId: string): void;
-}
-
-export interface PresenceReader
-{
-    present(userIds: readonly string[]): ReadonlySet<string>;
-    online?(): readonly Online[];
-    calls?(): readonly Call[];
-    sockets?(): number;
-    looking?(tableId: string): readonly string[];
-}
-
 /**
  * Everything the composition root gets: the ports the API may call, plus the periodic work.
  *
@@ -174,9 +141,6 @@ export interface TableSweep
     idle: number;
     failed: { tableId: string; reason: string }[];
 }
-
-/** A line for the server's log: said at `info` unless it is a warning somebody should act on. */
-export type Note = (event: string, fields: Record<string, unknown>, level?: 'info' | 'warn') => void;
 
 export interface Services extends Ports
 {
@@ -235,11 +199,6 @@ const IDLE_TABLES = 200;
 export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteListener, presence?: PresenceReader, note?: Note, vault?: Vault, ops?: OpsReader, shopChain?: ShopChain, tipsChain?: TipsChain, marketsChain?: MarketsChain, nftChain?: NftChain, sponsorChain?: ProfileSponsor, aiFigures?: () => AiFigures): Services
 {
     const here = (userIds: readonly string[]) => presence?.present(userIds) ?? new Set(userIds);
-
-    // Secure cookies require TLS, and the browser silently drops a Secure cookie on plain http -
-    // which in development is every request. Decided from configuration, never from a header a
-    // caller controls.
-    const secureCookies = config.origin.startsWith('https://');
 
     const social = createSocialService(db);
     const franking = createFranking(config.secret);
@@ -2291,39 +2250,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         vault: config.vaultAddress
     });
 
-    const present = (row: {
-        id: string;
-        handle: string;
-        display_name: string;
-        bio: string;
-        avatar: string | null;
-        hue: number;
-        is_minor: boolean;
-        address: string | null;
-        created_at: Date;
-        staff_role: GrantedRole | null;
-    } & ProfileLooks): Account =>
-    {
-        const role = roleOf(row);
-
-        return {
-            id: row.id,
-            handle: row.handle,
-            displayName: row.display_name,
-            bio: row.bio,
-            ...(row.avatar === null ? {} : { avatar: row.avatar }),
-            hue: row.hue,
-            isMinor: row.is_minor,
-            joinedAt: row.created_at.toISOString(),
-            address: row.address ?? undefined,
-            ...(role === null ? {} : { staff: role }),
-            ...worn('deco', row.deco),
-            ...worn('nameplate', row.nameplate),
-            ...worn('theme', row.theme),
-            ...worn('effect', row.effect)
-        };
-    };
-
     /**
      * A person, with what the viewer may not know REMOVED rather than flagged.
      *
@@ -2447,119 +2373,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         catalogue: { ...catalogue, live: liveNow },
 
-        identity: {
-            secureCookies,
-
-            async principal(request)
-            {
-                const token = readSessionToken(request, secureCookies);
-                const who = token === null ? null : await identity.principalFor(token);
-
-                if (who !== null)
-                {
-                    live?.seen(who.userId);
-                }
-
-                return who;
-            },
-
-            async ended(request)
-            {
-                const token = readSessionToken(request, secureCookies);
-
-                return token === null ? null : await identity.endedFor(token);
-            },
-
-            async me(userId)
-            {
-                const row = await identity.profileFor(userId);
-                return row === null ? null : present(row);
-            },
-
-            async challenge(address, deviceId)
-            {
-                if (deviceId !== undefined && !isDeviceId(deviceId))
-                {
-                    throw new BadRequestError('That is not a device id.');
-                }
-                const named = deviceId !== undefined && !(await device.liveFor(address, deviceId)) ? deviceId : undefined;
-                return identity.challenge(address, named);
-            },
-
-            async signInWithWallet(input)
-            {
-                const result = await identity.signInWithWallet(input);
-                const { userId, sessionId } = result.principal;
-
-                if (result.created)
-                {
-                    await courtesy('referral', async () =>
-                    {
-                        const inviterId = await invites.refer(userId, input.invite);
-
-                        if (inviterId !== null)
-                        {
-                            await tell({ userId: inviterId, kind: 'invite-joined', actorId: userId, ref: {}, dedupeKey: `invite-joined:${ userId }` });
-                        }
-                    });
-                }
-
-                if (input.device !== undefined && namesDevice(result.proof.message, input.device.id))
-                {
-                    try
-                    {
-                        await device.enrol(userId, sessionId, { ...input.device, userAgent: input.userAgent }, result.proof);
-                        await ringRooms(userId);
-                    }
-                    catch (error)
-                    {
-                        if (!(error instanceof ConflictError))
-                        {
-                            throw error;
-                        }
-                    }
-                }
-
-                const row = await identity.profileFor(userId);
-                return { token: result.token, account: present(row!) };
-            },
-
-            async signOut(sessionId)
-            {
-                await identity.signOut(sessionId);
-                live?.sessionsRevoked([sessionId]);
-            },
-
-            async signOutEverywhere(userId)
-            {
-                const ended = await identity.signOutEverywhere(userId);
-
-                await courtesy('letting go of push subscriptions', () => notify.forgetReach(userId));
-                live?.sessionsRevoked(ended);
-                return ended.length;
-            },
-            async claimHandle(userId, handle)
-            {
-                const claimed = await identity.claimHandle(userId, handle);
-                live?.edgesChanged(userId);
-                await ringProfile(userId);
-                return claimed;
-            },
-
-            async setProfile(userId, input)
-            {
-                const row = await identity.setProfile(userId, input);
-                await ringProfile(userId);
-                return present(row);
-            },
-
-            async uploadAvatar(data)
-            {
-                return { url: await identity.uploadAvatar(data) };
-            },
-
-            avatar: (hash) => identity.avatar(hash)
-        },
+        identity: createIdentityPort({ identity, live, device, courtesy, invites, tell, ringRooms, notify, ringProfile, config, roleOf }),
 
         vault: {
             state: (me) => stakes.state(me),

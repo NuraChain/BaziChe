@@ -2,7 +2,7 @@ import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, 
 import type { TableLinkAudience } from '../schemas.ts';
 import { Conversation } from './conversation.entity.ts';
 import { Game } from './game.entity.ts';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 import type { VoiceScope } from '../domains/table/voices.ts';
 
 export type TableMode = 'live' | 'turns';

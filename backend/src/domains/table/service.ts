@@ -18,7 +18,7 @@ import { StakeConsent } from '../../entities/stake-consent.entity.ts';
 import { TableStake } from '../../entities/table-stake.entity.ts';
 import { TableRemoval } from '../../entities/table-removal.entity.ts';
 import { TableSeat } from '../../entities/table-seat.entity.ts';
-import { User } from '../../entities/user.entity.ts';
+import { User } from '../../api/auth/entities/user.entity.ts';
 import type { SocialService } from '../social/service.ts';
 import { cubeLive } from '../../engines/backgammon/rules/cube.ts';
 import { secureBelow } from '../../engines/shared/randomness-server.ts';

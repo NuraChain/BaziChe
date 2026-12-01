@@ -45,3 +45,6 @@ export function createServerLogger(config: ServerConfig)
         fields: { service: 'baziche-server', env: config.env }
     });
 }
+
+/** A line for the server's log: said at `info` unless it is a warning somebody should act on. */
+export type Note = (event: string, fields: Record<string, unknown>, level?: 'info' | 'warn') => void;

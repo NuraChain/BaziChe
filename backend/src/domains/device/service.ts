@@ -4,10 +4,10 @@ import type { DataSource } from 'typeorm';
 import { mintNonce, normalizeAddress } from '../../core/lib/crypto.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { Device, type Attestation } from '../../entities/device.entity.ts';
-import { Session } from '../../entities/session.entity.ts';
-import { SiweNonce } from '../../entities/siwe-nonce.entity.ts';
-import { Wallet } from '../../entities/wallet.entity.ts';
-import { deviceText, verifySignature } from '../identity/signature.ts';
+import { Session } from '../../api/auth/entities/session.entity.ts';
+import { SiweNonce } from '../../api/auth/entities/siwe-nonce.entity.ts';
+import { Wallet } from '../../api/auth/entities/wallet.entity.ts';
+import { deviceText, verifySignature } from '../../api/auth/auth.signature.ts';
 import { deviceIdMatches, isDeviceId } from './id.ts';
 import { namesDevice } from './resource.ts';
 

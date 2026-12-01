@@ -1,7 +1,4 @@
 import 'reflect-metadata';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -16,10 +13,10 @@ import { mayMessage, type Party as Account, type Relation } from '../src/domains
 import { TABLE_REFUSALS } from '../src/domains/table/refusals.ts';
 import { noInvitee } from '../src/domains/table/service.ts';
 import { partyInput, partyState } from '../src/schemas.ts';
+import { sourceText } from './sources.ts';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
 
-const sourceOf = (...path: string[]) => readFileSync(join(HERE, '..', 'src', ...path), 'utf8');
+const sourceOf = (...path: string[]) => sourceText(path.join('/'));
 
 const WORDS = Object.keys(PARTY_REFUSALS) as PartyRefusal[];
 

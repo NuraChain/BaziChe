@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { deviceIdFrom, deviceIdMatches, isDeviceId } from '../src/domains/device/id.ts';
 import { deviceLine, namesDevice } from '../src/domains/device/resource.ts';
-import { deviceText, signInText } from '../src/domains/identity/signature.ts';
+import { deviceText, signInText } from '../src/api/auth/auth.signature.ts';
 
 /**
  * The device id, and the one property it exists for.

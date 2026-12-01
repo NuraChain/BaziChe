@@ -1,5 +1,5 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { User } from './user.entity.ts';
+import { User } from '../api/auth/entities/user.entity.ts';
 
 /** Which authority vouched for a device: a wallet that signed for it, or the contract wallet it belongs to. */
 export type Attestation = 'wallet' | 'contract';

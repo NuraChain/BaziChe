@@ -201,13 +201,12 @@ commands:
 
 ```sh
 docker build --build-arg PUBLIC_ORIGIN=https://play.example.com -t baziche .
-docker run --rm --env-file .env baziche node .dist-backend/db/migrate-cli.js
 docker run -d --name baziche --restart unless-stopped --env-file .env -p 127.0.0.1:4900:4900 \
     -v baziche-logs:/app/.logs baziche
 ```
 
-The second migrates the database, as `npm run backend:migrate` does and as every start does anyway; run it
-by itself to see the migrations through before the server starts (take a dump first). A container's `127.0.0.1` is its own, so inside one the server binds `0.0.0.0`:
+The second starts the server, which brings the database to its version before it serves anything,
+as every start does; take a dump before starting an update. A container's `127.0.0.1` is its own, so inside one the server binds `0.0.0.0`:
 write `HOST=0.0.0.0` in the `.env` the container is given, since it wins over the image's, and point
 `DATABASE_URL` at a Postgres the container can reach. Publish the port to the proxy alone, as above.
 `PUBLIC_ORIGIN` is a build argument as well as a name in the `.env`, because the client's link

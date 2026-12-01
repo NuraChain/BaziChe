@@ -4,7 +4,6 @@
 # X-Forwarded-For in production, so a port the internet reaches lets a caller pick their address.
 #
 #   docker build --build-arg PUBLIC_ORIGIN=https://play.example.com -t baziche .
-#   docker run --rm --env-file .env baziche node .dist-backend/db/sync-cli.js
 #   docker run -d --name baziche --restart unless-stopped --env-file .env -p 127.0.0.1:4900:4900 \
 #       -v baziche-logs:/app/.logs baziche
 #

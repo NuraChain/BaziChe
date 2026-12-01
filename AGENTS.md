@@ -19,13 +19,13 @@ monolith in `backend/src`: features in `api/<module>/`, game rules in `engines/`
 | `npm run check:full` | typechecks the backend and its specs |
 | `npm run build` | builds the server and the client, with the size budgets |
 | `npm run backend:migration:new -- <Name>` | writes a migration file from the entities (development database) |
-| `npm run backend:migrate` | brings the database to this version without serving |
-| `npm run backend:schema:sync` | resets a development database to the entities |
 
 ### Hard rules
 
 - `backend/src/contract.ts` and every `*.contract.ts` stay pure: types and pure values only. The frontend
   imports `contract.ts`, so nothing there may touch the database, the network or Node.
+- The database changes only when the server starts (`start/database.ts`, `core/db/migrate.ts`); there is no
+  command that migrates or syncs it.
 - Entities (`core/db/entities.ts`) and migrations (`core/db/migrations/index.ts`) are registered by hand. No globs.
 - A NOT NULL column added to a table with rows needs a default in its entity.
 - Game rules under `engines/<game>/rules/` are pure: no I/O, no clock, no `Math.random`.

@@ -16,8 +16,6 @@
     "test:shuffle": "vitest run --sequence.shuffle",
     "test:changed": "vitest run --changed origin/main --passWithNoTests",
     "test:ws": "vitest run --mode socket",
-    "schema:sync": "npm run build && node ../.dist-backend/dev/sync-cli.js",
-    "migrate": "npm run build && node ../.dist-backend/core/db/migrate-cli.js",
     "migration:new": "npm run build && node ../.dist-backend/dev/migration-new-cli.js"
   },
   "dependencies": {

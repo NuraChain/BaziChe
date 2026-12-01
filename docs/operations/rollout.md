@@ -75,8 +75,7 @@ Two changes need a person, because the entities cannot say them:
   It writes the difference as a starting point: edit it to move the rows, read it, and commit it
   with the entity.
 
-`npm run backend:migrate` does what a start does, without starting; `npm run backend:schema:sync` is still there for
-a development database to be reset to the entities.
+Nothing but a start changes the database: there is no command that migrates or syncs it.
 
 After the restart: Admin › Overview should say nothing needs you, and the server's log should hold
 no `error` line from the start.

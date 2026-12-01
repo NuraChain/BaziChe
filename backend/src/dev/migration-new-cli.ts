@@ -39,7 +39,7 @@ try
 {
     if (await migrator.showMigrations())
     {
-        say('A migration is still pending on this database: start the server once, or npm run backend:migrate, then ask again.');
+        say('A migration is still pending on this database: start the server once, then ask again.');
         process.exit(1);
     }
 

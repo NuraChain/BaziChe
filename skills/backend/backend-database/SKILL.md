@@ -55,8 +55,8 @@ Then `seedReference` (`backend/src/seeds/reference.ts`) upserts the catalogue (g
 3. Edit it to move the rows, read it (it runs on every database at its next start), and commit it with the entity
    change.
 
-Other commands: `npm run backend:migrate` does what a start does without serving (`core/db/migrate-cli.ts`);
-`npm run backend:schema:sync` resets a development database to the entities (`dev/sync-cli.ts`).
+Nothing but a start changes the database: there is no command that migrates or syncs it. To see a change
+applied, start the server (`npm run dev`).
 
 ## What catches a mistake
 

@@ -27,8 +27,8 @@ and keep AGENTS.md in sync with them.
    Add a skill only when a change in the backend needs knowledge none of these holds; remove one whose subject
    is gone.
 3. Write the root AGENTS.md with a Backend section: the commands (npm run backend:test, backend:test:ws,
-   check:full, build, backend:migration:new, backend:migrate, backend:schema:sync), the hard rules
-   (contract.ts and *.contract.ts stay pure; entities and migrations are registered by hand; engines' rules are
+   check:full, build, backend:migration:new), the hard rules
+   (the database changes only at a server start; contract.ts and *.contract.ts stay pure; entities and migrations are registered by hand; engines' rules are
    pure; Postgres specs are opt-in; one commit per concern, no Co-Authored-By), and a table
    | Skill | Path | Use when |, one row per skill, "Use when" equal to the skill's description.
 4. Make CLAUDE.md at the root a single line: @AGENTS.md

@@ -83,13 +83,13 @@ export async function createUnexpressibleIndexes(db: DataSource)
  *
  * **No test could have caught it, and that is the part worth keeping.** A database built FROM
  * NOTHING cannot tell a changed constraint from a new one. Every gate was green while both real
- * databases held the old rule - and production runs this same function through
- * `npm run backend:schema:sync`, so a deployed database would have kept it forever.
+ * databases held the old rule - and production ran this same function by
+ * command, so a deployed database would have kept it forever.
  *
  * Dropped and re-added rather than compared: Postgres stores a check normalised
  * (`(kind)::text = ANY (ARRAY[...])`) and the entity declares it as somebody wrote it, so any
  * textual comparison is a guess that fails open. The cost is a validating scan per constraint on a
- * sync, which is a deliberate act - a development boot or `npm run backend:schema:sync` - and not something
+ * sync, which only a start does (`migrate.ts`) - and not something
  * a request ever waits for.
  *
  * `not valid` is deliberately NOT used. A constraint that is not validated is one that lets the

@@ -31,7 +31,9 @@ database. The workspace has no lint script and uses the TypeScript and test gate
   and [`db/migrations`](../../backend/src/db/migrations) coordinate drift detection, schema versioning,
   check constraints, expression and partial indexes and the ordered explicit migrations. The runtime
   DataSource has `synchronize: false`. The migration DataSource uses its own pool and timeouts.
-- [`main.ts`](../../backend/src/main.ts) starts HTTP, realtime and bounded job cycles. It runs match,
+- [`main.ts`](../../backend/src/main.ts) starts the server in order, from the stages in
+  [`start/`](../../backend/src/start): the database (`database.ts`), the realtime hub (`hub.ts`),
+  HTTP and realtime (`http.ts`), and bounded job cycles (`jobs.ts`). The jobs run match,
   table and call sweeps, system seats, suspension expiry, stake and commerce recovery,
   NFT reconciliation and health sampling. The workers and database are
   shut down through the server's shutdown path.

@@ -100,28 +100,31 @@ describe('what runs the sweep of the waiting tables', () =>
 {
     const main = read('main.ts');
 
+    const jobs = read('start', 'jobs.ts');
+
     const shutdown = main.slice(main.indexOf('beforeShutdown:'), main.indexOf('beforeExit:'));
+
+    const sweep = jobs.slice(jobs.indexOf('const stopTables ='), jobs.indexOf('const stopCalls ='));
 
     it('is the server, every thirty seconds, on a timer that is set again only when a sweep has finished', () =>
     {
-        expect(main).toMatch(/const TABLE_SWEEP_MS = 30_000;/);
-        expect(main).toMatch(/ports\.jobs\.sweepTables\(\)/);
-        expect(main.match(/setTimeout\(sweepTables, TABLE_SWEEP_MS\)/g)).toHaveLength(2);
-        expect(main).not.toMatch(/setInterval\(sweepTables/);
+        expect(sweep).toMatch(/repeating\(30_000, 30_000, \(\) => ports\.jobs\.sweepTables\(\)/);
+        expect(jobs).not.toMatch(/setInterval\([^)]*sweepTables/);
+
+        const repeating = jobs.slice(jobs.indexOf('function repeating('), jobs.indexOf('function newlyFailed'));
+
+        expect(repeating).toMatch(/void pass\(\)\.finally\(\(\) =>\s*\{\s*if \(timer !== null\)\s*\{\s*timer = setTimeout\(run, everyMs\);/);
+        expect(repeating).not.toMatch(/setInterval/);
     });
 
     it('logs a sweep that failed and a chair that would not come free, and throws neither', () =>
     {
-        const sweep = main.slice(main.indexOf('const sweepTables ='), main.indexOf('handleShutdownSignals('));
-
         expect(sweep).toMatch(/\.catch\(\(error: unknown\) => log\.error\('table sweep failed'/);
         expect(sweep).toMatch(/log\.error\('chair not freed'/);
-        expect(sweep).toMatch(/\.finally\(/);
     });
 
     it('says after each sweep how many are waiting for each game, and how long the longest has waited', () =>
     {
-        const sweep = main.slice(main.indexOf('const sweepTables ='), main.indexOf('handleShutdownSignals('));
 
         expect(sweep).toMatch(/await ports\.jobs\.waiting\(\)/);
         expect(sweep).toMatch(/if \(games\.length > 0\)\s*\{\s*log\.info\('waiting for a game', \{ games \}\);\s*\}/);
@@ -130,9 +133,7 @@ describe('what runs the sweep of the waiting tables', () =>
 
     it('says once, when it begins, that another server is using the database', () =>
     {
-        const sweep = main.slice(main.indexOf('const sweepTables ='), main.indexOf('handleShutdownSignals('));
-
-        expect(main).toMatch(/^let crowded = false;$/m);
+        expect(jobs).toMatch(/^    let crowded = false;$/m);
         expect(readFileSync(new URL('../../../core/db/data-source.ts', import.meta.url), 'utf8')).toMatch(/^    applicationName: `baziche \$\{ randomUUID\(\)\.slice\(0, 8\) \}`,$/m);
         expect(sweep).toMatch(/const others = await ports\.jobs\.otherServers\(\);\s*if \(others > 0 && !crowded\)\s*\{\s*log\.warn\('another server is using this database[^']*', \{ others \}\);\s*\}\s*crowded = others > 0;/);
     });
@@ -144,9 +145,11 @@ describe('what runs the sweep of the waiting tables', () =>
 
     it('is stopped on the way down, before the hub lets everybody go and has nobody left to call here', () =>
     {
-        expect(shutdown).toMatch(/clearTimeout\(tables\);\s+tables = null;/);
-        expect(shutdown.indexOf('clearTimeout(tables)')).toBeGreaterThan(-1);
-        expect(shutdown.indexOf('clearTimeout(tables)')).toBeLessThan(shutdown.indexOf('hub.closeAll('));
+        const stop = jobs.slice(jobs.indexOf('async stop()'));
+
+        expect(stop).toMatch(/^\s+stopTables\(\);$/m);
+        expect(shutdown.indexOf('await jobs.stop();')).toBeGreaterThan(-1);
+        expect(shutdown.indexOf('await jobs.stop();')).toBeLessThan(shutdown.indexOf('hub.closeAll('));
     });
 
     it('is told everybody is here from the moment the server starts going down, never by a hub that has just let everybody go', () =>

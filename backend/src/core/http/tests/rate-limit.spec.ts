@@ -94,7 +94,7 @@ describe('the sign-in budget', () =>
 
     it('is put on the server from the number the proxy meters /api with, and nothing else of it', () =>
     {
-        const main = readFileSync(fileURLToPath(new URL('../../../main.ts', import.meta.url)), 'utf8');
+        const main = readFileSync(fileURLToPath(new URL('../../../start/http.ts', import.meta.url)), 'utf8');
 
         expect(main).not.toContain('apiRateLimit(');
         expect(main).toContain('signInRateLimit({ apiLimit: config.apiRateMax,');

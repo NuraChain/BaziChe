@@ -262,13 +262,16 @@ describe('a chain that cannot be reached', () =>
     it('is the log the server is started with, or none of this reaches a running one', () =>
     {
         const main = readFileSync(fileURLToPath(new URL('../main.ts', import.meta.url)), 'utf8');
+        const http = readFileSync(fileURLToPath(new URL('../start/http.ts', import.meta.url)), 'utf8');
+        const jobs = readFileSync(fileURLToPath(new URL('../start/jobs.ts', import.meta.url)), 'utf8');
 
-        expect(main).toContain('observe: ops.observer(logRequests(requestLog(log))),');
+        expect(http).toContain('observe: ops.observer(logRequests(requestLog(log))),');
         expect(main).toContain(`}, (event, fields, level = 'info') => log[level](event, fields), undefined, { health: () => ops.health(), watch: monitor });`);
         expect(main).toContain('    online: () => hub.online(),');
         expect(main).toContain('    calls: () => hub.calls(),');
         expect(main).toContain('    sockets: () => hub.size()');
-        expect(main).toContain('        ops.stop();');
+        expect(jobs).toContain('            ops.stop();');
+        expect(main).toContain('        await jobs.stop();');
     });
 
     it('is not what a fault of our own is answered as, or written down as', async () =>

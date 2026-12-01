@@ -9,12 +9,11 @@
 | Chess | Server D2 assigns White. | No explicit RNG metadata for the opening. | Audit colour selection with the opening action. |
 | Poker | Every draw sampled from the canonical deck minus all dealt cards, including folded hands. | Uniform sampling without replacement. The ordering of future cards was decided across multiple actions. | Shuffle once per hand and consume the private stock in order. |
 | Hokm | Fisher–Yates for the opening. Two-player stock was sorted and then sampled. Three- and four-player hands reshuffled the remaining cards when trump was called. | Draws were uniform. There were two sources of ordering within a hand and no shuffle audit. | Shuffle the format-specific deck once per hand and persist the private remainder. |
-| Tournaments | A separate Fisher–Yates implementation with Node random integers. | The algorithm was correct, with duplicated shuffle code. | Use the shared shuffle and keep the assigned seeds with the entrants. |
 | System players | Seeded simulations and policy choices inside the AI worker. The seat filler picks a bot from eligible rows, and generates its name and style separately. | Simulation draws never reach the match ledger or mutate the authoritative board. Opponent selection and AI strategy affect play but are separate from dice and deck entropy. | Keep simulations reproducible and route every submitted action through the regular match transaction. |
 | Browser | Seeded animation and realtime timing, local visual effects, and a verifier for finished paid matches. | No authoritative dice or card selection travels from the browser. HTTP fallback reuses the WebSocket key, but lacked a bounded wait for the response. | Retain authoritative event playback and recover timed-out commands with the same request key. |
 | Infrastructure | Wallet and session tokens, escrow secrets, group links, invite codes, table codes, identity slugs and miscellaneous diagnostic IDs. | These values do not enter the match RNG. Table codes also act as join locators and previously used floating-point randomness. | Use a secure integer source for table codes. |
 
-The authority path is the authenticated HTTP API or admitted WebSocket, then the match service, then the engine. Manual starts, tournament starts and the escrow worker open games under the table lock. Player and bot actions, walkouts, staff voids and the timeout worker hold the match row lock. The action ledger and board update share a PostgreSQL transaction. Seat-specific engine projections serve the board and action feed, including delayed spectators. Bots receive the same private-information view as their seat.
+The authority path is the authenticated HTTP API or admitted WebSocket, then the match service, then the engine. Manual starts and the escrow worker open games under the table lock. Player and bot actions, walkouts, staff voids and the timeout worker hold the match row lock. The action ledger and board update share a PostgreSQL transaction. Seat-specific engine projections serve the board and action feed, including delayed spectators. Bots receive the same private-information view as their seat.
 
 ## Implementation sequence
 
@@ -101,7 +100,7 @@ at zero for each revision. The rejection attempt starts at zero for each bounded
 four HMAC digest bytes are read in big-endian order. Paid deck replay treats the HMAC output as a
 pseudorandom source of bounded indices.
 
-Free and free tournament matches have a private audit record. Independent replay applies to
+Free matches have a private audit record. Independent replay applies to
 paid matches with a valid proof. The paid sampler is a versioned HMAC construction, with no
 claim of NIST DRBG conformance. SP 800-90A defines DRBG state machines, 90B addresses entropy
 sources, and 90C addresses complete constructions. A separate competitive commitment protocol

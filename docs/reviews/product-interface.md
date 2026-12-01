@@ -8,14 +8,14 @@ The route declarations in `frontend/src/routes.ts` use three shells. The public 
 | --- | --- | --- | --- |
 | `/`, `/sign-in`, `/people/:handle`, `/join/:code` | Discovery, authentication and public entry links | Wallet keyboard focus, localized startup, narrow drawer, readable copy over the showcase | P1 |
 | `/app`, `/app/games`, `/app/games/:slug`, `/app/games/:slug/create`, `/app/play/:id` | Game discovery, table creation and play | Sidebar and social-rail sizing, responsive controls, physical boards and assets under both palettes | P1 |
-| `/app/tournaments`, `/app/tournaments/new`, `/app/tournaments/:code`, `/app/watch` | Tournament setup, events and spectators | Narrow filters, button rows, busy and empty states | P2 |
+| `/app/watch` | Spectators | Narrow filters, button rows, busy and empty states | P2 |
 | `/app/friends`, `/app/people/:handle`, `/app/invite`, `/app/groups/:id`, `/app/g/:token` | Friends, profiles, invites and groups | Resize timing, horizontally scrollable tabs, mixed-direction names and handles | P1 |
 | `/app/chats`, `/app/chats/:id`, `/app/channels/:slug` | Messaging and channels | Overlay focus, message composer space, touch and long mixed-direction text | P2 |
 | `/app/leaderboard`, `/app/discover`, `/app/search`, `/app/notifications` | Rankings, discovery, search and notifications | Tabs, filtering, loading and empty states, dark and light text contrast | P2 |
 | `/app/shop`, `/app/shop/collection`, `/app/shop/lab`, `/app/rewards` | Catalogue, previews, owned items and claims | Art surfaces, semantic status colors, modal and preview readability | P2 |
 | `/app/me`, `/app/me/nfts`, `/app/me/wallet`, `/app/me/wallet/check/:id`, `/app/me/settings`, `/app/me/devices` | Profile, wallet and device management | Persistent appearance control, long identifiers, mixed-direction content and form feedback | P1 |
 | `/admin`, `/admin/overview`, `/admin/live`, `/admin/people`, `/admin/people/:handle`, `/admin/reports`, `/admin/reports/:id` | Staff dashboards, user records and reports | Rail and bottom tabs, dense controls, text contrast and role badges | P1 |
-| `/admin/play`, `/admin/tournaments`, `/admin/tournaments/:code`, `/admin/shop`, `/admin/invites`, `/admin/rewards`, `/admin/system`, `/admin/notice`, `/admin/seasons` | Staff game and programme operations | Lists, filters, paginated records, form validation and RTL | P2 |
+| `/admin/play`, `/admin/shop`, `/admin/invites`, `/admin/rewards`, `/admin/system`, `/admin/notice`, `/admin/seasons` | Staff game and programme operations | Lists, filters, paginated records, form validation and RTL | P2 |
 | `/admin/money`, `/admin/money/checks`, `/admin/staff`, `/admin/log` | Finance and staff workflows | Dense numeric and technical rows, high-contrast statuses, accessible actions | P1 |
 | Public, app and admin catch-alls | Missing pages and recovery | Shell navigation, language and error treatment | P2 |
 

@@ -32,7 +32,7 @@ database. The workspace has no lint script and uses the TypeScript and test gate
   check constraints, expression and partial indexes and the ordered explicit migrations. The runtime
   DataSource has `synchronize: false`. The migration DataSource uses its own pool and timeouts.
 - [`main.ts`](../../backend/src/main.ts) starts HTTP, realtime and bounded job cycles. It runs match,
-  table, tournament and call sweeps, system seats, suspension expiry, stake and commerce recovery,
+  table and call sweeps, system seats, suspension expiry, stake and commerce recovery,
   reward payout and reminders, NFT reconciliation and health sampling. The workers and database are
   shut down through the server's shutdown path.
 - [`realtime/gateway.ts`](../../backend/src/realtime/gateway.ts) and [`realtime/hub.ts`](../../backend/src/realtime/hub.ts)
@@ -77,7 +77,6 @@ in this table requires workload evidence before a production change.
 | Stakes | Table consent, escrow seats, ledger state, settlement and recovery | Transactional row updates, case-specific projections and scoped receipt jobs | Measure lock wait and receipt age while preserving money transitions | P1 |
 | System | System accounts, pool and automated seating | Bounded queries, advisory locks and joins | Measure concurrent fills with real-format seat limits | P2 |
 | Tables | Matchmaking, visibility, seat claims, ready up, spectators and cleanup | Repositories and correlated projections, advisory locks, partial uniqueness and skip-locked claims | Confirm list query costs with populated table and match history before reshaping projections | P1 |
-| Tournaments | Enrollment, bracket advancement, station matches and operator controls | Transaction-scoped repositories, foreign keys and claim/finish locks | Verify concurrency around enrollment, late start and result advancement | P1 |
 
 ## Defensive checks and open questions
 

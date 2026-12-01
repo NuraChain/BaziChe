@@ -15,7 +15,7 @@ seat, including in the waiting room and the game result. The account keeps its n
 game record, and its profile identifies it as an AI player.
 
 It is not a way to make the site look busier: system players are never seated at a table where no
-person is waiting, never in a private, paid or tournament game, never on a board, and they leave the
+person is waiting, never in a private or paid game, never on a board, and they leave the
 table when the people do. It is not a hidden opponent that changes the money or the rankings: a
 match with a system seat moves no rating, makes no market, and for the people in it counts for no
 quest, no invite, no achievement progress and no streak.
@@ -83,8 +83,7 @@ these hold:
 
 - the switch and its game are on, the game is available, and **an agent plays it** (the games with
   an agent are handed to the filler; a game with none is never filled, whatever the settings say);
-- the table has a `quick_tables` row, is public and open, has no live match, no stake and no
-  tournament;
+- the table has a `quick_tables` row, is public and open, has no live match and no stake;
 - a chair is free and not held for an invite;
 - a person is seated and present (by the realtime hub), and **every person seated is ready**: a
   table one person is not ready at could not start once filled, so it is not waiting at all;
@@ -180,8 +179,6 @@ The recorder (`match/record.ts`) learns once per finish which seats are system p
 - **Money:** never seated at a staked table, and the stake lock refuses a deal that seats one (the
   stakes are refunded). No market is made for a match with a system seat. Never a gift's or a tip's
   recipient, never a "friend" in the shop's gift search.
-- **Tournaments:** `join` refuses a system player, and the filler never seats one at a tournament
-  table.
 - **Notifications:** none are written for a system user, so no badge and no push. (No achievement
   notification exists for anyone.)
 - **Social:** left out of suggestions. A friend request to one is stored and never answered, as an

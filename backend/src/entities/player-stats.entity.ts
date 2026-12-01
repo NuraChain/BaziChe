@@ -1,5 +1,5 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
-import { Game } from './game.entity.ts';
+import { Game } from '../api/games/entities/game.entity.ts';
 import { User } from '../api/auth/entities/user.entity.ts';
 
 /**

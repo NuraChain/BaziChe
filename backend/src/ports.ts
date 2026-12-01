@@ -21,13 +21,9 @@ import type {
     AdminReport,
     AdminReports,
     AdminVault,
-    Leaderboard,
     MatchWatch,
     MatchProof,
-    LiveCounts,
     WatchableTables,
-    GameList,
-    LeaderboardWindow,
     TableLinkAudience,
     TablePrivacy,
     TableSummary,
@@ -36,6 +32,7 @@ import type {
     StaffList,
     StaffLog
 } from './schemas.ts';
+import type { CataloguePort, Leaderboard, LeaderboardWindow } from './api/games/games.types.ts';
 import type { InvitePort } from './api/invites/invites.types.ts';
 import type { MarketPort } from './api/markets/markets.types.ts';
 import type { DonatePort } from './api/donations/donations.types.ts';
@@ -64,22 +61,6 @@ import type { AdminSystem, AdminSystemPlayer, AdminSystemPlayers, adminSystemGam
 import type { AdminRate, adminRateInput, adminMinterInput, adminMinterSentInput, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, staffInput, staffLogQuery } from './schemas.ts';
 import type { QuickAsk } from './domains/table/quick.ts';
 import type { VoiceScope } from './domains/table/voices.ts';
-
-export interface CataloguePort
-{
-    /** Every game, in display order, each with the rules a table of it may be configured with. */
-    games(): Promise<GameList>;
-
-    /** Every achievement definition, in display order. Who has earned what is a different port. */
-
-    /**
-     * How many people are at a table of each game right now, counted.
-     *
-     * Unguarded like the rest of the catalogue: it is a count of open public tables, which is what
-     * a landing page shows a stranger to say the place is alive.
-     */
-    live(): Promise<LiveCounts>;
-}
 
 /**
  * Tables: seat containers, and nothing about playing.

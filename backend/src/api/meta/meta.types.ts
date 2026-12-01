@@ -1,5 +1,5 @@
 import type { Infer } from '@azerothjs/schema';
-import type { LiveCounts, SiteNotice } from '../../schemas.ts';
+import type { LiveCounts, SiteNotice } from '../games/games.types.ts';
 import type { serverInfo } from './meta.schema.ts';
 
 export type ServerInfo = Infer<typeof serverInfo>;

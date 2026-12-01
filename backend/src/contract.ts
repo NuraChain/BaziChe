@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, GameSummary, LeaderboardWindow, LiveCounts, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, SiteNotice, StaffList, StaffLog, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, StaffList, StaffLog, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -314,3 +314,6 @@ export type { DonationPaying, DonationPlayers, DonationView, Donations, Donation
 export type { MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState } from './api/markets/markets.contract.ts';
 
 export type { InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople } from './api/invites/invites.contract.ts';
+
+export type { GameSummary, LeaderboardWindow, LiveCounts, SiteNotice } from './api/games/games.contract.ts';
+export type { Standing } from './api/games/games.contract.ts';

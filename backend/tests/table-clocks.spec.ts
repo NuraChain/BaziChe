@@ -7,7 +7,8 @@ import '../src/entities/index.ts';
 import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { CLOCKS, CLOCK_DEFAULT, clockFor, clockOf, isClock } from '../src/domains/table/clocks.ts';
 import type { QuickClock } from '../src/domains/table/quick.ts';
-import { tableCreateInput, tableQuickInput, tableRules, tableSummary } from '../src/schemas.ts';
+import { tableCreateInput, tableQuickInput, tableSummary } from '../src/schemas.ts';
+import { tableRules } from '../src/api/games/games.schema.ts';
 
 const expressionOf = (name: string) => getMetadataArgsStorage().checks.find((one) => one.name === name)?.expression ?? '';
 

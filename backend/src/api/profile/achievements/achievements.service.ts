@@ -2,7 +2,7 @@ import { In, IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 
 import { Match, MatchPlayer, PlayerStats, Referral, Table, User } from '../../../entities/index.ts';
 import { UserAchievement } from '../entities/user-achievement.entity.ts';
-import type { Leaderboard, LeaderboardWindow, Standing } from '../../../schemas.ts';
+import type { Leaderboard, LeaderboardWindow, Standing } from '../../games/games.types.ts';
 import type { AchievementFamily, AchievementLadder, AchievementSummary, EarnedAchievement, PersonRecord } from '../profile.types.ts';
 import { GAME_FAMILIES, RUNGS, familiesOf } from './achievements.families.ts';
 import { measure, reached, rungId, scopeOf, type Family, type GlobalFacts, type LadderFacts, type Pace, type Rung } from './achievements.ladders.ts';

@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import type { TableLinkAudience } from '../schemas.ts';
 import { Conversation } from '../api/chat/entities/conversation.entity.ts';
-import { Game } from './game.entity.ts';
+import { Game } from '../api/games/entities/game.entity.ts';
 import { User } from '../api/auth/entities/user.entity.ts';
 import type { VoiceScope } from '../domains/table/voices.ts';
 

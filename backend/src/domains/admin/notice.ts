@@ -1,7 +1,8 @@
 import type { DataSource, EntityManager } from 'typeorm';
 
 import { Notice, User } from '../../entities/index.ts';
-import type { AdminNotice, SiteNotice } from '../../schemas.ts';
+import type { AdminNotice } from '../../schemas.ts';
+import type { SiteNotice } from '../../api/games/games.types.ts';
 import type { NoticeHours } from './roles.ts';
 import { record, staffRefusal, type Actor } from './staff.ts';
 

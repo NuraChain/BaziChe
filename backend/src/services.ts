@@ -3,7 +3,7 @@ import { NotFoundError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 import { getAddress } from 'viem';
 
-import { createCatalogueService } from './domains/catalogue/service.ts';
+import { createCatalogueService } from './api/games/games.service.ts';
 import { createChatService } from './api/chat/chat.service.ts';
 import { createFranking } from './api/chat/chat.franking.ts';
 import { affectedBy } from './core/lib/rows.ts';
@@ -107,6 +107,7 @@ import { createVaultPort } from './api/vault/vault.port.ts';
 import { createDonatePort } from './api/donations/donations.port.ts';
 import { createMarketPort } from './api/markets/markets.port.ts';
 import { createInvitePort } from './api/invites/invites.port.ts';
+import { createCataloguePort } from './api/games/games.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -1608,7 +1609,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         meta: createMetaPort({ config }),
 
-        catalogue: { ...catalogue, live: liveNow },
+        catalogue: createCataloguePort({ catalogue, liveNow }),
 
         identity: createIdentityPort({ identity, live, device, courtesy, invites, tell, ringRooms, notify, ringProfile, config, roleOf }),
 

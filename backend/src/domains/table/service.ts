@@ -4,8 +4,8 @@ import { IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 
 import { Conversation } from '../../api/chat/entities/conversation.entity.ts';
 import { Escrow } from '../../api/vault/entities/escrow.entity.ts';
-import { Game } from '../../entities/game.entity.ts';
-import { GameRule } from '../../entities/game-rule.entity.ts';
+import { Game } from '../../api/games/entities/game.entity.ts';
+import { GameRule } from '../../api/games/entities/game-rule.entity.ts';
 import { Match } from '../../entities/match.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
 import type { TableMode } from '../../entities/table.entity.ts';

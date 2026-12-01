@@ -1,12 +1,13 @@
 import type { DataSource } from 'typeorm';
 
-import { Game, Match, Table, TableSeat } from '../../entities/index.ts';
+import { Match, Table, TableSeat } from '../../entities/index.ts';
+import { Game } from './entities/game.entity.ts';
 
-import type { CataloguePort } from '../../ports.ts';
-import type { GameList, LiveCounts } from '../../schemas.ts';
-import { notSystem } from '../system/sql.ts';
-import { isClock } from '../table/clocks.ts';
-import type { Partners } from '../table/teams.ts';
+import type { CataloguePort } from './games.types.ts';
+import type { GameList, LiveCounts } from './games.types.ts';
+import { notSystem } from '../../domains/system/sql.ts';
+import { isClock } from '../../domains/table/clocks.ts';
+import type { Partners } from '../../domains/table/teams.ts';
 
 /**
  * Row shapes. Deliberately snake_case and local to this file: the database's names are the

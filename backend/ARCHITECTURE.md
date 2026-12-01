@@ -1,8 +1,7 @@
 # Backend architecture
 
 The backend is a modular monolith: one process, one database, one deploy, cut into modules that
-reach each other only through what each one chooses to expose. `npm run check` holds the cuts in
-place (`.dependency-cruiser.cjs`).
+reach each other only through what each one chooses to expose.
 
 ## Layout
 
@@ -73,7 +72,7 @@ every routes, schema and types file are in the **browser's typecheck**. That pro
 
 ## Dependency rules
 
-Checked by `npm run check` (and `npm run check:boundaries --workspace backend`):
+Held by review; no tool checks them:
 
 1. A module imports another module only through its `index.ts` or `<module>.contract.ts`.
 2. Schemas, types, rules, routes and contracts import other modules only through contracts.

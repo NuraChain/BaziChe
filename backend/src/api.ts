@@ -145,20 +145,11 @@ import {
     matchPlayInput,
     historyQuery,
     partyInput,
-    callInput,
-    callHandInput,
-    callHoldInput,
-    callPersonInput,
-    callView,
-    callsState,
-    callHistory,
-    voiceChatState,
     partyState
 } from './schemas.ts';
 import { matchHistory } from './api/profile/profile.schema.ts';
 import { personRef } from './api/friends/friends.schema.ts';
 import { supportReply, supportRef, supportThreadQuery, supportThread, supportListQuery, supportList } from './api/support/support.schema.ts';
-import { cursorQuery } from './core/lib/wire.ts';
 import { sinceQuery } from './core/lib/wire.ts';
 import { ack } from './core/lib/wire.ts';
 import { walletCall } from './core/lib/wire.ts';
@@ -172,6 +163,7 @@ import { profileRoutes } from './api/profile/profile.routes.ts';
 import { groupsRoutes } from './api/groups/groups.routes.ts';
 import { channelsRoutes } from './api/channels/channels.routes.ts';
 import { chatRoutes } from './api/chat/chat.routes.ts';
+import { callsRoutes } from './api/calls/calls.routes.ts';
 
 /**
  * The whole API, declared once.
@@ -800,54 +792,7 @@ export function buildApi(ports: Ports)
                 return { ok: true };
             })
         })),
-
-        /**
-         * Calls. A ring names the conversation it is in; every other verb names the call, and each
-         * answers the call as the reader now stands in it, so a verb asked twice answers the same.
-         */
-        calls: feature('/calls', [session], (routes) => ({
-            state: routes.get('/', { output: callsState }, (context) => ports.calls.state(context.principal.userId)),
-
-            /** The reader's calls that have ended, for the Calls tab, newest first and thirty a page. */
-            history: routes.get('/history', { query: cursorQuery, output: callHistory },
-                (context) => ports.calls.history(context.principal.userId, context.query.cursor ?? null)),
-
-            view: routes.get('/:id', { output: callView }, (context) => ports.calls.view(context.principal.userId, context.params.id)),
-
-            ring: routes.post('/', { input: callInput, output: callView },
-                (context) => ports.calls.ring(context.principal.userId, context.input.room)),
-
-            /** The voice chat running in a group's room, for its head; a room the reader is not in is a page that is not there. */
-            room: routes.get('/room/:room', { output: voiceChatState },
-                (context) => ports.calls.room(context.principal.userId, context.params.room)),
-
-            join: routes.post('/:id/join', { output: callView },
-                (context) => ports.calls.join(context.principal.userId, context.params.id)),
-
-            accept: routes.post('/:id/accept', { output: callView },
-                (context) => ports.calls.accept(context.principal.userId, context.params.id)),
-
-            decline: routes.post('/:id/decline', { output: callView },
-                (context) => ports.calls.decline(context.principal.userId, context.params.id)),
-
-            hangUp: routes.post('/:id/hang-up', { output: callView },
-                (context) => ports.calls.hangUp(context.principal.userId, context.params.id)),
-
-            end: routes.post('/:id/end', { output: callView },
-                (context) => ports.calls.end(context.principal.userId, context.params.id)),
-
-            hand: routes.post('/:id/hand', { input: callHandInput, output: callView },
-                (context) => ports.calls.hand(context.principal.userId, context.params.id, context.input.up)),
-
-            hold: routes.post('/:id/hold', { input: callHoldInput, output: callView },
-                (context) => ports.calls.hold(context.principal.userId, context.params.id, context.input.id, context.input.held)),
-
-            holdAll: routes.post('/:id/hold-all', { output: callView },
-                (context) => ports.calls.holdAll(context.principal.userId, context.params.id)),
-
-            remove: routes.post('/:id/remove', { input: callPersonInput, output: callView },
-                (context) => ports.calls.remove(context.principal.userId, context.params.id, context.input.id))
-        })),
+        ...callsRoutes(ports, session),
 
         /**
          * A game being played.

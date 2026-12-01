@@ -4,7 +4,7 @@ import { getMetadataArgsStorage } from 'typeorm';
 import { describe, expect, it } from 'vitest';
 
 import '../src/entities/index.ts';
-import { CALL_ENDINGS, CALL_KINDS, CALL_STATES } from '../src/domains/call/rules.ts';
+import { CALL_ENDINGS, CALL_KINDS, CALL_STATES } from '../src/api/calls/calls.rules.ts';
 
 const wordsIn = (check: string) =>
     [...(getMetadataArgsStorage().checks.find((one) => one.name === check)?.expression ?? '').matchAll(/'([a-z-]+)'/g)].map((match) => match[1]);

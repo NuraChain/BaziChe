@@ -2,7 +2,7 @@ import { NotFoundError, ValidationError } from '@azerothjs/http';
 import type { ServerConfig } from '../../core/env.ts';
 import type { PersonSummary } from '../friends/friends.contract.ts';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import type { createCallService } from '../../domains/call/service.ts';
+import type { createCallService } from '../calls/calls.service.ts';
 import type { createIdentityService } from '../auth/auth.service.ts';
 import type { maySeeOnline } from '../friends/friends.policy.ts';
 import type { PersonRow, createSocialService } from '../friends/friends.service.ts';

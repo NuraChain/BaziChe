@@ -10,7 +10,6 @@ import { affectedBy } from './core/lib/rows.ts';
 import { createDeviceService } from './api/devices/devices.service.ts';
 import { createNftService, type NftSweep } from './api/nfts/nfts.service.ts';
 import { createGroupService, type GroupRow } from './api/groups/groups.service.ts';
-import { mayIn } from './api/groups/groups.roles.ts';
 import { createNotifyService } from './api/notifications/notifications.service.ts';
 import { type Notice } from './api/notifications/notifications.notices.ts';
 import { sendPush, type VapidKeys } from './api/notifications/notifications.push.ts';
@@ -19,8 +18,8 @@ import { createAchieveService } from './api/profile/achievements/achievements.se
 import { endingOf } from './domains/match/declare.ts';
 import { ENGINES, createMatchService, voidedOf, type MatchLoad, type MatchWalkout } from './domains/match/service.ts';
 import { WATCH_TAIL } from './engines/shared/turns.ts';
-import { callRefusal, createCallService, type CallChange, type CallRow } from './domains/call/service.ts';
-import { RING_SECONDS, type CallEnding } from './domains/call/rules.ts';
+import { createCallService, type CallChange, type CallRow } from './api/calls/calls.service.ts';
+import { RING_SECONDS, type CallEnding } from './api/calls/calls.rules.ts';
 import { createParties, type PartyWhy } from './domains/party/parties.ts';
 import { partyRefused } from './domains/party/refusal.ts';
 import { createRegistry } from './domains/party/registry.ts';
@@ -82,7 +81,6 @@ import type { Sampled } from './core/ops/monitor.ts';
 import { createSampler, poolOf } from './core/ops/sample.ts';
 import type { MatchEventLog, Ports } from './ports.ts';
 import type {
-    CallView,
     MatchView,
     TableSummary
 } from './schemas.ts';
@@ -103,6 +101,7 @@ import { createChainPort } from './api/profile/profile.port.ts';
 import { createGroupPort } from './api/groups/groups.port.ts';
 import { createChannelPort } from './api/channels/channels.port.ts';
 import { createChatPort } from './api/chat/chat.port.ts';
+import { createCallPort } from './api/calls/calls.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -667,56 +666,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
      */
     const rung = new Map<string, number>();
 
-    /** Who is in a group's voice chat with their place in the group, and whether the reader may run it. */
-    const voiceChatOf = (me: string, row: CallRow) =>
-    {
-        const self = row.people.find((one) => one.id === me);
-
-        return {
-            people: row.people.filter((one) => !one.gone).map((one) => ({
-                who: one.handle,
-                held: one.held,
-                hand: one.hand,
-                here: one.here,
-                ...(one.role === null ? {} : { role: one.role })
-            })),
-            may: { calls: self !== undefined && row.switches !== null && mayIn({ role: self.role, rights: self.rights }, row.switches, 'calls') }
-        };
-    };
-
-    const asCall = (me: string, row: CallRow): CallView =>
-    {
-        const person = row.people.find((one) => one.id !== me);
-
-        return {
-            id: row.id,
-            room: row.room,
-            kind: row.kind,
-            state: row.state,
-            ...(row.ending === null ? {} : { ending: row.ending }),
-            out: row.startedBy === me,
-            ...(row.kind === 'direct' && person !== undefined ? { person: person.handle } : {}),
-            ...(row.kind === 'group' ? voiceChatOf(me, row) : {}),
-            rung: row.state === 'ringing' && rung.has(row.id),
-            ...(row.state === 'ringing' ? { remainingMs: row.remainingMs } : {}),
-            at: row.at.toISOString(),
-            ...(row.answeredAt === null ? {} : { answeredAt: row.answeredAt.toISOString() }),
-            ...(row.endedAt === null ? {} : { endedAt: row.endedAt.toISOString() })
-        };
-    };
-
-    /** A call read by somebody in it: read by its callee as it rings, the caller is told it rings for them. */
-    const callRead = (me: string, row: CallRow) =>
-    {
-        if (row.state === 'ringing' && row.startedBy !== null && row.startedBy !== me && !rung.has(row.id))
-        {
-            rung.set(row.id, Date.now());
-            live?.selfChanged(row.startedBy, 'calls');
-        }
-
-        return asCall(me, row);
-    };
-
     /** The endings in which the callee never answered: the bell says they missed it. */
     const UNANSWERED: ReadonlySet<CallEnding | null> = new Set(['missed', 'cancelled', 'busy']);
 
@@ -834,23 +783,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
                 live?.selfChanged(userId, 'notifications');
             }
         });
-    };
-
-    const callAnswer = async (me: string, change: CallChange) =>
-    {
-        const [row] = await calls.loaded([change.id]);
-
-        if (row === undefined)
-        {
-            throw callRefusal('call-missing');
-        }
-
-        if (change.changed)
-        {
-            await afterCall(row, change, me);
-        }
-
-        return asCall(me, row);
     };
 
     /** Ends somebody's calls with anybody they may no longer call: after an unfriend, a block or a suspension. */
@@ -2831,64 +2763,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             }
         },
 
-        calls: {
-            state: async (me) => ({ calls: (await calls.mine(me)).map((row) => callRead(me, row)) }),
-
-            async view(me, callId)
-            {
-                const row = await calls.one(me, callId);
-
-                if (row === null)
-                {
-                    throw callRefusal('call-missing');
-                }
-
-                return callRead(me, row);
-            },
-
-            ring: async (me, room) => await callAnswer(me, await calls.ring(me, room)),
-            join: async (me, callId) => await callAnswer(me, await calls.join(me, callId)),
-            accept: async (me, callId) => await callAnswer(me, await calls.accept(me, callId)),
-            decline: async (me, callId) => await callAnswer(me, await calls.decline(me, callId)),
-            hangUp: async (me, callId) => await callAnswer(me, await calls.hangUp(me, callId)),
-            end: async (me, callId) => await callAnswer(me, await calls.end(me, callId)),
-            hand: async (me, callId, up) => await callAnswer(me, await calls.hand(me, callId, up)),
-            hold: async (me, callId, handle, held) => await callAnswer(me, await calls.hold(me, callId, handle, held)),
-            holdAll: async (me, callId) => await callAnswer(me, await calls.holdAll(me, callId)),
-            remove: async (me, callId, handle) => await callAnswer(me, await calls.remove(me, callId, handle)),
-
-            async room(me, room)
-            {
-                const found = await calls.ofRoom(me, room);
-
-                if (found === null)
-                {
-                    throw new NotFoundError('No conversation with that id.');
-                }
-
-                return found.call === null ? {} : { call: found.call };
-            },
-
-            async history(me, cursor)
-            {
-                const page = await calls.history(me, cursor);
-
-                return {
-                    calls: page.rows.map((row) => ({
-                        id: row.id,
-                        room: row.room,
-                        kind: row.kind,
-                        ...(row.with === null ? {} : { with: row.with }),
-                        ...(row.group === null ? {} : { group: row.group }),
-                        out: row.out,
-                        ending: row.ending,
-                        at: row.at.toISOString(),
-                        seconds: row.seconds
-                    })),
-                    ...(page.cursor === undefined ? {} : { cursor: page.cursor })
-                };
-            }
-        },
+        calls: createCallPort({ calls, rung, live, afterCall }),
 
         party: {
             state: (me) => party.state(me),

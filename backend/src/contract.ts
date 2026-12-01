@@ -37,12 +37,12 @@ export { ACTION_KINDS, GRANTED_ROLES, LIVE_PAGE, LOG_PAGE, NOTICE_HOURS, NOTICE_
 export type { Ability, ActionKind, ClearPart, GrantedRole, MatchList, MinterState, NoticeHours, PeopleList, ReportList, ReportOutcome, ReportStatus, SaleHours, StaffRole, StuckKind, SuspendCategory, SuspendDays } from './domains/admin/roles.ts';
 
 // domains/call/refusals
-export { CALL_REFUSALS } from './domains/call/refusals.ts';
-export type { CallRefusal } from './domains/call/refusals.ts';
+export { CALL_REFUSALS } from './api/calls/calls.refusals.ts';
+export type { CallRefusal } from './api/calls/calls.refusals.ts';
 
 // domains/call/rules
-export { CALL_ENDINGS, CALL_ROOM } from './domains/call/rules.ts';
-export type { CallEnding, CallKind } from './domains/call/rules.ts';
+export { CALL_ENDINGS, CALL_ROOM } from './api/calls/calls.rules.ts';
+export type { CallEnding, CallKind } from './api/calls/calls.rules.ts';
 
 // domains/channel/rules
 export { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST, CHANNEL_TEXT_MOST, POLL_ANSWERS_LEAST, POLL_ANSWERS_MOST, POLL_ANSWER_MOST, POLL_QUESTION_MOST } from './api/channels/channels.rules.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -302,3 +302,5 @@ export type { ChannelPost, ChannelSummary } from './api/channels/channels.types.
 export type { ChatMessage, ConversationSummary } from './api/chat/chat.types.ts';
 
 export type { EpochState } from './api/chat/chat.contract.ts';
+
+export type { CallHistory, CallView, CallsState, VoiceChatState } from './api/calls/calls.contract.ts';

@@ -69,7 +69,7 @@ Two changes need a person, because the entities cannot say them:
   file, which runs before the start's own change:
 
   ```sh
-  npm run migration:new -- RenameChannelTopic   # writes backend/src/db/migrations/<time>-RenameChannelTopic.ts
+  npm run migration:new -- RenameChannelTopic   # writes backend/src/core/db/migrations/<time>-RenameChannelTopic.ts
   ```
 
   It writes the difference as a starting point: edit it to move the rows, read it, and commit it

@@ -11,7 +11,9 @@ backend/src/
 ├── app.ts             the HTTP app: the API under /api, raw byte routes, pages
 ├── api.ts             combines every module's routes into buildApi(); declares Ports and type Api
 ├── contract.ts        everything the frontend may import, and the only backend file it imports
-├── seeds/             what main.ts writes at start: reference rows, development wallets
+├── seeds/             what main.ts writes at start in every environment: the reference rows
+├── dev/               development only: the wallet seed and its fixtures, the dev server's origin,
+│                      and the schema:sync and migration:new tools; production never loads it
 ├── api/<module>/      one folder per module (below)
 ├── engines/           pure game logic: rules, adapters and AI per game
 │   ├── <game>/        rules/, ai/, <game>.engine.ts (the Engine contract), <game>.schema.ts
@@ -83,7 +85,7 @@ Held by review; no tool checks them:
    core names a module at all (`core/realtime` carries the modules' frames), it is a type, taken
    from that module's contract.
 
-`api.ts`, `main.ts`, `app.ts` and `seeds/` sit above the modules and import their surfaces.
+`api.ts`, `main.ts`, `app.ts`, `seeds/` and `dev/` sit above the modules and import their surfaces.
 `api.ts` imports each module's routes through its contract.
 
 ## Realtime

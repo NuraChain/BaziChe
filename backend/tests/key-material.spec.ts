@@ -63,7 +63,7 @@ describe('key material in the repository', () =>
 
         expect(keys.length, 'nothing found: the walk reads no file').toBeGreaterThan(0);
         expect(keys.filter((key) => !key.published).map((key) => `${ key.file }:${ key.line }`)).toEqual([]);
-        expect([...new Set(keys.map((key) => key.file))]).toEqual(['backend/src/core/lib/wallet-fixtures.ts']);
+        expect([...new Set(keys.map((key) => key.file))]).toEqual(['backend/src/dev/wallet-fixtures.ts']);
     });
 
     it('signs in the QA passes only as hardhat\'s published accounts', () =>

@@ -2,10 +2,10 @@ import 'reflect-metadata';
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
-import { dataSource } from './data-source.ts';
-import { loadServerConfig } from '../env.ts';
-import { destructive, meaningful } from './drift.ts';
-import { migrationSource } from './migrate.ts';
+import { dataSource } from '../core/db/data-source.ts';
+import { loadServerConfig } from '../core/env.ts';
+import { destructive, meaningful } from '../core/db/drift.ts';
+import { migrationSource } from '../core/db/migrate.ts';
 import { MIGRATION_NAME, migrationSourceOf, registered } from './migration-file.ts';
 
 /**
@@ -30,7 +30,7 @@ if (!MIGRATION_NAME.test(name))
     process.exit(1);
 }
 
-const SOURCE = new URL('../../../backend/src/core/db/migrations/', import.meta.url);
+const SOURCE = new URL('../../backend/src/core/db/migrations/', import.meta.url);
 const migrator = migrationSource(dataSource.options);
 
 await migrator.initialize();

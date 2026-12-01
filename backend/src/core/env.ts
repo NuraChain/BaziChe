@@ -1,6 +1,6 @@
 import { loadConfig, num, oneOf, str, type ConfigVar } from '@azerothjs/http';
 
-import { DEV_ORIGIN } from './dev-origin.ts';
+import { DEV_ORIGIN } from '../dev/dev-origin.ts';
 
 /**
  * A feature's key: the name must be written, and written empty it turns the feature off. The

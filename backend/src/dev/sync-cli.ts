@@ -1,8 +1,8 @@
 import 'reflect-metadata';
 
-import { dataSource } from './data-source.ts';
-import { loadServerConfig } from '../env.ts';
-import { syncSchema } from './schema.ts';
+import { dataSource } from '../core/db/data-source.ts';
+import { loadServerConfig } from '../core/env.ts';
+import { syncSchema } from '../core/db/schema.ts';
 
 loadServerConfig();
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { destructive, keptFirst, meaningful, type Statement } from '../src/core/db/drift.ts';
 import { migrate, type MigrationTarget } from '../src/core/db/migrate.ts';
-import { MIGRATION_NAME, migrationSourceOf, registered } from '../src/core/db/migration-file.ts';
+import { MIGRATION_NAME, migrationSourceOf, registered } from '../src/dev/migration-file.ts';
 import { MIGRATIONS } from '../src/core/db/migrations/index.ts';
 import { HAND_BUILT_INDEX_NAMES } from '../src/core/db/schema.ts';
 

@@ -204,7 +204,7 @@ export { nextMissForfeits, turnMs, WATCH_TAIL } from './engines/shared/turns.ts'
 export { commitOf, STAKE_FIELDS, stakeDigest, stakeDomain } from './core/chain/vault.ts';
 
 // core/db/wallet-fixtures
-export { WALLET_FIXTURES } from './core/lib/wallet-fixtures.ts';
+export { WALLET_FIXTURES } from './dev/wallet-fixtures.ts';
 
 // core/lib/crypto
 export { hmacSha256, keccak } from './core/lib/crypto.ts';

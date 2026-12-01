@@ -20,7 +20,7 @@ import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
 import { parseEnv } from 'node:util';
 
-import { DEV_ORIGIN } from '../backend/src/core/dev-origin.ts';
+import { DEV_ORIGIN } from '../backend/src/dev/dev-origin.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 

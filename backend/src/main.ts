@@ -13,7 +13,6 @@ import { buildApi } from './api.ts';
 import { buildApp, requestLog } from './app.ts';
 import { buildPorts } from './core/compose.ts';
 import { dataSource } from './core/db/data-source.ts';
-import { seedWalletFixtures } from './seeds/wallets.ts';
 import { seedReference } from './seeds/reference.ts';
 import { migrate, migrationSource, targetOf } from './core/db/migrate.ts';
 import { behindTheEntities } from './core/db/schema.ts';
@@ -142,9 +141,12 @@ log.info('reference catalogue seeded');
 
 // Development only, and it refuses to run anywhere else. Real accounts, signing in through the
 // real wallet route, so there is a populated room to look at AND the sealed half of the product
-// has a thread it can be seen on.
+// has a thread it can be seen on. Imported here and only here, so a production process never loads
+// anything under `dev/`.
 if (config.env === 'development')
 {
+    const { seedWalletFixtures } = await import('./dev/seed-wallets.ts');
+
     await seedWalletFixtures(dataSource, { origin: config.origin, chainId: config.chainId });
     log.info('development fixtures seeded');
 }

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { DEV_ORIGIN } from '../src/core/dev-origin.ts';
+import { DEV_ORIGIN } from '../src/dev/dev-origin.ts';
 import { adopt } from '../src/core/env-file.ts';
 import { loadServerConfig } from '../src/core/env.ts';
 

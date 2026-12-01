@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { loadEnv, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
-import { DEV_PORT } from '../backend/src/core/dev-origin.ts';
+import { DEV_PORT } from '../backend/src/dev/dev-origin.ts';
 
 process.env.VITE_USER_NODE_ENV ??= '';
 

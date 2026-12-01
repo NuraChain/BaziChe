@@ -1,4 +1,4 @@
-import type { Statement } from './drift.ts';
+import type { Statement } from '../core/db/drift.ts';
 
 /** A migration's name as it is typed: a word in PascalCase, the file and the class named after it. */
 export const MIGRATION_NAME = /^[A-Z][A-Za-z0-9]{2,63}$/;

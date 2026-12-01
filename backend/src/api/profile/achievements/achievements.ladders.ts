@@ -1,4 +1,4 @@
-import { rarityAt, type Rarity } from './rarity.ts';
+import { rarityAt, type Rarity } from './achievements.rarity.ts';
 
 export type Tier = 'bronze' | 'silver' | 'gold' | 'platinum' | 'diamond';
 

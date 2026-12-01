@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { expect, it } from 'vitest';
 
-import { createAchieveService } from '../src/domains/achieve/service.ts';
+import { createAchieveService } from '../src/api/profile/achievements/achievements.service.ts';
 import { createMatchService } from '../src/domains/match/service.ts';
 import { createSeatFiller } from '../src/domains/system/fill.ts';
 import { Match, MatchPlayer, Setting, SystemPlayer, Table, TableSeat } from '../src/entities/index.ts';

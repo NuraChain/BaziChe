@@ -9,7 +9,7 @@ import { NotFoundError } from '@azerothjs/http';
 import { buildApp, requestLog } from '../src/app.ts';
 import { tokenIdOf, tokenPathOf } from '../src/core/chain/minting.ts';
 import { Unanswered, reached } from '../src/core/chain/rpc.ts';
-import { RUNGS } from '../src/domains/achieve/families.ts';
+import { RUNGS } from '../src/api/profile/achievements/achievements.families.ts';
 import { VOICE_FILE_MOST } from '../src/domains/chat/voice.ts';
 import { CALL_REFUSALS, type CallRefusal } from '../src/domains/call/refusals.ts';
 import { callRefusal } from '../src/domains/call/service.ts';

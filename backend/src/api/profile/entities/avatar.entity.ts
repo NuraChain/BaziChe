@@ -1,6 +1,6 @@
 import { Check, Column, CreateDateColumn, Entity, PrimaryColumn } from 'typeorm';
 
-import type { AvatarType } from '../domains/identity/avatar.ts';
+import type { AvatarType } from '../profile.avatar.ts';
 
 @Check('avatars_hash_shape', `hash ~ '^[0-9a-f]{64}$'`)
 @Check('avatars_type_known', `type in ('image/webp', 'image/jpeg', 'image/png')`)

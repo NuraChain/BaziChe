@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { avatarFile, avatarHashOf, avatarUrl, sniffAvatar } from '../src/domains/identity/avatar.ts';
+import { avatarFile, avatarHashOf, avatarUrl, sniffAvatar } from '../src/api/profile/profile.avatar.ts';
 
 const ORIGIN = 'http://localhost:3100';
 const HASH = 'ab'.repeat(32);

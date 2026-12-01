@@ -87,8 +87,8 @@ export { FACES, FIRST_MEMBERS_MOST, GROUP_LOG_PAGE, GROUP_REPORTS_PAGE, GROUP_RI
 export type { GroupAct, GroupEventKind, GroupRight, GroupRole, GroupSwitch, GroupSwitches } from './domains/group/roles.ts';
 
 // domains/identity/handle
-export { checkHandle, handleFromAddress, normalizeHandle } from './domains/identity/handle.ts';
-export type { HandleRefusal } from './domains/identity/handle.ts';
+export { checkHandle, handleFromAddress, normalizeHandle } from './api/profile/profile.handle.ts';
+export type { HandleRefusal } from './api/profile/profile.handle.ts';
 
 // domains/identity/signature
 export { deviceText, signInText, verifySignature } from './api/auth/auth.signature.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, ChannelPost, ChannelSummary, ChatMessage, ConversationSummary, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EarnedAchievement, EpochState, GameSummary, GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchHistory, MatchHistoryEntry, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, PersonRecord, PlayerRecord, ProfileSponsorAsk, Progress, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, ChannelPost, ChannelSummary, ChatMessage, ConversationSummary, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EpochState, GameSummary, GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -292,3 +292,5 @@ export type { Notification, NotificationKind } from './api/notifications/notific
 export type { MuteSubject, PersonSummary, PersonView, Privacy, SocialGraph } from './api/friends/friends.types.ts';
 
 export type { NftItem, NftPage } from './api/nfts/nfts.types.ts';
+
+export type { AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, EarnedAchievement, MatchHistory, MatchHistoryEntry, PersonRecord, PlayerRecord, ProfileSponsorAsk, Progress } from './api/profile/profile.types.ts';

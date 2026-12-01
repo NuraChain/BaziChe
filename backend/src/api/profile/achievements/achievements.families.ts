@@ -1,4 +1,4 @@
-import { dense, linear, rungsOf, type Family, type Pace, type Rung } from './ladders.ts';
+import { dense, linear, rungsOf, type Family, type Pace, type Rung } from './achievements.ladders.ts';
 
 interface Name
 {

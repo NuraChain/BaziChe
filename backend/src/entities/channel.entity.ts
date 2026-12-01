@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 import { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST, type ChannelPrivacy } from '../domains/channel/rules.ts';
-import { Avatar } from './avatar.entity.ts';
+import { Avatar } from '../api/profile/entities/avatar.entity.ts';
 import { User } from '../api/auth/entities/user.entity.ts';
 
 /**

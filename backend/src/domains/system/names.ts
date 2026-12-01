@@ -1,4 +1,4 @@
-import { checkHandle, normalizeHandle } from '../identity/handle.ts';
+import { checkHandle, normalizeHandle } from '../../api/profile/profile.handle.ts';
 
 /**
  * Names for system players, in the shapes real players choose here: a first name common on a

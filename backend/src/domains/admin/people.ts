@@ -3,7 +3,7 @@ import type { DataSource, EntityManager } from 'typeorm';
 import { Avatar, Device, PaidAccount, Report, Session, Suspension, User, Wallet } from '../../entities/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import type { AdminPeople } from '../../schemas.ts';
-import { avatarHashOf } from '../identity/avatar.ts';
+import { avatarHashOf } from '../../api/profile/profile.avatar.ts';
 import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from '../../api/friends/friends.names.ts';
 import { isSystem, notSystem } from '../system/sql.ts';
 import { agentOf } from './agent.ts';

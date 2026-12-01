@@ -3,7 +3,7 @@ import type { DataSource } from 'typeorm';
 
 import { tokenIdOf, type NftChain } from '../../core/chain/minting.ts';
 import { rowsOf } from '../../core/lib/rows.ts';
-import { RUNGS } from '../../domains/achieve/families.ts';
+import { RUNGS } from '../profile/achievements/achievements.families.ts';
 import { NFT_BATCH_MOST, NFT_SENDS_PER_PASS, type NftCollection, type NftState } from './nfts.rules.ts';
 import { awardAchievement, burnLook, mintLooks, settleSent, type Change, type TokenRow } from './nfts.steps.ts';
 import { notSystem } from '../../domains/system/sql.ts';

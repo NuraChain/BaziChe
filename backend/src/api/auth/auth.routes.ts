@@ -1,6 +1,6 @@
 import { feature, reply } from '@azerothjs/http/api';
 import { clearSessionCookie, readSessionToken, sessionCookie, type SessionGuard } from '../../core/http/auth.ts';
-import { avatarInput, avatarResult, handleInput, handleResult, profileInput } from '../../schemas.ts';
+import { avatarInput, avatarResult, handleInput, handleResult, profileInput } from '../profile/profile.schema.ts';
 import { account, challenge, challengeInput, sessionState, signOutResult, walletSignIn } from './auth.schema.ts';
 import type { IdentityPort } from './auth.types.ts';
 

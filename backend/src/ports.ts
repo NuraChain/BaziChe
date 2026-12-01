@@ -1,6 +1,5 @@
 import type { SupportPort } from './api/support/support.types.ts';
 import type {
-    AchievementLadder,
     DonationPaying,
     DonationPlayers,
     DonationView,
@@ -36,16 +35,10 @@ import type {
     MatchWatch,
     MatchProof,
     LiveCounts,
-    MatchHistory,
-    PersonRecord,
     WatchableTables,
-    ChainCall,
-    ProfileSponsorAsk,
     StakeTerms,
     VaultGames,
     VaultState,
-    ChainFace,
-    ChainProfile,
     GameList,
     InviteBoard,
     InviteCard,
@@ -88,7 +81,11 @@ import type {
     StaffList,
     StaffLog
 } from './schemas.ts';
-import type { NftPage } from './api/nfts/nfts.types.ts';
+import type { ChainPort } from './api/profile/profile.types.ts';
+import type {
+    AchievementLadder, MatchHistory,
+    PersonRecord
+} from './api/profile/profile.types.ts';
 import type { SocialPort } from './api/friends/friends.types.ts';
 import type {
     PersonSummary
@@ -536,31 +533,6 @@ export interface MatchPort
 
     /** Public tables with a game running on them, for somebody looking for one to watch. */
     watchable(me: string, game: string | null): Promise<WatchableTables>;
-}
-
-export interface ChainPort
-{
-    readonly configured: boolean;
-    readonly registry: string;
-    readonly chainId: string;
-
-    profile(userId: string, lang: string): Promise<ChainProfile | null>;
-
-    person(handle: string, lang: string): Promise<ChainFace | null | undefined>;
-
-    record(userId: string): Promise<string>;
-
-    publish(userId: string): Promise<ChainCall[]>;
-
-    /** Whether the server pays the gas of the profile's next write, and the request to sign when it does. */
-    sponsor(userId: string): Promise<ProfileSponsorAsk>;
-
-    /** That request, signed, sent with the server's key: the hash of the transaction. */
-    sponsored(userId: string, input: { gas: string; deadline: number; signature: string }): Promise<{ hash: string }>;
-
-    nfts(userId: string, offset: number, limit: number): Promise<NftPage>;
-
-    nftImage(userId: string, contract: string, tokenId: string): Promise<{ type: string; bytes: Uint8Array } | null>;
 }
 
 export interface VaultPort

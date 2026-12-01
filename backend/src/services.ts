@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import { NotFoundError, ValidationError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
-import { getAddress, type Hex } from 'viem';
+import { getAddress } from 'viem';
 
 import { createCatalogueService } from './domains/catalogue/service.ts';
 import { createChatService, type ConversationRow, type MessageRow } from './domains/chat/service.ts';
@@ -20,7 +20,7 @@ import { createNotifyService } from './api/notifications/notifications.service.t
 import { type Notice } from './api/notifications/notifications.notices.ts';
 import { sendPush, type VapidKeys } from './api/notifications/notifications.push.ts';
 import { pushKeys } from './api/notifications/notifications.push-keys.ts';
-import { createAchieveService } from './domains/achieve/service.ts';
+import { createAchieveService } from './api/profile/achievements/achievements.service.ts';
 import { endingOf } from './domains/match/declare.ts';
 import { ENGINES, createMatchService, voidedOf, type MatchLoad, type MatchWalkout } from './domains/match/service.ts';
 import { WATCH_TAIL } from './engines/shared/turns.ts';
@@ -33,12 +33,10 @@ import { createTableService, noInvitee, type TableRow } from './domains/table/se
 import { strikes } from './domains/table/sweep.ts';
 import { isClock } from './domains/table/clocks.ts';
 import { teamsOf } from './domains/table/teams.ts';
-import { createChainProfiles, recordValue } from './core/chain/profile.ts';
-import { createNftReader } from './core/chain/nfts.ts';
 import { createShopChain, type ShopChain } from './core/chain/shop.ts';
 import { createMarketsChain, type MarketsChain } from './core/chain/markets.ts';
 import { createNftChain, type NftChain } from './core/chain/minting.ts';
-import { createProfileSponsor, type ProfileSponsor } from './core/chain/sponsor.ts';
+import { type ProfileSponsor } from './core/chain/sponsor.ts';
 import { createTipsChain, type TipsChain } from './core/chain/tips.ts';
 import { createVault, type Vault } from './core/chain/vault.ts';
 import { GAME_SEEDS } from './core/db/seed-reference.ts';
@@ -47,7 +45,6 @@ import { createStakeService, type StakeSweep } from './domains/stake/service.ts'
 import { createIdentityService } from './api/auth/auth.service.ts';
 import { createInviteService, noInvite } from './domains/invite/service.ts';
 import { isAdminAddress } from './api/auth/auth.admin.ts';
-import { createProfileSponsorship } from './domains/identity/sponsor.ts';
 import { may, ownersOf, shownOwnersOf, type Ability, type GrantedRole, type AbleTo } from './domains/admin/roles.ts';
 import { createPeopleService } from './domains/admin/people.ts';
 import { createLiveService } from './domains/admin/live.ts';
@@ -81,7 +78,7 @@ import { createReportsService } from './domains/admin/reports.ts';
 import { createStaffService, record, staffRefusal } from './domains/admin/staff.ts';
 import { rateOf, setUsdRate, usdRate } from './domains/stake/rate.ts';
 import { createVaultAdmin } from './domains/stake/admin.ts';
-import { avatarHashOf } from './domains/identity/avatar.ts';
+import { avatarHashOf } from './api/profile/profile.avatar.ts';
 import { maySeeOnline } from './api/friends/friends.policy.ts';
 import { createSocialService, type PersonRow } from './api/friends/friends.service.ts';
 import type { ServerConfig } from './core/env.ts';
@@ -113,6 +110,7 @@ import type { Note } from './core/logger.ts';
 import { createDevicePort } from './api/devices/devices.port.ts';
 import { createNotifyPort } from './api/notifications/notifications.port.ts';
 import { createSocialPort } from './api/friends/friends.port.ts';
+import { createChainPort } from './api/profile/profile.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -2083,47 +2081,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         rpcUrl: config.rpcUrl
     });
 
-    const chain = createChainProfiles({
-        rpcUrl: config.rpcUrl,
-        registry: config.profileRegistry,
-        lens: config.profileLens
-    });
-
-    /** What the reader's profile on the chain is asked to hold: what this server holds of them. */
-    const profileWrite = async (userId: string) =>
-    {
-        const row = await identity.profileFor(userId);
-
-        if (row === null || row.address === null)
-        {
-            return null;
-        }
-
-        const calls = await chain.publish({
-            address: row.address,
-            displayName: row.display_name,
-            bio: row.bio,
-            avatar: row.avatar ?? '',
-            record: recordValue(await achieve.recordOf(row.handle))
-        });
-
-        return { owner: getAddress(row.address), calls };
-    };
-
-    const sponsorship = createProfileSponsorship(
-        db,
-        sponsorChain ?? createProfileSponsor({ rpcUrl: config.rpcUrl, chainId: config.chainId, registry: config.profileRegistry, sponsorKey: config.sponsorKey }),
-        async (userId) =>
-        {
-            const write = await profileWrite(userId);
-            const [call] = write?.calls ?? [];
-
-            return write === null || call === undefined ? null : { owner: write.owner, to: getAddress(call.to), data: call.data as Hex };
-        }
-    );
-
-    const nfts = createNftReader({ rpcUrl: config.rpcUrl, explorerApi: config.explorerApi });
-
 
     const identity = createIdentityService(db, {
         origin: config.origin,
@@ -3099,84 +3056,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             }
         },
 
-        chain: {
-            configured: chain.configured,
-            registry: chain.registry,
-            chainId: config.chainId,
-
-            async profile(userId, lang)
-            {
-                const row = await identity.profileFor(userId);
-                return row === null || row.address === null ? null : chain.profile(row.address, lang);
-            },
-
-            async person(handle, lang)
-            {
-                const subject = await social.personByHandle(handle);
-                if (subject === null)
-                {
-                    return undefined;
-                }
-                const row = await identity.profileFor(subject.id);
-                const held = row === null || row.address === null ? null : await chain.profile(row.address, lang);
-                if (held === null)
-                {
-                    return null;
-                }
-                return {
-                    username: held.username,
-                    displayName: held.displayName,
-                    bio: held.bio,
-                    avatar: avatarHashOf(config.origin, held.avatar) === null ? '' : held.avatar
-                };
-            },
-
-            async record(userId)
-            {
-                const row = await identity.profileFor(userId);
-                return row === null ? '' : recordValue(await achieve.recordOf(row.handle));
-            },
-
-            publish: async (userId) => (await profileWrite(userId))?.calls ?? [],
-
-            sponsor: (userId) => sponsorship.ask(userId),
-
-            sponsored: (userId, input) => sponsorship.send(userId, input),
-
-            async nfts(userId, offset, limit)
-            {
-                const row = await identity.profileFor(userId);
-                if (!nfts.configured || row === null || row.address === null)
-                {
-                    return { configured: nfts.configured, total: 0, items: [] };
-                }
-                const held = await nfts.holdings(row.address);
-                const slice = held.slice(offset, offset + limit);
-                const items = await Promise.all(slice.map(async (one) =>
-                {
-                    const meta = await nfts.meta(one);
-                    return {
-                        ...one,
-                        name: meta.name,
-                        image: meta.image === '' ? '' : `/api/nfts/image/${ one.contract }/${ one.tokenId }`
-                    };
-                }));
-                return { configured: true, total: held.length, items };
-            },
-
-            async nftImage(userId, contract, tokenId)
-            {
-                const row = await identity.profileFor(userId);
-                if (!nfts.configured || row === null || row.address === null)
-                {
-                    return null;
-                }
-                const wanted = contract.toLowerCase();
-                const holding = (await nfts.holdings(row.address))
-                    .find((one) => one.contract.toLowerCase() === wanted && one.tokenId === tokenId);
-                return holding === undefined ? null : nfts.image(holding);
-            }
-        },
+        chain: createChainPort({ config, identity, social, achieve, db, sponsorChain }),
 
         support: createSupportPort({ ableTo, db }),
         social: createSocialPort({ social, seenBy, tell, retract, live, courtesy, party, recall, chat, franking, group }),

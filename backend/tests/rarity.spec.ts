@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { RUNGS } from '../src/domains/achieve/families.ts';
-import { RARITY_IDS, rarityAt } from '../src/domains/achieve/rarity.ts';
+import { RUNGS } from '../src/api/profile/achievements/achievements.families.ts';
+import { RARITY_IDS, rarityAt } from '../src/api/profile/achievements/achievements.rarity.ts';
 
 describe('how rare an achievement is', () =>
 {

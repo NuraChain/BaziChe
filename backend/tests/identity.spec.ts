@@ -3,7 +3,7 @@ import { decodeFunctionData, hashMessage, parseAbi, serializeErc6492Signature, t
 import { privateKeyToAccount } from 'viem/accounts';
 
 import { signInText, verifySignature } from '../src/api/auth/auth.signature.ts';
-import { candidatesFor, checkHandle, handleFromAddress, normalizeHandle } from '../src/domains/identity/handle.ts';
+import { candidatesFor, checkHandle, handleFromAddress, normalizeHandle } from '../src/api/profile/profile.handle.ts';
 import { hashToken, isAddress, mintNonce, mintToken, normalizeAddress } from '../src/core/lib/crypto.ts';
 import { callOf, closeChains, fakeChain, lookupGateway, offchainLookup, silentChain, type Answer, type Rpc } from './fake-chain.ts';
 

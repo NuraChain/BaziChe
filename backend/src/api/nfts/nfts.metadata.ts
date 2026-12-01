@@ -1,7 +1,7 @@
 import { tokenIdOf, tokenPathOf } from '../../core/chain/minting.ts';
-import { RUNGS } from '../../domains/achieve/families.ts';
+import { RUNGS } from '../profile/achievements/achievements.families.ts';
 import { COLLECTION_BLURBS, COLLECTION_NAMES, LOOKS, type ShopKind, type ShopLook } from '../../domains/shop/catalogue.ts';
-import type { Rung } from '../../domains/achieve/ladders.ts';
+import type { Rung } from '../profile/achievements/achievements.ladders.ts';
 import { LEGENDARY } from './nfts.service.ts';
 
 /**

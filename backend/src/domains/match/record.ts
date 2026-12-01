@@ -1,7 +1,7 @@
 import { In, IsNull, Not, type EntityManager } from 'typeorm';
 
 import { Match, MatchAction, MatchPlayer, PlayerStats, Table } from '../../entities/index.ts';
-import type { AchieveService } from '../achieve/service.ts';
+import type { AchieveService } from '../../api/profile/achievements/achievements.service.ts';
 import { isSystem } from '../system/sql.ts';
 import type { Ending, Engine } from '../../engines/shared/engine.ts';
 import { movesOf, planOf, type Verdict } from '../../engines/shared/judge.ts';

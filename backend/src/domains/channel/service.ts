@@ -1,7 +1,7 @@
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@azerothjs/http';
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Avatar } from '../../entities/avatar.entity.ts';
+import { Avatar } from '../../api/profile/entities/avatar.entity.ts';
 import { ChannelMember } from '../../entities/channel-member.entity.ts';
 import { ChannelVote } from '../../entities/channel-vote.entity.ts';
 import { ChatFile } from '../../entities/chat-file.entity.ts';
@@ -10,7 +10,7 @@ import { firstRow, rowsOf } from '../../core/lib/rows.ts';
 import { FILE_REACHED_BY_ME, fileNamed } from '../chat/file-rules.ts';
 import { sentFileOf, type SentFile } from '../chat/files.ts';
 import { candidatesFor, checkSlug, slugFromName } from '../group/slug.ts';
-import { avatarHashOf, avatarUrl, type AvatarType } from '../identity/avatar.ts';
+import { avatarHashOf, avatarUrl, type AvatarType } from '../../api/profile/profile.avatar.ts';
 import type { SocialService } from '../../api/friends/friends.service.ts';
 import {
     CHANNEL_BIO_MOST,

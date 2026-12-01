@@ -3,7 +3,9 @@ import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
 import { ack } from '../../core/lib/wire.ts';
 import type { MatchPort } from '../../ports.ts';
-import { achievementLadder, answerInput, ladderQuery, personRecord } from '../../schemas.ts';
+import { answerInput } from '../../schemas.ts';
+import { ladderQuery, personRecord } from '../profile/profile.schema.ts';
+import { achievementLadder } from '../profile/profile.schema.ts';
 import { NAMES_MAX, PEOPLE_FOUND_MAX } from './friends.names.ts';
 import {
     muteInput,

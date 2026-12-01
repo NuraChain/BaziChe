@@ -1,14 +1,16 @@
 import { In, IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 
-import { Match, MatchPlayer, PlayerStats, Referral, Table, User, UserAchievement } from '../../entities/index.ts';
-import type { AchievementFamily, AchievementLadder, AchievementSummary, EarnedAchievement, Leaderboard, LeaderboardWindow, PersonRecord, Standing } from '../../schemas.ts';
-import { GAME_FAMILIES, RUNGS, familiesOf } from './families.ts';
-import { measure, reached, rungId, scopeOf, type Family, type GlobalFacts, type LadderFacts, type Pace, type Rung } from './ladders.ts';
-import { levelOf } from '../../engines/shared/levels.ts';
-import { markOf, nftsOf, unlinked, type NftMark } from '../../api/nfts/nfts.read.ts';
-import { PROFILE_LOOKS, chosenIn, worn, type ProfileLooks } from '../shop/looks.ts';
-import { runningSeason } from '../admin/seasons.ts';
-import { hasSystemSeat, isSystem, notSystem } from '../system/sql.ts';
+import { Match, MatchPlayer, PlayerStats, Referral, Table, User } from '../../../entities/index.ts';
+import { UserAchievement } from '../entities/user-achievement.entity.ts';
+import type { Leaderboard, LeaderboardWindow, Standing } from '../../../schemas.ts';
+import type { AchievementFamily, AchievementLadder, AchievementSummary, EarnedAchievement, PersonRecord } from '../profile.types.ts';
+import { GAME_FAMILIES, RUNGS, familiesOf } from './achievements.families.ts';
+import { measure, reached, rungId, scopeOf, type Family, type GlobalFacts, type LadderFacts, type Pace, type Rung } from './achievements.ladders.ts';
+import { levelOf } from '../../../engines/shared/levels.ts';
+import { markOf, nftsOf, unlinked, type NftMark } from '../../nfts/nfts.read.ts';
+import { PROFILE_LOOKS, chosenIn, worn, type ProfileLooks } from '../../../domains/shop/looks.ts';
+import { runningSeason } from '../../../domains/admin/seasons.ts';
+import { hasSystemSeat, isSystem, notSystem } from '../../../domains/system/sql.ts';
 
 interface Facts
 {

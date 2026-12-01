@@ -1,17 +1,17 @@
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@azerothjs/http';
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { Avatar } from '../../api/profile/entities/avatar.entity.ts';
-import { ChannelMember } from '../../entities/channel-member.entity.ts';
-import { ChannelVote } from '../../entities/channel-vote.entity.ts';
+import { Avatar } from '../profile/entities/avatar.entity.ts';
+import { ChannelMember } from './entities/channel-member.entity.ts';
+import { ChannelVote } from './entities/channel-vote.entity.ts';
 import { ChatFile } from '../../entities/chat-file.entity.ts';
 import { cursorFor, instantOf, keyOf, keysetAfter } from '../../core/lib/keyset.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
-import { FILE_REACHED_BY_ME, fileNamed } from '../chat/file-rules.ts';
-import { sentFileOf, type SentFile } from '../chat/files.ts';
-import { candidatesFor, checkSlug, slugFromName } from '../../api/groups/groups.slug.ts';
-import { avatarHashOf, avatarUrl, type AvatarType } from '../../api/profile/profile.avatar.ts';
-import type { SocialService } from '../../api/friends/friends.service.ts';
+import { FILE_REACHED_BY_ME, fileNamed } from '../../domains/chat/file-rules.ts';
+import { sentFileOf, type SentFile } from '../../domains/chat/files.ts';
+import { candidatesFor, checkSlug, slugFromName } from '../groups/groups.slug.ts';
+import { avatarHashOf, avatarUrl, type AvatarType } from '../profile/profile.avatar.ts';
+import type { SocialService } from '../friends/friends.service.ts';
 import {
     CHANNEL_BIO_MOST,
     CHANNEL_NAME_LEAST,
@@ -24,7 +24,7 @@ import {
     type ChannelPrivacy,
     type ChannelRole,
     type Poll
-} from './rules.ts';
+} from './channels.rules.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

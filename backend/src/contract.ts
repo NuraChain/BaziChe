@@ -45,7 +45,7 @@ export { CALL_ENDINGS, CALL_ROOM } from './domains/call/rules.ts';
 export type { CallEnding, CallKind } from './domains/call/rules.ts';
 
 // domains/channel/rules
-export { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST, CHANNEL_TEXT_MOST, POLL_ANSWERS_LEAST, POLL_ANSWERS_MOST, POLL_ANSWER_MOST, POLL_QUESTION_MOST } from './domains/channel/rules.ts';
+export { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST, CHANNEL_TEXT_MOST, POLL_ANSWERS_LEAST, POLL_ANSWERS_MOST, POLL_ANSWER_MOST, POLL_QUESTION_MOST } from './api/channels/channels.rules.ts';
 
 // domains/chat/edits
 export { EDIT_HOURS } from './domains/chat/edits.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, ChannelPost, ChannelSummary, ChatMessage, ConversationSummary, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EpochState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, ChatMessage, ConversationSummary, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EpochState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -296,3 +296,5 @@ export type { NftItem, NftPage } from './api/nfts/nfts.types.ts';
 export type { AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, EarnedAchievement, MatchHistory, MatchHistoryEntry, PersonRecord, PlayerRecord, ProfileSponsorAsk, Progress } from './api/profile/profile.types.ts';
 
 export type { GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary } from './api/groups/groups.types.ts';
+
+export type { ChannelPost, ChannelSummary } from './api/channels/channels.types.ts';

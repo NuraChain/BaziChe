@@ -1,8 +1,8 @@
 import { Check, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 
-import { POLL_ANSWERS_MOST } from '../domains/channel/rules.ts';
+import { POLL_ANSWERS_MOST } from '../channels.rules.ts';
 import { ChannelPost } from './channel-post.entity.ts';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
 /**
  * One answer one person chose in a poll. A poll that takes one answer holds a person to one row; one

@@ -11,7 +11,6 @@ import { createEpochService } from './domains/chat/epochs.ts';
 import { threadSize } from './domains/chat/pages.ts';
 import { createPeerDevices, type PeerDeviceRow } from './api/devices/devices.peers.ts';
 import { createDeviceService } from './api/devices/devices.service.ts';
-import { createChannelService } from './domains/channel/service.ts';
 import { createNftService, type NftSweep } from './api/nfts/nfts.service.ts';
 import { createGroupService, type GroupRow } from './api/groups/groups.service.ts';
 import { mayIn } from './api/groups/groups.roles.ts';
@@ -109,6 +108,7 @@ import { createNotifyPort } from './api/notifications/notifications.port.ts';
 import { createSocialPort } from './api/friends/friends.port.ts';
 import { createChainPort } from './api/profile/profile.port.ts';
 import { createGroupPort } from './api/groups/groups.port.ts';
+import { createChannelPort } from './api/channels/channels.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -201,31 +201,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
     const franking = createFranking(config.secret);
     const chat = createChatService(db, social, franking);
     const group = createGroupService(db, social);
-    const channels = createChannelService(db, social, config.origin);
-
-    /**
-     * Tells everybody in a channel, and anybody else named, that it changed: each reads it again, as
-     * a room's change is said and never carried.
-     */
-    const ringChannel = async (channelId: string, ...also: string[]) =>
-    {
-        for (const userId of new Set([...await channels.membersOf(channelId), ...also]))
-        {
-            live?.selfChanged(userId, 'channels');
-        }
-    };
-
-    /** A person named by handle, or the answer a missing one gets. */
-    const personNamed = async (handle: string) =>
-    {
-        const other = await social.personByHandle(handle);
-
-        if (other === null)
-        {
-            throw new NotFoundError('No account with that name.');
-        }
-        return other;
-    };
     const achieve = createAchieveService(db);
 
     const owners = () => ownersOf(config.adminWallet);
@@ -2825,134 +2800,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         support: createSupportPort({ ableTo, db }),
         social: createSocialPort({ social, seenBy, tell, retract, live, courtesy, party, recall, chat, franking, group }),
 
-        channels: {
-            mine: (me) => channels.mine(me),
-
-            discover: (me, limit) => channels.discover(me, limit),
-
-            view: (me, slug) => channels.view(me, slug),
-
-            async create(me, input)
-            {
-                const made = await channels.create(me, input);
-
-                live?.selfChanged(me, 'channels');
-                return made;
-            },
-
-            async edit(me, slug, input)
-            {
-                const after = await channels.edit(me, slug, input);
-
-                await ringChannel(after.id);
-                return after;
-            },
-
-            async join(me, slug)
-            {
-                const joined = await channels.join(me, slug);
-
-                await ringChannel(joined.id);
-                return joined.channel;
-            },
-
-            async leave(me, slug)
-            {
-                const id = await channels.leave(me, slug);
-
-                await ringChannel(id, me);
-            },
-
-            async invite(me, slug, handle)
-            {
-                const other = await personNamed(handle);
-                const invited = await channels.invite(me, slug, other.id);
-
-                if (invited.arrived)
-                {
-                    await courtesy('channel invite notice', () => tell({
-                        userId: other.id,
-                        kind: 'channel-invite',
-                        actorId: me,
-                        ref: { channelId: invited.channel.slug },
-                        dedupeKey: `channel:${ invited.id }`
-                    }));
-                }
-                await ringChannel(invited.id);
-                return invited.channel;
-            },
-
-            async remove(me, slug, handle)
-            {
-                const other = await personNamed(handle);
-                const after = await channels.remove(me, slug, other.id);
-
-                await courtesy('channel invite retraction', () => retract(other.id, 'channel-invite', `channel:${ after.id }`));
-                await ringChannel(after.id, other.id);
-                return after.channel;
-            },
-
-            async setRole(me, slug, handle, role)
-            {
-                const other = await personNamed(handle);
-                const after = await channels.setRole(me, slug, other.id, role);
-
-                await ringChannel(after.id);
-                return after.channel;
-            },
-
-            async transfer(me, slug, handle)
-            {
-                const other = await personNamed(handle);
-                const after = await channels.transfer(me, slug, other.id);
-
-                await ringChannel(after.id);
-                return after.channel;
-            },
-
-            async destroy(me, slug)
-            {
-                for (const userId of await channels.destroy(me, slug))
-                {
-                    live?.selfChanged(userId, 'channels');
-                }
-            },
-
-            members: (me, slug) => channels.members(me, slug),
-
-            posts: (me, slug, cursor) => channels.posts(me, slug, cursor),
-
-            markRead: (me, slug) => channels.markRead(me, slug),
-
-            async post(me, slug, input)
-            {
-                const made = await channels.post(me, slug, input);
-
-                await ringChannel(made.id);
-                return made.post;
-            },
-
-            async removePost(me, slug, postId)
-            {
-                await ringChannel(await channels.removePost(me, slug, postId));
-            },
-
-            async vote(me, slug, postId, choices)
-            {
-                const after = await channels.vote(me, slug, postId, choices);
-
-                await ringChannel(after.id);
-                return after.post;
-            },
-
-            async closePoll(me, slug, postId)
-            {
-                const after = await channels.closePoll(me, slug, postId);
-
-                await ringChannel(after.id);
-                return after.post;
-            }
-        },
+        channels: createChannelPort({ live, courtesy, tell, retract, social, db, config }),
 
         group: createGroupPort({ group, social, announce, live, ring, seenBy, courtesy, tell, config, identity, retract, calls }),
 

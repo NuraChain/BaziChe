@@ -30,8 +30,8 @@ const existing = (...files: string[]) => files.filter((file) => existsSync(file)
 
 /**
  * A file of `src/` by name, as text; three names stand for what they were split into. `api.ts` is
- * the combiner and every module's `*.routes.ts`; `core/compose.ts` is the composition root and
- * every module's `*.port.ts`; `schemas.ts` is every schema file. A rule held over one of them is held over all of
+ * the combiner and every module's `*.routes.ts`; `core/compose.ts` is the composition root, the
+ * pieces it is put together from in `core/compose/`, and every module's `*.port.ts`; `schemas.ts` is every schema file. A rule held over one of them is held over all of
  * what it became, so moving a feature into its module cannot move it out of the rule's sight.
  */
 export function sourceText(name: string): string
@@ -45,7 +45,9 @@ export function sourceText(name: string): string
 
     if (name === 'core/compose.ts')
     {
-        return existing(join(SRC, 'core', 'compose.ts'), ...all.filter((file) => file.endsWith('.port.ts'))).map((file) => readFileSync(file, 'utf8')).join('\n');
+        const parts = all.filter((file) => relative(SRC, file).replaceAll('\\', '/').startsWith('core/compose/'));
+
+        return existing(join(SRC, 'core', 'compose.ts'), ...parts, ...all.filter((file) => file.endsWith('.port.ts'))).map((file) => readFileSync(file, 'utf8')).join('\n');
     }
 
     if (name === 'schemas.ts')

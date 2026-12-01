@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Match } from './match.entity.ts';
-import { Table } from './table.entity.ts';
+import { Match } from '../../../entities/match.entity.ts';
+import { Table } from '../../../entities/table.entity.ts';
 
-import type { Choice, MarketState } from '../domains/market/policy.ts';
+import type { Choice, MarketState } from '../markets.policy.ts';
 
 /**
  * A pari-mutuel market on one game: who wins it, its outcomes, and the terms `ArcadeMarkets` holds

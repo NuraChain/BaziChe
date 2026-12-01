@@ -1,4 +1,4 @@
-import type { Choice } from './policy.ts';
+import type { Choice } from './markets.policy.ts';
 
 /**
  * What a market on one game asks: an outcome a seat, or a side at a table where seats play

@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Market } from './market.entity.ts';
-import { User } from '../api/auth/entities/user.entity.ts';
+import { User } from '../../auth/entities/user.entity.ts';
 
-import type { PositionState } from '../domains/market/policy.ts';
+import type { PositionState } from '../markets.policy.ts';
 
 /**
  * One position in a market: one bettor, one outcome, one stake, placed from the bettor's own wallet

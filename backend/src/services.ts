@@ -62,7 +62,7 @@ import { worn } from './api/shop/shop.looks.ts';
 import { createOrderService, type ShopSweep } from './api/shop/shop.orders.ts';
 import { donationLineOf } from './api/donations/donations.line.ts';
 import { createDonationService, type DonateSweep } from './api/donations/donations.service.ts';
-import { createMarketService, type MarketSweep } from './domains/market/service.ts';
+import { createMarketService, type MarketSweep } from './api/markets/markets.service.ts';
 import type { Auditor } from './domains/reconcile/audit.ts';
 import type { CheckFamily, Holder } from './domains/reconcile/kinds.ts';
 import { createReconciler, type ReconcileSweep } from './domains/reconcile/service.ts';
@@ -105,6 +105,7 @@ import { createCallPort } from './api/calls/calls.port.ts';
 import { createShopPort } from './api/shop/shop.port.ts';
 import { createVaultPort } from './api/vault/vault.port.ts';
 import { createDonatePort } from './api/donations/donations.port.ts';
+import { createMarketPort } from './api/markets/markets.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -1671,17 +1672,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         donate: createDonatePort({ donations }),
 
-        markets: {
-            state: (me) => markets.state(me),
-            disclose: (me) => markets.disclose(me),
-            view: (me, matchId) => markets.view(me, matchId),
-            place: (me, marketId, input) => markets.place(me, marketId, input),
-            one: (me, id) => markets.one(me, id),
-            sent: (me, id, hash) => markets.sent(me, id, hash),
-            positions: (me, cursor) => markets.positions(me, cursor),
-            claim: (me, ids) => markets.claim(me, ids),
-            claimSent: (me, hash, ids) => markets.claimSent(me, hash, ids)
-        },
+        markets: createMarketPort({ markets }),
 
         admin: {
             async vault(me)

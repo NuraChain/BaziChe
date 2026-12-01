@@ -13,16 +13,6 @@ import {
     liveCounts,
     voiceSwitch,
     quickStakeInput,
-    marketClaimInput,
-    marketClaimSentInput,
-    marketLook,
-    marketPaying,
-    marketPosition,
-    marketPositionInput,
-    marketPositions,
-    marketPositionsQuery,
-    marketSentInput,
-    marketsState,
     adminClearInput,
     adminHistoryQuery,
     adminLiftInput,
@@ -139,6 +129,7 @@ import { callsRoutes } from './api/calls/calls.routes.ts';
 import { shopRoutes } from './api/shop/shop.routes.ts';
 import { vaultRoutes } from './api/vault/vault.routes.ts';
 import { donationsRoutes } from './api/donations/donations.routes.ts';
+import { marketsRoutes } from './api/markets/markets.routes.ts';
 
 /**
  * The whole API, declared once.
@@ -439,49 +430,7 @@ export function buildApi(ports: Ports)
         })),
         ...shopRoutes(ports, session),
         ...donationsRoutes(ports, session),
-
-        markets: feature('/markets', [session], (routes) => ({
-            state: routes.get('/', { output: marketsState }, (context) => context.principal.guest === true
-                ? { open: false as const }
-                : ports.markets.state(context.principal.userId)),
-
-            disclose: routes.post('/disclosure', { output: marketsState }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.markets.disclose(context.principal.userId);
-            }),
-
-            /** The market on a game the reader may watch, opened the first time anybody asks while it may take positions; none where there is none. */
-            game: routes.get('/matches/:match', { output: marketLook }, (context) =>
-                ports.markets.view(context.principal.userId, context.params.match)),
-
-            /**
-             * A position, and the call the reader's wallet sends to place it. Nothing is held for the
-             * answer: the position counts once `ArcadeMarkets` holds it under its ticket.
-             */
-            place: routes.post('/:id/positions', { input: marketPositionInput, output: marketPaying }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.markets.place(context.principal.userId, context.params.id, context.input);
-            }),
-
-            positions: routes.get('/positions', { query: marketPositionsQuery, output: marketPositions },
-                (context) => ports.markets.positions(context.principal.userId, context.query.cursor ?? null)),
-
-            one: routes.get('/positions/:id', { output: marketPosition }, (context) => ports.markets.one(context.principal.userId, context.params.id)),
-
-            sent: routes.post('/positions/:id/sent', { input: marketSentInput, output: marketPosition },
-                (context) => ports.markets.sent(context.principal.userId, context.params.id, context.input.hash)),
-
-            claim: routes.post('/claims', { input: marketClaimInput, output: walletCall }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.markets.claim(context.principal.userId, context.input.positions);
-            }),
-
-            claimSent: routes.post('/claims/sent', { input: marketClaimSentInput, output: marketPositions },
-                (context) => ports.markets.claimSent(context.principal.userId, context.input.hash, context.input.positions))
-        })),
+        ...marketsRoutes(ports, session),
         ...supportRoutes(ports, session),
         ...friendsRoutes(ports, session),
         ...groupsRoutes(ports, session),

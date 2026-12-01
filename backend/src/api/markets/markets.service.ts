@@ -3,22 +3,22 @@ import type { DataSource, EntityManager } from 'typeorm';
 import { getAddress, toHex, type Address, type Hex } from 'viem';
 
 import { marketIdOf, termsHashOf, type MarketOnChain, type MarketsCall, type MarketsChain, type Terms, type Ticket } from '../../core/chain/markets.ts';
-import { MarketDisclosure } from '../../entities/market-disclosure.entity.ts';
-import { MarketPosition } from '../../entities/market-position.entity.ts';
-import { Market } from '../../entities/market.entity.ts';
+import { MarketDisclosure } from './entities/market-disclosure.entity.ts';
+import { MarketPosition } from './entities/market-position.entity.ts';
+import { Market } from './entities/market.entity.ts';
 import { MatchPlayer } from '../../entities/match-player.entity.ts';
 import { Match } from '../../entities/match.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
-import type { MarketChoice, MarketLook, MarketPaying, MarketPositions, MarketPositionView, MarketsState } from '../../schemas.ts';
+import type { MarketChoice, MarketLook, MarketPaying, MarketPositions, MarketPositionView, MarketsState } from './markets.types.ts';
 import type { WalletCall } from '../../core/lib/wire.ts';
 import type { Engine } from '../../engines/shared/engine.ts';
-import { voidedOf } from '../match/service.ts';
-import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding, type Words } from '../reconcile/audit.ts';
-import { claimVerdict, marketVerdict, positionVerdict, type Given, type MarketAfter, type PositionAfter } from '../reconcile/verdicts.ts';
-import { eligibilityOf, WEI_PER_NURA, weiOf, type Eligibility, type Standing } from '../../api/vault/vault.policy.ts';
-import { hasSystemSeat } from '../system/sql.ts';
-import { choicesOf, verdictOf } from './outcomes.ts';
+import { voidedOf } from '../../domains/match/service.ts';
+import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding, type Words } from '../../domains/reconcile/audit.ts';
+import { claimVerdict, marketVerdict, positionVerdict, type Given, type MarketAfter, type PositionAfter } from '../../domains/reconcile/verdicts.ts';
+import { eligibilityOf, WEI_PER_NURA, weiOf, type Eligibility, type Standing } from '../vault/vault.policy.ts';
+import { hasSystemSeat } from '../../domains/system/sql.ts';
+import { choicesOf, verdictOf } from './markets.outcomes.ts';
 import {
     LEAST_STAKE_NURA,
     MARKET_FEE_BPS,
@@ -35,8 +35,8 @@ import {
     type MarketMay,
     type MarketState,
     type PositionState
-} from './policy.ts';
-import { MARKET_REFUSALS, type MarketRefusal } from './refusals.ts';
+} from './markets.policy.ts';
+import { MARKET_REFUSALS, type MarketRefusal } from './markets.refusals.ts';
 
 /** A ticket is not signed for a market with less than this left before it closes: it could not be placed in time. */
 const CLOSE_MARGIN_S = 5;

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
-import { FINISHED, RING_STEPS, YARD, ENTRY, SAFE, ringIndex, type LudoColour } from '../src/domains/match/ludo/board.ts';
-import { apply, controlled, create, indexOfSeat, legalMoves } from '../src/domains/match/ludo/engine.ts';
-import { placementsOf } from '../src/domains/match/ludo/standings.ts';
-import type { GameEvent, LudoState, Outcome } from '../src/domains/match/ludo/state.ts';
-import type { Variant } from '../src/domains/match/sides.ts';
+import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
+import { FINISHED, RING_STEPS, YARD, ENTRY, SAFE, ringIndex, type LudoColour } from '../src/engines/ludo/rules/board.ts';
+import { apply, controlled, create, indexOfSeat, legalMoves } from '../src/engines/ludo/rules/engine.ts';
+import { placementsOf } from '../src/engines/ludo/rules/standings.ts';
+import type { GameEvent, LudoState, Outcome } from '../src/engines/ludo/rules/state.ts';
+import type { Variant } from '../src/engines/shared/sides.ts';
 
 /**
  * The rules, proved without a database and without a browser.

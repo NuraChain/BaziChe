@@ -101,111 +101,111 @@ export type { InviteFlag } from './domains/invite/policy.ts';
 export { isMarketRefusal } from './domains/market/refusals.ts';
 
 // domains/match/backgammon/board
-export { BAR, OFF, START as BACKGAMMON_START, allHome, facing, keyOf, pips } from './domains/match/backgammon/board.ts';
-export type { Hop, Side } from './domains/match/backgammon/board.ts';
+export { BAR, OFF, START as BACKGAMMON_START, allHome, facing, keyOf, pips } from './engines/backgammon/rules/board.ts';
+export type { Hop, Side } from './engines/backgammon/rules/board.ts';
 
 // domains/match/backgammon/cube
-export { cubeLive } from './domains/match/backgammon/cube.ts';
+export { cubeLive } from './engines/backgammon/rules/cube.ts';
 
 // domains/match/backgammon/engine
-export { apply as backgammonApply, create as backgammonCreate, legalMoves as backgammonLegalMoves } from './domains/match/backgammon/engine.ts';
-export type { Die } from './domains/match/backgammon/engine.ts';
+export { apply as backgammonApply, create as backgammonCreate, legalMoves as backgammonLegalMoves } from './engines/backgammon/rules/engine.ts';
+export type { Die } from './engines/backgammon/rules/engine.ts';
 
 // domains/match/backgammon/moves
-export { canStep, diceOf, forcedDie, landing, longest, stage } from './domains/match/backgammon/moves.ts';
+export { canStep, diceOf, forcedDie, landing, longest, stage } from './engines/backgammon/rules/moves.ts';
 
 // domains/match/backgammon/state
-export type { BackgammonAction, BackgammonEvent, BackgammonState } from './domains/match/backgammon/state.ts';
+export type { BackgammonAction, BackgammonEvent, BackgammonState } from './engines/backgammon/rules/state.ts';
 
 // domains/match/cards/cards
-export { RANKS, SUITS, cardOf, rankOf, suitOf } from './domains/match/cards/cards.ts';
-export type { Rank, Suit } from './domains/match/cards/cards.ts';
+export { RANKS, SUITS, cardOf, rankOf, suitOf } from './engines/shared/cards.ts';
+export type { Rank, Suit } from './engines/shared/cards.ts';
 
 // domains/match/chess/board
-export { EMPTY, START as CHESS_START, colourOf, fenOf, kindOf, nameOf, opponent, parseFen, pieceOf, squareNamed } from './domains/match/chess/board.ts';
-export type { Colour, Kind, Piece, Position, Promotion } from './domains/match/chess/board.ts';
+export { EMPTY, START as CHESS_START, colourOf, fenOf, kindOf, nameOf, opponent, parseFen, pieceOf, squareNamed } from './engines/chess/rules/board.ts';
+export type { Colour, Kind, Piece, Position, Promotion } from './engines/chess/rules/board.ts';
 
 // domains/match/chess/moves
-export { attacked, inCheck, kingOf, legalMoves as chessLegalMoves, play } from './domains/match/chess/moves.ts';
-export type { Move } from './domains/match/chess/moves.ts';
+export { attacked, inCheck, kingOf, legalMoves as chessLegalMoves, play } from './engines/chess/rules/moves.ts';
+export type { Move } from './engines/chess/rules/moves.ts';
 
 // domains/match/chess/san
-export { sanOf } from './domains/match/chess/san.ts';
+export { sanOf } from './engines/chess/rules/san.ts';
 
 // domains/match/chess/state
-export type { ChessState } from './domains/match/chess/state.ts';
+export type { ChessState } from './engines/chess/rules/state.ts';
 
 // domains/match/engine
-export type { Draws, Engine, ForfeitReason, Moment, TableConfig } from './domains/match/engine.ts';
+export type { Draws, Engine, ForfeitReason, Moment, TableConfig } from './engines/shared/engine.ts';
 
 // domains/match/engines/backgammon
-export { backgammonEngine } from './domains/match/engines/backgammon.ts';
+export { backgammonEngine } from './engines/backgammon/backgammon.engine.ts';
 
 // domains/match/engines/chess
-export { chessEngine } from './domains/match/engines/chess.ts';
+export { chessEngine } from './engines/chess/chess.engine.ts';
 
 // domains/match/engines/hokm
-export { hokmEngine } from './domains/match/engines/hokm.ts';
+export { hokmEngine } from './engines/hokm/hokm.engine.ts';
 
 // domains/match/engines/ludo
-export { ludoEngine } from './domains/match/engines/ludo.ts';
+export { ludoEngine } from './engines/ludo/ludo.engine.ts';
 
 // domains/match/engines/poker
-export { pokerEngine } from './domains/match/engines/poker.ts';
+export { pokerEngine } from './engines/poker/poker.engine.ts';
 
 // domains/match/fair
-export { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from './domains/match/fair.ts';
+export { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from './engines/shared/fair.ts';
 
 // domains/match/hokm/cards
-export { legalCards, trickWinner, worthKeeping } from './domains/match/hokm/cards.ts';
+export { legalCards, trickWinner, worthKeeping } from './engines/hokm/rules/cards.ts';
 
 // domains/match/hokm/engine
-export { apply as hokmApply, autoplay, create as hokmCreate, legalMoves as hokmLegalMoves } from './domains/match/hokm/engine.ts';
+export { apply as hokmApply, autoplay, create as hokmCreate, legalMoves as hokmLegalMoves } from './engines/hokm/rules/engine.ts';
 
 // domains/match/hokm/scoring
-export { dealerOf } from './domains/match/hokm/scoring.ts';
+export { dealerOf } from './engines/hokm/rules/scoring.ts';
 
 // domains/match/hokm/state
-export type { HokmEvent, HokmState } from './domains/match/hokm/state.ts';
+export type { HokmEvent, HokmState } from './engines/hokm/rules/state.ts';
 
 // domains/match/ludo/board
-export { ENTRY, FINISHED, RING_CELLS, RING_STEPS, TOKENS_PER_PLAYER, YARD, cellAt, coloursFor, obstacle, ringIndex } from './domains/match/ludo/board.ts';
-export type { Cell, LudoColour, Walker } from './domains/match/ludo/board.ts';
+export { ENTRY, FINISHED, RING_CELLS, RING_STEPS, TOKENS_PER_PLAYER, YARD, cellAt, coloursFor, obstacle, ringIndex } from './engines/ludo/rules/board.ts';
+export type { Cell, LudoColour, Walker } from './engines/ludo/rules/board.ts';
 
 // domains/match/ludo/engine
-export { apply as ludoApply, create as ludoCreate } from './domains/match/ludo/engine.ts';
+export { apply as ludoApply, create as ludoCreate } from './engines/ludo/rules/engine.ts';
 
 // domains/match/ludo/state
-export type { EngineAction, GameEvent, LudoState } from './domains/match/ludo/state.ts';
+export type { EngineAction, GameEvent, LudoState } from './engines/ludo/rules/state.ts';
 
 // domains/match/pauses
-export { PAUSES } from './domains/match/pauses.ts';
+export { PAUSES } from './engines/shared/pauses.ts';
 
 // domains/match/poker/betting
-export { toCall } from './domains/match/poker/betting.ts';
+export { toCall } from './engines/poker/rules/betting.ts';
 
 // domains/match/poker/engine
-export { apply as pokerApply, create as pokerCreate, legalMoves as pokerLegalMoves } from './domains/match/poker/engine.ts';
+export { apply as pokerApply, create as pokerCreate, legalMoves as pokerLegalMoves } from './engines/poker/rules/engine.ts';
 
 // domains/match/poker/evaluator
-export { evaluate } from './domains/match/poker/evaluator.ts';
-export type { Category } from './domains/match/poker/evaluator.ts';
+export { evaluate } from './engines/poker/rules/evaluator.ts';
+export type { Category } from './engines/poker/rules/evaluator.ts';
 
 // domains/match/poker/pots
-export { leftOf, split, standing } from './domains/match/poker/pots.ts';
+export { leftOf, split, standing } from './engines/poker/rules/pots.ts';
 
 // domains/match/poker/state
-export { HANDS_PER_LEVEL, STACK } from './domains/match/poker/state.ts';
-export type { PokerAction, PokerState, Street } from './domains/match/poker/state.ts';
+export { HANDS_PER_LEVEL, STACK } from './engines/poker/rules/state.ts';
+export type { PokerAction, PokerState, Street } from './engines/poker/rules/state.ts';
 
 // domains/match/refusals
 export { REFUSALS as MATCH_REFUSALS, isRefusal } from './domains/match/refusals.ts';
 
 // domains/match/sides
-export { partnerOf, sideOf, variantOf } from './domains/match/sides.ts';
+export { partnerOf, sideOf, variantOf } from './engines/shared/sides.ts';
 
 // domains/match/turns
-export { WATCH_TAIL, nextMissForfeits, turnMs } from './domains/match/turns.ts';
+export { WATCH_TAIL, nextMissForfeits, turnMs } from './engines/shared/turns.ts';
 
 // domains/notify/notices
 export { NOTICES, NOTICE_OF } from './domains/notify/notices.ts';
@@ -274,4 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { Account, AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, ArchiveList, Attestation, CallHistory, CallView, CallsState, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, Challenge, ChannelPost, ChannelSummary, ChatMessage, ConversationDevices, ConversationSigners, ConversationSummary, Device, DeviceList, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EarnedAchievement, EpochState, GameSummary, GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchHistory, MatchHistoryEntry, MatchLog, MatchPlay, MatchProof, MatchView, MatchWatch, MuteSubject, NftItem, NftPage, Notification, NotificationKind, PartyInvite, PartyState, PartyView, PeerDevice, PeerSigner, PersonRecord, PersonSummary, PersonView, PlayerRecord, Privacy, ProfileSponsorAsk, Progress, RecoveryState, SeasonView, ServerInfo, SessionState, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, SocialGraph, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WalletCall, WatchableTables } from './schemas.ts';
+export type { Account, AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, ArchiveList, Attestation, CallHistory, CallView, CallsState, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, Challenge, ChannelPost, ChannelSummary, ChatMessage, ConversationDevices, ConversationSigners, ConversationSummary, Device, DeviceList, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EarnedAchievement, EpochState, GameSummary, GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchHistory, MatchHistoryEntry, MatchProof, MatchView, MatchWatch, MuteSubject, NftItem, NftPage, Notification, NotificationKind, PartyInvite, PartyState, PartyView, PeerDevice, PeerSigner, PersonRecord, PersonSummary, PersonView, PlayerRecord, Privacy, ProfileSponsorAsk, Progress, RecoveryState, SeasonView, ServerInfo, SessionState, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, SocialGraph, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
+
+export type { WalletCall } from './core/lib/wire.ts';
+export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';

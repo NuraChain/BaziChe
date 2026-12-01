@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { gameRandomness } from '../src/domains/match/randomness-server.ts';
+import { gameRandomness } from '../src/engines/shared/randomness-server.ts';
+import { schemaSources } from './sources.ts';
 
 /**
  * The client cannot choose a die, and that is structural rather than a rule somebody remembers.
@@ -60,7 +61,7 @@ describe('the wire', () =>
 {
     it('gives a caller nowhere to put a dice result', () =>
     {
-        const schemas = read('schemas.ts');
+        const schemas = schemaSources().map(({ text }) => text).join('\n');
         /**
          * Every shape a match action arrives in: the envelope, and the per-game play inside it.
          * `/roll` and `/move` were two routes with two input schemas; one route carrying a per-game

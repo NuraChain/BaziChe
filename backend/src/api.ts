@@ -14,7 +14,6 @@ import {
     matchHistory,
     personRecord,
     ladderQuery,
-    ack,
     answerInput,
     voiceSwitch,
     vaultAmountInput,
@@ -37,7 +36,6 @@ import {
     shopPurchase,
     shopSentInput,
     shopState,
-    walletCall,
     donation,
     donationInput,
     donationPaying,
@@ -140,7 +138,6 @@ import {
     mintResult,
     conversationList,
     conversationRef,
-    cursorQuery,
     notificationQuery,
     threadQuery,
     albumInput,
@@ -157,7 +154,6 @@ import {
     nftQuery,
     challenge,
     challengeInput,
-    langQuery,
     device,
     deviceLabelInput,
     recoveryChallengeInput,
@@ -260,7 +256,6 @@ import {
     matchActionInput,
     matchPlayInput,
     historyQuery,
-    sinceQuery,
     partyInput,
     callInput,
     callHandInput,
@@ -272,6 +267,11 @@ import {
     voiceChatState,
     partyState
 } from './schemas.ts';
+import { cursorQuery } from './core/lib/wire.ts';
+import { sinceQuery } from './core/lib/wire.ts';
+import { ack } from './core/lib/wire.ts';
+import { langQuery } from './core/lib/wire.ts';
+import { walletCall } from './core/lib/wire.ts';
 import { NAMES_MAX, PEOPLE_FOUND_MAX } from './domains/social/names.ts';
 
 /**

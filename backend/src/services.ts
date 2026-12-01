@@ -26,7 +26,7 @@ import { pushKeys } from './domains/notify/push-keys.ts';
 import { createAchieveService } from './domains/achieve/service.ts';
 import { endingOf } from './domains/match/declare.ts';
 import { ENGINES, createMatchService, voidedOf, type MatchLoad, type MatchWalkout } from './domains/match/service.ts';
-import { WATCH_TAIL } from './domains/match/turns.ts';
+import { WATCH_TAIL } from './engines/shared/turns.ts';
 import { callRefusal, createCallService, type CallChange, type CallRow } from './domains/call/service.ts';
 import { RING_SECONDS, type CallEnding } from './domains/call/rules.ts';
 import { createParties, type PartyWhy } from './domains/party/parties.ts';
@@ -60,13 +60,13 @@ import { createSeasonService } from './domains/admin/seasons.ts';
 import { createShopAdmin } from './domains/admin/shop.ts';
 import { createInviteAdmin } from './domains/admin/invites.ts';
 import { createSystemAdmin, strategiesOf } from './domains/system/admin.ts';
-import { OPENNESS } from './domains/ai/agent.ts';
-import { AGENTS } from './domains/ai/agents.ts';
+import { OPENNESS } from './engines/ai/agent.ts';
+import { AGENTS } from './engines/ai/agents.ts';
 import { createSeatFiller, type FillSweep } from './domains/system/fill.ts';
 import type { AiFigures } from './domains/system/rules.ts';
-import { createWorkerBrain } from './domains/ai/brain.ts';
-import { createAiRuntime, type AiError } from './domains/ai/runtime.ts';
-import { createAiSource } from './domains/ai/source.ts';
+import { createWorkerBrain } from './engines/ai/brain.ts';
+import { createAiRuntime, type AiError } from './engines/ai/runtime.ts';
+import { createAiSource } from './domains/match/ai-source.ts';
 import { createMarketsMoney } from './domains/admin/markets-money.ts';
 import { createMintersAdmin } from './domains/admin/minters.ts';
 import { createShopMoney } from './domains/admin/shop-money.ts';
@@ -105,11 +105,11 @@ import type {
     GroupSummary,
     Notification,
     PersonSummary,
-    MatchPlay,
     MatchView,
     Pulse,
     TableSummary
 } from './schemas.ts';
+import type { MatchPlay } from './engines/engines.schema.ts';
 import { matchView } from './schemas.ts';
 
 /**

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { AI_ENGINES, OPENNESS, inputOf, seededRandom, type SeatLog } from '../src/domains/ai/agent.ts';
-import { AGENTS } from '../src/domains/ai/agents.ts';
-import { DECK } from '../src/domains/match/cards/cards.ts';
-import type { Draws, Engine } from '../src/domains/match/engine.ts';
-import type { HokmState } from '../src/domains/match/hokm/state.ts';
-import type { PokerState } from '../src/domains/match/poker/state.ts';
-import type { Format } from '../src/domains/match/sides.ts';
+import { AI_ENGINES, OPENNESS, inputOf, seededRandom, type SeatLog } from '../src/engines/ai/agent.ts';
+import { AGENTS } from '../src/engines/ai/agents.ts';
+import { DECK } from '../src/engines/shared/cards.ts';
+import type { Draws, Engine } from '../src/engines/shared/engine.ts';
+import type { HokmState } from '../src/engines/hokm/rules/state.ts';
+import type { PokerState } from '../src/engines/poker/rules/state.ts';
+import type { Format } from '../src/engines/shared/sides.ts';
 
 /**
  * What a hidden game's agent is given is what its seat's client is given, so two states that differ

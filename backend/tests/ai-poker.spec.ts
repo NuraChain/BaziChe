@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
-import { inputOf, seededRandom, type Ask, type Hidden, type SeatLog } from '../src/domains/ai/agent.ts';
-import { pokerAgent } from '../src/domains/ai/poker/agent.ts';
-import { scoreOf } from '../src/domains/ai/poker/hand.ts';
-import { placeOf } from '../src/domains/ai/poker/preflop.ts';
-import type { PokerBoard } from '../src/domains/ai/poker/read.ts';
-import { LEVELS, think } from '../src/domains/ai/poker/think.ts';
-import { cardOf, rankOf, suitOf, type Rank, type Suit } from '../src/domains/match/cards/cards.ts';
-import { pokerEngine } from '../src/domains/match/engines/poker.ts';
-import type { Draws } from '../src/domains/match/engine.ts';
-import { CATEGORIES, evaluate } from '../src/domains/match/poker/evaluator.ts';
-import type { PokerState } from '../src/domains/match/poker/state.ts';
+import { inputOf, seededRandom, type Ask, type Hidden, type SeatLog } from '../src/engines/ai/agent.ts';
+import { pokerAgent } from '../src/engines/poker/ai/agent.ts';
+import { scoreOf } from '../src/engines/poker/ai/hand.ts';
+import { placeOf } from '../src/engines/poker/ai/preflop.ts';
+import type { PokerBoard } from '../src/engines/poker/ai/read.ts';
+import { LEVELS, think } from '../src/engines/poker/ai/think.ts';
+import { cardOf, rankOf, suitOf, type Rank, type Suit } from '../src/engines/shared/cards.ts';
+import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
+import type { Draws } from '../src/engines/shared/engine.ts';
+import { CATEGORIES, evaluate } from '../src/engines/poker/rules/evaluator.ts';
+import type { PokerState } from '../src/engines/poker/rules/state.ts';
 import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
-import type { MatchPlay } from '../src/schemas.ts';
+import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /**
  * The poker agent: whole games in every format, reproducibility, strength against the stage-1

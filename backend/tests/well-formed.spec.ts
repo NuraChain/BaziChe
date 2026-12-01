@@ -15,6 +15,7 @@ import {
     answerInput, conversationRef, groupCreateInput, matchPlayInput, muteInput, namesQuery, peopleQuery, personRef,
     partyInput, pushEndpoint, reportInput, sendInput, tableCreateInput, tableQuickInput
 } from '../src/schemas.ts';
+import { schemaSources } from './sources.ts';
 
 const NUL = String.fromCharCode(0);
 
@@ -148,10 +149,15 @@ describe('text the wire takes', () =>
 
     it('is declared through one function, so no field can be left taking one', () =>
     {
-        const source = readFileSync(fileURLToPath(new URL('../src/schemas.ts', import.meta.url)), 'utf8');
+        const source = readFileSync(fileURLToPath(new URL('../src/core/lib/wire.ts', import.meta.url)), 'utf8');
 
         expect(source).toMatch(/import \{[^}]*\bstring as text\b[^}]*\} from '@azerothjs\/schema';/);
         expect(source.match(/(?<![.\w])text\(/g) ?? []).toHaveLength(1);
+
+        for (const { name, text } of schemaSources().filter((one) => one.name !== 'core/lib/wire.ts'))
+        {
+            expect(text, `${ name } takes text from the schema package itself`).not.toMatch(/import \{[^}]*\bstring\b[^}]*\} from '@azerothjs\/schema';/);
+        }
     });
 
     it('refuses it on a route, as a body that does not validate, before the port is asked', async () =>

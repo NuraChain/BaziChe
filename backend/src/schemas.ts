@@ -1,4 +1,4 @@
-import { array, boolean, enumOf, literal, number, object, record, string as text, union, type Infer, type StringOptions } from '@azerothjs/schema';
+import { array, boolean, enumOf, literal, number, object, record, union, type Infer } from '@azerothjs/schema';
 import { ACTION_KINDS, CLEAR_PARTS, GRANTED_ROLES, MATCH_LISTS, MINTER_CONTRACT_STATES, MINTER_OPERATIONS, MINTER_STATES, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, REPORT_LISTS, REPORT_OUTCOMES, REPORT_STATUSES, SALE_HOURS, STAFF_ROLES, STUCK_KINDS, SUSPEND_CATEGORIES, SUSPEND_DAYS, SEASON_NAME_MOST } from './domains/admin/roles.ts';
 import { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_ID, SUPPORT_STATES } from './domains/support/rules.ts';
 import { RARITY_IDS } from './domains/achieve/rarity.ts';
@@ -11,7 +11,6 @@ import { MARKET_MAY, MARKET_STATES, POSITION_STATES } from './domains/market/pol
 import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES, SHOP_MAY } from './domains/shop/policy.ts';
 import { CHECK_FAMILIES, CHECK_KINDS, CHECK_LISTS, CHECK_RESOLUTIONS } from './domains/reconcile/kinds.ts';
 import { BREAK_DAYS, ELIGIBILITIES, ESCROW_STATES } from './domains/stake/policy.ts';
-import { REASONS } from './domains/match/chess/state.ts';
 import { CLOCKS } from './domains/table/clocks.ts';
 import { PARTNERS } from './domains/table/teams.ts';
 import { VOICE_SCOPES } from './domains/table/voices.ts';
@@ -21,14 +20,8 @@ import { FILE_ALBUM_LEAST, FILE_ALBUM_MOST, FILE_AS } from './domains/chat/files
 import { MEDIA_KINDS } from './domains/chat/pages.ts';
 import { ALERT_KINDS, ALERT_LEVELS, FAMILIES, QUEUES, WORKERS } from './core/ops/measures.ts';
 import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from './domains/system/rules.ts';
-
-const NUL = String.fromCharCode(0);
-
-const NUL_FREE = new RegExp(`^[^${ NUL }]*$`);
-
-const SAYS_SOMETHING = new RegExp(`^[^${ NUL }]*[^\\s${ NUL }][^${ NUL }]*$`);
-
-const string = (options: StringOptions = {}) => text({ pattern: NUL_FREE, ...options });
+import { string, SAYS_SOMETHING, said, localizedText, walletCall, WEI } from './core/lib/wire.ts';
+import { matchBoard, matchLog, matchPlay } from './engines/engines.schema.ts';
 
 const supportText = (max: number) => string({ trim: true, min: 1, max, pattern: SAYS_SOMETHING });
 const supportRequest = string({ pattern: SUPPORT_ID });
@@ -50,8 +43,6 @@ export type SupportCreate = Infer<typeof supportCreate>;
 export type SupportReply = Infer<typeof supportReply>;
 export type SupportListQuery = Infer<typeof supportListQuery>;
 
-const said = () => string({ min: 3, max: 500, pattern: SAYS_SOMETHING });
-
 /**
  * The wire shape, declared once.
  *
@@ -70,12 +61,6 @@ export const serverInfo = object({
 });
 
 export type ServerInfo = Infer<typeof serverInfo>;
-
-/** Bilingual reference content. The UI reads it through `locale.text()`. */
-export const localizedText = object({
-    en: string(),
-    fa: string()
-});
 
 export const gameStatus = enumOf(['available', 'coming-soon', 'disabled']);
 
@@ -194,7 +179,7 @@ export type PlayerRecord = Infer<typeof playerRecord>;
  *
  * `xp` is the sum of the per-game totals and is never stored as its own column - a second copy of a
  * derivable fact is the mistake `tables.status` exists to avoid. `level`, `into` and `span` are
- * computed from it by `domains/match/levels.ts` and travel together because a bar needs all three
+ * computed from it by `engines/shared/levels.ts` and travel together because a bar needs all three
  * and no two of them can produce the third.
  *
  * A level unlocks NOTHING. There is no inventory, no balance and nothing that grants one, and a
@@ -551,17 +536,6 @@ export const vaultState = union([
 ]);
 
 export type VaultState = Infer<typeof vaultState>;
-
-export const walletCall = object({
-    from: string(),
-    to: string(),
-    data: string(),
-    value: string(),
-    chainId: number(),
-    gasPrice: string().optional()
-});
-
-export type WalletCall = Infer<typeof walletCall>;
 
 const adminEscrow = object({
     id: string(),
@@ -1173,9 +1147,6 @@ export type NftPage = Infer<typeof nftPage>;
 
 export const nftQuery = object({ offset: string({ max: 6 }).optional(), limit: string({ max: 3 }).optional() });
 
-export const langQuery = object({ lang: string({ trim: true, max: 32 }).optional() });
-
-
 /* -------------------------------------------------------------------------- devices */
 
 /**
@@ -1408,11 +1379,6 @@ export type PeerSigner = Infer<typeof peerSigner>;
 export const conversationSigners = object({ signers: array(peerSigner) });
 
 export type ConversationSigners = Infer<typeof conversationSigners>;
-
-/* -------------------------------------------------------------------------- social */
-
-/** The answer to a write that has nothing to report but that it happened. */
-export const ack = object({ ok: boolean() });
 
 export const relation = enumOf(['me', 'friend', 'incoming', 'outgoing', 'blocked', 'none']);
 
@@ -2841,22 +2807,6 @@ export const callHoldInput = object({ id: string({ min: 1, max: 32 }), held: boo
 /** Somebody in a group's voice chat, by handle. */
 export const callPersonInput = object({ id: string({ min: 1, max: 32 }) });
 
-/* ----------------------------------------------------------------- matches */
-
-/**
- * A game somebody is playing.
- *
- * The board is the server's. A client is told where every token stands and, when it is their turn,
- * which of their own tokens may move - it is never asked to work either out, and there is no field
- * anywhere on the way in that carries a dice value. `rev` is how a client notices it missed a
- * realtime frame: every answer carries it, and a doorbell naming a higher one means read again.
- */
-export const matchToken = object({
-    piece: number(),
-    at: number(),
-    cell: object({ col: number(), row: number() }).optional()
-});
-
 /**
  * What a player chose for one game's table, a look by kind; a kind left out is Classic. Every
  * player and every watcher of the game draws that player's things in it, and nobody else's.
@@ -2919,233 +2869,6 @@ export const matchPlayer = object({
     look: tableLook.optional()
 });
 
-/**
- * The BOARD, composed by the engine for one viewer.
- *
- * `matchView` used to carry a required `tokens` array with 15x15 grid cells, a `die` and a
- * `moves: number[]` - which is a ludo turn on a route every game shares. A hokm hand, a poker pot
- * and a backgammon dice pair have nowhere to go in that shape, and a card game would have had to
- * send an empty token array that means nothing.
- *
- * A discriminated union rather than an opaque blob, because `schemas.ts` is where a wire shape is
- * decided exactly once and the browser infers its type from this declaration. A game joins by
- * adding a member here and a `view` to its engine; nothing else in the shared path changes.
- *
- * **This is the shape that makes hidden information possible at all.** The engine is handed the
- * viewer's seat and composes what that seat may know - so a hand a player must not see is not
- * filtered out on the way past, it is never built.
- */
-export const ludoBoard = object({
-    kind: literal('ludo'),
-
-    /** The roll waiting to be used, absent when the player still has to roll. Public in ludo. */
-    die: number().optional(),
-
-    /** THIS viewer's legal moves, empty unless it is their turn and they have rolled. */
-    moves: array(number()),
-
-    controls: number({ int: true, min: 0, max: 3 }),
-
-    seats: array(object({
-        seat: number(),
-        colour: string(),
-        tokens: array(matchToken),
-        home: number(),
-        out: boolean(),
-        side: number({ int: true, min: 0, max: 3 })
-    }))
-});
-
-/**
- * A hokm board, composed for ONE viewer, and the reason the seam takes a seat.
- *
- * `hand` is this reader's cards and nobody else's ever appear - not as a field, not as a null, not
- * as a flag. What the others hold is a COUNT, which is what you can see across a real table, and
- * the trick in front of everybody is face up because it is face up.
- *
- * During `trump` at three and four every count but the Hâkem's is zero, because the deal has not
- * happened: the privacy is in the state rather than in this projection, so a careless reader has
- * nothing to leak. At two, `offer` and `glimpse` reach only the drawer, the stock is a count, and
- * nothing describes a card put face down.
- */
-export const hokmBoard = object({
-    kind: literal('hokm'),
-
-    phase: enumOf(['trump', 'discard', 'draw', 'tricks']),
-
-    hakem: number(),
-
-    /** Derived from the Hâkem rather than stored, so the two can never disagree. */
-    dealer: number(),
-
-    trump: enumOf(['clubs', 'diamonds', 'hearts', 'spades']).optional(),
-
-    turn: number(),
-
-    /** The seat that led the trick in progress, so each card on the table has an owner. */
-    lead: number(),
-
-    /** THIS reader's cards, and empty for somebody watching. */
-    hand: array(number()),
-
-    /** What this reader may legally play right now, which is empty unless it is their turn. */
-    plays: array(number()),
-
-    trick: array(number()),
-
-    /**
-     * The trick just gathered, which is face up at a real table until the winner picks it up. The
-     * fourth card and the resolution land in one response here, so without this everybody who did
-     * not take it watches their own card leave and never sees what beat it.
-     */
-    took: object({
-        lead: number(),
-        cards: array(number()),
-        seat: number()
-    }).optional(),
-
-    seats: array(object({
-        seat: number(),
-        side: number(),
-        held: number(),
-        tricks: number(),
-        out: boolean()
-    })),
-
-    points: array(number()),
-
-    target: number(),
-    round: number(),
-    needed: number({ int: true, min: 7, max: 7 }).optional(),
-    full: number({ int: true, min: 13, max: 17 }),
-    offer: number({ int: true, min: 0, max: 51 }).optional(),
-    glimpse: number({ int: true, min: 0, max: 51 }).optional(),
-    stock: number({ int: true, min: 0, max: 42 }).optional(),
-    discard: number({ int: true, min: 2, max: 3 }).optional()
-});
-
-export const backgammonBoard = object({
-    kind: literal('backgammon'),
-    phase: enumOf(['opening', 'roll', 'move', 'double']),
-    turn: number({ int: true, min: 0, max: 1 }),
-    dice: array(number({ int: true, min: 1, max: 6 }), { max: 2 }),
-    seats: array(object({
-        seat: number({ int: true, min: 0, max: 1 }),
-        checkers: array(number({ int: true, min: 0, max: 15 }), { min: 26, max: 26 }),
-        pips: number({ int: true, min: 0, max: 375 }),
-        score: number({ int: true, min: 0, max: 999 })
-    }), { min: 2, max: 2 }),
-    cubed: boolean(),
-    cube: number({ int: true, min: 1, max: 64 }),
-    owner: number({ int: true, min: 0, max: 1 }).optional(),
-    doubling: boolean(),
-    crawford: boolean(),
-    target: number({ int: true, min: 1, max: 99 }),
-    round: number({ int: true, min: 1, max: 999 }),
-    opening: array(object({
-        seat: number({ int: true, min: 0, max: 1 }),
-        die: number({ int: true, min: 1, max: 6 })
-    }), { max: 2 }).optional()
-});
-
-const pokerSeat = number({ int: true, min: 0, max: 8 });
-
-const pokerChips = number({ int: true, min: 0, max: 1_000_000 });
-
-const pokerCard = number({ int: true, min: 0, max: 51 });
-
-const pokerStreet = enumOf(['preflop', 'flop', 'turn', 'river']);
-
-const pokerCategory = enumOf(['high-card', 'pair', 'two-pair', 'trips', 'straight', 'flush', 'full-house', 'quads', 'straight-flush']);
-
-export const pokerBoard = object({
-    kind: literal('poker'),
-    street: pokerStreet,
-    hand: number({ int: true, min: 1, max: 1_000_000 }),
-    button: pokerSeat,
-    turn: pokerSeat.optional(),
-    board: array(pokerCard, { max: 5 }),
-    pot: pokerChips,
-    pots: array(object({
-        amount: pokerChips,
-        eligible: array(pokerSeat, { max: 9 })
-    }), { max: 9 }),
-    seats: array(object({
-        seat: pokerSeat,
-        stack: pokerChips,
-        bet: pokerChips,
-        folded: boolean(),
-        allIn: boolean(),
-        out: boolean()
-    }), { min: 2, max: 9 }),
-    blinds: object({
-        small: pokerChips,
-        big: pokerChips,
-        level: number({ int: true, min: 1, max: 1000 }),
-        next: number({ int: true, min: 1, max: 10 })
-    }),
-    hole: array(pokerCard, { max: 2 }),
-    toCall: pokerChips.optional(),
-    minRaiseTo: pokerChips.optional(),
-    maxRaiseTo: pokerChips.optional(),
-    last: object({
-        board: array(pokerCard, { max: 5 }),
-        shown: array(object({
-            seat: pokerSeat,
-            cards: array(pokerCard, { min: 2, max: 2 }),
-            category: pokerCategory
-        }), { max: 9 }),
-        pots: array(object({
-            amount: pokerChips,
-            winners: array(pokerSeat, { min: 1, max: 9 })
-        }), { max: 9 })
-    }).optional(),
-    winner: pokerSeat.optional()
-});
-
-const chessSeat = number({ int: true, min: 0, max: 1 });
-
-const chessSquare = number({ int: true, min: 0, max: 63 });
-
-const chessPiece = enumOf(['P', 'N', 'B', 'R', 'Q', 'K', 'p', 'n', 'b', 'r', 'q', 'k']);
-
-const chessPromotion = enumOf(['q', 'r', 'b', 'n']);
-
-const chessBank = number({ int: true, min: 0, max: 86_400_000 });
-
-/**
- * A chess board, which is the same for every reader: nothing is hidden. The position itself
- * travels (the 64 squares from a1, the side to move, the castling rights and the en passant square)
- * so the browser works out what may be played with the server's own move generator, as a
- * backgammon board does with its `stage`.
- */
-export const chessBoard = object({
-    kind: literal('chess'),
-    white: chessSeat,
-    board: string({ min: 64, max: 64, pattern: /^[.PNBRQKpnbrqk]{64}$/ }),
-    turn: enumOf(['w', 'b']),
-    castling: string({ max: 4, pattern: /^K?Q?k?q?$/ }),
-    ep: chessSquare.optional(),
-    halfmove: number({ int: true, min: 0, max: 9999 }),
-    fullmove: number({ int: true, min: 1, max: 9999 }),
-    ply: number({ int: true, min: 0, max: 99_999 }),
-    last: object({ from: chessSquare, to: chessSquare }).optional(),
-    clock: object({
-        base: chessBank,
-        increment: number({ int: true, min: 0, max: 600_000 }),
-        left: array(chessBank, { min: 2, max: 2 })
-    }).optional(),
-    notation: array(string({ max: 12 })),
-    moved: array(boolean(), { min: 2, max: 2 }),
-    offer: chessSeat.optional(),
-    offered: array(number({ int: true, min: -1, max: 9999 }), { min: 2, max: 2 }),
-    over: object({ reason: enumOf(REASONS), winner: chessSeat.optional() }).optional()
-});
-
-export const matchBoard = union([ludoBoard, hokmBoard, backgammonBoard, pokerBoard, chessBoard]);
-
-export type MatchBoard = Infer<typeof matchBoard>;
-
 export const matchView = object({
     id: string(),
     tableId: string(),
@@ -3172,146 +2895,6 @@ export const matchView = object({
 });
 
 export type MatchView = Infer<typeof matchView>;
-
-/**
- * One thing that happened, flattened.
- *
- * The engine's events are a union and the wire is a record, so every arm's fields are optional here
- * and `e` says which ones are filled. Declared rather than left open: this is what the board
- * animates from, and a payload nobody has described is one a renderer guesses at.
- */
-/**
- * One thing that happened in a ludo turn.
- *
- * Eight event names, a piece, a die and a victim: this is ludo's vocabulary and it sat on a route
- * every game shares, which is the same defect the board had. A hokm trick and a poker raise have
- * nowhere to put themselves in this shape, and a card game would have had to borrow `piece` to mean
- * a card.
- */
-export const ludoMove = object({
-    e: enumOf(['roll', 'enter', 'step', 'capture', 'home', 'pass', 'forfeit', 'finish']),
-    seat: number().optional(),
-    owner: number().optional(),
-    piece: number().optional(),
-    from: number().optional(),
-    to: number().optional(),
-    victim: number().optional(),
-    victimPiece: number().optional(),
-    die: number().optional(),
-    why: string().optional(),
-    reason: string().optional(),
-    side: number().optional(),
-    seats: array(number({ int: true, min: 0, max: 3 }), { max: 4 }).optional()
-});
-
-export const ludoLog = object({
-    kind: literal('ludo'),
-    moves: array(ludoMove)
-});
-
-/**
- * What happened in one action, composed by the ENGINE for one viewer.
- *
- * The discriminant is on the action rather than on each event, because an action belongs to exactly
- * one game and repeating the game's name beside every capture would be noise. Same shape as
- * `matchBoard`, and for the same reason: `since` handed every action's raw event array to every
- * player, so a deal, a draw or anything else a game writes into its own log would have been
- * readable by asking for revision zero.
- */
-export const hokmMove = object({
-    e: enumOf(['trump', 'card', 'trick', 'hand', 'deal', 'discard', 'draw', 'forfeit', 'finish']),
-    seat: number().optional(),
-    suit: string().optional(),
-    card: number().optional(),
-    side: number().optional(),
-    points: number().optional(),
-    kot: boolean().optional(),
-    hakem: number().optional(),
-    reason: string().optional()
-});
-
-/**
- * Hokm's log needs no filtering and that is a property of what is LOGGED, not of the filter.
- *
- * A card is played face up, a trump is declared out loud, a trick is taken in front of everybody
- * and a hand is scored on a sheet - every event here is public at a real table. The deal, the draw
- * and the cards put face down are not events - a discard or a draw names only the seat - which keeps
- * the private things in the game out of an append-only ledger that `since` hands back from revision
- * zero forever.
- */
-export const hokmLog = object({
-    kind: literal('hokm'),
-    moves: array(hokmMove)
-});
-
-export const backgammonMove = object({
-    e: enumOf(['throw', 'tie', 'opening', 'roll', 'move', 'pass', 'double', 'take', 'drop', 'game', 'forfeit', 'finish']),
-    seat: number({ int: true, min: 0, max: 1 }).optional(),
-    dice: array(number({ int: true, min: 1, max: 6 }), { max: 2 }).optional(),
-    from: number({ int: true, min: 0, max: 25 }).optional(),
-    to: number({ int: true, min: 0, max: 25 }).optional(),
-    die: number({ int: true, min: 1, max: 6 }).optional(),
-    hit: boolean().optional(),
-    cube: number({ int: true, min: 1, max: 64 }).optional(),
-    how: enumOf(['single', 'gammon', 'backgammon']).optional(),
-    points: number({ int: true, min: 1, max: 192 }).optional(),
-    reason: string({ max: 16 }).optional()
-});
-
-export const backgammonLog = object({
-    kind: literal('backgammon'),
-    moves: array(backgammonMove)
-});
-
-export const pokerMove = object({
-    e: enumOf(['deal', 'blind', 'fold', 'check', 'call', 'raise', 'allin', 'board', 'refund', 'show', 'pot', 'end', 'bust', 'forfeit', 'finish']),
-    seat: pokerSeat.optional(),
-    hand: number({ int: true, min: 1, max: 1_000_000 }).optional(),
-    button: pokerSeat.optional(),
-    small: pokerChips.optional(),
-    big: pokerChips.optional(),
-    amount: pokerChips.optional(),
-    street: pokerStreet.optional(),
-    cards: array(pokerCard, { max: 5 }).optional(),
-    category: pokerCategory.optional(),
-    winners: array(pokerSeat, { max: 9 }).optional(),
-    dealt: array(pokerSeat, { max: 9 }).optional(),
-    by: array(pokerSeat, { max: 9 }).optional(),
-    place: number({ int: true, min: 1, max: 9 }).optional(),
-    reason: string({ max: 16 }).optional()
-});
-
-export const pokerLog = object({
-    kind: literal('poker'),
-    moves: array(pokerMove)
-});
-
-export const chessMove = object({
-    e: enumOf(['colours', 'move', 'offer', 'accept', 'decline', 'resign', 'flag', 'forfeit', 'finish']),
-    seat: chessSeat.optional(),
-    white: chessSeat.optional(),
-    from: chessSquare.optional(),
-    to: chessSquare.optional(),
-    piece: chessPiece.optional(),
-    captured: chessPiece.optional(),
-    promotion: chessPromotion.optional(),
-    castle: enumOf(['k', 'q']).optional(),
-    enPassant: boolean().optional(),
-    check: boolean().optional(),
-    mate: boolean().optional(),
-    san: string({ max: 12 }).optional(),
-    reason: string({ max: 16 }).optional(),
-    winner: chessSeat.optional()
-});
-
-export const chessLog = object({
-    kind: literal('chess'),
-    moves: array(chessMove)
-});
-
-export const matchLog = union([ludoLog, hokmLog, backgammonLog, pokerLog, chessLog]);
-
-export type MatchLog = Infer<typeof matchLog>;
 
 export const matchEvent = object({
     rev: number(),
@@ -3350,75 +2933,6 @@ export const matchActionInput = object({
     key: string({ min: 1, max: 64 }),
     rev: number({ int: true, min: 0, max: 2_147_483_647 }).optional()
 });
-
-/**
- * What a player asks a LUDO board to do, and the third shape discriminated by the game's name.
- *
- * There were two routes here - `/roll` and `/move` - which are ludo's verbs on a feature every game
- * shares. Hokm plays a card and calls a trump, backgammon doubles and takes, poker raises; three
- * more routes each, on a path whose authorisation, idempotency and revision check are identical
- * every time. One route carrying a per-game action is the same answer `matchBoard` and `matchLog`
- * already give for what comes back.
- *
- * **There is no `die` here and there cannot be one.** `roll` asks the SERVER to draw; the engine is
- * handed a `Draws` and takes the number itself, so there is no field on the way in that could carry
- * a result and no randomness inside an engine to subvert. `ludo-dice.spec.ts` reads this file as
- * text and fails if one appears.
- */
-export const ludoPlay = object({
-    kind: literal('ludo'),
-    verb: enumOf(['roll', 'move']),
-
-    /** Which of the caller's own four tokens to move. Absent on a roll, which names nothing. */
-    piece: number({ int: true, min: 0, max: 3 }).optional()
-});
-
-/**
- * What a player asks a hokm board to do: name the trump, put cards face down, keep or pass a drawn
- * card, or play one of their own cards. Keep and pass name no card, because the payload is stored as
- * asked and a pass naming its card would write a face-down card into the ledger.
- *
- * `card` is bounded to the deck here rather than trusted, for the reason every bounded column in
- * this file states - an out-of-range number reaching Postgres comes back as a 500 that any signed-in
- * caller could produce. Whether the card is in their HAND is the engine's question, not the wire's.
- */
-export const hokmPlay = object({
-    kind: literal('hokm'),
-    verb: enumOf(['trump', 'card', 'discard', 'keep', 'reject']),
-    suit: enumOf(['clubs', 'diamonds', 'hearts', 'spades']).optional(),
-    card: number({ int: true, min: 0, max: 51 }).optional(),
-    cards: array(number({ int: true, min: 0, max: 51 }), { min: 2, max: 3 }).optional()
-});
-
-export const backgammonHop = object({
-    from: number({ int: true, min: 0, max: 25 }),
-    to: number({ int: true, min: 0, max: 25 })
-});
-
-export const backgammonPlay = object({
-    kind: literal('backgammon'),
-    verb: enumOf(['roll', 'move', 'double', 'take', 'drop']),
-    hops: array(backgammonHop, { min: 1, max: 4 }).optional()
-});
-
-export const pokerPlay = object({
-    kind: literal('poker'),
-    verb: enumOf(['fold', 'check', 'call', 'raise', 'allin']),
-    amount: number({ int: true, min: 0, max: 1_000_000 }).optional()
-});
-
-/** A move names its squares and, reaching the last rank, its piece; an offer, an answer to one and a claim of a fallen flag name nothing. Resigning is the platform's own verb. */
-export const chessPlay = object({
-    kind: literal('chess'),
-    verb: enumOf(['move', 'offer', 'accept', 'decline', 'flag']),
-    from: chessSquare.optional(),
-    to: chessSquare.optional(),
-    promotion: chessPromotion.optional()
-});
-
-export const matchPlay = union([ludoPlay, hokmPlay, backgammonPlay, pokerPlay, chessPlay]);
-
-export type MatchPlay = Infer<typeof matchPlay>;
 
 export const matchPlayInput = object({
     key: string({ min: 1, max: 64 }),
@@ -3500,8 +3014,6 @@ export const watchableTable = object({
 export const watchableTables = object({ tables: array(watchableTable) });
 
 export type WatchableTables = Infer<typeof watchableTables>;
-
-export const sinceQuery = object({ rev: string().optional() });
 
 export const historyQuery = object({ cursor: string().optional() });
 
@@ -4042,9 +3554,6 @@ export const pinInput = object({ pinned: boolean() });
 
 export const conversationRef = object({ id: string() });
 
-/** The keyset cursor, opaque to the client: the last row of the page it already has. */
-export const cursorQuery = object({ cursor: string().optional() });
-
 export const notificationQuery = object({ cursor: string().optional(), notice: string({ max: 16 }).optional() });
 
 export const threadQuery = object({ cursor: string().optional(), limit: string({ max: 3 }).optional() });
@@ -4113,9 +3622,6 @@ export const adminTables = object({ rows: array(adminTableRow), cursor: string()
 export type AdminTables = Infer<typeof adminTables>;
 
 export const adminTablesQuery = object({ game: string({ max: 32 }).optional(), cursor: string({ max: 80 }).optional() });
-
-/** A price the staff set, in wei: a whole number, under a million NURA. */
-const WEI = /^[1-9][0-9]{0,23}$/;
 
 /** A look or a bundle as the staff run it: its price and the catalogue's own, its sale while one runs, its status and how many were sold. */
 const adminShopItem = object({

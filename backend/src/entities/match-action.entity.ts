@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Match } from './match.entity.ts';
 import { User } from './user.entity.ts';
-import type { RandomnessAudit } from '../domains/match/randomness.ts';
+import type { RandomnessAudit } from '../engines/shared/randomness.ts';
 
 /**
  * What KIND of thing this row records, in the two words the platform reads.

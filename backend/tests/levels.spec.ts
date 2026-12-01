@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 
-import { levelOf, xpFor, xpToReach, XP_FINISH, XP_WIN } from '../src/domains/match/levels.ts';
-import { backgammonEngine } from '../src/domains/match/engines/backgammon.ts';
-import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
+import { levelOf, xpFor, xpToReach, XP_FINISH, XP_WIN } from '../src/engines/shared/levels.ts';
+import { backgammonEngine } from '../src/engines/backgammon/backgammon.engine.ts';
+import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
 
 describe('what a game is worth', () =>
 {

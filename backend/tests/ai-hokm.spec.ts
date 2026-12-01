@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { seededRandom, type Ask, type Hidden, type SeatLog } from '../src/domains/ai/agent.ts';
-import { hokmAgent } from '../src/domains/ai/hokm/agent.ts';
-import { dealOf } from '../src/domains/ai/hokm/search.ts';
-import { seenOf, type HokmBoard } from '../src/domains/ai/hokm/table.ts';
-import { LEVELS, think, type Thought } from '../src/domains/ai/hokm/think.ts';
-import { RANKS, SUITS, cardOf, rankOf, suitOf, type Rank, type Suit } from '../src/domains/match/cards/cards.ts';
-import { hokmEngine } from '../src/domains/match/engines/hokm.ts';
-import { deckFor, trickWinner } from '../src/domains/match/hokm/cards.ts';
-import { sideCount, type HokmEvent, type HokmState } from '../src/domains/match/hokm/state.ts';
+import { seededRandom, type Ask, type Hidden, type SeatLog } from '../src/engines/ai/agent.ts';
+import { hokmAgent } from '../src/engines/hokm/ai/agent.ts';
+import { dealOf } from '../src/engines/hokm/ai/search.ts';
+import { seenOf, type HokmBoard } from '../src/engines/hokm/ai/table.ts';
+import { LEVELS, think, type Thought } from '../src/engines/hokm/ai/think.ts';
+import { RANKS, SUITS, cardOf, rankOf, suitOf, type Rank, type Suit } from '../src/engines/shared/cards.ts';
+import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
+import { deckFor, trickWinner } from '../src/engines/hokm/rules/cards.ts';
+import { sideCount, type HokmEvent, type HokmState } from '../src/engines/hokm/rules/state.ts';
 import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
-import type { MatchPlay } from '../src/schemas.ts';
+import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /**
  * The hokm system player: whole games in every format, the same answer for the same ask, measured

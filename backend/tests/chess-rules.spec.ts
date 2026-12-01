@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { START, parseFen, squareNamed, type Position } from '../src/domains/match/chess/board.ts';
-import { inCheck, legalMoves, play, type Move } from '../src/domains/match/chess/moves.ts';
-import { sanOf } from '../src/domains/match/chess/san.ts';
-import { canMate, deadPosition, keyOf } from '../src/domains/match/chess/status.ts';
+import { START, parseFen, squareNamed, type Position } from '../src/engines/chess/rules/board.ts';
+import { inCheck, legalMoves, play, type Move } from '../src/engines/chess/rules/moves.ts';
+import { sanOf } from '../src/engines/chess/rules/san.ts';
+import { canMate, deadPosition, keyOf } from '../src/engines/chess/rules/status.ts';
 
 /**
  * The Laws of Chess as the engine plays them, an article at a time. The perft spec says the move

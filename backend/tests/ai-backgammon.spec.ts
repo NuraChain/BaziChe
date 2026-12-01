@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
-import { MARGIN, hashOf, playOf, seededRandom, type Agent, type Ask } from '../src/domains/ai/agent.ts';
-import { backgammonAgent } from '../src/domains/ai/backgammon/agent.ts';
-import { tableOf } from '../src/domains/ai/backgammon/cube.ts';
-import { positionsAfter } from '../src/domains/ai/backgammon/position.ts';
-import { PLANS, choose } from '../src/domains/ai/backgammon/search.ts';
-import { BAR, OFF, facing, keyOf, pips } from '../src/domains/match/backgammon/board.ts';
-import { sideOf } from '../src/domains/match/backgammon/engine.ts';
-import { settle, turns } from '../src/domains/match/backgammon/moves.ts';
-import type { BackgammonAction, BackgammonState } from '../src/domains/match/backgammon/state.ts';
-import type { Draws, TableConfig } from '../src/domains/match/engine.ts';
-import { backgammonEngine as engine } from '../src/domains/match/engines/backgammon.ts';
+import { MARGIN, hashOf, playOf, seededRandom, type Agent, type Ask } from '../src/engines/ai/agent.ts';
+import { backgammonAgent } from '../src/engines/backgammon/ai/agent.ts';
+import { tableOf } from '../src/engines/backgammon/ai/cube.ts';
+import { positionsAfter } from '../src/engines/backgammon/ai/position.ts';
+import { PLANS, choose } from '../src/engines/backgammon/ai/search.ts';
+import { BAR, OFF, facing, keyOf, pips } from '../src/engines/backgammon/rules/board.ts';
+import { sideOf } from '../src/engines/backgammon/rules/engine.ts';
+import { settle, turns } from '../src/engines/backgammon/rules/moves.ts';
+import type { BackgammonAction, BackgammonState } from '../src/engines/backgammon/rules/state.ts';
+import type { Draws, TableConfig } from '../src/engines/shared/engine.ts';
+import { backgammonEngine as engine } from '../src/engines/backgammon/backgammon.engine.ts';
 import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
-import type { MatchPlay } from '../src/schemas.ts';
+import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /** The xorshift `Draws` the other agent specs play with. */
 function seeded(seed: number): { draws: Draws; next: () => number }

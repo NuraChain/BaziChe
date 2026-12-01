@@ -5,7 +5,7 @@ import { createHmac } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { keccak256, toHex, type Hex } from 'viem';
 
-import { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from '../src/domains/match/fair.ts';
+import { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from '../src/engines/shared/fair.ts';
 import { ENGINES } from '../src/domains/match/service.ts';
 import { hmacSha256, keccak } from '../src/core/lib/crypto.ts';
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { BAR, CHECKERS, OFF, START, facing } from '../src/domains/match/backgammon/board.ts';
-import { UNTHROWN, apply, autoplay, create, legalMoves, type Die, type Outcome } from '../src/domains/match/backgammon/engine.ts';
-import type { BackgammonAction, BackgammonEvent, BackgammonState } from '../src/domains/match/backgammon/state.ts';
-import { backgammonEngine } from '../src/domains/match/engines/backgammon.ts';
+import { BAR, CHECKERS, OFF, START, facing } from '../src/engines/backgammon/rules/board.ts';
+import { UNTHROWN, apply, autoplay, create, legalMoves, type Die, type Outcome } from '../src/engines/backgammon/rules/engine.ts';
+import type { BackgammonAction, BackgammonEvent, BackgammonState } from '../src/engines/backgammon/rules/state.ts';
+import { backgammonEngine } from '../src/engines/backgammon/backgammon.engine.ts';
 
 const scripted = (faces: number[]): Die =>
 {

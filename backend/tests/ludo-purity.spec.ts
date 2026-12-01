@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { FINISHED, YARD, cellAt } from '../src/domains/match/ludo/board.ts';
-import { apply, controlled, create, legalMoves } from '../src/domains/match/ludo/engine.ts';
-import type { GameEvent, LudoState } from '../src/domains/match/ludo/state.ts';
+import { FINISHED, YARD, cellAt } from '../src/engines/ludo/rules/board.ts';
+import { apply, controlled, create, legalMoves } from '../src/engines/ludo/rules/engine.ts';
+import type { GameEvent, LudoState } from '../src/engines/ludo/rules/state.ts';
 
 /**
  * Two things no example-based test can say.
@@ -24,9 +24,15 @@ import type { GameEvent, LudoState } from '../src/domains/match/ludo/state.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-const PURE = readdirSync(join(HERE, '..', 'src', 'domains', 'match'), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name !== 'engines')
-    .map((entry) => entry.name);
+const ENGINES = join(HERE, '..', 'src', 'engines');
+
+/** Each game's rules folder, and the cards the card games share; the AI and the adapters sit outside them. */
+const PURE: [string, string, (name: string) => boolean][] = [
+    ...readdirSync(ENGINES, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && entry.name !== 'shared' && entry.name !== 'ai')
+        .map((entry): [string, string, (name: string) => boolean] => [entry.name, join(ENGINES, entry.name, 'rules'), () => true]),
+    ['cards', join(ENGINES, 'shared'), (name) => name === 'cards.ts']
+];
 
 const FORBIDDEN = [
     'node:',
@@ -41,11 +47,9 @@ const FORBIDDEN = [
     'process.'
 ];
 
-describe.each(PURE)('the %s engine is pure', (game) =>
+describe.each(PURE)('the %s engine is pure', (_game, where, mine) =>
 {
-    const where = join(HERE, '..', 'src', 'domains', 'match', game);
-
-    const files = readdirSync(where).filter((name) => name.endsWith('.ts'));
+    const files = readdirSync(where).filter((name) => name.endsWith('.ts') && mine(name));
 
     it('has files to read, so this cannot pass by finding nothing', () =>
     {
@@ -67,7 +71,7 @@ describe.each(PURE)('the %s engine is pure', (game) =>
 
             for (const [, specifier] of source.matchAll(/from '([^']+)'/g))
             {
-                expect(specifier.startsWith('./') || specifier.startsWith('../cards/') || specifier === '../randomness.ts', `${ name } imports ${ specifier }`).toBe(true);
+                expect(specifier.startsWith('./') || specifier === '../../shared/cards.ts' || specifier === '../../shared/randomness.ts', `${ name } imports ${ specifier }`).toBe(true);
             }
         });
     }

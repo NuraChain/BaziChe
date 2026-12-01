@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { AI_ENGINES, inputOf, playOf, seededRandom, type SeatLog } from '../src/domains/ai/agent.ts';
-import { AGENTS } from '../src/domains/ai/agents.ts';
-import { fallbackOf } from '../src/domains/ai/runtime.ts';
-import type { Draws, Engine, TableConfig } from '../src/domains/match/engine.ts';
-import type { Format } from '../src/domains/match/sides.ts';
+import { AI_ENGINES, inputOf, playOf, seededRandom, type SeatLog } from '../src/engines/ai/agent.ts';
+import { AGENTS } from '../src/engines/ai/agents.ts';
+import { fallbackOf } from '../src/engines/ai/runtime.ts';
+import type { Draws, Engine, TableConfig } from '../src/engines/shared/engine.ts';
+import type { Format } from '../src/engines/shared/sides.ts';
 import { SKILLS } from '../src/domains/system/rules.ts';
-import type { MatchPlay } from '../src/schemas.ts';
+import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /** The same xorshift `Draws` `engine-contract.spec.ts` plays its random games with. */
 function seeded(seed: number): { draws: Draws; next: () => number }

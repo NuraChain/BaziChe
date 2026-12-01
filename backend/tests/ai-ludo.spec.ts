@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
 
-import { MARGIN, playOf, seededRandom, type Agent, type Ask } from '../src/domains/ai/agent.ts';
-import { ludoAgent } from '../src/domains/ai/ludo/agent.ts';
-import { boardOf, dangerOf, hitChance, raceTurns } from '../src/domains/ai/ludo/judge.ts';
-import { PLANS, choose } from '../src/domains/ai/ludo/search.ts';
-import type { Draws } from '../src/domains/match/engine.ts';
-import { ludoEngine as engine } from '../src/domains/match/engines/ludo.ts';
-import { FINISHED, RING_STEPS, YARD, isProtectedRing, ringIndex } from '../src/domains/match/ludo/board.ts';
-import { create } from '../src/domains/match/ludo/engine.ts';
-import type { EngineAction, GameEvent, LudoState } from '../src/domains/match/ludo/state.ts';
-import { sideOf, type Format } from '../src/domains/match/sides.ts';
+import { MARGIN, playOf, seededRandom, type Agent, type Ask } from '../src/engines/ai/agent.ts';
+import { ludoAgent } from '../src/engines/ludo/ai/agent.ts';
+import { boardOf, dangerOf, hitChance, raceTurns } from '../src/engines/ludo/ai/judge.ts';
+import { PLANS, choose } from '../src/engines/ludo/ai/search.ts';
+import type { Draws } from '../src/engines/shared/engine.ts';
+import { ludoEngine as engine } from '../src/engines/ludo/ludo.engine.ts';
+import { FINISHED, RING_STEPS, YARD, isProtectedRing, ringIndex } from '../src/engines/ludo/rules/board.ts';
+import { create } from '../src/engines/ludo/rules/engine.ts';
+import type { EngineAction, GameEvent, LudoState } from '../src/engines/ludo/rules/state.ts';
+import { sideOf, type Format } from '../src/engines/shared/sides.ts';
 import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
-import type { MatchPlay } from '../src/schemas.ts';
+import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /** The xorshift `Draws` the other agent specs play with. */
 function seeded(seed: number): Draws

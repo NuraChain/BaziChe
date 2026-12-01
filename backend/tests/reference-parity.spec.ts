@@ -7,7 +7,7 @@ import '../src/entities/index.ts';
 import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { RUNGS } from '../src/domains/achieve/families.ts';
 import { FILE_AS } from '../src/domains/chat/files.ts';
-import type { Plan } from '../src/domains/match/judge.ts';
+import type { Plan } from '../src/engines/shared/judge.ts';
 import { NOTICES, NOTICE_OF } from '../src/domains/notify/notices.ts';
 import { quickOf, seatsByDefault } from '../src/domains/table/quick.ts';
 import type { MatchOutcome } from '../src/entities/match.entity.ts';

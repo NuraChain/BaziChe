@@ -1,18 +1,20 @@
 import 'reflect-metadata';
 import { describe, expect, it } from 'vitest';
 
-import type { Draws, Engine, ForfeitReason } from '../src/domains/match/engine.ts';
+import type { Draws, Engine, ForfeitReason } from '../src/engines/shared/engine.ts';
 import { ENGINES, FOLD_MAX, sameTurn } from '../src/domains/match/service.ts';
-import { partnerOf, sideOf, variantOf, type Format, type Variant } from '../src/domains/match/sides.ts';
+import { partnerOf, sideOf, variantOf, type Format, type Variant } from '../src/engines/shared/sides.ts';
 import type { RefusalWord } from '../src/domains/match/refusals.ts';
-import type { BackgammonRefusal } from '../src/domains/match/backgammon/state.ts';
-import type { ChessRefusal } from '../src/domains/match/chess/state.ts';
-import type { HokmRefusal } from '../src/domains/match/hokm/state.ts';
-import type { PokerRefusal } from '../src/domains/match/poker/state.ts';
-import type { RefusalReason } from '../src/domains/match/ludo/state.ts';
+import type { BackgammonRefusal } from '../src/engines/backgammon/rules/state.ts';
+import type { ChessRefusal } from '../src/engines/chess/rules/state.ts';
+import type { HokmRefusal } from '../src/engines/hokm/rules/state.ts';
+import type { PokerRefusal } from '../src/engines/poker/rules/state.ts';
+import type { RefusalReason } from '../src/engines/ludo/rules/state.ts';
 import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { teamsOf } from '../src/domains/table/teams.ts';
-import { matchBoard, matchLog, matchPlay } from '../src/schemas.ts';
+import { matchPlay } from '../src/engines/engines.schema.ts';
+import { matchLog } from '../src/engines/engines.schema.ts';
+import { matchBoard } from '../src/engines/engines.schema.ts';
 
 const GAMES_PER_FORMAT = 12;
 

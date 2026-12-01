@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { AI_ENGINES } from '../src/domains/ai/agent.ts';
-import type { Decided, Job } from '../src/domains/ai/agents.ts';
-import { Dropped, createWorkerBrain, type Brain, type WorkerLike } from '../src/domains/ai/brain.ts';
+import { AI_ENGINES } from '../src/engines/ai/agent.ts';
+import type { Decided, Job } from '../src/engines/ai/agents.ts';
+import { Dropped, createWorkerBrain, type Brain, type WorkerLike } from '../src/engines/ai/brain.ts';
 import {
     BANK_SHARE,
     FORCED_MOST,
@@ -23,10 +23,11 @@ import {
     type SeatRow,
     type Source,
     type Turn
-} from '../src/domains/ai/runtime.ts';
-import { hashOf, inputOf, seededRandom } from '../src/domains/ai/agent.ts';
-import { createSeatLogs, follows, type Feed } from '../src/domains/ai/source.ts';
-import type { MatchLog, MatchPlay } from '../src/schemas.ts';
+} from '../src/engines/ai/runtime.ts';
+import { hashOf, inputOf, seededRandom } from '../src/engines/ai/agent.ts';
+import { createSeatLogs, follows, type Feed } from '../src/domains/match/ai-source.ts';
+import type { MatchPlay } from '../src/engines/engines.schema.ts';
+import type { MatchLog } from '../src/engines/engines.schema.ts';
 
 const MATCH = '00000000-0000-4000-8000-000000000001';
 

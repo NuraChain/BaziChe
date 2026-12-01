@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { pokerEngine } from '../src/domains/match/engines/poker.ts';
-import type { PokerEvent, PokerState } from '../src/domains/match/poker/state.ts';
-import { matchBoard } from '../src/schemas.ts';
+import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
+import type { PokerEvent, PokerState } from '../src/engines/poker/rules/state.ts';
+import { matchBoard } from '../src/engines/engines.schema.ts';
 import { seeded } from './poker-table.ts';
 
 const forged = (cards: readonly number[]): number[] => cards.map((card) => (card + 26) % 52);

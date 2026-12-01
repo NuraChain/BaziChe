@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { START, fenOf, parseFen } from '../src/domains/match/chess/board.ts';
-import { perft } from '../src/domains/match/chess/moves.ts';
+import { START, fenOf, parseFen } from '../src/engines/chess/rules/board.ts';
+import { perft } from '../src/engines/chess/rules/moves.ts';
 
 /**
  * The move generator held to the counts every chess programmer checks against.

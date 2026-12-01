@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { legalMoves, apply, chipsInPlay, create, handsToNextLevel, levelOf, standings } from '../src/domains/match/poker/engine.ts';
-import { evaluate } from '../src/domains/match/poker/evaluator.ts';
-import { layers, leftOf, split, standing, uncalled } from '../src/domains/match/poker/pots.ts';
-import { blindsAt, type PokerEvent, type PokerState } from '../src/domains/match/poker/state.ts';
+import { legalMoves, apply, chipsInPlay, create, handsToNextLevel, levelOf, standings } from '../src/engines/poker/rules/engine.ts';
+import { evaluate } from '../src/engines/poker/rules/evaluator.ts';
+import { layers, leftOf, split, standing, uncalled } from '../src/engines/poker/rules/pots.ts';
+import { blindsAt, type PokerEvent, type PokerState } from '../src/engines/poker/rules/state.ts';
 import { hand, play, seated, seeded } from './poker-table.ts';
 
 const strength = (names: string) => evaluate(hand(names));

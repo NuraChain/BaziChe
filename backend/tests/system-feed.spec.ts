@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { mayReceive } from '../src/domains/donate/service.ts';
-import { movesOf, planOf, type SeatFacts } from '../src/domains/match/judge.ts';
+import { movesOf, planOf, type SeatFacts } from '../src/engines/shared/judge.ts';
 import { ownMatches, ownOf } from '../src/domains/achieve/service.ts';
 import { apartOf, playedOf, streakOf, talliesApartOf } from '../src/domains/match/record.ts';
 

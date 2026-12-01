@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import type { BackgammonEvent } from '../src/domains/match/backgammon/state.ts';
-import type { Draws } from '../src/domains/match/engine.ts';
-import { backgammonEngine } from '../src/domains/match/engines/backgammon.ts';
-import { chessEngine } from '../src/domains/match/engines/chess.ts';
-import { hokmEngine } from '../src/domains/match/engines/hokm.ts';
-import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
-import { pokerEngine } from '../src/domains/match/engines/poker.ts';
-import type { HokmEvent } from '../src/domains/match/hokm/state.ts';
-import { PAUSES } from '../src/domains/match/pauses.ts';
-import type { PokerEvent } from '../src/domains/match/poker/state.ts';
+import type { BackgammonEvent } from '../src/engines/backgammon/rules/state.ts';
+import type { Draws } from '../src/engines/shared/engine.ts';
+import { backgammonEngine } from '../src/engines/backgammon/backgammon.engine.ts';
+import { chessEngine } from '../src/engines/chess/chess.engine.ts';
+import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
+import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
+import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
+import type { HokmEvent } from '../src/engines/hokm/rules/state.ts';
+import { PAUSES } from '../src/engines/shared/pauses.ts';
+import type { PokerEvent } from '../src/engines/poker/rules/state.ts';
 
 const SHOWN: PokerEvent[] = [
     { e: 'call', seat: 1, amount: 40 },

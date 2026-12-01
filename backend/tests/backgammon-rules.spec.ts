@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { BAR, CHECKERS, OFF, START, facing, type Hop, type Side } from '../src/domains/match/backgammon/board.ts';
-import { MAX_CUBE, mayDouble } from '../src/domains/match/backgammon/cube.ts';
-import { apply, create, legalMoves } from '../src/domains/match/backgammon/engine.ts';
-import { canStep, longest, settle, stage, step, turns } from '../src/domains/match/backgammon/moves.ts';
-import { crawfordAfter, kindOf } from '../src/domains/match/backgammon/scoring.ts';
-import type { BackgammonState } from '../src/domains/match/backgammon/state.ts';
-import { backgammonEngine } from '../src/domains/match/engines/backgammon.ts';
+import { BAR, CHECKERS, OFF, START, facing, type Hop, type Side } from '../src/engines/backgammon/rules/board.ts';
+import { MAX_CUBE, mayDouble } from '../src/engines/backgammon/rules/cube.ts';
+import { apply, create, legalMoves } from '../src/engines/backgammon/rules/engine.ts';
+import { canStep, longest, settle, stage, step, turns } from '../src/engines/backgammon/rules/moves.ts';
+import { crawfordAfter, kindOf } from '../src/engines/backgammon/rules/scoring.ts';
+import type { BackgammonState } from '../src/engines/backgammon/rules/state.ts';
+import { backgammonEngine } from '../src/engines/backgammon/backgammon.engine.ts';
 
 interface Layout
 {

@@ -18,7 +18,7 @@ import {
     type Cell,
     type LudoColour,
     type Walker
-} from '../src/domains/match/ludo/board.ts';
+} from '../src/engines/ludo/rules/board.ts';
 
 /** Cell coordinates from the live board SVG in `frontend/public/board/ludo-board.svg`. */
 

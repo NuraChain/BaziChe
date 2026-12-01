@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { DECK, RANKS, SUITS, cardOf, nameOf, rankOf, suitOf } from '../src/domains/match/cards/cards.ts';
-import { autoCard, deckFor, legalCards, putAway, trickWinner, worthKeeping } from '../src/domains/match/hokm/cards.ts';
-import { dealerOf, duelResult, matchWinner, nextHakem, teamOf, trickCount, tripleResult, winningTricks } from '../src/domains/match/hokm/scoring.ts';
+import { DECK, RANKS, SUITS, cardOf, nameOf, rankOf, suitOf } from '../src/engines/shared/cards.ts';
+import { autoCard, deckFor, legalCards, putAway, trickWinner, worthKeeping } from '../src/engines/hokm/rules/cards.ts';
+import { dealerOf, duelResult, matchWinner, nextHakem, teamOf, trickCount, tripleResult, winningTricks } from '../src/engines/hokm/rules/scoring.ts';
 
 /**
  * Hokm's rule book, checked against the one this product says it implements.

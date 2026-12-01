@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { hokmEngine } from '../src/domains/match/engines/hokm.ts';
-import { dealerOf } from '../src/domains/match/hokm/scoring.ts';
-import type { HokmAction, HokmEvent, HokmState } from '../src/domains/match/hokm/state.ts';
-import { hokmBoard, hokmPlay, matchBoard, matchLog, matchPlay } from '../src/schemas.ts';
+import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
+import { dealerOf } from '../src/engines/hokm/rules/scoring.ts';
+import type { HokmAction, HokmEvent, HokmState } from '../src/engines/hokm/rules/state.ts';
+import { matchPlay } from '../src/engines/engines.schema.ts';
+import { matchLog } from '../src/engines/engines.schema.ts';
+import { matchBoard } from '../src/engines/engines.schema.ts';
+import { hokmPlay } from '../src/engines/hokm/hokm.schema.ts';
+import { hokmBoard } from '../src/engines/hokm/hokm.schema.ts';
 
 /**
  * A hokm hand is the first thing in this product that one player may see and another may not, and

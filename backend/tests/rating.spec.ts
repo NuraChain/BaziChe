@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { placementsOf } from '../src/domains/match/ludo/standings.ts';
-import { planOf } from '../src/domains/match/judge.ts';
-import { rateField, type Standing } from '../src/domains/match/rating.ts';
-import { FINISHED, YARD } from '../src/domains/match/ludo/board.ts';
-import type { LudoState } from '../src/domains/match/ludo/state.ts';
-import type { Format } from '../src/domains/match/sides.ts';
-import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
+import { placementsOf } from '../src/engines/ludo/rules/standings.ts';
+import { planOf } from '../src/engines/shared/judge.ts';
+import { rateField, type Standing } from '../src/engines/shared/rating.ts';
+import { FINISHED, YARD } from '../src/engines/ludo/rules/board.ts';
+import type { LudoState } from '../src/engines/ludo/rules/state.ts';
+import type { Format } from '../src/engines/shared/sides.ts';
+import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
 
 /**
  * The numbers a profile shows, from the three angles each of them can be quietly wrong.

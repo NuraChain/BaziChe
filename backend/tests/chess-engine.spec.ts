@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseFen, squareNamed } from '../src/domains/match/chess/board.ts';
-import { FIRST_MOVE_MS, bankOf } from '../src/domains/match/chess/clock.ts';
-import { apply, autoplay, create, endingOf, legalActions, placesOf, tallyOf, type Moment } from '../src/domains/match/chess/engine.ts';
-import { legalMoves } from '../src/domains/match/chess/moves.ts';
-import { keyOf } from '../src/domains/match/chess/status.ts';
-import { turnSeat, type ChessAction, type ChessEvent, type ChessState } from '../src/domains/match/chess/state.ts';
+import { parseFen, squareNamed } from '../src/engines/chess/rules/board.ts';
+import { FIRST_MOVE_MS, bankOf } from '../src/engines/chess/rules/clock.ts';
+import { apply, autoplay, create, endingOf, legalActions, placesOf, tallyOf, type Moment } from '../src/engines/chess/rules/engine.ts';
+import { legalMoves } from '../src/engines/chess/rules/moves.ts';
+import { keyOf } from '../src/engines/chess/rules/status.ts';
+import { turnSeat, type ChessAction, type ChessEvent, type ChessState } from '../src/engines/chess/rules/state.ts';
 
 /** A game dealt with seat 0 on White, or at a position written as FEN. */
 const dealt = (white = 0, clock: { base: number; increment: number } | null = null) => create(white, clock).state;

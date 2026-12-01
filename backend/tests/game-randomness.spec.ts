@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
-import { gameRandomness } from '../src/domains/match/randomness-server.ts';
-import { shuffle } from '../src/domains/match/randomness.ts';
-import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
-import { hokmEngine } from '../src/domains/match/engines/hokm.ts';
-import { pokerEngine } from '../src/domains/match/engines/poker.ts';
-import { deckFor } from '../src/domains/match/hokm/cards.ts';
-import { DECK } from '../src/domains/match/cards/cards.ts';
+import { gameRandomness } from '../src/engines/shared/randomness-server.ts';
+import { shuffle } from '../src/engines/shared/randomness.ts';
+import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
+import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
+import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
+import { deckFor } from '../src/engines/hokm/rules/cards.ts';
+import { DECK } from '../src/engines/shared/cards.ts';
 import { matchPlayInput } from '../src/schemas.ts';
 
 const TABLE = { target: 1, cube: false, blinds: 'low', variant: 'standard' } as const;
@@ -123,12 +123,17 @@ describe('authoritative randomness', () =>
 
     it('keeps insecure entropy out of the authoritative randomness entry points', () =>
     {
-        const directory = new URL('../src/domains/match/', import.meta.url);
-        const adapters = readdirSync(new URL('engines/', directory)).filter((file) => file.endsWith('.ts'));
+        const src = new URL('../src/', import.meta.url);
+        const games = readdirSync(new URL('engines/', src), { withFileTypes: true })
+            .filter((entry) => entry.isDirectory() && entry.name !== 'shared' && entry.name !== 'ai')
+            .map((entry) => entry.name);
+        const adapters = games.map((game) => `engines/${ game }/${ game }.engine.ts`);
 
-        for (const file of ['service.ts', 'randomness.ts', 'fair.ts', ...adapters.map((name) => `engines/${ name }`)])
+        expect(adapters.length).toBeGreaterThan(0);
+
+        for (const file of ['domains/match/service.ts', 'engines/shared/randomness.ts', 'engines/shared/fair.ts', ...adapters])
         {
-            const source = readFileSync(new URL(file, directory), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+            const source = readFileSync(new URL(file, src), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
 
             expect(source, file).not.toMatch(/\b(?:Math\s*\.\s*random|Date\s*\.\s*now|performance\s*\.\s*now)\b/);
         }

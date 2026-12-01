@@ -3,10 +3,10 @@ import { In, IsNull, Not, type EntityManager } from 'typeorm';
 import { Match, MatchAction, MatchPlayer, PlayerStats, Table } from '../../entities/index.ts';
 import type { AchieveService } from '../achieve/service.ts';
 import { isSystem } from '../system/sql.ts';
-import type { Ending, Engine } from './engine.ts';
-import { movesOf, planOf, type Verdict } from './judge.ts';
-import { XP_FINISH, xpFor } from './levels.ts';
-import { START } from './rating.ts';
+import type { Ending, Engine } from '../../engines/shared/engine.ts';
+import { movesOf, planOf, type Verdict } from '../../engines/shared/judge.ts';
+import { XP_FINISH, xpFor } from '../../engines/shared/levels.ts';
+import { START } from '../../engines/shared/rating.ts';
 
 interface Ledger
 {

@@ -4,14 +4,16 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import type { Engine } from '../src/domains/match/engine.ts';
-import { backgammonEngine } from '../src/domains/match/engines/backgammon.ts';
-import { hokmEngine } from '../src/domains/match/engines/hokm.ts';
-import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
-import { pokerEngine } from '../src/domains/match/engines/poker.ts';
-import { FINISHED, TOKENS_PER_PLAYER } from '../src/domains/match/ludo/board.ts';
-import { partnerOf, sideOf, type Format } from '../src/domains/match/sides.ts';
-import { matchBoard, matchLog, matchPlayer, matchView } from '../src/schemas.ts';
+import type { Engine } from '../src/engines/shared/engine.ts';
+import { backgammonEngine } from '../src/engines/backgammon/backgammon.engine.ts';
+import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
+import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
+import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
+import { FINISHED, TOKENS_PER_PLAYER } from '../src/engines/ludo/rules/board.ts';
+import { partnerOf, sideOf, type Format } from '../src/engines/shared/sides.ts';
+import { matchPlayer, matchView } from '../src/schemas.ts';
+import { matchLog } from '../src/engines/engines.schema.ts';
+import { matchBoard } from '../src/engines/engines.schema.ts';
 import { seeded } from './poker-table.ts';
 
 /**
@@ -44,7 +46,7 @@ const read = (name: string) => readFileSync(join(HERE, '..', 'src', name), 'utf8
  * have had to be added to rather than plugged in. `service.ts` is deliberately absent: it names
  * `ludoEngine` once, as the default engine list, which is composition rather than coupling.
  */
-const SHARED = ['services.ts', 'domains/match/record.ts', 'domains/match/judge.ts'];
+const SHARED = ['services.ts', 'domains/match/record.ts', 'engines/shared/judge.ts'];
 
 const importsOf = (name: string) => [...read(name).matchAll(/from '([^']+)'/g)].map(([, specifier]) => specifier);
 
@@ -52,8 +54,8 @@ describe('the judge', () =>
 {
     it('decides from facts alone, and reaches for nothing but the rating arithmetic', () =>
     {
-        expect(importsOf('domains/match/judge.ts')).toEqual(['./rating.ts']);
-        expect(importsOf('domains/match/rating.ts')).toEqual([]);
+        expect(importsOf('engines/shared/judge.ts')).toEqual(['./rating.ts']);
+        expect(importsOf('engines/shared/rating.ts')).toEqual([]);
     });
 });
 
@@ -61,8 +63,8 @@ describe('the sides', () =>
 {
     it('are worked out by a module that imports nothing, so the browser can ask the same one', () =>
     {
-        expect(importsOf('domains/match/sides.ts')).toEqual([]);
-        expect(read('domains/match/sides.ts')).not.toMatch(/^\s*import\s/m);
+        expect(importsOf('engines/shared/sides.ts')).toEqual([]);
+        expect(read('engines/shared/sides.ts')).not.toMatch(/^\s*import\s/m);
     });
 });
 
@@ -220,7 +222,7 @@ describe('what a player asked for', () =>
 {
     it('is written to the ledger and read back for its verb alone, so the cards put face down stay there', () =>
     {
-        const readers = ['domains/match/service.ts', 'domains/match/record.ts', 'domains/match/levels.ts', 'domains/achieve/service.ts', 'core/db/schema.ts'];
+        const readers = ['domains/match/service.ts', 'domains/match/record.ts', 'engines/shared/levels.ts', 'domains/achieve/service.ts', 'core/db/schema.ts'];
 
         for (const name of readers)
         {

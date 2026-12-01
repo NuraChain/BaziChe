@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ForfeitReason } from '../src/domains/match/engine.ts';
-import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
-import { movesOf, planOf, type Plan, type Quit, type SeatFacts } from '../src/domains/match/judge.ts';
-import { FINISHED, YARD } from '../src/domains/match/ludo/board.ts';
-import type { EngineAction, LudoState } from '../src/domains/match/ludo/state.ts';
-import type { Format } from '../src/domains/match/sides.ts';
+import type { ForfeitReason } from '../src/engines/shared/engine.ts';
+import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
+import { movesOf, planOf, type Plan, type Quit, type SeatFacts } from '../src/engines/shared/judge.ts';
+import { FINISHED, YARD } from '../src/engines/ludo/rules/board.ts';
+import type { EngineAction, LudoState } from '../src/engines/ludo/rules/state.ts';
+import type { Format } from '../src/engines/shared/sides.ts';
 
 const seat = (facts: Partial<SeatFacts> & { seat: number; place: number }): SeatFacts => ({
     side: facts.seat,

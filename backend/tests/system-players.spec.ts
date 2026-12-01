@@ -9,8 +9,8 @@ import { ACTION_KINDS } from '../src/domains/admin/roles.ts';
 
 import { face, type PersonRow } from '../src/domains/admin/people.ts';
 import { checkHandle } from '../src/domains/identity/handle.ts';
-import { OPENNESS } from '../src/domains/ai/agent.ts';
-import { AGENTS } from '../src/domains/ai/agents.ts';
+import { OPENNESS } from '../src/engines/ai/agent.ts';
+import { AGENTS } from '../src/engines/ai/agents.ts';
 import { seatsAPerson } from '../src/domains/match/service.ts';
 import { adminSystem } from '../src/schemas.ts';
 import { gamesAfter, gamesText, playerOf, settingsOf, settingsText, strategiesOf, systemViewOf, unknownGames, type PlayerRow } from '../src/domains/system/admin.ts';

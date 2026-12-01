@@ -1,8 +1,8 @@
 import { expect } from 'vitest';
 
-import { cardOf, type Rank, type Suit } from '../src/domains/match/cards/cards.ts';
-import { apply, create, type Die } from '../src/domains/match/poker/engine.ts';
-import type { PokerAction, PokerEvent, PokerState } from '../src/domains/match/poker/state.ts';
+import { cardOf, type Rank, type Suit } from '../src/engines/shared/cards.ts';
+import { apply, create, type Die } from '../src/engines/poker/rules/engine.ts';
+import type { PokerAction, PokerEvent, PokerState } from '../src/engines/poker/rules/state.ts';
 
 const SUIT_OF: Readonly<Record<string, Suit>> = { C: 'clubs', D: 'diamonds', H: 'hearts', S: 'spades' };
 

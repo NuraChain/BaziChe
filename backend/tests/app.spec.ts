@@ -13,7 +13,7 @@ import { RUNGS } from '../src/domains/achieve/families.ts';
 import { VOICE_FILE_MOST } from '../src/domains/chat/voice.ts';
 import { CALL_REFUSALS, type CallRefusal } from '../src/domains/call/refusals.ts';
 import { callRefusal } from '../src/domains/call/service.ts';
-import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
+import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
 import { partyRefusal, partyRefused } from '../src/domains/party/refusal.ts';
 import { PARTY_REFUSALS, type PartyRefusal } from '../src/domains/party/rules.ts';
 import { tableRefusal } from '../src/domains/table/service.ts';

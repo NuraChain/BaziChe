@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { FIRST_MOVE_MS } from '../src/domains/match/chess/clock.ts';
-import { squareNamed } from '../src/domains/match/chess/board.ts';
-import type { ChessAction, ChessState } from '../src/domains/match/chess/state.ts';
-import { chessEngine } from '../src/domains/match/engines/chess.ts';
-import type { Draws, TableConfig } from '../src/domains/match/engine.ts';
-import { chessBoard, chessLog, chessPlay, matchBoard, matchLog } from '../src/schemas.ts';
+import { FIRST_MOVE_MS } from '../src/engines/chess/rules/clock.ts';
+import { squareNamed } from '../src/engines/chess/rules/board.ts';
+import type { ChessAction, ChessState } from '../src/engines/chess/rules/state.ts';
+import { chessEngine } from '../src/engines/chess/chess.engine.ts';
+import type { Draws, TableConfig } from '../src/engines/shared/engine.ts';
+import { matchLog } from '../src/engines/engines.schema.ts';
+import { matchBoard } from '../src/engines/engines.schema.ts';
+import { chessPlay } from '../src/engines/chess/chess.schema.ts';
+import { chessLog } from '../src/engines/chess/chess.schema.ts';
+import { chessBoard } from '../src/engines/chess/chess.schema.ts';
 
 /**
  * Chess behind the seam every game shares: what a table hands it, what it reads off the wire, and

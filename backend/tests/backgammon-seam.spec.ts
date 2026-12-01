@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Draws } from '../src/domains/match/engine.ts';
-import { backgammonEngine } from '../src/domains/match/engines/backgammon.ts';
-import { backgammonBoard, backgammonLog, backgammonPlay, matchBoard, matchLog, matchPlay } from '../src/schemas.ts';
+import type { Draws } from '../src/engines/shared/engine.ts';
+import { backgammonEngine } from '../src/engines/backgammon/backgammon.engine.ts';
+import { matchPlay } from '../src/engines/engines.schema.ts';
+import { matchLog } from '../src/engines/engines.schema.ts';
+import { matchBoard } from '../src/engines/engines.schema.ts';
+import { backgammonPlay } from '../src/engines/backgammon/backgammon.schema.ts';
+import { backgammonLog } from '../src/engines/backgammon/backgammon.schema.ts';
+import { backgammonBoard } from '../src/engines/backgammon/backgammon.schema.ts';
 
 function seeded(seed: number): { draws: Draws; next: () => number }
 {

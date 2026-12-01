@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import { envelopeOf } from '../src/domains/match/envelope.ts';
-import { hokmEngine } from '../src/domains/match/engines/hokm.ts';
-import { ludoEngine } from '../src/domains/match/engines/ludo.ts';
-import { pokerEngine } from '../src/domains/match/engines/poker.ts';
-import { FINISHED } from '../src/domains/match/ludo/board.ts';
-import type { PokerAction, PokerState } from '../src/domains/match/poker/state.ts';
-import { sideOf, type Format } from '../src/domains/match/sides.ts';
+import { hokmEngine } from '../src/engines/hokm/hokm.engine.ts';
+import { ludoEngine } from '../src/engines/ludo/ludo.engine.ts';
+import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
+import { FINISHED } from '../src/engines/ludo/rules/board.ts';
+import type { PokerAction, PokerState } from '../src/engines/poker/rules/state.ts';
+import { sideOf, type Format } from '../src/engines/shared/sides.ts';
 import { matchPlayer, matchView } from '../src/schemas.ts';
 import { seeded } from './poker-table.ts';
 

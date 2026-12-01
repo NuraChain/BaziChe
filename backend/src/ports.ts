@@ -47,7 +47,6 @@ import type {
     StakeTerms,
     VaultGames,
     VaultState,
-    WalletCall,
     ChainFace,
     ChainProfile,
     GameList,
@@ -93,7 +92,6 @@ import type {
     TableLinkAudience,
     TablePrivacy,
     TableSummary,
-    MatchPlay,
     MatchView,
     NftPage,
     PartyState,
@@ -109,6 +107,8 @@ import type {
     StaffList,
     StaffLog
 } from './schemas.ts';
+import type { MatchPlay } from './engines/engines.schema.ts';
+import type { WalletCall } from './core/lib/wire.ts';
 import type { Infer } from '@azerothjs/schema';
 import type { AdminSystem, AdminSystemPlayer, AdminSystemPlayers, adminSystemGames, adminSystemPlayersQuery, adminSystemRetire, adminSystemSettings, adminSystemSwitch } from './schemas.ts';
 import type { AdminRate, adminRateInput, adminMinterInput, adminMinterSentInput, adminCheckClose, adminChecksQuery, adminClearInput, adminGameInput, adminLiftInput, adminNoticeEnd, adminNoticeInput, adminSeasonStart, adminMatchesQuery, adminLiveQuery, adminTablesQuery, adminNoteInput, adminPeopleQuery, adminReportsQuery, adminReviewInput, adminGiveInput, adminTakeInput, adminShopFeatureInput, adminShopItemInput, adminShopRepriceInput, adminShopOrdersQuery, adminShopRefundInput, adminSignOutInput, adminMinorInput, adminSuspendInput, adminVoidInput, adminCloseInput, matchEvent, shopBalance, shopEarnings, shopOrders, staffInput, staffLogQuery } from './schemas.ts';

@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { MARGIN, hashOf, playOf, seededRandom, type Ask } from '../src/domains/ai/agent.ts';
-import { chessAgent, LEVELS, think } from '../src/domains/ai/chess/agent.ts';
-import { Board, moveName } from '../src/domains/ai/chess/board.ts';
-import { colourOf, kindOf, opponent, parseFen, type Colour, type Position } from '../src/domains/match/chess/board.ts';
-import { attacked, legalMoves } from '../src/domains/match/chess/moves.ts';
-import { keyOf } from '../src/domains/match/chess/status.ts';
-import { colourOfSeat, turnSeat, type ChessAction, type ChessState } from '../src/domains/match/chess/state.ts';
-import { chessEngine } from '../src/domains/match/engines/chess.ts';
+import { MARGIN, hashOf, playOf, seededRandom, type Ask } from '../src/engines/ai/agent.ts';
+import { chessAgent, LEVELS, think } from '../src/engines/chess/ai/agent.ts';
+import { Board, moveName } from '../src/engines/chess/ai/board.ts';
+import { colourOf, kindOf, opponent, parseFen, type Colour, type Position } from '../src/engines/chess/rules/board.ts';
+import { attacked, legalMoves } from '../src/engines/chess/rules/moves.ts';
+import { keyOf } from '../src/engines/chess/rules/status.ts';
+import { colourOfSeat, turnSeat, type ChessAction, type ChessState } from '../src/engines/chess/rules/state.ts';
+import { chessEngine } from '../src/engines/chess/chess.engine.ts';
 import { SKILLS, type Skill } from '../src/domains/system/rules.ts';
-import type { MatchPlay } from '../src/schemas.ts';
+import type { MatchPlay } from '../src/engines/engines.schema.ts';
 
 /**
  * The chess agent: its own board held to the engine, whole games it always finishes, decisions

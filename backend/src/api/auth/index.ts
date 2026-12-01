@@ -5,7 +5,6 @@ import { User } from './entities/user.entity.ts';
 import { Wallet } from './entities/wallet.entity.ts';
 
 export * from './auth.contract.ts';
-export { isAdminAddress } from './auth.admin.ts';
 export { createIdentityPort, type IdentityPortDeps } from './auth.port.ts';
 export {
     createIdentityService,

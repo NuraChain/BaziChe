@@ -9,7 +9,7 @@ import { Match } from '../src/api/matches/entities/match.entity.ts';
 import { SystemPlayer } from '../src/api/system/entities/system-player.entity.ts';
 import { TableSeat } from '../src/api/tables/entities/table-seat.entity.ts';
 import { Table } from '../src/api/tables/entities/table.entity.ts';
-import { Setting } from '../src/core/db/entities/setting.entity.ts';
+import { Setting } from '../src/api/admin/entities/setting.entity.ts';
 import { postgres, tableDatabase } from './table-database.ts';
 
 it.skipIf(!postgres).each([2, 40])('reuses a pool capped at %i across closed games, restarts and competing workers', async (most) =>

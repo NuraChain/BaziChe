@@ -1,6 +1,7 @@
 /** Admin: the staff's tools, area by area. The module's public surface. */
 import { Notice } from './entities/notice.entity.ts';
 import { Season } from './entities/season.entity.ts';
+import { Setting } from './entities/setting.entity.ts';
 import { StaffAction } from './entities/staff-action.entity.ts';
 import { StaffMember } from './entities/staff-member.entity.ts';
 import { Suspension } from './entities/suspension.entity.ts';
@@ -38,7 +39,7 @@ export {
 } from './staff/staff.service.ts';
 export { createAdminSystemPort } from './system/system.port.ts';
 export { createAdminVaultPort } from './vault/vault.port.ts';
-export { Notice, Season, StaffAction, StaffMember, Suspension };
+export { Notice, Season, Setting, StaffAction, StaffMember, Suspension };
 
 /** The module's entities, for the data source. */
-export const ADMIN_ENTITIES = [Notice, Season, StaffAction, StaffMember, Suspension];
+export const ADMIN_ENTITIES = [Notice, Season, Setting, StaffAction, StaffMember, Suspension];

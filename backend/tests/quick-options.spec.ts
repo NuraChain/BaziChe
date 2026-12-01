@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
+import { GAME_SEEDS } from '../src/api/games/games.seeds.ts';
 import { cubeLive } from '../src/engines/backgammon/rules/cube.ts';
 import { CLOCK_DEFAULT, clockFor } from '../src/api/tables/tables.clocks.ts';
 import { quickOf, seatsByDefault, type QuickAsk, type QuickFilter, type QuickMake, type QuickRules } from '../src/api/tables/tables.quick.ts';

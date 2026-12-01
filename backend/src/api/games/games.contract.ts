@@ -28,3 +28,4 @@ export {
     type Standing
 } from './games.types.ts';
 export { gamesRoutes } from './games.routes.ts';
+export { GAME_SEEDS, PAID_GAMES } from './games.seeds.ts';

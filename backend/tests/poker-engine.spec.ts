@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { pokerEngine } from '../src/engines/poker/poker.engine.ts';
 import { apply, autoplay, chipsInPlay, create } from '../src/engines/poker/rules/engine.ts';
 import type { PokerAction, PokerEvent, PokerState } from '../src/engines/poker/rules/state.ts';
-import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
+import { GAME_SEEDS } from '../src/api/games/games.seeds.ts';
 import { matchPlay } from '../src/engines/engines.schema.ts';
 import { matchLog } from '../src/engines/engines.schema.ts';
 import { matchBoard } from '../src/engines/engines.schema.ts';

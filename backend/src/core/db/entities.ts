@@ -1,4 +1,4 @@
-import { Notice, Season, StaffAction, StaffMember, Suspension } from '../../api/admin/index.ts';
+import { Notice, Season, Setting, StaffAction, StaffMember, Suspension } from '../../api/admin/index.ts';
 import { Session, SiweNonce, User, Wallet } from '../../api/auth/index.ts';
 import { Call, CallParticipant } from '../../api/calls/index.ts';
 import { Channel, ChannelMember, ChannelPost, ChannelVote } from '../../api/channels/index.ts';
@@ -20,7 +20,6 @@ import { SupportMessage, SupportTicket } from '../../api/support/index.ts';
 import { SystemPlayer } from '../../api/system/index.ts';
 import { QuickTable, Table, TableRemoval, TableSeat, TableStake } from '../../api/tables/index.ts';
 import { Escrow, EscrowSeat, PaidAccount, StakeConsent } from '../../api/vault/index.ts';
-import { Setting } from './entities/setting.entity.ts';
 
 /**
  * Every entity, as each module exports it, in the order the data source has always been given them.

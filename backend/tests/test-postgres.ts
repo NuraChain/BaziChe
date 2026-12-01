@@ -3,7 +3,7 @@ import { DataSource } from 'typeorm';
 
 import { entities } from '../src/core/db/entities.ts';
 import { syncSchema } from '../src/core/db/schema.ts';
-import { seedReference } from '../src/core/db/seed-reference.ts';
+import { seedReference } from '../src/seeds/reference.ts';
 
 /** A maintenance database where the caller may create and drop a private temporary database. */
 export const testPostgres = process.env.ARCADE_TEST_POSTGRES ?? process.env.POKER_TEST_POSTGRES;

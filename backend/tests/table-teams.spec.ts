@@ -7,7 +7,7 @@ import { getMetadataArgsStorage } from 'typeorm';
 import { describe, expect, it } from 'vitest';
 
 import '../src/core/db/entities.ts';
-import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
+import { GAME_SEEDS } from '../src/api/games/games.seeds.ts';
 import { variantOf, type Variant } from '../src/engines/shared/sides.ts';
 import { PARTNERS, teamsOf } from '../src/api/tables/tables.teams.ts';
 import { tableCreateInput } from '../src/api/tables/tables.schema.ts';

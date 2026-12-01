@@ -31,7 +31,7 @@ import { createShopMoney } from './shop/shop.money.ts';
 import { createShopAdmin } from './shop/shop.service.ts';
 import { createStaffService } from './staff/staff.service.ts';
 import type { AdminPort } from './admin.types.ts';
-import { PAID_GAMES } from '../../core/db/seed-reference.ts';
+import { PAID_GAMES } from '../games/games.contract.ts';
 import { createAdminVaultPort } from './vault/vault.port.ts';
 import { createAdminStaffPort } from './staff/staff.port.ts';
 import { createAdminPeoplePort } from './people/people.port.ts';

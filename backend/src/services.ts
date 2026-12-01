@@ -16,10 +16,10 @@ import { createNftService, type NftSweep } from './domains/nft/service.ts';
 import { createGroupService, refused as refusedInGroup, switchesOf, type GroupRow, type LinkRow, type ReportCopyRow } from './domains/group/service.ts';
 import { saidOf } from './domains/group/reports.ts';
 import { LINK_HOURS, LINK_USES, MUTE_HOURS, mayIn } from './domains/group/roles.ts';
-import { createNotifyService, type NotificationRow } from './domains/notify/service.ts';
-import { isNotice, NOTICE_OF, type Notice } from './domains/notify/notices.ts';
-import { sendPush, type VapidKeys } from './domains/notify/push.ts';
-import { pushKeys } from './domains/notify/push-keys.ts';
+import { createNotifyService } from './api/notifications/notifications.service.ts';
+import { type Notice } from './api/notifications/notifications.notices.ts';
+import { sendPush, type VapidKeys } from './api/notifications/notifications.push.ts';
+import { pushKeys } from './api/notifications/notifications.push-keys.ts';
 import { createAchieveService } from './domains/achieve/service.ts';
 import { endingOf } from './domains/match/declare.ts';
 import { ENGINES, createMatchService, voidedOf, type MatchLoad, type MatchWalkout } from './domains/match/service.ts';
@@ -96,11 +96,11 @@ import type {
     ChatRelation,
     ConversationSummary,
     GroupSummary,
-    Notification,
     PersonSummary,
     MatchView,
     TableSummary
 } from './schemas.ts';
+import type { Notification } from './api/notifications/notifications.types.ts';
 import type { ConversationDevices } from './api/devices/devices.types.ts';
 import type { Pulse } from './api/meta/meta.types.ts';
 import type { MatchPlay } from './engines/engines.schema.ts';
@@ -111,6 +111,7 @@ import { createIdentityPort } from './api/auth/auth.port.ts';
 import type { WriteListener, PresenceReader } from './core/realtime/live.ts';
 import type { Note } from './core/logger.ts';
 import { createDevicePort } from './api/devices/devices.port.ts';
+import { createNotifyPort } from './api/notifications/notifications.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -322,23 +323,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         {
             live?.selfChanged(userId, 'notifications');
         }
-    };
-
-    const asNotification = (row: NotificationRow) =>
-    {
-        const item: Notification = {
-            id: row.id,
-            kind: row.kind,
-            ref: row.ref,
-            count: row.count,
-            at: row.created_at.toISOString(),
-            read: row.read_at !== null
-        };
-        if (row.actor !== null)
-        {
-            item.actor = row.actor;
-        }
-        return item;
     };
 
     const asMessage = (row: MessageRow) =>
@@ -4893,45 +4877,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             }
         },
 
-        notify: {
-            async page(me, cursor, notice)
-            {
-                const kinds = notice !== undefined && isNotice(notice)
-                    ? Object.keys(NOTICE_OF).filter((kind) => NOTICE_OF[kind] === notice)
-                    : null;
-                const page = await notify.page(me, cursor, kinds);
-
-                return {
-                    items: page.items.map(asNotification),
-                    hasMore: page.hasMore,
-                    unread: await notify.unread(me),
-                    ...(page.cursor === undefined ? {} : { cursor: page.cursor })
-                };
-            },
-
-            async markRead(me, id)
-            {
-                await notify.markRead(me, id);
-                live?.selfChanged(me, 'notifications');
-            },
-
-            async markAllRead(me)
-            {
-                await notify.markAllRead(me);
-                live?.selfChanged(me, 'notifications');
-            },
-
-            async dismiss(me, id)
-            {
-                await notify.dismiss(me, id);
-                live?.selfChanged(me, 'notifications');
-            },
-
-            pushKey: async () => (await keys().catch(() => null))?.publicKey,
-
-            subscribe: (me, input) => notify.subscribe(me, input),
-            unsubscribe: (me, endpoint) => notify.unsubscribe(me, endpoint)
-        },
+        notify: createNotifyPort({ notify, live, keys }),
 
         device: createDevicePort({ device, ringRooms, live, db }),
 

@@ -13,8 +13,9 @@ import type { ServerConfig } from '../src/core/env.ts';
 import type { Ports } from '../src/ports.ts';
 import {
     answerInput, conversationRef, groupCreateInput, matchPlayInput, muteInput, namesQuery, peopleQuery, personRef,
-    partyInput, pushEndpoint, reportInput, sendInput, tableCreateInput, tableQuickInput
+    partyInput, reportInput, sendInput, tableCreateInput, tableQuickInput
 } from '../src/schemas.ts';
+import { pushEndpoint } from '../src/api/notifications/notifications.schema.ts';
 import { schemaSources } from './sources.ts';
 
 const NUL = String.fromCharCode(0);

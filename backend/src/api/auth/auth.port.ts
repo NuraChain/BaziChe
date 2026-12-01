@@ -1,14 +1,14 @@
 import { BadRequestError, ConflictError } from '@azerothjs/http';
 import type { ServerConfig } from '../../core/env.ts';
 import { readSessionToken } from '../../core/http/auth.ts';
-import type { Notification } from '../../schemas.ts';
+import type { Notification } from '../notifications/notifications.types.ts';
 import type { WriteListener } from '../../core/realtime/live.ts';
 import type { GrantedRole, StaffRole } from '../../domains/admin/roles.ts';
 import { isDeviceId } from '../devices/devices.id.ts';
 import { namesDevice } from '../devices/devices.resource.ts';
 import type { createDeviceService } from '../devices/devices.service.ts';
 import type { createInviteService } from '../../domains/invite/service.ts';
-import type { createNotifyService } from '../../domains/notify/service.ts';
+import type { createNotifyService } from '../notifications/notifications.service.ts';
 import { worn, type ProfileLooks } from '../../domains/shop/looks.ts';
 import type { createIdentityService } from './auth.service.ts';
 import type { Account, IdentityPort } from './auth.types.ts';

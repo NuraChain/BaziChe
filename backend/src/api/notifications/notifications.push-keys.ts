@@ -2,7 +2,7 @@ import { generateKeyPairSync } from 'node:crypto';
 import type { DataSource } from 'typeorm';
 
 import { Setting } from '../../entities/setting.entity.ts';
-import type { VapidKeys } from './push.ts';
+import type { VapidKeys } from './notifications.push.ts';
 
 const KEYS_KEY = 'push-keys';
 

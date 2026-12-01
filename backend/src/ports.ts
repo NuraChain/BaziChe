@@ -75,7 +75,6 @@ import type {
     ChannelSummary,
     MediaPage,
     MessagePage,
-    NotificationPage,
     SocialGraph,
     LeaderboardWindow,
     TableLinkAudience,
@@ -96,6 +95,7 @@ import type {
     StaffList,
     StaffLog
 } from './schemas.ts';
+import type { NotifyPort } from './api/notifications/notifications.types.ts';
 import type {
     ConversationDevices,
     ConversationSigners, DevicePort
@@ -390,26 +390,6 @@ export interface CallPort
 
     /** The reader's calls that have ended, newest first, a page at a time (MS-D39). */
     history(me: string, cursor: string | null): Promise<CallHistory>;
-}
-
-/**
- * Notifications, and the browsers that asked to be woken about them.
- *
- * Nothing here composes a sentence. A notification is a kind, an actor, a count and a reference;
- * the client says it in the reader's language at the moment it is read.
- */
-export interface NotifyPort
-{
-    page(me: string, cursor: string | undefined, notice?: string): Promise<NotificationPage>;
-    markRead(me: string, id: string): Promise<void>;
-    markAllRead(me: string): Promise<void>;
-    dismiss(me: string, id: string): Promise<void>;
-
-    /** The public key a browser subscribes with, or nothing while the server cannot reach its own. */
-    pushKey(): Promise<string | undefined>;
-
-    subscribe(me: string, input: { endpoint: string; p256dh: string; auth: string; userAgent: string }): Promise<void>;
-    unsubscribe(me: string, endpoint: string): Promise<void>;
 }
 
 /** A sealed message as a send states it: an envelope this server reads, and a body it cannot. */

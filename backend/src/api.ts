@@ -135,7 +135,6 @@ import {
     mintResult,
     conversationList,
     conversationRef,
-    notificationQuery,
     threadQuery,
     albumInput,
     albumSent,
@@ -182,16 +181,12 @@ import {
     groupSummary,
     groupSwitchesInput, messagePage,
     muteInput,
-    notificationPage,
     namesQuery,
     peopleQuery,
     personList,
     pinInput,
     personRef,
     pinLineInput,
-    pushEndpoint,
-    pushKey,
-    pushSubscribeInput,
     personView,
     publicPerson,
     inviteBoard,
@@ -253,6 +248,7 @@ import { supportRoutes } from './api/support/support.routes.ts';
 import { metaRoutes } from './api/meta/meta.routes.ts';
 import { authRoutes } from './api/auth/auth.routes.ts';
 import { devicesRoutes } from './api/devices/devices.routes.ts';
+import { notificationsRoutes } from './api/notifications/notifications.routes.ts';
 
 /**
  * The whole API, declared once.
@@ -1559,64 +1555,7 @@ export function buildApi(ports: Ports)
             resign: routes.post('/:id/resign', { input: matchActionInput, output: matchAck },
                 (context) => ports.match.resign(context.principal.userId, context.params.id, context.input))
         })),
-
-        /**
-         * Notifications, and the browsers that asked to be woken about them.
-         *
-         * Every route is mine-only, and the WHERE clause is the authorisation rather than a check
-         * before it: a notification belonging to somebody else is not refused differently from one
-         * that does not exist.
-         */
-        notifications: feature('/notifications', [session], (routes) => ({
-            list: routes.get('/', { output: notificationPage, query: notificationQuery },
-                (context) => ports.notify.page(context.principal.userId, context.query.cursor, context.query.notice)),
-
-            read: routes.post('/:id/read', { output: ack }, async (context) =>
-            {
-                await ports.notify.markRead(context.principal.userId, context.params.id);
-                return { ok: true };
-            }),
-
-            readAll: routes.post('/read-all', { output: ack }, async (context) =>
-            {
-                await ports.notify.markAllRead(context.principal.userId);
-                return { ok: true };
-            }),
-
-            dismiss: routes.post('/:id/dismiss', { output: ack }, async (context) =>
-            {
-                await ports.notify.dismiss(context.principal.userId, context.params.id);
-                return { ok: true };
-            }),
-
-            /**
-             * The key a browser subscribes with.
-             *
-             * The server's own, made once and kept (`push-keys.ts`). Absent only while it cannot
-             * reach the one it keeps, and the client then subscribes to nothing this time and asks
-             * again on its next start.
-             */
-            pushKey: routes.get('/push', { output: pushKey }, async () =>
-            {
-                const key = await ports.notify.pushKey();
-                return key === undefined ? {} : { key };
-            }),
-
-            subscribe: routes.post('/push', { input: pushSubscribeInput, output: ack }, async (context) =>
-            {
-                await ports.notify.subscribe(context.principal.userId, {
-                    ...context.input,
-                    userAgent: context.request.headers.get('user-agent') ?? ''
-                });
-                return { ok: true };
-            }),
-
-            unsubscribe: routes.post('/push/remove', { input: pushEndpoint, output: ack }, async (context) =>
-            {
-                await ports.notify.unsubscribe(context.principal.userId, context.input.endpoint);
-                return { ok: true };
-            })
-        })),
+        ...notificationsRoutes(ports, session),
         ...devicesRoutes(ports, session),
 
         /**

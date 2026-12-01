@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createVerify, generateKeyPairSync, createPublicKey } from 'node:crypto';
 
-import { makePushKeys, subjectOf } from '../src/domains/notify/push-keys.ts';
-import { sendPush, vapidToken, type VapidKeys } from '../src/domains/notify/push.ts';
+import { makePushKeys, subjectOf } from '../src/api/notifications/notifications.push-keys.ts';
+import { sendPush, vapidToken, type VapidKeys } from '../src/api/notifications/notifications.push.ts';
 
 /**
  * The VAPID half of a contentless push.

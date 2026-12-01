@@ -6,14 +6,20 @@ import { defineConfig } from 'vitest/config';
 // exit 2. `vitest.config.ts` is not in its VITE_CONFIGS list.
 //
 // Vite 8 transforms with oxc, NOT esbuild - an `esbuild` block here is silently ignored with a
-// warning. oxc does not pick up ./tsconfig.json for files under tests/ (that tsconfig includes
-// only src/), so the decorator transform is stated explicitly below. Without it a spec that
-// imports an entity dies with a bare "SyntaxError: Invalid or unexpected token", which names
-// neither decorators nor the config that would fix them.
+// warning. oxc does not pick up ./tsconfig.json for every file it transforms, so the decorator
+// transform is stated explicitly below. Without it a spec that imports an entity dies with a bare
+// "SyntaxError: Invalid or unexpected token", which names neither decorators nor the config that
+// would fix them.
 //
 // `emitDecoratorMetadata` is what makes `design:type` exist, and TypeORM reads it to infer a
-// column type. src/core/db/tests/decorator-metadata.spec.ts pins all of this so it cannot regress quietly.
-export default defineConfig({
+// column type. core/db/tests/decorator-metadata.spec.ts pins all of this so it cannot regress quietly.
+//
+// `--mode socket` (`npm run test:ws`) is the one suite that binds a port, kept out of `npm test`
+// rather than behind an environment variable the caller has to remember: a socket test needs
+// nothing but permission, so the permission is the mode. One file at a time, because two files
+// that each bind a listener on the same machine is exactly the kind of race `npm run test:shuffle`
+// exists to catch elsewhere, not to create here.
+export default defineConfig(({ mode }) => ({
     cacheDir: '../node_modules/.vite-backend',
 
     oxc:
@@ -41,6 +47,16 @@ export default defineConfig({
         typecheck:
         {
             tsconfig: './tsconfig.test.json'
-        }
+        },
+        ...(mode === 'socket'
+            ? {
+                include: ['src/core/realtime/tests/realtime.socket.spec.ts'],
+                fileParallelism: false,
+                env:
+                {
+                    TEST_WS: '1'
+                }
+            }
+            : {})
     }
-});
+}));

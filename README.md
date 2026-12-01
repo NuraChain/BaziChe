@@ -108,8 +108,7 @@ flowchart LR
 
 - **One process for each database.** Who is online, quick play's waits, calls and every live update
   are kept by the process that holds a player's connection. In a load test on one desktop, one
-  process held 3,000 sockets and greeted 95% of them within 62 ms
-  ([the socket audit](docs/design/2026-10-28-socket-audit.md)).
+  process held 3,000 sockets and greeted 95% of them within 62 ms.
 - **Games behind one interface.** An engine has no I/O, no clock and no randomness of its own: the
   server hands it the dice, so no client can choose them, and every board is composed for the seat
   that will see it.

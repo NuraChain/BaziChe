@@ -170,8 +170,7 @@ the server), so nginx's default `worker_connections` (512, or 768 in Debian's `n
 only a few hundred players for each worker. For thousands, raise it in the `events` block
 (`worker_connections 8192;`) with the files a worker may hold open (`worker_rlimit_nofile 16384;` at
 the top level). The server itself takes up to 4,000 realtime connections and turns the next one
-away; how it was measured is in
-[the socket audit](../design/2026-10-28-socket-audit.md).
+away (`SOCKETS_MOST` in `backend/src/core/realtime/limits.ts`).
 
 ## Calls and voice
 

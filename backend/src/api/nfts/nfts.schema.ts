@@ -3,7 +3,7 @@ import { string } from '../../core/lib/wire.ts';
 
 /**
  * What a page says of something its owner holds on NuraChain as a soulbound token: on its way, or
- * there, with the transaction that minted it for the explorer's link (docs/design/2026-11-02-nft-design.md).
+ * there, with the transaction that minted it for the explorer's link.
  */
 export const nftMark = object({
     state: enumOf(['minting', 'minted']),

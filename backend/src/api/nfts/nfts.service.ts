@@ -58,7 +58,7 @@ const LAST_WALLET = (owner: string) => `join lateral (
     ) wallet on true`;
 
 /**
- * Keeps `nft_tokens` (docs/design/2026-11-02-nft-design.md) true to what people own, and the chain
+ * Keeps `nft_tokens` true to what people own, and the chain
  * true to it. `reconcile` writes what is owed from the database alone; `pass` asks the chain about
  * a few owed tokens and sends what they need. Nothing here decides what Baziche draws.
  */

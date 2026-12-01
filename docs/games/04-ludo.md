@@ -133,7 +133,7 @@ engine.ts     create, controlled, legalMoves, apply (never throws)
 standings.ts  placementsOf, trailingOf
 ```
 
-`engines/ludo.ts` is the adapter behind the seam (`docs/games/00-engine-seam.md`): it draws the die,
+`engines/ludo/ludo.engine.ts` is the adapter behind the engine contract (`engines/shared/engine.ts`): it draws the die,
 deals the sides, composes the view and the log, and answers turn, autoplay, finish, standings,
 engagement and tally.
 

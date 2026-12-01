@@ -1,7 +1,6 @@
 # Chess — شطرنج
 
-**Status:** being built (`docs/design/2026-10-23-chess-design.md`). The row is
-`coming-soon` until a table can be played to its end.
+**Status:** playable. The engine and the board are built (`backend/src/engines/chess/`).
 
 Canonical ruleset: the [FIDE Laws of Chess](https://handbook.fide.com/chapter/E012023) (in force
 from 1 January 2023), articles 1 to 6 and 9, as an online game plays them: what over the board needs

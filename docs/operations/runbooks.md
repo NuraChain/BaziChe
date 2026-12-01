@@ -2,8 +2,7 @@
 
 The server watches itself and the work it is behind on, and says when something crosses a line a
 person should act on. Each alert below is what it means, what to look at, and what to do. The
-numbers are the ones `backend/src/ops/measures.ts` judges against; why each is what it is, is in
-`docs/design/2026-10-28-operations-design.md` (3.3).
+numbers are the ones `backend/src/core/ops/measures.ts` judges against.
 
 ## Where an alert is said
 
@@ -165,7 +164,7 @@ the log keeps who closed it and why.
 ## System players
 
 Seats the server plays at public quick-play tables, so a person is not left waiting
-(`docs/design/2026-11-17-system-players-design.md`). Players and spectators see an AI label beside server-controlled seats, including
+(`backend/src/api/system/`). Players and spectators see an AI label beside server-controlled seats, including
 on finished games and profiles. Admin › People also marks these accounts for moderators and above.
 The System players page needs the `system` ability (an admin's). A match with one
 moves no rating and makes no market, and for the people in it counts for no invite, no

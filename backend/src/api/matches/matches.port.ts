@@ -72,7 +72,7 @@ export function createMatchPort({ match, asMatch, logged, startPushed, courtesy,
          * and log for no seat, never a matter of when they look: a live board tells a watcher
          * strictly less than it tells any player, and anybody who wanted to coach a player could
          * watch that player's own screen, so the thirty seconds watchers were held back protected
-         * nothing (`docs/design/2026-10-28-live-watch-donations-markets-design.md`).
+         * nothing.
          */
         async watch(me, matchId, rev)
         {

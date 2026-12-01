@@ -1,5 +1,5 @@
 /**
- * What the chain mirrors (docs/design/2026-11-02-nft-design.md): the looks people own, in
+ * What the chain mirrors: the looks people own, in
  * `ArcadeLooks`, and the legendary achievements they earned, in `ArcadeAchievements`. Imports
  * nothing of the server's, so the browser can name a token's state from the same words.
  */

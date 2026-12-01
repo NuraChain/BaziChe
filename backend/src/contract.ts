@@ -48,26 +48,26 @@ export type { CallEnding, CallKind } from './domains/call/rules.ts';
 export { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST, CHANNEL_TEXT_MOST, POLL_ANSWERS_LEAST, POLL_ANSWERS_MOST, POLL_ANSWER_MOST, POLL_QUESTION_MOST } from './api/channels/channels.rules.ts';
 
 // domains/chat/edits
-export { EDIT_HOURS } from './domains/chat/edits.ts';
+export { EDIT_HOURS } from './api/chat/chat.edits.ts';
 
 // domains/chat/envelope
-export { PROTOCOL, epochCommitment, epochConfirmationText, fileAad, label, messageAad, recipientList, voiceAad } from './domains/chat/envelope.ts';
-export type { MessageAad } from './domains/chat/envelope.ts';
+export { PROTOCOL, epochCommitment, epochConfirmationText, fileAad, label, messageAad, recipientList, voiceAad } from './api/chat/chat.envelope.ts';
+export type { MessageAad } from './api/chat/chat.envelope.ts';
 
 // domains/chat/files
-export { FILE_ALBUM_LEAST, FILE_ALBUM_MOST, FILE_CAPTION_MOST, FILE_MOST, FILE_NAME_MOST, FILE_PHOTO_MOST, FILE_PHOTO_SIDE, FILE_THUMB_MOST, albumMarkOf, sentFileOf } from './domains/chat/files.ts';
-export type { AlbumMark, FileAs, FileRefusal, SentFile } from './domains/chat/files.ts';
+export { FILE_ALBUM_LEAST, FILE_ALBUM_MOST, FILE_CAPTION_MOST, FILE_MOST, FILE_NAME_MOST, FILE_PHOTO_MOST, FILE_PHOTO_SIDE, FILE_THUMB_MOST, albumMarkOf, sentFileOf } from './api/chat/chat.files.ts';
+export type { AlbumMark, FileAs, FileRefusal, SentFile } from './api/chat/chat.files.ts';
 
 // domains/chat/pages
-export { MEDIA_PAGE, THREAD_MOST, THREAD_PAGE, threadSize } from './domains/chat/pages.ts';
-export type { MediaKind } from './domains/chat/pages.ts';
+export { MEDIA_PAGE, THREAD_MOST, THREAD_PAGE, threadSize } from './api/chat/chat.pages.ts';
+export type { MediaKind } from './api/chat/chat.pages.ts';
 
 // domains/chat/refusals
-export { isMessageRefusal } from './domains/chat/refusals.ts';
+export { isMessageRefusal } from './api/chat/chat.refusals.ts';
 
 // domains/chat/voice
-export { VOICE_FILE_MOST, VOICE_MOST_MS, VOICE_WAVE_BARS } from './domains/chat/voice.ts';
-export type { VoiceRefusal } from './domains/chat/voice.ts';
+export { VOICE_FILE_MOST, VOICE_MOST_MS, VOICE_WAVE_BARS } from './api/chat/chat.voice.ts';
+export type { VoiceRefusal } from './api/chat/chat.voice.ts';
 
 // domains/device/recovery
 export { RECOVERY_PROTOCOL, recoveryChallenge } from './api/devices/devices.recovery.ts';
@@ -274,7 +274,7 @@ export { scopeFor } from './domains/table/voices.ts';
 export type { VoiceScope } from './domains/table/voices.ts';
 
 // schemas
-export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, ChatMessage, ConversationSummary, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, EpochState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
+export type { AdminCheck, AdminChecks, AdminInvites, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPersonInvites, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, CallHistory, CallView, CallsState, DonationPaying, DonationPlayers, DonationView, Donations, DonationsState, GameSummary, InviteBoard, InviteEarnings, InviteListed, InviteSummary, InvitedPeople, LeaderboardWindow, LiveCounts, MarketChoice, MarketPaying, MarketPositionView, MarketPositions, MarketView, MarketsState, MatchProof, MatchView, MatchWatch, PartyInvite, PartyState, PartyView, SeasonView, ShopBalance, ShopCollectionView, ShopEarnings, ShopOrderView, ShopOrders, ShopPurchase, ShopState, SiteNotice, StaffList, StaffLog, StakeTerms, Standing, TableLinkAudience, TableMoney, TableSeat, TableStatus, TableSummary, VaultGame, VaultGames, VaultState, VoiceChatState, WatchableTables } from './schemas.ts';
 
 export type { WalletCall } from './core/lib/wire.ts';
 export type { MatchLog, MatchPlay } from './engines/engines.schema.ts';
@@ -298,3 +298,7 @@ export type { AchievementFamily, AchievementLadder, AchievementRarity, Achieveme
 export type { GroupLinkFace, GroupLinks, GroupLog, GroupMembers, GroupPrivacy, GroupReport, GroupReports, GroupRequests, GroupSummary } from './api/groups/groups.types.ts';
 
 export type { ChannelPost, ChannelSummary } from './api/channels/channels.types.ts';
+
+export type { ChatMessage, ConversationSummary } from './api/chat/chat.types.ts';
+
+export type { EpochState } from './api/chat/chat.contract.ts';

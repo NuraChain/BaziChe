@@ -1,9 +1,9 @@
 import { BadRequestError, ConflictError, ForbiddenError, HttpError, NotFoundError } from '@azerothjs/http';
 import { In, IsNull, type DataSource, type EntityManager } from 'typeorm';
 
-import { EDIT_HOURS } from './edits.ts';
-import { MESSAGE_REFUSALS } from './refusals.ts';
-import { FILE_REACHED_BY_ME, fileNamed } from './file-rules.ts';
+import { EDIT_HOURS } from './chat.edits.ts';
+import { MESSAGE_REFUSALS } from './chat.refusals.ts';
+import { FILE_REACHED_BY_ME, fileNamed } from './chat.file-rules.ts';
 import {
     FILE_DAY_BYTES,
     FILE_HOLD_MINUTES,
@@ -15,9 +15,9 @@ import {
     FILE_SEALED_MOST,
     type FileAs,
     type FileRefusal
-} from './files.ts';
-import type { Franking } from './franking.ts';
-import { MEDIA_PAGE, THREAD_PAGE, type MediaKind } from './pages.ts';
+} from './chat.files.ts';
+import type { Franking } from './chat.franking.ts';
+import { MEDIA_PAGE, THREAD_PAGE, type MediaKind } from './chat.pages.ts';
 import {
     VOICE_DAY_BYTES,
     VOICE_FILE_LEAST,
@@ -26,24 +26,24 @@ import {
     VOICE_PENDING_MOST,
     VOICE_REFUSALS,
     type VoiceRefusal
-} from './voice.ts';
+} from './chat.voice.ts';
 
 import { cursorFor, cursorOf, instantOf, keyOf, keysetAfter, olderThan, type Keyed } from '../../core/lib/keyset.ts';
 import { firstRow, rowsOf } from '../../core/lib/rows.ts';
-import { ChatFile } from '../../entities/chat-file.entity.ts';
-import { ConversationMember } from '../../entities/conversation-member.entity.ts';
-import { ConversationPin } from '../../entities/conversation-pin.entity.ts';
-import { Conversation } from '../../entities/conversation.entity.ts';
-import { Device } from '../../api/devices/entities/device.entity.ts';
+import { ChatFile } from './entities/chat-file.entity.ts';
+import { ConversationMember } from './entities/conversation-member.entity.ts';
+import { ConversationPin } from './entities/conversation-pin.entity.ts';
+import { Conversation } from './entities/conversation.entity.ts';
+import { Device } from '../devices/entities/device.entity.ts';
 import { Table } from '../../entities/table.entity.ts';
-import { Message, type MessageKind } from '../../entities/message.entity.ts';
-import { User } from '../../api/auth/entities/user.entity.ts';
-import { VoiceNote } from '../../entities/voice-note.entity.ts';
-import { VoicePlay } from '../../entities/voice-play.entity.ts';
-import type { MessageRefusal } from '../../api/friends/friends.policy.ts';
-import type { SocialService } from '../../api/friends/friends.service.ts';
-import { GROUP_REFUSALS } from '../../api/groups/groups.refusals.ts';
-import { PINS_MOST, SWITCH_COLUMNS, SWITCHES, mayIn, type GroupRight, type GroupRole } from '../../api/groups/groups.roles.ts';
+import { Message, type MessageKind } from './entities/message.entity.ts';
+import { User } from '../auth/entities/user.entity.ts';
+import { VoiceNote } from './entities/voice-note.entity.ts';
+import { VoicePlay } from './entities/voice-play.entity.ts';
+import type { MessageRefusal } from '../friends/friends.policy.ts';
+import type { SocialService } from '../friends/friends.service.ts';
+import { GROUP_REFUSALS } from '../groups/groups.refusals.ts';
+import { PINS_MOST, SWITCH_COLUMNS, SWITCHES, mayIn, type GroupRight, type GroupRole } from '../groups/groups.roles.ts';
 
 export interface ConversationRow
 {

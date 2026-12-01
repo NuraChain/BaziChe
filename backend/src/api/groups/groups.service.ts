@@ -3,8 +3,8 @@ import { randomBytes } from 'node:crypto';
 import { ConflictError, ForbiddenError, HttpError, NotFoundError, ValidationError } from '@azerothjs/http';
 import type { DataSource, EntityManager } from 'typeorm';
 
-import { ConversationMember } from '../../entities/conversation-member.entity.ts';
-import { Conversation } from '../../entities/conversation.entity.ts';
+import { ConversationMember } from '../chat/entities/conversation-member.entity.ts';
+import { Conversation } from '../chat/entities/conversation.entity.ts';
 import { Friendship } from '../friends/entities/friendship.entity.ts';
 import { GroupBan } from './entities/group-ban.entity.ts';
 import { GroupEvent } from './entities/group-event.entity.ts';

@@ -5,8 +5,8 @@ import type { Logger } from '@azerothjs/logger';
 import type { DataSource } from 'typeorm';
 
 import { buildApi } from './api.ts';
-import { FILE_REFUSALS, FILE_SEALED_MOST } from './domains/chat/files.ts';
-import { VOICE_FILE_MOST, VOICE_REFUSALS } from './domains/chat/voice.ts';
+import { FILE_REFUSALS, FILE_SEALED_MOST } from './api/chat/chat.files.ts';
+import { VOICE_FILE_MOST, VOICE_REFUSALS } from './api/chat/chat.voice.ts';
 import { avatarFile } from './api/profile/profile.avatar.ts';
 import { achievementMedal, achievementMetadata, lookMetadata } from './api/nfts/nfts.metadata.ts';
 import { sameSiteWrites } from './core/http/origin.ts';

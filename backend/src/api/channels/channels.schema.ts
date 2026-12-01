@@ -1,6 +1,6 @@
 import { enumOf, object, number, array, boolean } from '@azerothjs/schema';
 import { string } from '../../core/lib/wire.ts';
-import { FILE_AS } from '../../domains/chat/files.ts';
+import { FILE_AS } from '../chat/chat.files.ts';
 import { CHANNEL_PRIVACY, CHANNEL_ROLES, CHANNEL_POST_KINDS, POLL_QUESTION_MOST, POLL_ANSWERS_MOST, POLL_ANSWER_MOST, CHANNEL_TEXT_MOST, CHANNEL_NAME_MOST, CHANNEL_BIO_MOST } from './channels.rules.ts';
 
 export const channelPrivacy = enumOf(CHANNEL_PRIVACY);

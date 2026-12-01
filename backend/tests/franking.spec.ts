@@ -1,8 +1,8 @@
 import { createHmac, hkdfSync, randomBytes } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 
-import { frankContext } from '../src/domains/chat/envelope.ts';
-import { createFranking, discloses } from '../src/domains/chat/franking.ts';
+import { frankContext } from '../src/api/chat/chat.envelope.ts';
+import { createFranking, discloses } from '../src/api/chat/chat.franking.ts';
 
 /**
  * Franking, as the server performs it.

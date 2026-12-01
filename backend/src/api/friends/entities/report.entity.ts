@@ -1,8 +1,8 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { ChatFile } from '../../../entities/chat-file.entity.ts';
-import { Message } from '../../../entities/message.entity.ts';
+import { ChatFile } from '../../chat/entities/chat-file.entity.ts';
+import { Message } from '../../chat/entities/message.entity.ts';
 import { User } from '../../auth/entities/user.entity.ts';
-import { VoiceNote } from '../../../entities/voice-note.entity.ts';
+import { VoiceNote } from '../../chat/entities/voice-note.entity.ts';
 
 export type ReportCategory = 'harassment' | 'spam' | 'cheating' | 'inappropriate' | 'other';
 

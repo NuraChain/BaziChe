@@ -1,6 +1,6 @@
 import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { ConversationEpoch } from './conversation-epoch.entity.ts';
-import { Device } from '../api/devices/entities/device.entity.ts';
+import { Device } from '../../devices/entities/device.entity.ts';
 
 /**
  * One copy of an epoch key, wrapped for one recipient device.

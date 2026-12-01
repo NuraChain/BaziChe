@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { THREAD_MOST, THREAD_PAGE, threadSize } from '../src/domains/chat/pages.ts';
+import { THREAD_MOST, THREAD_PAGE, threadSize } from '../src/api/chat/chat.pages.ts';
 
 describe('how much of a thread one read may ask for', () =>
 {

@@ -1,7 +1,7 @@
 import { ForbiddenError, NotFoundError } from '@azerothjs/http';
 import type { WriteListener } from '../../core/realtime/live.ts';
-import { discloses, type createFranking } from '../../domains/chat/franking.ts';
-import type { createChatService } from '../../domains/chat/service.ts';
+import { discloses, type createFranking } from '../chat/chat.franking.ts';
+import type { createChatService } from '../chat/chat.service.ts';
 import type { createGroupService } from '../groups/groups.service.ts';
 import type { createParties } from '../../domains/party/parties.ts';
 import { worn } from '../../domains/shop/looks.ts';

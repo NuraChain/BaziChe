@@ -2,7 +2,7 @@ import { webcrypto, type webcrypto as WebCrypto } from 'node:crypto';
 import type { DataSource } from 'typeorm';
 import { privateKeyToAccount } from 'viem/accounts';
 
-import { pairKeyOf } from '../../domains/chat/service.ts';
+import { pairKeyOf } from '../../api/chat/chat.service.ts';
 import { deviceText } from '../../api/auth/auth.signature.ts';
 import { deviceIdFrom } from '../../api/devices/devices.id.ts';
 import { SWITCH_COLUMNS, SWITCH_DEFAULTS, SWITCHES } from '../../api/groups/groups.roles.ts';

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { ConflictError, ForbiddenError, HttpError, NotFoundError, ValidationError } from '@azerothjs/http';
 import { IsNull, Not, type DataSource, type EntityManager } from 'typeorm';
 
-import { Conversation } from '../../entities/conversation.entity.ts';
+import { Conversation } from '../../api/chat/entities/conversation.entity.ts';
 import { Escrow } from '../../entities/escrow.entity.ts';
 import { Game } from '../../entities/game.entity.ts';
 import { GameRule } from '../../entities/game-rule.entity.ts';
@@ -12,7 +12,7 @@ import type { TableMode } from '../../entities/table.entity.ts';
 import type { TableLinkAudience, TablePrivacy, TableStatus } from '../../schemas.ts';
 import { keyedQueue } from '../../core/lib/keyed-queue.ts';
 import { firstRow } from '../../core/lib/rows.ts';
-import { ConversationMember } from '../../entities/conversation-member.entity.ts';
+import { ConversationMember } from '../../api/chat/entities/conversation-member.entity.ts';
 import { QuickTable } from '../../entities/quick-table.entity.ts';
 import { StakeConsent } from '../../entities/stake-consent.entity.ts';
 import { TableStake } from '../../entities/table-stake.entity.ts';

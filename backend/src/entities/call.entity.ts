@@ -1,7 +1,7 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 import type { CallEnding, CallKind, CallState } from '../domains/call/rules.ts';
-import { Conversation } from './conversation.entity.ts';
+import { Conversation } from '../api/chat/entities/conversation.entity.ts';
 import { User } from '../api/auth/entities/user.entity.ts';
 
 /**

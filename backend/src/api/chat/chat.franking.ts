@@ -1,6 +1,6 @@
 import { createHmac, hkdfSync, timingSafeEqual } from 'node:crypto';
 
-import { frankContext, type FrankContext } from './envelope.ts';
+import { frankContext, type FrankContext } from './chat.envelope.ts';
 
 /**
  * The server's half of franking: one MAC on the way in, one check on the way out.

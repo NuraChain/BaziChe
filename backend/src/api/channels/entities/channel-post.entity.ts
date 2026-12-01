@@ -1,9 +1,9 @@
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import type { SentFile } from '../../../domains/chat/files.ts';
+import type { SentFile } from '../../chat/chat.files.ts';
 import { CHANNEL_TEXT_MOST, type ChannelPostKind, type Poll } from '../channels.rules.ts';
 import { Channel } from './channel.entity.ts';
-import { ChatFile } from '../../../entities/chat-file.entity.ts';
+import { ChatFile } from '../../chat/entities/chat-file.entity.ts';
 import { User } from '../../auth/entities/user.entity.ts';
 
 /**

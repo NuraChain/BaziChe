@@ -6,7 +6,7 @@ import '../src/entities/index.ts';
 
 import { GAME_SEEDS } from '../src/core/db/seed-reference.ts';
 import { RUNGS } from '../src/api/profile/achievements/achievements.families.ts';
-import { FILE_AS } from '../src/domains/chat/files.ts';
+import { FILE_AS } from '../src/api/chat/chat.files.ts';
 import type { Plan } from '../src/engines/shared/judge.ts';
 import { NOTICES, NOTICE_OF } from '../src/api/notifications/notifications.notices.ts';
 import { quickOf, seatsByDefault } from '../src/domains/table/quick.ts';

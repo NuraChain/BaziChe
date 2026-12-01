@@ -51,7 +51,7 @@ import { createIdentityService } from './domains/identity/service.ts';
 import { createInviteService, noInvite } from './domains/invite/service.ts';
 import { isAdminAddress } from './domains/identity/admin.ts';
 import { createProfileSponsorship } from './domains/identity/sponsor.ts';
-import { may, ownersOf, shownOwnersOf, type Ability, type GrantedRole } from './domains/admin/roles.ts';
+import { may, ownersOf, shownOwnersOf, type Ability, type GrantedRole, type AbleTo } from './domains/admin/roles.ts';
 import { createPeopleService } from './domains/admin/people.ts';
 import { createLiveService, type Call, type Online } from './domains/admin/live.ts';
 import { createPlayService, stuckKindOf, type Stuck } from './domains/admin/play.ts';
@@ -81,7 +81,6 @@ import { createReconciler, type ReconcileSweep } from './domains/reconcile/servi
 import type { Books } from './core/chain/rpc.ts';
 import { createShopService } from './domains/shop/service.ts';
 import { createReportsService } from './domains/admin/reports.ts';
-import { createSupportService } from './domains/support/service.ts';
 import { createStaffService, record, staffRefusal } from './domains/admin/staff.ts';
 import { rateOf, setUsdRate, usdRate } from './domains/stake/rate.ts';
 import { createVaultAdmin } from './domains/stake/admin.ts';
@@ -111,6 +110,7 @@ import type {
 } from './schemas.ts';
 import type { MatchPlay } from './engines/engines.schema.ts';
 import { matchView } from './schemas.ts';
+import { createSupportPort } from './api/support/support.port.ts';
 
 /**
  * Builds the real implementations behind `Ports`.
@@ -1578,8 +1578,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
     const team = createStaffService(db, shownOwners);
 
     const accounts = createPeopleService(db, owners, shownOwners, config.origin);
-
-    const tickets = createSupportService(db);
     const desk = createReportsService(db, shownOwners);
 
     const plays = createPlayService(db, owners, shownOwners);
@@ -1630,7 +1628,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             : { id: row.id, handle: row.handle, role, address: row.address === null ? null : getAddress(row.address) };
     };
 
-    const ableTo = async (me: string, ability: Ability) =>
+    const ableTo: AbleTo = async (me: string, ability: Ability) =>
     {
         const actor = await staffOf(me);
 
@@ -3484,24 +3482,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             }
         },
 
-        support: {
-            mine: (me, query) => tickets.list(me, query),
-            open: (me, input) => tickets.open(me, input),
-            thread: (me, id, before) => tickets.thread(me, id, before),
-            reply: (me, id, input) => tickets.change(id, me, input),
-            queue: async (me, query) => await ableTo(me, 'support') === null ? null : tickets.list(null, query),
-            read: async (me, id, before) => await ableTo(me, 'support') === null ? null : tickets.thread(null, id, before),
-            async answer(me, id, input)
-            {
-                const actor = await ableTo(me, 'support');
-                return actor === null ? null : tickets.change(id, actor, input);
-            },
-            async close(me, id)
-            {
-                const actor = await ableTo(me, 'support');
-                return actor === null ? null : tickets.change(id, actor, null);
-            }
-        },
+        support: createSupportPort({ ableTo, db }),
         social: {
             async graph(me)
             {

@@ -1,4 +1,4 @@
-import type { SupportCreate, SupportList, SupportListQuery, SupportReply, SupportThread } from './schemas.ts';
+import type { SupportPort } from './api/support/support.types.ts';
 import type { Principal } from './core/http/auth.ts';
 import type {
     AchievementLadder,
@@ -1085,16 +1085,7 @@ export interface AdminPort
 /** Every port the API declaration may reach. One member per domain. */
 export interface Ports
 {
-    support: {
-        mine(me: string, query: SupportListQuery): Promise<SupportList>;
-        open(me: string, input: SupportCreate): Promise<{ id: string } | null>;
-        thread(me: string, id: string, before?: string): Promise<SupportThread | null>;
-        reply(me: string, id: string, input: SupportReply): Promise<{ id: string } | null>;
-        queue(me: string, query: SupportListQuery): Promise<SupportList | null>;
-        read(me: string, id: string, before?: string): Promise<SupportThread | null>;
-        answer(me: string, id: string, input: SupportReply): Promise<{ id: string } | null>;
-        close(me: string, id: string): Promise<{ id: string } | null>;
-    };
+    support: SupportPort;
     meta: MetaPort;
     catalogue: CataloguePort;
     identity: IdentityPort;

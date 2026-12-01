@@ -246,8 +246,8 @@ export { NAMES_MAX, PEOPLE_FOUND_MAX, SEARCH_FROM, searchNeedle } from './domain
 export { ESCROW_STATES, MAX_STAKE_NURA, MAX_STAKE_WEI, MIN_TABLE_STAKE_WEI, STAKE_LADDER, STAKE_STEP_WEI, cutOf, feeFor, potOf, shareOf } from './domains/stake/policy.ts';
 
 // domains/support/rules
-export { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES } from './domains/support/rules.ts';
-export type { SupportStatus } from './domains/support/rules.ts';
+export { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES } from './api/support/support.rules.ts';
+export type { SupportStatus } from './api/support/support.rules.ts';
 
 // domains/system/rules
 export { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST, isSkill } from './domains/system/rules.ts';

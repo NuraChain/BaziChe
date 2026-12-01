@@ -1,8 +1,8 @@
 import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
 
-import { User } from './user.entity.ts';
+import { User } from '../../../entities/user.entity.ts';
 
-import { SUPPORT_STATES, type SupportStatus } from '../domains/support/rules.ts';
+import { SUPPORT_STATES, type SupportStatus } from '../support.rules.ts';
 
 @Entity('support_tickets')
 @Index('support_tickets_owner', ['ownerId', 'updatedAt'])

@@ -1,10 +1,11 @@
 import { NotFoundError } from '@azerothjs/http';
 import { feature, reply } from '@azerothjs/http/api';
 
+import { onlyAdmin } from './core/http/found.ts';
 import { clearSessionCookie, offChain, readSessionToken, requireSession, sessionCookie } from './core/http/auth.ts';
 import type { Ports } from './ports.ts';
 import {
-    supportCreate, supportReply, supportRef, supportThreadQuery, supportThread, supportListQuery, supportList,
+
     achievementLadder,
     leaderboard,
     leaderboardQuery,
@@ -267,12 +268,14 @@ import {
     voiceChatState,
     partyState
 } from './schemas.ts';
+import { supportReply, supportRef, supportThreadQuery, supportThread, supportListQuery, supportList } from './api/support/support.schema.ts';
 import { cursorQuery } from './core/lib/wire.ts';
 import { sinceQuery } from './core/lib/wire.ts';
 import { ack } from './core/lib/wire.ts';
 import { langQuery } from './core/lib/wire.ts';
 import { walletCall } from './core/lib/wire.ts';
 import { NAMES_MAX, PEOPLE_FOUND_MAX } from './domains/social/names.ts';
+import { supportRoutes } from './api/support/support.routes.ts';
 
 /**
  * The whole API, declared once.
@@ -316,16 +319,6 @@ function asSignedIn<T extends object>(found: T, guest: boolean): T & { guest?: t
 export function buildApi(ports: Ports)
 {
     const session = requireSession((request) => ports.identity.principal(request));
-
-    const onlyAdmin = <T>(answer: T | null) =>
-    {
-        if (answer === null)
-        {
-            throw new NotFoundError('Nothing there.');
-        }
-
-        return answer;
-    };
 
     return {
         meta: feature('/meta', (routes) => ({
@@ -1023,17 +1016,7 @@ export function buildApi(ports: Ports)
             claimSent: routes.post('/claims/sent', { input: marketClaimSentInput, output: marketPositions },
                 (context) => ports.markets.claimSent(context.principal.userId, context.input.hash, context.input.positions))
         })),
-
-        support: feature('/support', [session], (routes) => ({
-            mine: routes.get('/tickets', { query: supportListQuery, output: supportList },
-                (ctx) => ports.support.mine(ctx.principal.userId, ctx.query)),
-            open: routes.post('/tickets', { input: supportCreate, output: supportRef },
-                async (ctx) => onlyAdmin(await ports.support.open(ctx.principal.userId, ctx.input))),
-            thread: routes.get('/tickets/:id', { query: supportThreadQuery, output: supportThread },
-                async (ctx) => onlyAdmin(await ports.support.thread(ctx.principal.userId, ctx.params.id, ctx.query.before))),
-            reply: routes.post('/tickets/:id/replies', { input: supportReply, output: supportRef },
-                async (ctx) => onlyAdmin(await ports.support.reply(ctx.principal.userId, ctx.params.id, ctx.input)))
-        })),
+        ...supportRoutes(ports, session),
 
         social: feature('/social', [session], (routes) => ({
             /** Everything about my own relationships: friends, both request directions, blocks, mutes. */

@@ -99,3 +99,6 @@ export function requireSession(lookup: PrincipalLookup)
         return { principal };
     });
 }
+
+/** The guard `requireSession` builds: what a module's routes are handed to put a feature behind a session. */
+export type SessionGuard = ReturnType<typeof requireSession>;

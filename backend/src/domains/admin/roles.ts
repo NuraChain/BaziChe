@@ -152,3 +152,15 @@ export const RATING_HOME = 1200;
 export const SEASON_KEEPS = 0.5;
 
 export const SEASON_NAME_MOST = 60;
+
+/** Someone on the staff, as a check that let them through answers them. */
+export interface StaffActor
+{
+    id: string;
+    handle: string;
+    role: StaffRole;
+    address: `0x${ string }` | null;
+}
+
+/** Who `me` is on the staff when they may do `ability`; null when they are not on it or may not. */
+export type AbleTo = (me: string, ability: Ability) => Promise<StaffActor | null>;

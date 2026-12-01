@@ -1,10 +1,11 @@
 import { HttpError } from '@azerothjs/http';
 import { LessThan, type DataSource } from 'typeorm';
 
-import { SupportMessage, SupportTicket } from '../../entities/index.ts';
-import type { SupportCreate, SupportListQuery, SupportReply } from '../../schemas.ts';
-import { record, type Actor } from '../admin/staff.ts';
-import { MESSAGES_PER_PAGE, SUPPORT_ID, TICKETS_PER_PAGE } from './rules.ts';
+import { SupportMessage } from './entities/support-message.entity.ts';
+import { SupportTicket } from './entities/support-ticket.entity.ts';
+import type { SupportCreate, SupportListQuery, SupportReply } from './support.types.ts';
+import { record, type Actor } from '../../domains/admin/staff.ts';
+import { MESSAGES_PER_PAGE, SUPPORT_ID, TICKETS_PER_PAGE } from './support.rules.ts';
 
 const summary = (row: SupportTicket) => ({
     id: row.id,

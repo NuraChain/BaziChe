@@ -1,15 +1,14 @@
 /**
- * `npm run check`: the quick gate while working. The same typechecks as `azeroth check` and the
- * server's spec typecheck, with what each can keep between runs kept, and the two halves side by side.
+ * `npm run check`: the quick gate while working. The server's typecheck and its spec typecheck,
+ * with what each can keep between runs kept.
  *
  * - The server's typechecks are incremental, each with a `.tsbuildinfo` of its own under
  *   `node_modules/.cache/check/`. Never the server's tsconfig: `azeroth build` emits through that
  *   file, and a build that shares a `.tsbuildinfo` with a check that emits nothing can believe it
  *   is already up to date (`backend/tsconfig.json` says so beside `useDefineForClassFields`).
- * - The browser's typecheck (`azeroth-tsc`) keeps nothing, so it runs whole, beside the server.
  *
- * Each half runs its steps in turn, so no more than two TypeScript programs are in memory at once.
- * What a step printed is held and shown under its name once it ends, so two halves never interleave.
+ * The steps run in turn, so no more than one TypeScript program is in memory at once. What a step
+ * printed is held and shown under its name once it ends.
  */
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -22,15 +21,11 @@ const cache = at('node_modules/.cache/check/');
 mkdirSync(cache, { recursive: true });
 
 const TSC = at('node_modules/typescript/bin/tsc');
-const AZEROTH_TSC = at('node_modules/@azerothjs/language-server/dist/tsc-cli.js');
 
 const LANES = [
     [
         { label: 'api typecheck', cwd: 'backend', script: TSC, args: ['--noEmit', '-p', 'tsconfig.json', '--incremental', '--tsBuildInfoFile', `${ cache }backend.tsbuildinfo`] },
         { label: 'api specs typecheck', cwd: 'backend', script: TSC, args: ['--noEmit', '-p', 'tsconfig.test.json', '--incremental', '--tsBuildInfoFile', `${ cache }backend-tests.tsbuildinfo`] }
-    ],
-    [
-        { label: 'web typecheck', cwd: 'frontend', script: AZEROTH_TSC, args: [] }
     ]
 ];
 

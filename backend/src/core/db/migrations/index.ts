@@ -11,7 +11,7 @@ import { RemoveInvites1796138796556 } from './1796138796556-RemoveInvites.ts';
  * Every migration, oldest first, listed by hand: a glob would resolve against the working directory
  * and pick up a stale compiled file, as `data-source.ts` explains of the entities.
  *
- * Each is named `<milliseconds>-<Name>.ts` by `npm run migration:new <Name>`, which also adds it
+ * Each is named `<milliseconds>-<Name>.ts` by `npm run backend:migration:new <Name>`, which also adds it
  * here. Timestamps rather than 0001, 0002: two people adding a migration the same day would both
  * write 0002. `migrate.spec.ts` holds the folder and this list to one another.
  *

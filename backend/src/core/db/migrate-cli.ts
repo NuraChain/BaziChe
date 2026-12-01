@@ -5,7 +5,7 @@ import { loadServerConfig } from '../env.ts';
 import { migrate, migrationSource, targetOf } from './migrate.ts';
 
 /**
- * `npm run migrate`: what every start does to the database, by hand (`migrate.ts`). A start does it
+ * `npm run backend:migrate`: what every start does to the database, by hand (`migrate.ts`). A start does it
  * anyway; this is for a database a person wants brought up to date without starting the server.
  */
 loadServerConfig();

@@ -19,7 +19,7 @@ export function migrationSourceOf(name: string, at: number, up: readonly Stateme
     return [
         `import type { MigrationInterface, QueryRunner } from 'typeorm';`,
         ``,
-        `/** Written by npm run migration:new ${ name }. Read it before it ships: it runs on every database at its next start. */`,
+        `/** Written by npm run backend:migration:new ${ name }. Read it before it ships: it runs on every database at its next start. */`,
         `export class ${ kind } implements MigrationInterface`,
         `{`,
         `    name = '${ kind }';`,

@@ -69,13 +69,13 @@ Two changes need a person, because the entities cannot say them:
   file, which runs before the start's own change:
 
   ```sh
-  npm run migration:new -- RenameChannelTopic   # writes backend/src/core/db/migrations/<time>-RenameChannelTopic.ts
+  npm run backend:migration:new -- RenameChannelTopic   # writes backend/src/core/db/migrations/<time>-RenameChannelTopic.ts
   ```
 
   It writes the difference as a starting point: edit it to move the rows, read it, and commit it
   with the entity.
 
-`npm run migrate` does what a start does, without starting; `npm run schema:sync` is still there for
+`npm run backend:migrate` does what a start does, without starting; `npm run backend:schema:sync` is still there for
 a development database to be reset to the entities.
 
 After the restart: Admin › Overview should say nothing needs you, and the server's log should hold

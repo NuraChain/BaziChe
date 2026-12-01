@@ -9,7 +9,7 @@ import { migrationSource } from '../core/db/migrate.ts';
 import { MIGRATION_NAME, migrationSourceOf, registered } from './migration-file.ts';
 
 /**
- * `npm run migration:new <Name>`: a migration file written from what the entities say and this
+ * `npm run backend:migration:new <Name>`: a migration file written from what the entities say and this
  * database does not yet hold, for a change whose rows must move, which a start cannot do by itself
  * (`migrate.ts`). Change the entity, run this against the development database, edit the file to
  * move the rows, start the server (which applies it), commit both.
@@ -26,7 +26,7 @@ const say = (line: string) => process.stdout.write(`${ line }\n`);
 
 if (!MIGRATION_NAME.test(name))
 {
-    say('Name it in PascalCase, a word of 3 to 64 letters and digits: npm run migration:new AddChannelTopic');
+    say('Name it in PascalCase, a word of 3 to 64 letters and digits: npm run backend:migration:new AddChannelTopic');
     process.exit(1);
 }
 
@@ -39,7 +39,7 @@ try
 {
     if (await migrator.showMigrations())
     {
-        say('A migration is still pending on this database: start the server once, or npm run migrate, then ask again.');
+        say('A migration is still pending on this database: start the server once, or npm run backend:migrate, then ask again.');
         process.exit(1);
     }
 

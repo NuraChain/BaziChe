@@ -75,7 +75,7 @@ async function migrateDatabase(log: Logger)
         log.error('the database could not be brought to this version', {
             reason: error instanceof Error ? error.message : String(error),
             ...(code.startsWith('23') || code.startsWith('22') || code === '42804'
-                ? { fix: 'the rows in the database cannot take this change as they are (a NOT NULL column with no default on a table that has rows, a value that does not cast): it was rolled back and nothing moved. Give the column a default in its entity, or add a migration file that moves the rows (npm run migration:new), and start again' }
+                ? { fix: 'the rows in the database cannot take this change as they are (a NOT NULL column with no default on a table that has rows, a value that does not cast): it was rolled back and nothing moved. Give the column a default in its entity, or add a migration file that moves the rows (npm run backend:migration:new), and start again' }
                 : {})
         });
         process.exit(1);

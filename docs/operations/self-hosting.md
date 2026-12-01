@@ -206,7 +206,7 @@ docker run -d --name baziche --restart unless-stopped --env-file .env -p 127.0.0
     -v baziche-logs:/app/.logs baziche
 ```
 
-The second migrates the database, as `npm run migrate` does and as every start does anyway; run it
+The second migrates the database, as `npm run backend:migrate` does and as every start does anyway; run it
 by itself to see the migrations through before the server starts (take a dump first). A container's `127.0.0.1` is its own, so inside one the server binds `0.0.0.0`:
 write `HOST=0.0.0.0` in the `.env` the container is given, since it wins over the image's, and point
 `DATABASE_URL` at a Postgres the container can reach. Publish the port to the proxy alone, as above.

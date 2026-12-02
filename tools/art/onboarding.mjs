@@ -55,9 +55,7 @@ const VECTORS = [
 /** The order the onboarding shows them in; the first is the one it starts with. */
 const FACES = {
     'hoodie': '01-hoodie',
-    'white-hoodie': '02-white-hoodie',
-    'glasses': '03-glasses',
-    'bun': '04-bun'
+    'white-hoodie': '02-white-hoodie'
 };
 
 /**

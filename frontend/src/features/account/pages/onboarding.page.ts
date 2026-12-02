@@ -12,7 +12,7 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
 /** The starter faces in `public/faces`, cut by `tools/art/onboarding.mjs`. The first is chosen to begin with. */
-export const FACES = ['hoodie', 'white-hoodie', 'glasses', 'bun'] as const;
+export const FACES = ['hoodie', 'white-hoodie'] as const;
 
 type Face = typeof FACES[number];
 
@@ -134,7 +134,7 @@ export default function OnboardingPage()
         const choice = (one: () => Face, index: () => number) =>
             h('label',
                 {
-                    class: 'group/face relative aspect-square min-w-0 flex-1 cursor-pointer',
+                    class: 'group/face relative aspect-square w-[calc((100cqw-1.5rem)*0.21)] cursor-pointer',
                     'data-on': () => face() === one() ? '' : undefined
                 },
                 h('input', {
@@ -237,7 +237,7 @@ export default function OnboardingPage()
                         art('hero-rim', FILL))),
 
                 h('form', { class: 'mt-4 flex w-full flex-col', novalidate: true, onSubmit: (event: Event) => void start(event) },
-                    h('fieldset', { class: 'm-0 flex min-w-0 gap-2 border-0 p-0' },
+                    h('fieldset', { class: 'm-0 flex min-w-0 justify-center gap-2 border-0 p-0' },
                         h('legend', { class: 'sr-only' }, () => locale.t('onboarding.face')),
                         For({ each: [...FACES], key: (one) => one, children: choice })),
 

@@ -2,7 +2,7 @@ import type { WalletApi } from '../stores/wallet.store.ts';
 import type { WalletFailure } from './wallet.ts';
 
 /** Why this browser's wallet cannot send a call the server composed for the account signed in. */
-export type SendRefusal = 'rejected' | 'unavailable' | 'wrong-chain' | 'locked' | 'asking' | 'no-wallet' | 'wrong-account' | 'wallet-failed';
+export type SendRefusal = 'rejected' | 'unavailable' | 'wrong-chain' | 'locked' | 'asking' | 'no-wallet' | 'wrong-account' | 'wallet-failed' | 'no-funds';
 
 export const REFUSAL_OF: Record<WalletFailure, SendRefusal> = {
     'no-wallet': 'no-wallet',
@@ -13,6 +13,7 @@ export const REFUSAL_OF: Record<WalletFailure, SendRefusal> = {
     unavailable: 'unavailable',
     busy: 'unavailable',
     suspended: 'unavailable',
+    funds: 'no-funds',
     unknown: 'wallet-failed'
 };
 

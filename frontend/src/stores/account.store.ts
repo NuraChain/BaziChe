@@ -3,6 +3,7 @@ import { createStore, type Getter } from 'azerothjs';
 import { client, type Account } from '../api.ts';
 
 import type { Person } from '../data/person.ts';
+import { browserAddress, heldBrowserKey } from '../lib/browser-wallet.ts';
 import { shortAddress } from '../lib/wallet.ts';
 import { useSession } from './session.store.ts';
 
@@ -45,8 +46,8 @@ export interface AccountApi
     user: Getter<Person | null>;
     address: Getter<string | null>;
 
-    /** Signed in as a guest, with everything on chain off (`lib/guest.ts`). */
-    guest: Getter<boolean>;
+    /** Signed in with the wallet this browser holds the key to (`lib/browser-wallet.ts`), so the key can be exported here. */
+    inBrowser: Getter<boolean>;
 
     /**
      * Writes the display name and the bio, and adopts what the server answers with.
@@ -76,7 +77,13 @@ export const useAccount = createStore((): AccountApi =>
     return {
         user: () => personFor(session.account()),
         address: () => session.account()?.address ?? null,
-        guest: () => session.account()?.guest === true,
+        inBrowser: () =>
+        {
+            const held = heldBrowserKey();
+            const signedIn = session.account()?.address;
+
+            return held !== null && signedIn !== undefined && browserAddress(held) === signedIn.toLowerCase();
+        },
 
         adoptWallet(account)
         {

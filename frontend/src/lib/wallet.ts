@@ -13,7 +13,7 @@ export interface Eip1193Provider
     providers?: Eip1193Provider[];
 }
 
-export type WalletFailure = 'no-wallet' | 'rejected' | 'unauthorized' | 'pending' | 'chain' | 'unavailable' | 'busy' | 'suspended' | 'unknown';
+export type WalletFailure = 'no-wallet' | 'rejected' | 'unauthorized' | 'pending' | 'chain' | 'unavailable' | 'busy' | 'suspended' | 'funds' | 'unknown';
 
 export interface AnnouncedWallet
 {
@@ -102,6 +102,7 @@ const REJECTED = 4001;
 const UNAUTHORIZED = 4100;
 const UNRECOGNISED_CHAIN = 4902;
 const ALREADY_PENDING = -32002;
+const SERVER_ERROR = -32000;
 
 export async function permitted(provider: Eip1193Provider)
 {
@@ -201,6 +202,11 @@ export function failureOf(error: unknown): WalletFailure
     if (code === UNRECOGNISED_CHAIN)
     {
         return 'chain';
+    }
+    // No code says "not enough to pay"; wallets send JSON-RPC's generic server error with the node's words.
+    if (code === SERVER_ERROR && /insufficient funds|not enough NURA/i.test((error as { message?: string }).message ?? ''))
+    {
+        return 'funds';
     }
     return 'unknown';
 }

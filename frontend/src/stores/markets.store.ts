@@ -32,7 +32,8 @@ const SEND_COPY: Record<SendRefusal, MessageKey> = {
     asking: 'vault.asking',
     'no-wallet': 'vault.noWallet',
     'wrong-account': 'vault.wrongAccount',
-    'wallet-failed': 'vault.walletFailed'
+    'wallet-failed': 'vault.walletFailed',
+    'no-funds': 'wallet.error.funds'
 };
 
 export type Step = 'preparing' | 'wallet' | 'chain' | 'done' | 'failed';

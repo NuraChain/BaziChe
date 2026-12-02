@@ -2,7 +2,7 @@ import { createStore, createSignal, untrack, type Getter } from 'azerothjs';
 
 import { NURA_CHAIN, chainIsConfigured } from '../data/chain.ts';
 import { keyStore, type DeviceKeys } from '../lib/device-keys.ts';
-import { GUEST_RDNS, guestAddress, guestKey, guestProvider, heldGuest, isGuestProvider, keepGuest } from '../lib/guest.ts';
+import { BROWSER_WALLET_RDNS, browserAddress, browserKey, browserWalletProvider, heldBrowserKey, isBrowserWallet, keepBrowserKey } from '../lib/browser-wallet.ts';
 import {
     detect,
     discoverWallets,
@@ -47,22 +47,22 @@ export interface WalletApi
     suspension: Getter<Suspended | null>;
     onNuraChain: Getter<boolean>;
 
-    /** Whether the provider in use is this browser's guest key rather than a wallet (`lib/guest.ts`). */
-    guest: Getter<boolean>;
+    /** Whether the provider in use is this browser's own wallet rather than an extension (`lib/browser-wallet.ts`). */
+    inBrowser: Getter<boolean>;
     connect(): Promise<Account | null>;
 
     /**
-     * Signs in as a guest: with `secret` when one was imported, otherwise with the key this browser
-     * already holds, made now if it holds none. Null when nothing can be kept here to sign with.
+     * Signs in with the browser wallet: with `secret` when one was imported, otherwise with the key
+     * this browser already holds, made now if it holds none. Null when nothing can be kept here to sign with.
      */
-    connectAsGuest(secret?: string): Promise<Account | null>;
+    connectInBrowser(secret?: string): Promise<Account | null>;
 
     /**
-     * Takes the guest key back up after a reload, for a guest session on `address`: the session
+     * Takes the browser wallet back up after a reload, for a session on `address`: the session
      * outlives the page, and the device messages it signs later need the key in hand. False when
      * this browser holds no key for that address.
      */
-    resumeGuest(address: string): boolean;
+    resumeInBrowser(address: string): boolean;
 
     /**
      * Asks the connected wallet to sign a message the SERVER composed.
@@ -146,14 +146,14 @@ export const useWallet = createStore(() =>
     const [failure, setFailure] = createSignal<WalletFailure | null>(null);
     const [suspension, setSuspension] = createSignal<Suspended | null>(null);
     const [present, setPresent] = createSignal(detect() !== null);
-    const [guest, setGuest] = createSignal(false);
+    const [inBrowser, setInBrowser] = createSignal(false);
 
     let injected: Eip1193Provider | null = detect();
 
-    /** An extension announcing itself later must not take the place of a guest key that was chosen. */
+    /** An extension announcing itself later must not take the place of the browser wallet once chosen. */
     const rediscover = () =>
     {
-        if (isGuestProvider(injected))
+        if (isBrowserWallet(injected))
         {
             return;
         }
@@ -283,7 +283,7 @@ export const useWallet = createStore(() =>
         name: () => walletName(untrack(() => (present() ? injected : null))),
         failure,
         suspension,
-        guest,
+        inBrowser,
 
         onNuraChain: () => !chainIsConfigured() || chainId().toLowerCase() === NURA_CHAIN.chainId.toLowerCase(),
 
@@ -447,10 +447,9 @@ export const useWallet = createStore(() =>
             setAddress(account);
             setChainId(await readChainId(wallet).catch(() => ''));
 
-            const asGuest = isGuestProvider(wallet);
+            const own = isBrowserWallet(wallet);
 
-            // A guest key is on no chain, so there is nothing to switch.
-            if (chainIsConfigured() && !asGuest)
+            if (chainIsConfigured())
             {
                 if (!(await switchChain(wallet, NURA_CHAIN)))
                 {
@@ -510,8 +509,7 @@ export const useWallet = createStore(() =>
                         address: account,
                         nonce: challenge.nonce,
                         signature,
-                        providerRdns: asGuest ? GUEST_RDNS : rdnsOf(wallet),
-                        ...(asGuest ? { guest: true } : {}),
+                        providerRdns: own ? BROWSER_WALLET_RDNS : rdnsOf(wallet),
                         ...(keys === null ? {} : { device: { ...keys, label } })
                     }
                 });
@@ -556,52 +554,52 @@ export const useWallet = createStore(() =>
             }
         },
 
-        async connectAsGuest(secret)
+        async connectInBrowser(secret)
         {
-            const key = secret ?? guestKey();
+            const key = secret ?? browserKey();
 
-            if (key === null || (secret !== undefined && !keepGuest(secret)))
+            if (key === null || (secret !== undefined && !keepBrowserKey(secret)))
             {
-                why('guest', 'this browser keeps nothing, so a guest key would be gone on the next visit');
+                why('browser wallet', 'this browser keeps nothing, so its key would be gone on the next visit');
                 setFailure('unknown');
                 setStatus('error');
                 return null;
             }
 
-            api.adopt(guestProvider(key));
+            api.adopt(browserWalletProvider(key));
             return api.connect();
         },
 
-        resumeGuest(signedIn)
+        resumeInBrowser(signedIn)
         {
-            const held = heldGuest();
+            const held = heldBrowserKey();
 
-            if (held === null || guestAddress(held) !== signedIn.toLowerCase())
+            if (held === null || browserAddress(held) !== signedIn.toLowerCase())
             {
                 return false;
             }
 
-            if (!isGuestProvider(injected))
+            if (!isBrowserWallet(injected))
             {
-                api.adopt(guestProvider(held));
+                api.adopt(browserWalletProvider(held));
             }
-            setAddress(guestAddress(held));
+            setAddress(browserAddress(held));
             setStatus('connected');
             return true;
         },
 
         adopt(next)
         {
-            const asGuest = isGuestProvider(next);
+            const own = isBrowserWallet(next);
 
-            // An extension's listeners are let go of, so its account changing says nothing about a guest.
-            if (asGuest)
+            // An extension's listeners are let go of, so its account changing says nothing about this wallet.
+            if (own)
             {
                 listening?.();
             }
 
             injected = next;
-            setGuest(asGuest);
+            setInBrowser(own);
             setPresent(next !== null);
             setStatus('idle');
             setAddress(null);
@@ -711,7 +709,7 @@ export const useWallet = createStore(() =>
         {
             release();
             injected = detect();
-            setGuest(false);
+            setInBrowser(false);
             setPresent(injected !== null);
             setStatus('idle');
             setAddress(null);

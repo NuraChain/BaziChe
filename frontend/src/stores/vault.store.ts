@@ -21,7 +21,8 @@ export const VAULT_COPY: Record<VaultOutcome, MessageKey> = {
     asking: 'vault.asking',
     'no-wallet': 'vault.noWallet',
     'wrong-account': 'vault.wrongAccount',
-    'wallet-failed': 'vault.walletFailed'
+    'wallet-failed': 'vault.walletFailed',
+    'no-funds': 'wallet.error.funds'
 };
 
 const RECEIPT_WAIT_MS = 1_500;

@@ -30,7 +30,7 @@ export type RecordSync = 'off' | 'none' | 'current' | 'stale';
  */
 export type PublishOutcome =
     | 'published' | 'rejected' | 'reverted' | 'pending' | 'unavailable' | 'wrong-chain'
-    | 'locked' | 'asking' | 'no-wallet' | 'wrong-account' | 'wallet-failed' | 'sponsor-limit';
+    | 'locked' | 'asking' | 'no-wallet' | 'wrong-account' | 'wallet-failed' | 'sponsor-limit' | 'no-funds';
 
 export const PUBLISH_COPY: Record<PublishOutcome, MessageKey> = {
     published: 'chain.published',
@@ -44,7 +44,8 @@ export const PUBLISH_COPY: Record<PublishOutcome, MessageKey> = {
     'no-wallet': 'chain.noWallet',
     'wrong-account': 'chain.wrongAccount',
     'wallet-failed': 'chain.walletFailed',
-    'sponsor-limit': 'chain.sponsorLimit'
+    'sponsor-limit': 'chain.sponsorLimit',
+    'no-funds': 'wallet.error.funds'
 };
 
 const REFUSAL: Record<WalletFailure, PublishOutcome> = {
@@ -56,6 +57,7 @@ const REFUSAL: Record<WalletFailure, PublishOutcome> = {
     unavailable: 'unavailable',
     busy: 'unavailable',
     suspended: 'unavailable',
+    funds: 'no-funds',
     unknown: 'wallet-failed'
 };
 

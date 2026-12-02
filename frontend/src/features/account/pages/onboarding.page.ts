@@ -191,7 +191,7 @@ export default function OnboardingPage()
             h('div',
                 {
                     class: [
-                        'flex justify-end pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]',
+                        'flex justify-center pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]',
                         'pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]'
                     ].join(' ')
                 },

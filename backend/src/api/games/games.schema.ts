@@ -20,14 +20,7 @@ export const tableRules = object({
     clocks: array(enumOf(CLOCKS))
 });
 
-/**
- * A game as the server defines it.
- *
- * No `anchor`, `rotation`, `table` or `set`: those are 3D scene geometry for the landing page's
- * market, they change only when a Blender script changes, and that route is `render: 'static'` -
- * it must paint with no JavaScript and no server. The client merges this row with its own
- * geometry by id.
- */
+/** A game as the server defines it. The client merges this row with its own `data/games.ts` by id. */
 export const gameSummary = object({
     id: string(),
     slug: string(),

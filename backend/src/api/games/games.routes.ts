@@ -29,7 +29,7 @@ export function gamesRoutes(ports: { catalogue: CataloguePort; match: MatchPort 
     return {
         catalogue: feature('/catalogue', (routes) => ({
             /**
-             * The game catalogue. Unguarded on purpose - the signed-out landing page lists games
+             * The game catalogue. Unguarded on purpose - a signed-out reader is shown the games
              * too, and nothing here is anyone's private data.
              */
             games: routes.get('/games', { output: gameList }, () => ports.catalogue.games()),

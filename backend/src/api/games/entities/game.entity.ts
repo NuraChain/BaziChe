@@ -12,11 +12,6 @@ export type GameStatus = 'available' | 'coming-soon' | 'disabled';
 /**
  * A game, as the PRODUCT defines it.
  *
- * Deliberately NOT here: `anchor`, `rotation`, `table`, `set`, `accent`. Those are scene geometry
- * for the 3D market on the landing page, they change only when a Blender script changes, and the
- * landing route is `render: 'static'` — it must paint with no JavaScript and no server. They stay
- * in `frontend/src/data/games.ts`, and the client merges the two by id.
- *
  * There is deliberately no inverse `rule` property. Game and GameRule reference each other, and a
  * pair of entity modules that import each other is a TDZ error the moment TypeORM loads them
  * ("Cannot access 'GameRule' before initialization") — the relation thunks are lazy, the ES module

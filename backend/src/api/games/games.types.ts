@@ -37,7 +37,7 @@ export interface CataloguePort
      * How many people are at a table of each game right now, counted.
      *
      * Unguarded like the rest of the catalogue: it is a count of open public tables, which is what
-     * a landing page shows a stranger to say the place is alive.
+     * a public page shows a stranger to say the place is alive.
      */
     live(): Promise<LiveCounts>;
 }

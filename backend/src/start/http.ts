@@ -100,7 +100,7 @@ export async function startHttp({ config, log, ports, hub, ops, monitor }: HttpS
 
         // The reverse proxy owns the edge: TLS and HSTS, the security headers, compressing what the
         // app writes, and the per-address ceilings on /api and /ws. What stays here is the app's own.
-        ...(ssr === undefined ? [] : [precompressed(CLIENT_DIR, ['/assets/', '/world/'])]),
+        ...(ssr === undefined ? [] : [precompressed(CLIENT_DIR, ['/assets/'])]),
 
         // The two routes a signed-out caller makes rows and accounts with keep a tight ceiling of
         // their own, beside the proxy's.

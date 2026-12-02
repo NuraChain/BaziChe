@@ -53,14 +53,46 @@ rewrites the backend ones when the backend changes.
 | `backend-realtime` | `skills/backend-realtime/SKILL.md` | Use when adding or changing a WebSocket frame, a frame handler, the hub, presence, calls or voice over the socket, or a live notice sent after a write: how frames are parsed, limited, handled and sent. |
 | `backend-runtime` | `skills/backend-runtime/SKILL.md` | Use when changing how the backend is built, started or stopped, the HTTP pipeline in start/http.ts, or anything the reverse proxy is relied on for: the build, main.ts and the start/ stages, and the proxy contract. |
 | `backend-testing` | `skills/backend-testing/SKILL.md` | Use when writing, moving or running backend specs, or when one fails: the vitest modes, where specs live, the Postgres specs that only run when asked, the specs that read source as text, and which slow ones time out under load. |
-| `frontend-ui` | `skills/frontend-ui/SKILL.md` | Use when adding or changing anything the user sees in frontend/src: a page, a component, a class, a colour, a size, a motion or a layout. Styling is done with Tailwind classes in the .ts component, never in a .css file, and a piece more than one feature could use lives in components/ui. |
+| `frontend-structure` | `skills/frontend-structure/SKILL.md` | Use when adding, moving or deciding where a file goes in frontend/src, adding a route or a feature, or importing across folders: the app, features, shared and engine layers, what may import what, how a feature's routes reach the router, and the chunks the build keeps apart. |
+| `frontend-ui` | `skills/frontend-ui/SKILL.md` | Use when adding or changing anything the user sees in frontend/src: a page, a component, a class, a colour, a size, a motion or a layout. Styling is done with Tailwind classes in the .ts component, never in a .css file, and a piece more than one feature could use lives in shared/ui. |
 
 ## Frontend
 
 AzerothJS components written as plain TypeScript (`componentScope` and `h()`, no templates and no compiler),
-styled with Tailwind CSS v4. Before changing anything the user sees, load `frontend-ui`.
+styled with Tailwind CSS v4, grouped by feature the way `backend/src/api` is grouped by module. Before
+adding or moving a file, or importing across folders, load `frontend-structure`; before changing anything
+the user sees, load `frontend-ui`.
 
-- `npm run check --workspace frontend` typechecks it; `npx vitest run` in `frontend/` runs its specs.
-- Style with Tailwind classes in the component. No new `.css` file and no new rule in `styles/app.css`;
-  a theme token goes in `styles/tokens.css`, a shared utility in `styles/base.css`.
-- A component more than one feature can use lives in `frontend/src/components/ui/`.
+### Layout of `frontend/src`
+
+| Folder | Holds |
+|---|---|
+| `app/` | The entries (`main.ts`, `entry.server.ts`), `App.ts`, `routes.ts` (only spreads the features' routes), `shell/` (the frame every `/app` page sits in) and the error pages |
+| `features/<name>/` | One feature (`account`, `admin`, `calls`, `channels`, `chat`, `donate`, `games`, `groups`, `market`, `notifications`, `shop`, `social`, `support`, `wallet`): `components/`, `pages/`, `stores/`, `services/`, `lib/`, `data/` as it needs them, and `routes.ts` |
+| `shared/` | What no one feature owns: `ui/`, `api/` (the client, the socket, the connection), `crypto/`, `i18n/`, `lib/`, `data/`, `stores/`, `styles/`, `icons/` |
+| `engine/` | The game tables: `core/` (stage, vfx, sound, motion, pointer, layout, bridge, scenes), `looks/`, and one folder per game |
+| `locales/` | The message catalogues |
+
+### Commands (from the repo root)
+
+| Command | What it does |
+|---|---|
+| `npm run check --workspace frontend` | typechecks the frontend |
+| `npm run frontend:test` | every frontend spec (`npx vitest run` in `frontend/` does the same) |
+| `npm run build` | the client, the server render and `tools/budgets.mjs` |
+
+### Hard rules
+
+- `app` imports `features`, which import `shared` and `engine`; `engine` may import `shared`. `shared/` and
+  `engine/` never import a feature or `app/`, and no feature imports `app/`. A piece two layers both need
+  moves down into `shared/`. `frontend/tests/boundaries.spec.ts` enforces this.
+- A feature's routes live in its `routes.ts`, each page behind `chunk(() => import(...))`; `app/routes.ts`
+  only spreads them, with the `/app` catch-all last.
+- A file that `tools/budgets.mjs` or `tools/art/` names by path (the lazy rules, the boards and scene
+  registries, the stage, the vfx, the sound packs) moves with its path updated there too.
+- Moving a file is `git mv` and fixed imports, never a rename or a logic change in the same commit.
+- Style with Tailwind classes in the component. No new `.css` file and no new rule in `shared/styles/app.css`;
+  a theme token goes in `shared/styles/tokens.css`, a shared utility in `shared/styles/base.css`.
+- A component more than one feature can use lives in `frontend/src/shared/ui/`.
+- The server's address is decided only in `shared/api/`, so the app can also run as its own SPA and in a
+  Tauri shell.

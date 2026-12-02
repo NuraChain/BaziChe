@@ -1,0 +1,26 @@
+import { createMemo, Show, h, componentScope } from 'azerothjs';
+
+import type { Notification } from '../../api.ts';
+import type { Person } from '../../data/person.ts';
+import Icon from '../../icons/icon.component.ts';
+import { NOTIFICATION_ICON } from '../../lib/notifications.ts';
+import Avatar from '../ui/avatar.component.ts';
+
+export default function NotificationLead(props: { item: Notification; person: Person | null })
+{
+    return componentScope(() =>
+    {
+        const known = createMemo(() => props.person !== null);
+
+        return Show({
+            get when() { return known(); },
+            fallback: () => h('span',
+                {
+                    class: 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-raised text-accent'
+                },
+                Icon({ get name() { return NOTIFICATION_ICON[props.item.kind]; }, get size() { return 18; } })
+            ),
+            children: () => Avatar({ get person() { return props.person; }, size: 'md' })
+        });
+    });
+}

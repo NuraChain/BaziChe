@@ -40,7 +40,7 @@ interface GameSeed
  * `status` answers "can a table of this game be opened?", and the answer is yes: the lobby, the
  * seats, the invites and the chat all work. What does not exist is a RULES ENGINE - nothing deals
  * a card or rolls a die - and that absence is the table's own business, shown by
- * `table-placeholder.component.azeroth`, not the catalogue's.
+ * `table-placeholder.component.ts`, not the catalogue's.
  *
  * Marking them `coming-soon` would be the opposite lie from marking them playable: it would hide
  * a working lobby behind a disabled card. `coming-soon` is for a game whose row exists before its

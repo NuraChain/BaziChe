@@ -1,6 +1,6 @@
 import { createPageRenderer } from '@azerothjs/kit/ssr';
 
-import App from './App.azeroth';
+import App from './App.ts';
 import { site as arSite } from './locales/ar/site.ts';
 import { site as esSite } from './locales/es/site.ts';
 import { site as faSite } from './locales/fa/site.ts';

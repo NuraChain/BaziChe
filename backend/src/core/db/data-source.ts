@@ -16,7 +16,7 @@ import { queueRunners } from '../lib/one-at-a-time.ts';
  * Entities and migrations are explicit arrays, never globs. TypeORM resolves a glob against
  * `process.cwd()` rather than against this file, so a glob silently yields nothing from any
  * other working directory, and a stale `.js` left in dist by a deleted entity gets resurrected.
- * An explicit import also makes `azeroth check` fail loudly when an entity is renamed.
+ * An explicit import also makes the typecheck fail loudly when an entity is renamed.
  */
 export const dataSource = new DataSource({
     type: 'postgres',

@@ -65,7 +65,7 @@ export async function openViewer(start: Message, carried?: { from: number; playi
 {
     try
     {
-        const module = await import('../components/chat/media-viewer.component.azeroth');
+        const module = await import('../components/chat/media-viewer.component.ts');
         const { list, older } = walk ?? threadWalk(start.conversationId);
 
         await useOverlay().open(

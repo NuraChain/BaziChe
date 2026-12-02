@@ -11,7 +11,7 @@ const SHEET = 'call-view';
  */
 export function openCallView()
 {
-    void import('../components/call/call-view.component.azeroth')
+    void import('../components/call/call-view.component.ts')
         .then((module) => useOverlay().open(module.default, {}, { label: useLocale().t('call.view.label'), id: SHEET }))
         .catch((error: unknown) => useToasts().show({ kind: 'warning', text: useLocale().t(whyFailed(error)), dedupe: SHEET }));
 }

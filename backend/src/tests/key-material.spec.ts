@@ -15,7 +15,7 @@ const PUBLISHED = new Set(Array.from({ length: 20 }, (_, addressIndex) =>
 // `tests` holds specs, which ship nothing: what ships is read without them, and the specs on their own below.
 const SKIP = new Set(['node_modules', 'out', '.vite', 'public', 'bed-src', 'sound-src', 'tests']);
 
-const TEXT = /\.(ts|mjs|js|cjs|azeroth|json|md|sh|example)$/;
+const TEXT = /\.(ts|mjs|js|cjs|json|md|sh|example)$/;
 
 /** Thirty-two bytes written as hex in a string, with or without 0x: the shape of a private key. */
 const LITERAL = /(['"`])(?:0x)?([0-9a-fA-F]{64})\1/g;

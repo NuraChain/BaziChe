@@ -1,7 +1,7 @@
 import { render } from 'azerothjs';
 
 import { useParty } from '../../stores/party.store.ts';
-import PartyInvite from './party-invite.component.azeroth';
+import PartyInvite from './party-invite.component.ts';
 
 export function begin()
 {
@@ -9,7 +9,7 @@ export function begin()
     const host = document.createElement('div');
 
     document.body.append(host);
-    render(() => PartyInvite({}), host);
+    render(() => PartyInvite(), host);
 
     return () =>
     {

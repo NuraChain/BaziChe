@@ -1,4 +1,3 @@
-import { azeroth } from '@azerothjs/compiler';
 import tailwindcss from '@tailwindcss/vite';
 import { isAbsolute, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -68,11 +67,9 @@ export default defineConfig(({ command, isSsrBuild, mode }) =>
     const api = command === 'serve' && mode !== 'test' ? `127.0.0.1:${ apiPort(mode) }` : '';
 
     return {
-        // A test run is a dev server to the compiler, which then type-checks every component as it
-        // compiles it: most of a full `azeroth-tsc` pass, again on every run. Types are checked
-        // by `azeroth-tsc`; the tests check behaviour. No spec imports a stylesheet, so Tailwind
-        // is left out of them too.
-        plugins: [azeroth({ typeCheck: mode !== 'test' }), ...(mode === 'test' ? [] : [tailwindcss()]), shareOrigin(), ...(isSsrBuild === true ? [] : [chunkModules()])],
+        // Components are plain TypeScript, so vite needs no compiler of its own. No spec imports a
+        // stylesheet, so Tailwind is left out of the tests.
+        plugins: [...(mode === 'test' ? [] : [tailwindcss()]), shareOrigin(), ...(isSsrBuild === true ? [] : [chunkModules()])],
 
         cacheDir: '../node_modules/.vite',
 
@@ -80,9 +77,8 @@ export default defineConfig(({ command, isSsrBuild, mode }) =>
 
         resolve:
         {
-            // THE failure this prevents is silent. Every compiled .azeroth module imports
-            // `azerothjs/internal`, whose signal graph, owner stack and scheduler are module-level
-            // singletons; two copies in one bundle means two independent reactive graphs, so
+            // THE failure this prevents is silent. Every component imports `azerothjs`, whose signal
+            // graph, owner stack and scheduler are module-level singletons; two copies in one bundle means two independent reactive graphs, so
             // effects never fire and onCleanup never runs - and nothing throws. dedupe pins one.
             //
             // It survives the framework moving from a `file:` junction to a registry pin: npm already

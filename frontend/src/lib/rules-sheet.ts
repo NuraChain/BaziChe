@@ -12,7 +12,7 @@ export async function openRules(game: GameId)
 {
     try
     {
-        const module = await import('../components/games/rules-sheet.component.azeroth');
+        const module = await import('../components/games/rules-sheet.component.ts');
 
         await useOverlay().open(module.default, { game }, { label: useLocale().t('rules.title'), id: 'rules-sheet' }).closed;
     }

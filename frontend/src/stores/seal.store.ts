@@ -61,7 +61,7 @@ export const useSeal = createStore((): SealApi =>
          * conversation.
          *
          * `seal-state.ts` documents `pending` as being for "the first moments of a cold load", and
-         * `seal-notice.component.azeroth` already noted in prose that it "now flips on every
+         * `seal-notice.component.ts` already noted in prose that it "now flips on every
          * refetch" and worked around the consequence. This is the source of both.
          *
          * `chat.page` gates its own thread loading the same way (`threadLoading() && messages.length

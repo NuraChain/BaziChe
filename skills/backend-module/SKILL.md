@@ -92,4 +92,4 @@ plain prose say WHY, often naming the failure a choice prevents. Spec names read
   `frontend/src`.
 - `backend/src/tests/app.spec.ts` builds the app with fake ports and checks the manifest and errors.
 - Renaming a route key, schema field or refusal word breaks the frontend: run the frontend's typecheck
-  (`npx azeroth check`) too.
+  (`npm run check --workspace frontend`) too.

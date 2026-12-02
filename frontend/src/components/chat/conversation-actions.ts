@@ -9,7 +9,7 @@ import { usePeople } from '../../stores/people.store.ts';
 import { useSocial } from '../../stores/social.store.ts';
 import type { ChatAction } from './actions.ts';
 import { othersOf } from './chat-title.ts';
-import ExpirySheet from './expiry-sheet.component.azeroth';
+import ExpirySheet from './expiry-sheet.component.ts';
 
 /**
  * What can be done with a conversation, for the sheet a held row opens and the menu a right click

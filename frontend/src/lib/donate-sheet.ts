@@ -8,7 +8,7 @@ export async function giveTo(match: string, to: string, name: string)
 {
     try
     {
-        const module = await import('../components/donate/donate-sheet.component.azeroth');
+        const module = await import('../components/donate/donate-sheet.component.ts');
 
         await useOverlay().open(module.default, { match, to }, { label: useLocale().t('donate.action', { name }), id: 'donate-sheet' }).closed;
     }

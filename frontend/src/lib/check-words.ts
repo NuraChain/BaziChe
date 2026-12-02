@@ -1,6 +1,6 @@
 import type { CheckFamily, CheckKind, CheckResolution } from '../../../backend/src/contract.ts';
 import type { AdminCheck } from '../../../backend/src/contract.ts';
-import type { SaidPart } from '../components/admin/said.component.azeroth';
+import type { SaidPart } from '../components/admin/said.component.ts';
 import { GAMES } from '../data/games.ts';
 import type { IconName } from '../icons/all.ts';
 import type { MessageKey } from '../locales/en.ts';

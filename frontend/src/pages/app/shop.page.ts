@@ -1,0 +1,276 @@
+import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
+
+import { BUNDLES, COLLECTION_BLURBS } from '../../../../backend/src/contract.ts';
+import FeatureOff from '../../components/app/feature-off.component.ts';
+import Page from '../../components/app/page.component.ts';
+import PageHeader from '../../components/app/page-header.component.ts';
+import LookCard from '../../components/shop/look-card.component.ts';
+import Button from '../../components/ui/button.component.ts';
+import ErrorState from '../../components/ui/error-state.component.ts';
+import FilterBar from '../../components/ui/filter-bar.component.ts';
+import SectionHeading from '../../components/ui/section-heading.component.ts';
+import Skeleton from '../../components/ui/skeleton.component.ts';
+import { NURA_PURCHASE_URL } from '../../data/chain.ts';
+import { GAMES } from '../../data/games.ts';
+import Icon from '../../icons/icon.component.ts';
+import { openLook } from '../../lib/look-sheet.ts';
+import { nuraOf } from '../../lib/nura.ts';
+import { useAddress } from '../../lib/page-param.ts';
+import { SHOP_FILTERS, collectionName, isShopFilter, kindsFor, looksOf } from '../../lib/shop.ts';
+import '../../locales/shop-catalogue.ts';
+import { useLocale } from '../../stores/locale.store.ts';
+import { useShop } from '../../stores/shop.store.ts';
+
+export default function ShopPage()
+{
+    return componentScope(() =>
+    {
+        const locale = useLocale();
+        const shop = useShop();
+        const address = useAddress();
+
+        useHead({ title: () => locale.t('shop.title') });
+        const word = createMemo(() => address.text('for'));
+        const filter = createMemo(() =>
+        {
+            const wordNow = word();
+            return isShopFilter(wordNow) ? wordNow : 'all';
+        });
+        const kinds = createMemo(() => [...kindsFor(filter())]);
+        const held = createMemo(() => shop.state());
+        const awaited = createMemo(() => held() === null && shop.loading());
+        const refused = createMemo(() => held() === null && !shop.loading() && shop.failed());
+        const closed = createMemo(() =>
+        {
+            const heldNow = held();
+            return heldNow !== null && !heldNow.open;
+        });
+        const listed = createMemo(() => held() !== null);
+        const featured = createMemo(() =>
+        {
+            const heldNow = held();
+            return heldNow === null ? 'glow' : heldNow.featured;
+        });
+        const featuredName = createMemo(() => collectionName(featured(), locale));
+        const blurb = createMemo(() => locale.text(COLLECTION_BLURBS[featured()]));
+        const onSale = createMemo(() =>
+        {
+            const heldNow = held();
+            return heldNow === null
+                ? []
+                : heldNow.items.filter((item) => item.sale !== undefined).map((item) => item.id);
+        });
+        const selling = createMemo(() => onSale().length > 0);
+        const wallet = createMemo(() => shop.balance());
+        const counted = createMemo(() => wallet() !== null);
+        const inWallet = createMemo(() => locale.n(nuraOf(wallet()?.wallet ?? '0'), { maximumFractionDigits: 4 }));
+        const unreachedLead = createMemo(() => shop.unreached() ? locale.t('shop.unreached') : undefined);
+        const filters = createMemo(() => SHOP_FILTERS.map((id) => ({
+            id,
+            label: id === 'all' ? locale.t('shop.for.all') : id === 'profile' ? locale.t('shop.for.profile') : locale.t(GAMES.find((game) => game.id === id)?.nameKey ?? 'shop.for.all')
+        })));
+        const see = async (item: string) =>
+        {
+            address.write({ item });
+            await openLook(item);
+            address.write({ item: '' });
+        };
+        onMount(() => {
+            const asked = address.text('item');
+
+            shop.want('balance');
+
+            if (asked !== '')
+            {
+                void see(asked);
+            }
+
+            return shop.listen();
+        });
+
+        return Page({
+            get label() { return locale.t('shop.title'); },
+            onRefresh: () => void shop.refresh(),
+            children: () => [
+                PageHeader({
+                    get title() { return locale.t('shop.title'); },
+                    get lead() { return locale.t('shop.lead'); },
+                    get actions()
+                    {
+                        return h('div', { class: 'flex flex-wrap items-center gap-2' },
+                            Show({
+                                get when() { return counted(); },
+                                children: () => h('span',
+                                    {
+                                        class: 'flex items-baseline gap-1.5 rounded-full border border-line bg-field px-3 py-1.5 text-ui-sm text-muted',
+                                        'data-shop-wallet': true
+                                    },
+                                    h('span', {}, () => locale.t('shop.inWallet')),
+                                    h('span', { class: 'font-semibold text-text' },
+                                        h('span', { class: 'tally' }, () => inWallet()),
+                                        ' NURA'
+                                    )
+                                )
+                            }),
+                            h('a',
+                                {
+                                    target: '_blank',
+                                    rel: 'noreferrer noopener',
+                                    class: 'flex min-h-10 items-center gap-1 rounded-control px-3 text-ui-sm font-semibold text-accent hover:bg-raised coarse:min-h-11',
+                                    href: () => NURA_PURCHASE_URL
+                                },
+                                () => locale.t('shop.getNura'),
+                                Icon({ name: 'forward', get size() { return 14; }, class: 'icon-flip' })
+                            ),
+                            Button({
+                                variant: 'outline',
+                                leading: 'palette',
+                                to: '/app/shop/lab',
+                                children: () => locale.t('shop.lab.door')
+                            }),
+                            Button({
+                                variant: 'outline',
+                                leading: 'sparkles',
+                                to: '/app/shop/collection',
+                                children: () => locale.t('shop.yours')
+                            })
+                        );
+                    }
+                }),
+                Show({
+                    get when() { return awaited(); },
+                    children: () => h('div', { class: 'grid grid-cols-2 gap-3 @2xl:grid-cols-4', 'data-reading': true },
+                        h('span', { class: 'sr-only' }, () => locale.t('common.loading')),
+                        Skeleton({ get lines() { return 4; }, class: 'rounded-panel border border-line bg-field p-4' }),
+                        Skeleton({ get lines() { return 4; }, class: 'rounded-panel border border-line bg-field p-4' }),
+                        Skeleton({ get lines() { return 4; }, class: 'rounded-panel border border-line bg-field p-4' }),
+                        Skeleton({ get lines() { return 4; }, class: 'rounded-panel border border-line bg-field p-4' })
+                    )
+                }),
+                Show({
+                    get when() { return refused(); },
+                    children: () => ErrorState({
+                        get error() { return shop.error(); },
+                        get title() { return locale.t('shop.failed'); },
+                        get lead() { return unreachedLead(); },
+                        onRetry: () => void shop.refresh()
+                    })
+                }),
+                Show({ get when() { return closed(); }, children: () => FeatureOff({ feature: 'shop', class: 'mb-6' }) }),
+                Show({
+                    get when() { return listed(); },
+                    children: () => h('div', { class: 'flex flex-col gap-8' },
+                        h('section',
+                            {
+                                class: 'hero-surface overflow-hidden rounded-hero',
+                                'aria-labelledby': 'shop-featured',
+                                'data-featured': () => featured()
+                            },
+                            h('div',
+                                {
+                                    class: 'grid gap-5 p-5 @xl:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] @xl:items-center @xl:p-7'
+                                },
+                                h('div', { class: 'flex min-w-0 flex-col gap-3' },
+                                    h('p', { class: 'text-ui-sm font-semibold text-gold' },
+                                        () => locale.t('shop.featured')
+                                    ),
+                                    h('div', { class: 'flex min-w-0 items-center gap-3' },
+                                        h('img',
+                                            {
+                                                alt: '',
+                                                width: '56',
+                                                height: '56',
+                                                decoding: 'async',
+                                                class: 'h-12 w-12 shrink-0 @xl:h-14 @xl:w-14',
+                                                src: () => `/sigils/${ featured() }.svg`,
+                                                'data-sigil': () => featured()
+                                            }
+                                        ),
+                                        h('h2',
+                                            { id: 'shop-featured', class: 'title min-w-0 text-ui-3xl @xl:text-ui-4xl' },
+                                            () => featuredName()
+                                        )
+                                    ),
+                                    h('p', { class: 'max-w-[48ch] text-ui-md text-muted' }, () => blurb())
+                                ),
+                                h('div', { class: 'w-full max-w-[15rem] justify-self-center @xl:justify-self-end' },
+                                    LookCard({
+                                        get item() { return `bundle.${ featured() }`; },
+                                        onOpen: (item) => void see(item)
+                                    })
+                                )
+                            )
+                        ),
+                        FilterBar({
+                            get items() { return filters(); },
+                            get value() { return filter(); },
+                            get label() { return locale.t('shop.title'); },
+                            onChange: (id) => address.write({ for: id === 'all' ? '' : id })
+                        }),
+                        Show({
+                            get when() { return selling(); },
+                            children: () => h('section', { 'aria-labelledby': 'shop-sale' },
+                                SectionHeading({
+                                    id: 'shop-sale',
+                                    get title() { return locale.t('shop.section.sale'); }
+                                }),
+                                h('ul', { class: 'grid grid-cols-2 gap-3 @xl:grid-cols-3 @3xl:grid-cols-4' },
+                                    For({
+                                        get each() { return onSale(); },
+                                        key: (item) => item,
+                                        children: (item) => h('li', { class: 'min-w-0' },
+                                            LookCard({
+                                                get item() { return item(); },
+                                                onOpen: (picked) => void see(picked)
+                                            })
+                                        )
+                                    })
+                                )
+                            )
+                        }),
+                        h('section', { 'aria-labelledby': 'shop-bundles' },
+                            SectionHeading({
+                                id: 'shop-bundles',
+                                get title() { return locale.t('shop.section.bundles'); }
+                            }),
+                            h('ul', { class: 'grid grid-cols-2 gap-3 @xl:grid-cols-3 @3xl:grid-cols-4' },
+                                For({
+                                    get each() { return [...BUNDLES]; },
+                                    key: (bundle) => bundle.id,
+                                    children: (bundle) => h('li', { class: 'min-w-0' },
+                                        LookCard({
+                                            get item() { return bundle().id; },
+                                            onOpen: (picked) => void see(picked)
+                                        })
+                                    )
+                                })
+                            )
+                        ),
+                        For({
+                            get each() { return kinds(); },
+                            key: (kind) => kind,
+                            children: (kind) => h('section', { 'aria-labelledby': () => `shop-${ kind() }`, 'data-kind': () => kind() },
+                                SectionHeading({
+                                    get id() { return `shop-${ kind() }`; },
+                                    get title() { return locale.t(`shop.kinds.${ kind() }`); }
+                                }),
+                                h('ul', { class: 'grid grid-cols-2 gap-3 @xl:grid-cols-3 @3xl:grid-cols-4' },
+                                    For({
+                                        get each() { return looksOf(kind()); },
+                                        key: (look) => look.id,
+                                        children: (look) => h('li', { class: 'min-w-0' },
+                                            LookCard({
+                                                get item() { return look().id; },
+                                                onOpen: (picked) => void see(picked)
+                                            })
+                                        )
+                                    })
+                                )
+                            )
+                        })
+                    )
+                })
+            ]
+        });
+    });
+}

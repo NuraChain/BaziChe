@@ -1,6 +1,8 @@
+import type { MountNode } from 'azerothjs';
+
 export interface StripsHand
 {
-    draw: (() => unknown) | null;
+    draw: (() => MountNode) | null;
 }
 
 export function loadStrips(hand: StripsHand, ready: () => void, stops: (() => void)[])

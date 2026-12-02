@@ -8,7 +8,7 @@
     },
     "scripts": {
         "dev": "azeroth dev",
-        "check": "azeroth check",
+        "check": "tsc --noEmit -p tsconfig.json",
         "build": "vite build && vite build --ssr src/entry.server.ts --outDir ../.dist-server && azeroth-kit-prerender --entry ../.dist-server/entry.server.js --client ../.dist-frontend",
         "test": "vitest run",
         "test:watch": "vitest",
@@ -32,15 +32,12 @@
     },
     "devDependencies": {
         "@azerothjs/cli": "2.1.0",
-        "@azerothjs/compiler": "2.1.0",
         "@azerothjs/devtools": "2.1.0",
-        "@azerothjs/language-server": "2.1.0",
-        "@azerothjs/typescript-plugin": "2.1.0",
         "@tailwindcss/vite": "^4.3.5",
         "happy-dom": "^21.0.4",
         "tailwindcss": "^4.3.5",
         "typescript": "^6.0.3",
-        "vite": "^8.4.0",
+        "vite": "^8.4.1",
         "vitest": "^5.1.2"
     }
 }

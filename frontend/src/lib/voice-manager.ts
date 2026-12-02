@@ -7,7 +7,7 @@ const SHEET = 'voice-manager';
 
 export function manageVoice(table: string)
 {
-    void import('../components/voice/voice-manager.component.azeroth')
+    void import('../components/voice/voice-manager.component.ts')
         .then((module) => useOverlay().open(module.default, { table }, { label: useLocale().t('voice.manager.open'), id: SHEET }))
         .catch((error: unknown) => useToasts().show({ kind: 'warning', text: useLocale().t(whyFailed(error)), dedupe: SHEET }));
 }

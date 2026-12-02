@@ -48,11 +48,11 @@ export interface BoardProps
 export type BoardComponent = (props: BoardProps) => MountNode;
 
 export const BOARDS: Readonly<Record<string, () => Promise<{ default: BoardComponent }>>> = {
-    ludo: chunk(() => import('./match-board.component.azeroth')),
-    hokm: chunk(() => import('./hokm-board.component.azeroth')),
-    backgammon: chunk(() => import('./backgammon-board.component.azeroth')),
-    poker: chunk(() => import('./poker-board.component.azeroth')),
-    chess: chunk(() => import('./chess-board.component.azeroth'))
+    ludo: chunk(() => import('./match-board.component.ts')),
+    hokm: chunk(() => import('./hokm-board.component.ts')),
+    backgammon: chunk(() => import('./backgammon-board.component.ts')),
+    poker: chunk(() => import('./poker-board.component.ts')),
+    chess: chunk(() => import('./chess-board.component.ts'))
 };
 
 export const drawable = (game: string) => Object.hasOwn(BOARDS, game);

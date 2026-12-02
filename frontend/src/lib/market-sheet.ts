@@ -8,7 +8,7 @@ export async function openMarket(match: string)
 {
     try
     {
-        const module = await import('../components/market/market-sheet.component.azeroth');
+        const module = await import('../components/market/market-sheet.component.ts');
 
         await useOverlay().open(module.default, { match }, { label: useLocale().t('market.title'), id: 'market-sheet' }).closed;
     }

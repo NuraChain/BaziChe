@@ -1,8 +1,8 @@
 import { useConnection } from '../../stores/connection.store.ts';
 import { sayAtTable } from './notice.ts';
-import Strips from './strips.component.azeroth';
+import Strips from './strips.component.ts';
 
-export const draw = () => Strips({});
+export const draw = () => Strips();
 
 export const begin = () =>
 {

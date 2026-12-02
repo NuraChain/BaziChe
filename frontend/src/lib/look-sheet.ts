@@ -9,7 +9,7 @@ export async function openLook(item: string)
 {
     try
     {
-        const module = await import('../components/shop/look-sheet.component.azeroth');
+        const module = await import('../components/shop/look-sheet.component.ts');
 
         await useOverlay().open(module.default, { item }, { label: itemName(item, useLocale()), id: 'look-sheet' }).closed;
     }

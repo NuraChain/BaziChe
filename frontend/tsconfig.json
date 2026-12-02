@@ -11,12 +11,6 @@
         "isolatedModules": true,
         "noEmit": true,
 
-        /* AzerothJS: real `.azeroth` types inside `.ts` files (tsserver/editors).
-           The command-line gate is `azeroth-tsc` (via `azeroth check`), not `tsc`.
-           In VS Code this plugin only loads under "TypeScript: Select TypeScript Version ->
-           Use Workspace Version"; the bundled compiler refuses third-party plugins. */
-        "plugins": [{ "name": "@azerothjs/typescript-plugin" }],
-
         "strict": true,
         "noUnusedLocals": true,
         "noUnusedParameters": true,

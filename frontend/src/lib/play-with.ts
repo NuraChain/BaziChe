@@ -10,7 +10,7 @@ export const playingWith = () => useOverlay().items().some((entry) => entry.id =
 
 export function playWith(personId: string, teamable: boolean)
 {
-    void import('../components/social/play-with-sheet.component.azeroth')
+    void import('../components/social/play-with-sheet.component.ts')
         .then((module) => useOverlay().open(
             module.default,
             { personId, teamable },

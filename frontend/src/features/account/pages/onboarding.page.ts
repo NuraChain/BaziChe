@@ -249,7 +249,9 @@ export default function OnboardingPage()
                         For({ each: [...FACES], key: (one) => one, children: choice })),
 
                     h('div', { class: 'mt-9 flex flex-col' },
-                        h('label', { class: 'text-ui-base font-semibold', for: 'ob-name' }, () => locale.t('onboarding.name')),
+                        h('div', { class: 'flex flex-wrap items-baseline gap-x-2' },
+                            h('label', { class: 'text-ui-base font-semibold', for: 'ob-name' }, () => locale.t('onboarding.name')),
+                            h('p', { id: 'ob-name-hint', class: 'm-0 text-ui-xs text-night-soft' }, () => locale.t('onboarding.nameHint'))),
                         h('div',
                             {
                                 class: [
@@ -281,8 +283,7 @@ export default function OnboardingPage()
                             })),
                         h('p',
                             { id: 'ob-name-refused', class: 'mt-2 mb-0 text-ui-xs text-night-refused', role: 'alert', hidden: () => !refused() },
-                            () => refused() ? locale.t('onboarding.nameShort') : ''),
-                        h('p', { id: 'ob-name-hint', class: 'mt-2.5 mb-0 text-ui-xs text-night-soft' }, () => locale.t('onboarding.nameHint'))),
+                            () => refused() ? locale.t('onboarding.nameShort') : '')),
 
                     // The glow is drawn eleven units out around a button of 282 by 48, and lies under it.
                     h('div', { class: 'relative mt-5.5' },

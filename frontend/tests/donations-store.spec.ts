@@ -5,7 +5,7 @@ import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import type { Eip1193Provider } from '../src/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import '../src/locales/donate-catalogue.ts';
-import { SETTLE_MS, useDonations } from '../src/stores/donations.store.ts';
+import { SETTLE_MS, useDonations } from '../src/features/donate/stores/donations.store.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/stores/session.store.ts';
 import { useToasts } from '../src/stores/toasts.store.ts';

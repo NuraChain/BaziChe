@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { whyDonate } from '../src/lib/donate.ts';
+import { whyDonate } from '../src/features/donate/lib/donate.ts';
 import { whyFailed } from '../src/lib/failure.ts';
 import { whyMarket } from '../src/lib/market.ts';
 import { whyShop } from '../src/lib/shop.ts';

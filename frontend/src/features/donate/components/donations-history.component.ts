@@ -1,16 +1,16 @@
 import { createSignal, createMemo, createEffect, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import { useDonations, type Side } from '../../stores/donations.store.ts';
-import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
-import EmptyState from '../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../shared/ui/error-state.component.ts';
-import LoadMore from '../../shared/ui/load-more.component.ts';
-import SectionHeading from '../../shared/ui/section-heading.component.ts';
-import Segmented from '../../shared/ui/segmented.component.ts';
-import Skeleton from '../../shared/ui/skeleton.component.ts';
+import { useDonations, type Side } from '../stores/donations.store.ts';
+import { useLocale } from '../../../shared/i18n/locale.store.ts';
+import { usePeople } from '../../../stores/people.store.ts';
+import EmptyState from '../../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../../shared/ui/error-state.component.ts';
+import LoadMore from '../../../shared/ui/load-more.component.ts';
+import SectionHeading from '../../../shared/ui/section-heading.component.ts';
+import Segmented from '../../../shared/ui/segmented.component.ts';
+import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import DonationRow from './donation-row.component.ts';
-import '../../locales/donate-catalogue.ts';
+import '../../../locales/donate-catalogue.ts';
 
 /** NURA sent to the reader while somebody watched their game, and NURA the reader sent players: a page at a time. */
 export default function DonationsHistory(props: { class?: string })

@@ -1,16 +1,16 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
-import { client, type DonationsState, type DonationView } from '../shared/api/api.ts';
-import { attempt } from '../lib/attempt.ts';
+import { client, type DonationsState, type DonationView } from '../../../shared/api/api.ts';
+import { attempt } from '../../../lib/attempt.ts';
 import { heldOf, whyDonate } from '../lib/donate.ts';
-import { createGuesses } from '../lib/guess.ts';
-import { newestRead } from '../lib/newest-read.ts';
-import { runtime } from '../lib/runtime.ts';
-import { REFUSAL_OF, readyToSend, type SendRefusal } from '../lib/wallet-call.ts';
-import type { MessageKey } from '../locales/en.ts';
-import { useAccount } from './account.store.ts';
-import { useRealtime } from '../shared/api/realtime.store.ts';
-import { useWallet } from './wallet.store.ts';
+import { createGuesses } from '../../../lib/guess.ts';
+import { newestRead } from '../../../lib/newest-read.ts';
+import { runtime } from '../../../lib/runtime.ts';
+import { REFUSAL_OF, readyToSend, type SendRefusal } from '../../../lib/wallet-call.ts';
+import type { MessageKey } from '../../../locales/en.ts';
+import { useAccount } from '../../../stores/account.store.ts';
+import { useRealtime } from '../../../shared/api/realtime.store.ts';
+import { useWallet } from '../../../stores/wallet.store.ts';
 
 /** How often a gift on its way is asked about while no ring has come. */
 export const SETTLE_MS = 3_000;

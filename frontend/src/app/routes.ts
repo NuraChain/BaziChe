@@ -3,6 +3,7 @@ import type { PageRoute } from '@azerothjs/kit';
 import { chunk } from '../lib/chunks.ts';
 import { enter, firstSection, requireAbility, requireAnonymous, requireSession, requireStaff, signedOutPerson } from '../lib/guards.ts';
 import { defineMeta } from '../lib/route-meta.ts';
+import { supportAppRoutes } from '../features/support/routes.ts';
 
 export const routes: PageRoute[] = [
     {
@@ -87,8 +88,7 @@ export const routes: PageRoute[] = [
             { path: 'me/nfts', lazy: chunk(() => import('../pages/app/nfts.page.ts')), meta: defineMeta({ title: 'nfts.title', tab: 'me', parent: '/app/me' }) },
             { path: 'me/wallet', lazy: chunk(() => import('../pages/app/wallet.page.ts')), meta: defineMeta({ title: 'vault.title', tab: 'me', parent: '/app/me' }) },
             { path: 'me/wallet/check/:id', lazy: chunk(() => import('../pages/app/check.page.ts')), meta: defineMeta({ title: 'fair.title', tab: 'me', parent: '/app/me/wallet' }) },
-            { path: 'support', lazy: chunk(() => import('../pages/app/support.page.ts')), meta: defineMeta({ title: 'support.title', tab: 'support', parent: '/app/me/settings' }) },
-            { path: 'support/:id', lazy: chunk(() => import('../pages/app/support.page.ts')), meta: defineMeta({ title: 'support.title', tab: 'support', parent: '/app/support' }) },
+            ...supportAppRoutes,
             { path: 'me/settings', lazy: chunk(() => import('../pages/app/settings.page.ts')), meta: defineMeta({ title: 'app.nav.settings', tab: 'settings', parent: '/app/me' }) },
             { path: 'me/devices', lazy: chunk(() => import('../pages/app/devices.page.ts')), meta: defineMeta({ title: 'devices.title', tab: 'settings', parent: '/app/me/settings' }) },
             { path: '*rest', lazy: chunk(() => import('./pages/missing.page.ts')), meta: defineMeta({ title: 'page.missing.title' }) }

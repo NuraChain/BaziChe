@@ -1,11 +1,11 @@
 import { createResource, Link, useNavigate, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES, type SupportStatus } from '../../../../backend/src/contract.ts';
-import { client } from '../../shared/api/api.ts';
-import { useLocale } from '../../shared/i18n/locale.store.ts';
-import Button from '../../shared/ui/button.component.ts';
-import ErrorState from '../../shared/ui/error-state.component.ts';
-import Input from '../../shared/ui/input.component.ts';
+import { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES, type SupportStatus } from '../../../../../backend/src/contract.ts';
+import { client } from '../../../shared/api/api.ts';
+import { useLocale } from '../../../shared/i18n/locale.store.ts';
+import Button from '../../../shared/ui/button.component.ts';
+import ErrorState from '../../../shared/ui/error-state.component.ts';
+import Input from '../../../shared/ui/input.component.ts';
 
 export default function TicketList(props: { staff: boolean; base: string })
 {

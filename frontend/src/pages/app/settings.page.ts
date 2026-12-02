@@ -33,7 +33,7 @@ import { whyFailed } from '../../lib/failure.ts';
 import { REPORT_TONES } from '../../lib/report-status.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useAccount } from '../../stores/account.store.ts';
-import { useDonations } from '../../stores/donations.store.ts';
+import { useDonations } from '../../features/donate/stores/donations.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { pagingFor, visible } from '../../lib/pagination.ts';
 import { usePageParams } from '../../lib/page-param.ts';

@@ -2,7 +2,7 @@ import { useHead, useParams, createMemo, Show, For, h, componentScope } from 'az
 
 import TicketList from './ticket-list.component.ts';
 import TicketThread from './ticket-thread.component.ts';
-import { useLocale } from '../../shared/i18n/locale.store.ts';
+import { useLocale } from '../../../shared/i18n/locale.store.ts';
 
 export default function SupportDesk(props: { staff: boolean })
 {

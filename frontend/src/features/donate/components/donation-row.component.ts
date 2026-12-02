@@ -1,15 +1,15 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { DonationView } from '../../shared/api/api.ts';
-import type { GameId } from '../../data/games.ts';
-import { nuraOf } from '../../lib/nura.ts';
-import type { MessageKey } from '../../locales/en.ts';
-import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
-import Avatar from '../../shared/ui/avatar.component.ts';
-import Badge from '../../shared/ui/badge.component.ts';
-import type { Tone } from '../../shared/ui/variants.ts';
+import type { DonationView } from '../../../shared/api/api.ts';
+import type { GameId } from '../../../data/games.ts';
+import { nuraOf } from '../../../lib/nura.ts';
+import type { MessageKey } from '../../../locales/en.ts';
+import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useLocale } from '../../../shared/i18n/locale.store.ts';
+import { usePeople } from '../../../stores/people.store.ts';
+import Avatar from '../../../shared/ui/avatar.component.ts';
+import Badge from '../../../shared/ui/badge.component.ts';
+import type { Tone } from '../../../shared/ui/variants.ts';
 
 const STATE_WORD: Record<DonationView['state'], MessageKey> = {
     prepared: 'donate.state.prepared',

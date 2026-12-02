@@ -7,7 +7,7 @@ import type { IconName } from '../../shared/icons/registry.ts';
 import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useChat } from '../../stores/chat.store.ts';
-import { useDonations } from '../../stores/donations.store.ts';
+import { useDonations } from '../../features/donate/stores/donations.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
@@ -24,7 +24,7 @@ import { attempt } from '../../lib/attempt.ts';
 import { whyMessage } from '../../lib/message-refusal.ts';
 import { playWith } from '../../lib/play-with.ts';
 import { placeCall } from '../../lib/place-call.ts';
-import { giveTo } from '../../lib/donate-sheet.ts';
+import { giveTo } from '../../features/donate/lib/donate-sheet.ts';
 
 interface Action
 {

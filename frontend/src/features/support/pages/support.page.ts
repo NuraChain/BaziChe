@@ -1,8 +1,8 @@
 import { componentScope } from 'azerothjs';
 
-import Page from '../../shared/ui/page.component.ts';
-import SupportDesk from '../../components/support/desk.component.ts';
-import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Page from '../../../shared/ui/page.component.ts';
+import SupportDesk from '../components/desk.component.ts';
+import { useLocale } from '../../../shared/i18n/locale.store.ts';
 
 export default function SupportPage()
 {

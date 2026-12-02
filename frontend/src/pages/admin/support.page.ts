@@ -1,6 +1,6 @@
 import { h, componentScope } from 'azerothjs';
 
-import SupportDesk from '../../components/support/desk.component.ts';
+import SupportDesk from '../../features/support/components/desk.component.ts';
 
 export default function SupportQueuePage()
 {

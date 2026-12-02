@@ -43,13 +43,7 @@ const VECTORS = [
     { from: 'avatar-ui/idle-rim.svg', to: 'idle-rim.svg' },
     { from: 'avatar-ui/selected-glow.svg', to: 'selected-glow.svg' },
     { from: 'avatar-ui/selected-disc.svg', to: 'selected-disc.svg' },
-    { from: 'avatar-ui/selected-rim.svg', to: 'selected-rim.svg' },
-    { from: 'icons/selection-badge.svg', to: 'badge.svg' },
-    { from: 'icons/person.svg', to: 'person.svg' },
-    { from: 'controls/name-field-empty.svg', to: 'field.svg', stretch: true },
-    { from: 'controls/start-button-empty.svg', to: 'start.svg', stretch: true },
-    { from: 'controls/start-button-glow.svg', to: 'start-glow.svg', stretch: true },
-    { from: 'controls/load-account-button-empty.svg', to: 'load.svg', stretch: true }
+    { from: 'avatar-ui/selected-rim.svg', to: 'selected-rim.svg' }
 ];
 
 /** The order the onboarding shows them in; the first is the one it starts with. */

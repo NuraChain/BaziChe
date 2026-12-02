@@ -2,7 +2,7 @@ import LoadMore from '../../components/ui/load-more.component.ts';
 import { useHead, useNavigate, createMemo, createSignal, onMount, createEffect, Show, h, For, componentScope } from 'azerothjs';
 
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import NotificationRow from '../../components/social/notification-row.component.ts';
 import Button from '../../components/ui/button.component.ts';
 import EmptyState from '../../components/ui/empty-state.component.ts';

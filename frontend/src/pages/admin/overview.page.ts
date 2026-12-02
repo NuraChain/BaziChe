@@ -4,7 +4,7 @@ import { may } from '../../../../backend/src/contract.ts';
 import { ALERT_ABILITY, MOVES, QUEUES, OPS_REFUSALS as REFUSALS, WORKERS, type AlertKind, type Queue, type Worker } from '../../../../backend/src/contract.ts';
 import type { AdminOverview } from '../../../../backend/src/contract.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
-import When from '../../components/admin/when.component.ts';
+import When from '../../components/ui/when.component.ts';
 import GameIcon from '../../components/games/game-icon.component.ts';
 import Badge from '../../components/ui/badge.component.ts';
 import Button from '../../components/ui/button.component.ts';

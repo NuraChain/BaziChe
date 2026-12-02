@@ -7,7 +7,7 @@ import { whyGroup } from '../../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupMember } from '../../stores/group-admin.store.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import { useOverlay, type OverlayProps } from '../../stores/overlay.store.ts';
-import ConfirmSheet from '../app/confirm-sheet.component.ts';
+import ConfirmSheet from '../ui/confirm-sheet.component.ts';
 import Button from '../ui/button.component.ts';
 import SheetHeader from '../ui/sheet-header.component.ts';
 import Toggle from '../ui/switch.component.ts';

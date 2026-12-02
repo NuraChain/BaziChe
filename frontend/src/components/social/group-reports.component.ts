@@ -10,7 +10,7 @@ import { useGroupAdmin, type GroupReportList } from '../../stores/group-admin.st
 import { useLocale } from '../../stores/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import ConfirmSheet from '../app/confirm-sheet.component.ts';
+import ConfirmSheet from '../ui/confirm-sheet.component.ts';
 import EmptyState from '../ui/empty-state.component.ts';
 import ErrorState from '../ui/error-state.component.ts';
 import FilterBar from '../ui/filter-bar.component.ts';

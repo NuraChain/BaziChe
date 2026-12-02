@@ -1,7 +1,7 @@
 import { untrack, useHead, useRoute, createMemo, onMount, createSignal, createEffect, h, For, Show, componentScope } from 'azerothjs';
 
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import FriendRow from '../../components/social/friend-row.component.ts';
 import LanguageSwitch from '../../components/layout/language-switch.component.ts';
 import ThemePicker from '../../components/layout/theme-picker.component.ts';

@@ -7,7 +7,7 @@ import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
 import CheckRow from '../../components/admin/check-row.component.ts';
 import ReasonSheet from '../../components/admin/reason-sheet.component.ts';
-import When from '../../components/admin/when.component.ts';
+import When from '../../components/ui/when.component.ts';
 import Button from '../../components/ui/button.component.ts';
 import ErrorState from '../../components/ui/error-state.component.ts';
 import FilterBar from '../../components/ui/filter-bar.component.ts';

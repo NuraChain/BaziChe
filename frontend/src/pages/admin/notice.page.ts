@@ -4,8 +4,8 @@ import { NOTICE_HOURS, NOTICE_MAX, type NoticeHours } from '../../../../backend/
 import type { AdminNotice } from '../../../../backend/src/contract.ts';
 import { client } from '../../api.ts';
 import ReasonSheet from '../../components/admin/reason-sheet.component.ts';
-import When from '../../components/admin/when.component.ts';
-import ConfirmSheet from '../../components/app/confirm-sheet.component.ts';
+import When from '../../components/ui/when.component.ts';
+import ConfirmSheet from '../../components/ui/confirm-sheet.component.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
 import Badge from '../../components/ui/badge.component.ts';

@@ -1,6 +1,6 @@
 import { untrack, useHead, useParams, onMount, createMemo, createEffect, Switch, h, Show, For, Match, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../../components/app/confirm-sheet.component.ts';
+import ConfirmSheet from '../../components/ui/confirm-sheet.component.ts';
 import Page from '../../components/app/page.component.ts';
 import ChannelComposer from '../../components/channels/channel-composer.component.ts';
 import ChannelFace from '../../components/channels/channel-face.component.ts';

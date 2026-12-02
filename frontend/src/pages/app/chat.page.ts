@@ -25,7 +25,7 @@ import QuietNote from '../../components/chat/quiet-note.component.ts';
 import GroupCrest from '../../components/social/group-crest.component.ts';
 import OpenHereSheet from '../../components/games/open-here-sheet.component.ts';
 import PersonActions from '../../components/social/person-actions.component.ts';
-import ConfirmSheet from '../../components/app/confirm-sheet.component.ts';
+import ConfirmSheet from '../../components/ui/confirm-sheet.component.ts';
 import ForwardSheet from '../../components/chat/forward-sheet.component.ts';
 import MessageMenu from '../../components/chat/message-menu.component.ts';
 import { deleteAsked, type LineHandlers, type MenuPoint } from '../../components/chat/actions.ts';

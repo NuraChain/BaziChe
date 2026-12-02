@@ -14,7 +14,7 @@ import MessageBubble from '../chat/message-bubble.component.ts';
 import MessageMenu from '../chat/message-menu.component.ts';
 import { deleteAsked, type LineHandlers, type MenuPoint } from '../chat/actions.ts';
 import Composer from '../chat/composer.component.ts';
-import ConfirmSheet from '../app/confirm-sheet.component.ts';
+import ConfirmSheet from '../ui/confirm-sheet.component.ts';
 import ChessMoves from './chess-moves.component.ts';
 import type { Message } from '../../data/chat.ts';
 import { gistOf } from '../chat/gist.ts';

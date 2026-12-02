@@ -1,7 +1,7 @@
 import { untrack, useHead, useNavigate, useParams, createMemo, Show, h, componentScope } from 'azerothjs';
 
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import CreateGameForm from '../../components/games/create-game-form.component.ts';
 import EmptyState from '../../components/ui/empty-state.component.ts';
 import Skeleton from '../../components/ui/skeleton.component.ts';

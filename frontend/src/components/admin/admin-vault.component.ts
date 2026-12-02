@@ -13,7 +13,7 @@ import { useOverlay } from '../../stores/overlay.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
-import ConfirmSheet from '../app/confirm-sheet.component.ts';
+import ConfirmSheet from '../ui/confirm-sheet.component.ts';
 import Badge from '../ui/badge.component.ts';
 import Button from '../ui/button.component.ts';
 import ErrorState from '../ui/error-state.component.ts';
@@ -23,7 +23,7 @@ import Panel from '../ui/panel.component.ts';
 import Select from '../ui/select.component.ts';
 import Skeleton from '../ui/skeleton.component.ts';
 import AdminEmpty from './admin-empty.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 const STATE_WORDS = {
     locking: 'admin.vault.state.locking',

@@ -12,7 +12,7 @@ import Avatar from '../ui/avatar.component.ts';
 import Badge from '../ui/badge.component.ts';
 import Button from '../ui/button.component.ts';
 import type { PlayReader } from './match-row.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 export type AdminTableRow = AdminTables['rows'][number];
 

@@ -1,7 +1,7 @@
 import { createResource, untrack, useHead, useNavigate, useQuery, createMemo, createEffect, createSignal, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import GameIcon from '../../components/games/game-icon.component.ts';
 import AvatarGroup from '../../components/ui/avatar-group.component.ts';
 import Button from '../../components/ui/button.component.ts';

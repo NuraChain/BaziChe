@@ -1,6 +1,6 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../app/confirm-sheet.component.ts';
+import ConfirmSheet from '../ui/confirm-sheet.component.ts';
 import Button from '../ui/button.component.ts';
 import VoicePeer from '../voice/voice-peer.component.ts';
 import { groupOutranks as outranks } from '../../../../backend/src/contract.ts';

@@ -9,7 +9,7 @@ import { useLocale } from '../../stores/locale.store.ts';
 import Badge from '../ui/badge.component.ts';
 import Button from '../ui/button.component.ts';
 import type { Tone } from '../ui/variants.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 export type AdminShopItem = AdminShop['items'][number];
 

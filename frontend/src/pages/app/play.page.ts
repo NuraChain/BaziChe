@@ -1,6 +1,6 @@
 import { Dynamic, type MountNode, onCleanup, untrack, useHead, useNavigate, useParams, useRoute, createSignal, createMemo, createEffect, onMount, Show, h, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../../components/app/confirm-sheet.component.ts';
+import ConfirmSheet from '../../components/ui/confirm-sheet.component.ts';
 import Page from '../../components/app/page.component.ts';
 import PlayHeader from '../../components/games/play-header.component.ts';
 import LazyMarketDoor from '../../components/games/lazy-market-door.component.ts';

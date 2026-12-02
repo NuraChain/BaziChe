@@ -8,7 +8,7 @@ import Badge from '../ui/badge.component.ts';
 import ErrorState from '../ui/error-state.component.ts';
 import Skeleton from '../ui/skeleton.component.ts';
 import AdminEmpty from './admin-empty.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 /** What system players are doing now, per game, with the strategy that plays each; and what the decision runtime counted since the server started. */
 export default function AdminSystemFigures()

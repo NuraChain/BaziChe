@@ -7,7 +7,7 @@ import { shortAddress } from '../../lib/wallet.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import Avatar from '../ui/avatar.component.ts';
 import Badge from '../ui/badge.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 export type AdminPersonRow = AdminPeople['rows'][number];
 

@@ -1,7 +1,7 @@
 import { useHead, useNavigate, useQuery, createMemo, createSignal, createEffect, onMount, Show, h, For, componentScope } from 'azerothjs';
 
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import FriendRow from '../../components/social/friend-row.component.ts';
 import GroupCard from '../../components/social/group-card.component.ts';
 import UserCard from '../../components/social/user-card.component.ts';

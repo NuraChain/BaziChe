@@ -9,7 +9,7 @@ import Badge from '../ui/badge.component.ts';
 import Button from '../ui/button.component.ts';
 import IconButton from '../ui/icon-button.component.ts';
 import Panel from '../ui/panel.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 export default function MinterCard(props: {
     card: MinterCard;

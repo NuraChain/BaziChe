@@ -1,6 +1,6 @@
 import { untrack, createSignal, createMemo, createEffect, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../app/confirm-sheet.component.ts';
+import ConfirmSheet from '../ui/confirm-sheet.component.ts';
 import Avatar from '../ui/avatar.component.ts';
 import Button from '../ui/button.component.ts';
 import Panel from '../ui/panel.component.ts';

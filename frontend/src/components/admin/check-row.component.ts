@@ -6,7 +6,7 @@ import { aboutOf, codeOf, FAMILY_MARKS, headlineOf, resolvedOf, sideOf } from '.
 import { useLocale } from '../../stores/locale.store.ts';
 import Button from '../ui/button.component.ts';
 import Said from './said.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 const TONES = {
     open: 'bg-danger/15 text-danger',

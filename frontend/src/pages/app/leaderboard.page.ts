@@ -2,7 +2,7 @@ import { useHead, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import Rail from '../../components/ui/rail.component.ts';
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import GameIcon from '../../components/games/game-icon.component.ts';
 import Leaderboard from '../../components/games/leaderboard.component.ts';
 import Skeleton from '../../components/ui/skeleton.component.ts';

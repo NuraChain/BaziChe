@@ -10,7 +10,7 @@ import GameIcon from '../games/game-icon.component.ts';
 import Avatar from '../ui/avatar.component.ts';
 import Badge from '../ui/badge.component.ts';
 import Button from '../ui/button.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 export type AdminMatchRow = AdminMatches['rows'][number];
 

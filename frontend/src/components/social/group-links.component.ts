@@ -6,7 +6,7 @@ import { whyGroup } from '../../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupLink } from '../../stores/group-admin.store.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import ConfirmSheet from '../app/confirm-sheet.component.ts';
+import ConfirmSheet from '../ui/confirm-sheet.component.ts';
 import Button from '../ui/button.component.ts';
 import EmptyState from '../ui/empty-state.component.ts';
 import ErrorState from '../ui/error-state.component.ts';

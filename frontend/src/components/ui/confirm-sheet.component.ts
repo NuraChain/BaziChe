@@ -3,7 +3,7 @@ import { h, Show, componentScope } from 'azerothjs';
 import { haptic } from '../../lib/haptics.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import Button from '../ui/button.component.ts';
+import Button from './button.component.ts';
 
 export default function ConfirmSheet(props: OverlayProps & {
     title: string;

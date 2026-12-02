@@ -9,7 +9,7 @@ import { useOverlay } from '../../stores/overlay.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
-import ConfirmSheet from '../app/confirm-sheet.component.ts';
+import ConfirmSheet from '../ui/confirm-sheet.component.ts';
 import FeatureOff from '../app/feature-off.component.ts';
 import Button from '../ui/button.component.ts';
 import ErrorState from '../ui/error-state.component.ts';

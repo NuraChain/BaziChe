@@ -9,7 +9,7 @@ import ReportFile from '../../components/admin/report-file.component.ts';
 import ReportPerson from '../../components/admin/report-person.component.ts';
 import ReportVoice from '../../components/admin/report-voice.component.ts';
 import Said from '../../components/admin/said.component.ts';
-import When from '../../components/admin/when.component.ts';
+import When from '../../components/ui/when.component.ts';
 import Badge from '../../components/ui/badge.component.ts';
 import EmptyState from '../../components/ui/empty-state.component.ts';
 import ErrorState from '../../components/ui/error-state.component.ts';

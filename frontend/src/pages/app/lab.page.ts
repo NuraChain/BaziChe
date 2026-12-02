@@ -2,7 +2,7 @@ import { useHead, createMemo, createSignal, onMount, h, Show, For, componentScop
 
 import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, type ShopCollection } from '../../../../backend/src/contract.ts';
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import LazyLabTables from '../../components/shop/lazy-lab-tables.component.ts';
 import LookCard from '../../components/shop/look-card.component.ts';
 import FriendRow from '../../components/social/friend-row.component.ts';

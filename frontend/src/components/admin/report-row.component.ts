@@ -8,7 +8,7 @@ import { useLocale } from '../../stores/locale.store.ts';
 import Avatar from '../ui/avatar.component.ts';
 import Badge from '../ui/badge.component.ts';
 import Said from './said.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 export type AdminReportRow = AdminReports['rows'][number];
 

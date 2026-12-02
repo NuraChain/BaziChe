@@ -1,7 +1,7 @@
 import { useHead, useNavigate, onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import GameGrid from '../../components/games/game-grid.component.ts';
 import GroupCard from '../../components/social/group-card.component.ts';
 import EmptyState from '../../components/ui/empty-state.component.ts';

@@ -15,7 +15,7 @@ import Skeleton from '../ui/skeleton.component.ts';
 import AdminEmpty from './admin-empty.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';
 import RewardPerson from './reward-person.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 /** The pool of system players, newest first, a page at a time: how each plays, where it is now, and retiring one. */
 export default function AdminSystemPool()

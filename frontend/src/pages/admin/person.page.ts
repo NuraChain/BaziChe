@@ -10,7 +10,7 @@ import type { AdminLook } from '../../components/admin/person-look.component.ts'
 import PersonLooks from '../../components/admin/person-looks.component.ts';
 import Said from '../../components/admin/said.component.ts';
 import type { SuspendAsk } from '../../components/admin/suspend-sheet.component.ts';
-import When from '../../components/admin/when.component.ts';
+import When from '../../components/ui/when.component.ts';
 import PersonRecord, { type RecordPart } from '../../components/social/person-record.component.ts';
 import Avatar from '../../components/ui/avatar.component.ts';
 import Badge from '../../components/ui/badge.component.ts';

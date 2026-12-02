@@ -2,7 +2,7 @@ import { createResource, useHead, createSignal, createEffect, createMemo, Show, 
 
 import { ApiError, client, type NftItem } from '../../api.ts';
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import EmptyState from '../../components/ui/empty-state.component.ts';
 import ErrorState from '../../components/ui/error-state.component.ts';
 import LoadMore from '../../components/ui/load-more.component.ts';

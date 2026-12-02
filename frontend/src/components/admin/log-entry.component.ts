@@ -7,7 +7,7 @@ import { logParts, ROLE_WORDS, type LogRow } from '../../lib/staff-words.ts';
 import '../../locales/shop-catalogue.ts';
 import { useLocale } from '../../stores/locale.store.ts';
 import Said from './said.component.ts';
-import When from './when.component.ts';
+import When from '../ui/when.component.ts';
 
 const MARKS: Record<ActionKind, { icon: IconName; tone: string }> = {
     grant: { icon: 'shield', tone: 'bg-accent/15 text-accent' },

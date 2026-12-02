@@ -1,7 +1,7 @@
 import { useHead, createMemo, h, componentScope } from 'azerothjs';
 
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import Button from '../../components/ui/button.component.ts';
 import GameGrid from '../../components/games/game-grid.component.ts';
 import FilterBar, { type FilterItem } from '../../components/ui/filter-bar.component.ts';

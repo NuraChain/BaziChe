@@ -2,7 +2,7 @@ import { untrack, useHead, createMemo, onMount, createEffect, Show, h, For, comp
 
 import { CELEBRATION_SLOT, GAME_SLOTS, PROFILE_SLOTS, SHOP_SLOTS, type ShopSlot } from '../../../../backend/src/contract.ts';
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import NftMark from '../../components/shop/nft-mark.component.ts';
 import OrderRow from '../../components/shop/order-row.component.ts';
 import Button from '../../components/ui/button.component.ts';

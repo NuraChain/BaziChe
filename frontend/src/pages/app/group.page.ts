@@ -2,7 +2,7 @@ import { untrack, useHead, useNavigate, useParams, onMount, createMemo, createSi
 
 import { mayIn } from '../../../../backend/src/contract.ts';
 import type { GroupSummary } from '../../api.ts';
-import ConfirmSheet from '../../components/app/confirm-sheet.component.ts';
+import ConfirmSheet from '../../components/ui/confirm-sheet.component.ts';
 import Page from '../../components/app/page.component.ts';
 import OpenHereSheet from '../../components/games/open-here-sheet.component.ts';
 import GroupAdd from '../../components/social/group-add.component.ts';

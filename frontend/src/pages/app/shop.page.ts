@@ -3,7 +3,7 @@ import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azer
 import { BUNDLES, COLLECTION_BLURBS } from '../../../../backend/src/contract.ts';
 import FeatureOff from '../../components/app/feature-off.component.ts';
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import LookCard from '../../components/shop/look-card.component.ts';
 import Button from '../../components/ui/button.component.ts';
 import ErrorState from '../../components/ui/error-state.component.ts';

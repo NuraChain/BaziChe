@@ -3,7 +3,7 @@ import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azer
 import DeviceRow from '../../components/app/device-row.component.ts';
 import KeyNotice from '../../components/app/key-notice.component.ts';
 import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/app/page-header.component.ts';
+import PageHeader from '../../components/ui/page-header.component.ts';
 import RecoveryPanel from '../../components/app/recovery-panel.component.ts';
 import Button from '../../components/ui/button.component.ts';
 import EmptyState from '../../components/ui/empty-state.component.ts';

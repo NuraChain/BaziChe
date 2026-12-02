@@ -4,7 +4,7 @@ import { untrack, useNavigate, createSignal, createMemo, onMount, h, Show, For, 
 import type { MatchPlayer } from '../../data/match.ts';
 import Icon from '../../icons/icon.component.ts';
 import type { IconName } from '../../icons/registry.ts';
-import ConfirmSheet from '../app/confirm-sheet.component.ts';
+import ConfirmSheet from '../ui/confirm-sheet.component.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useChat } from '../../stores/chat.store.ts';
 import { useDonations } from '../../stores/donations.store.ts';

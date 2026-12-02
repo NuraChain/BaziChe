@@ -10,7 +10,7 @@ import {
     type Hex
 } from 'viem';
 
-import { boundedClient, refusedByContract } from '../../core/chain/rpc.ts';
+import { boundedClient, refusedByContract } from '../../core/chain/client.ts';
 import { normalizeAddress } from '../../core/lib/crypto.ts';
 import { deviceLine } from '../devices/devices.contract.ts';
 

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { BadRequestError, ConflictError, HttpError, UnauthorizedError } from '@azerothjs/http';
+import { BadRequestError, ConflictError, ForbiddenError, HttpError, UnauthorizedError } from '@azerothjs/http';
 import type { DataSource } from 'typeorm';
 
 import type { Principal } from '../../core/http/auth.ts';
@@ -130,7 +130,7 @@ export function createIdentityService(db: DataSource, config: IdentityConfig)
 
         if (refused !== null)
         {
-            throw refused;
+            throw new ForbiddenError(refused);
         }
     };
 

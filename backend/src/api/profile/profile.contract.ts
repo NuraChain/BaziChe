@@ -86,9 +86,6 @@ export {
 } from './profile.avatar.ts';
 export {
     callsFor,
-    type ChainProfiles,
-    type ChainSettings,
-    createChainProfiles,
     LENS_ABI,
     type ProfileFields,
     RECORD_KEY,

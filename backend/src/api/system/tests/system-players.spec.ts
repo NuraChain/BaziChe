@@ -1,7 +1,6 @@
 import 'reflect-metadata';
 import { describe, expect, it } from 'vitest';
 
-import { ForbiddenError } from '@azerothjs/http';
 import { getMetadataArgsStorage } from 'typeorm';
 
 import '../../../core/db/entities.ts';
@@ -207,8 +206,8 @@ describe('what a system player may never hold', () =>
 {
     it('refuses a session and a wallet to a system player and to nobody else', () =>
     {
-        expect(systemRefusal(true, 'session')).toBeInstanceOf(ForbiddenError);
-        expect(systemRefusal(true, 'wallet')).toBeInstanceOf(ForbiddenError);
+        expect(systemRefusal(true, 'session')).toBe('This account cannot sign in.');
+        expect(systemRefusal(true, 'wallet')).toBe('This account cannot hold a wallet.');
         expect(systemRefusal(false, 'session')).toBeNull();
         expect(systemRefusal(false, 'wallet')).toBeNull();
     });

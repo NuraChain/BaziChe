@@ -6,10 +6,8 @@ import {
     createWalletClient,
     decodeErrorResult,
     defineChain,
-    encodeAbiParameters,
     encodeFunctionData,
     getAddress,
-    hashTypedData,
     isAddress,
     isAddressEqual,
     keccak256,
@@ -24,7 +22,10 @@ import {
 } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 
+import { commitOf, STAKE_FIELDS, stakeDigest, stakeDomain, stakeTypedData, type Stake } from './stake.ts';
 import { booksOf, boundedClient, boundedTransport, reached, refusedByContract, unreached, type Books } from './rpc.ts';
+
+export { commitOf, STAKE_FIELDS, stakeDigest, stakeDomain, stakeTypedData, type Stake };
 
 export const VAULT_ABI = parseAbi([
     'struct Seat { address player; bytes32 commit; bytes32 nonce; uint64 deadline; bytes signature; }',
@@ -85,23 +86,6 @@ const ERC1271_ABI = parseAbi(['function isValidSignature(bytes32 hash, bytes sig
 
 const ERC1271_MAGIC = '0x1626ba7e';
 
-export const STAKE_FIELDS = [
-    { name: 'player', type: 'address' },
-    { name: 'game', type: 'string' },
-    { name: 'amount', type: 'uint256' },
-    { name: 'feeBps', type: 'uint16' },
-    { name: 'commit', type: 'bytes32' },
-    { name: 'nonce', type: 'bytes32' },
-    { name: 'deadline', type: 'uint64' }
-] as const;
-
-const DOMAIN_FIELDS = [
-    { name: 'name', type: 'string' },
-    { name: 'version', type: 'string' },
-    { name: 'chainId', type: 'uint256' },
-    { name: 'verifyingContract', type: 'address' }
-] as const;
-
 export const GAME_STATUS = ['none', 'open', 'settled', 'refunded', 'reclaimed'] as const;
 
 export type GameStatus = typeof GAME_STATUS[number];
@@ -117,17 +101,6 @@ export const VAULT_ROLES = {
 };
 
 const TERMS_MS = 15_000;
-
-export interface Stake
-{
-    player: Address;
-    game: string;
-    amount: bigint;
-    feeBps: number;
-    commit: Hex;
-    nonce: Hex;
-    deadline: bigint;
-}
 
 export interface SignedSeat
 {
@@ -244,11 +217,6 @@ export function freshBytes(): Hex
     return `0x${ randomBytes(32).toString('hex') }`;
 }
 
-export function commitOf(secret: Hex)
-{
-    return keccak256(encodeAbiParameters([{ type: 'bytes32' }], [secret]));
-}
-
 export function vaultIdOf(uuid: string)
 {
     return pad(`0x${ uuid.replaceAll('-', '').toLowerCase() }`, { size: 32 });
@@ -257,26 +225,6 @@ export function vaultIdOf(uuid: string)
 export function gasFloorOf(chainId: number)
 {
     return chainId === NURA_CHAIN ? NURA_GAS_FLOOR : 0n;
-}
-
-export function stakeDomain(chainId: number, vault: Address)
-{
-    return { name: 'ArcadeVault', version: '1', chainId, verifyingContract: vault } as const;
-}
-
-export function stakeDigest(chainId: number, vault: Address, stake: Stake)
-{
-    return hashTypedData({ domain: stakeDomain(chainId, vault), types: { Stake: STAKE_FIELDS }, primaryType: 'Stake', message: stake });
-}
-
-export function stakeTypedData(chainId: number, vault: Address, stake: Stake)
-{
-    return JSON.stringify({
-        types: { EIP712Domain: DOMAIN_FIELDS, Stake: STAKE_FIELDS },
-        primaryType: 'Stake',
-        domain: stakeDomain(chainId, vault),
-        message: { ...stake, amount: stake.amount.toString(), deadline: stake.deadline.toString() }
-    });
 }
 
 export async function stakeSigner(chainId: number, vault: Address, stake: Stake, signature: Hex)

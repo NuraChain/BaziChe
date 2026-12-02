@@ -200,8 +200,8 @@ export { partnerOf, sideOf, variantOf } from './engines/shared/sides.ts';
 // engines/shared/turns
 export { nextMissForfeits, turnMs, WATCH_TAIL } from './engines/shared/turns.ts';
 
-// core/chain/vault
-export { commitOf, STAKE_FIELDS, stakeDigest, stakeDomain } from './core/chain/vault.ts';
+// core/chain/stake
+export { commitOf, STAKE_FIELDS, stakeDigest, stakeDomain } from './core/chain/stake.ts';
 
 // core/db/wallet-fixtures
 export { WALLET_FIXTURES } from './dev/wallet-fixtures.ts';

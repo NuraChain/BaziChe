@@ -2,9 +2,9 @@ import { createStore, createResource, createSignal, type Getter } from 'azerothj
 
 import { client, type LiveCounts, type SiteNotice } from '../../../shared/api/api.ts';
 import { drawable } from '../components/boards.ts';
-import { GAMES, gameBySlug, type Game, type GameId } from '../../../data/games.ts';
+import { GAMES, gameBySlug, type Game, type GameId } from '../../../shared/data/games.ts';
 import { TABLE_RULES, defaultTable, type TableConfig, type TableRules } from '../data/tables.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { seatsByDefault } from '../../../../../backend/src/contract.ts';
 import { teamsOf } from '../../../../../backend/src/contract.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';

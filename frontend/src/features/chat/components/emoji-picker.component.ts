@@ -1,7 +1,7 @@
 import { createSignal, onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { EMOJI_GROUPS, searchEmoji, type EmojiGroup } from '../data/emoji.ts';
-import { dragScroll } from '../../../lib/drag-scroll.ts';
+import { dragScroll } from '../../../shared/lib/drag-scroll.ts';
 import { isEmoji } from '../lib/body.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
 import type { MessageKey } from '../../../locales/en.ts';

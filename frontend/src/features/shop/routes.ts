@@ -1,7 +1,7 @@
 import type { PageRoute } from '@azerothjs/kit';
 
-import { chunk } from '../../lib/chunks.ts';
-import { defineMeta } from '../../lib/route-meta.ts';
+import { chunk } from '../../shared/lib/chunks.ts';
+import { defineMeta } from '../../shared/lib/route-meta.ts';
 
 /** The shop, a reader's collection and the lab, under /app. */
 export const shopAppRoutes: PageRoute[] = [

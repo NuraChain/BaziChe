@@ -1,6 +1,6 @@
-import { haptic } from '../../../lib/haptics.ts';
-import { createDrag } from '../../../lib/swipe.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { haptic } from '../../../shared/lib/haptics.ts';
+import { createDrag } from '../../../shared/lib/swipe.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 
 export const SWIPE_REPLY = 56;
 

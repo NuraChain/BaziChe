@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { redraw } from '../src/lib/redraw.ts';
+import { redraw } from '../src/shared/lib/redraw.ts';
 
 /**
  * A picture drawn again and encoded in a worker, whose script is run here as the worker would run it,

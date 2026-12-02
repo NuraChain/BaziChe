@@ -5,14 +5,14 @@ import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { reloadPage } from '../../../lib/chunks.ts';
+import { reloadPage } from '../../../shared/lib/chunks.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import type { EventBatch } from '../stores/match.store.ts';
 import type { Watched } from '../stores/watch.store.ts';
 import { BOARDS, drawable, type BoardComponent } from './boards.ts';
 import type { MatchView } from '../../../shared/api/api.ts';
-import { asDynamic } from '../../../lib/dynamic.ts';
+import { asDynamic } from '../../../shared/lib/dynamic.ts';
 
 export default function WatchBoard(props: { watch: Watched; events: EventBatch; onDone?: () => void })
 {

@@ -1,8 +1,8 @@
 import { FILE_MOST, FILE_NAME_MOST, FILE_PHOTO_MOST, FILE_PHOTO_SIDE, FILE_THUMB_MOST } from '../../../../../backend/src/contract.ts';
 import type { FileDraft } from '../data/chat.ts';
-import { toBase64Url } from '../../../lib/device-id.ts';
+import { toBase64Url } from '../../../shared/crypto/device-id.ts';
 import { bareGif } from './gif.ts';
-import { redraw, type Drawing } from '../../../lib/redraw.ts';
+import { redraw, type Drawing } from '../../../shared/lib/redraw.ts';
 
 /** The longest side of a thumb, in pixels: a few hundred bytes of JPEG, drawn blurred. */
 const THUMB_SIDE = 40;

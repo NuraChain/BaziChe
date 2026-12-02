@@ -4,7 +4,7 @@ import BrandLogo from '../../shared/ui/brand-logo.component.ts';
 import BrandMark from '../../shared/ui/brand-mark.component.ts';
 import Button from '../../shared/ui/button.component.ts';
 import Icon from '../../shared/icons/icon.component.ts';
-import { reloadPage } from '../../lib/chunks.ts';
+import { reloadPage } from '../../shared/lib/chunks.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function ErrorPage(props: { reset: () => void; error?: unknown })

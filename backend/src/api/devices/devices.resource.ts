@@ -3,7 +3,7 @@
  *
  * Deliberately a module with NO imports. Three places need this and they are on different sides of
  * two lines: the server composes the text, the development wallet fixtures sign one, and
- * `frontend/src/lib/attestation.ts` checks one IN THE BROWSER. A copy on the client would be a
+ * `frontend/src/shared/crypto/attestation.ts` checks one IN THE BROWSER. A copy on the client would be a
  * second definition of the thing the whole attestation hangs on.
  *
  * A whole LINE is compared, never a substring: a device id inside some other line, or a longer id

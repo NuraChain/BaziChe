@@ -3,11 +3,11 @@ import { untrack, createSignal, createMemo, createEffect, onMount, h, Show, For,
 import { SEARCH_FROM, searchNeedle } from '../../../../../backend/src/contract.ts';
 import { client } from '../../../shared/api/api.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { SEARCH_PAUSE_MS } from '../../../services/search.service.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { SEARCH_PAUSE_MS } from '../../../shared/lib/search.service.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../stores/people.store.ts';
 import { usePresence } from '../stores/presence.store.ts';
 import { useSocial } from '../stores/social.store.ts';

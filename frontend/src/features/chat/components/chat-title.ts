@@ -1,8 +1,8 @@
 import { ApiError, type GroupSummary } from '../../../shared/api/api.ts';
-import type { Person } from '../../../data/person.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { Person } from '../../../shared/data/person.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import type { Conversation } from '../data/chat.ts';
-import type { LocalizedText } from '../../../lib/text.ts';
+import type { LocalizedText } from '../../../shared/lib/text.ts';
 import { whyGroup } from '../../groups/lib/group-refusal.ts';
 import { SealFailure } from '../services/chat.source.ts';
 import type { MessageKey } from '../../../locales/en.ts';

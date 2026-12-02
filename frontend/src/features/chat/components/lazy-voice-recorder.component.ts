@@ -2,7 +2,7 @@ import { Dynamic, type MountNode, createSignal, createMemo, onMount, Show, h, co
 
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import Spinner from '../../../shared/ui/spinner.component.ts';
-import { asDynamic } from '../../../lib/dynamic.ts';
+import { asDynamic } from '../../../shared/lib/dynamic.ts';
 
 type Row = (props: { room: string }) => MountNode;
 

@@ -1,4 +1,4 @@
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { formatsOf, type TableRules } from '../data/tables.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 import { cubeLive } from '../../../../../backend/src/contract.ts';

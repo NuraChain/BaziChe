@@ -2,16 +2,16 @@ import { untrack, createSignal, createMemo, onMount, createEffect, h, Show, For,
 
 import { bundleOf, lookOf, PROFILE_SLOTS, type ShopSlot } from '../../../../../backend/src/contract.ts';
 import { NURA_PURCHASE_URL } from '../../wallet/data/chain.ts';
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import { burstOver } from '../../../engine/looks/equip.ts';
 import { createVoices, type SoundHandle } from '../../../engine/core/sound.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { explorerTx, nuraOf } from '../../wallet/lib/nura.ts';
 import { bundleSaving, collectionName, gameOfSlot, itemName, slotsFor } from '../lib/shop.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
-import { namesOf, narrowed } from '../../../services/search.service.ts';
+import { namesOf, narrowed } from '../../../shared/lib/search.service.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 import { useShop } from '../stores/shop.store.ts';

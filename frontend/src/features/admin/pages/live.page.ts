@@ -9,8 +9,8 @@ import Button from '../../../shared/ui/button.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import LoadMore from '../../../shared/ui/load-more.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { whileSeen } from '../../../lib/while-seen.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { whileSeen } from '../../../shared/lib/while-seen.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 
 interface Tail

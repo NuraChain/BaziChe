@@ -14,12 +14,12 @@ import ErrorState from '../../../shared/ui/error-state.component.ts';
 import LoadMore from '../../../shared/ui/load-more.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
-import { useShell } from '../../../stores/shell.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
+import { useShell } from '../../../shared/stores/shell.store.ts';
 
 /**
  * A channel: its face, its members' count, Join or Leave, Invite, that it is not end to end

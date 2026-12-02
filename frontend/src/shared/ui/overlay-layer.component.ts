@@ -1,16 +1,16 @@
 import { Dynamic, untrack, createSignal, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
-import { firstTabbable, focusQuietly } from '../../lib/focus.ts';
-import { haptic } from '../../lib/haptics.ts';
-import { motion } from '../../lib/motion.ts';
-import { runtime } from '../../lib/runtime.ts';
-import { settleIndex } from '../../lib/snap.ts';
-import { createDrag } from '../../lib/swipe.ts';
-import { useDevice } from '../../stores/device.store.ts';
+import { firstTabbable, focusQuietly } from '../lib/focus.ts';
+import { haptic } from '../lib/haptics.ts';
+import { motion } from '../lib/motion.ts';
+import { runtime } from '../lib/runtime.ts';
+import { settleIndex } from '../lib/snap.ts';
+import { createDrag } from '../lib/swipe.ts';
+import { useDevice } from '../stores/device.store.ts';
 import { useLocale } from '../i18n/locale.store.ts';
-import { useOverlay, type OverlayEntry } from '../../stores/overlay.store.ts';
+import { useOverlay, type OverlayEntry } from '../stores/overlay.store.ts';
 import { OVERLAY_HIDDEN, OVERLAY_PANEL, OVERLAY_RESTING, OVERLAY_SCRIM } from './overlay-classes.ts';
-import { asDynamic } from '../../lib/dynamic.ts';
+import { asDynamic } from '../lib/dynamic.ts';
 
 const HALF = 0.46;
 

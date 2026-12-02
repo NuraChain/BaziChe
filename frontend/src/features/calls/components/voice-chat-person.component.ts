@@ -7,7 +7,7 @@ import { groupOutranks as outranks } from '../../../../../backend/src/contract.t
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useCalls } from '../stores/calls.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 
 /**

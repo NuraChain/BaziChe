@@ -5,8 +5,8 @@ import IconButton from '../../../shared/ui/icon-button.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
-import { copyText } from '../../../lib/clipboard.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 
 interface Entry
 {

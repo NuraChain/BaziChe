@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
 import { SIZE, SQUARE, spotOf } from '../src/engine/chess/chess-layout.ts';
 import { feltOf, type Told } from '../src/engine/chess/chess-felt.ts';
 import { END_LEAST, GLIDE_MOST, PROMOTE_MS, ROOK_MS, TIP_MS, createChessTable, type ChessOptions, type ChessTable, type Lay } from '../src/engine/chess/chess-table.ts';

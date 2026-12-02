@@ -1,7 +1,7 @@
 import { createStore, createSignal, setLocale as setDocumentLocale, useLocale as useDocumentLocale, type Getter } from 'azerothjs';
 
-import { runtime } from '../../lib/runtime.ts';
-import { pickText, type LocalizedText } from '../../lib/text.ts';
+import { runtime } from '../lib/runtime.ts';
+import { pickText, type LocalizedText } from '../lib/text.ts';
 
 import type { MessageKey } from '../../locales/en.ts';
 import { site as enSite } from '../../locales/en/site.ts';

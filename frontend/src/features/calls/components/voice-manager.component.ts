@@ -6,9 +6,9 @@ import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
 import VoiceInputSettings from './voice-input-settings.component.ts';
 import VoiceOutputSettings from './voice-output-settings.component.ts';
 import VoicePeer from './voice-peer.component.ts';
-import { haptic } from '../../../lib/haptics.ts';
+import { haptic } from '../../../shared/lib/haptics.ts';
 import { joinVoice } from '../lib/join-voice.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useVoice } from '../stores/voice.store.ts';
 

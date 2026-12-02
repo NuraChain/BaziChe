@@ -1,4 +1,4 @@
-import { runtime } from '../../lib/runtime.ts';
+import { runtime } from '../../shared/lib/runtime.ts';
 import type { SoundHandle } from '../core/sound.ts';
 import type { Vfx } from '../core/vfx/engine.ts';
 import { lazyVfx } from '../core/vfx/lazy.ts';

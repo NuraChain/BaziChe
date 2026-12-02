@@ -1,6 +1,6 @@
 import { onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import { newestFirst, totalsOf } from '../lib/system-admin.ts';
 import { useAdminSystem } from '../stores/admin-system.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

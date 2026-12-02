@@ -1,7 +1,7 @@
 import { ApiError } from '../../../shared/api/api.ts';
 import { isDonateRefusal } from '../../../../../backend/src/contract.ts';
 import type { MessageKey } from '../../../locales/en.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 
 /** The sentence for a donation the server or NuraChain would not make, or for one that never reached them. */
 export function whyDonate(error: unknown, otherwise: MessageKey = 'common.actionFailed'): MessageKey

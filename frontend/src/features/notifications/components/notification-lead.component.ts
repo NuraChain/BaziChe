@@ -1,7 +1,7 @@
 import { createMemo, Show, h, componentScope } from 'azerothjs';
 
 import type { Notification } from '../../../shared/api/api.ts';
-import type { Person } from '../../../data/person.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { NOTIFICATION_ICON } from '../lib/notifications.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';

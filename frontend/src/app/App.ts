@@ -1,11 +1,11 @@
 import { ErrorBoundary, RouterProvider, Routes, createMemoryHistory, createRouter, untrack, onMount, componentScope } from 'azerothjs';
 import type { LoaderHandoff, RouteTransitionContext } from 'azerothjs';
 
-import { routeMeta } from '../lib/route-meta.ts';
+import { routeMeta } from '../shared/lib/route-meta.ts';
 import ErrorPage from './pages/error.page.ts';
 import NotFoundPage from './pages/not-found.page.ts';
 import { routes } from './routes.ts';
-import { useDevice } from '../stores/device.store.ts';
+import { useDevice } from '../shared/stores/device.store.ts';
 
 function transitionFor(context: RouteTransitionContext): string | null
 {

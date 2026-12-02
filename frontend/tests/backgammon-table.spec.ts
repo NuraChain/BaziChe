@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import type { Haptic } from '../src/lib/haptics.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import type { Haptic } from '../src/shared/lib/haptics.ts';
 import { BAR_GAP, BAR_LEFT, BAR_WIDTH, BOTTOM, HEIGHT, MIDDLE, POINT_WIDTH, RADIUS, TOP, WIDTH, columnOf } from '../src/engine/backgammon/backgammon-layout.ts';
 import { seedOf, spentBy, type Felt, type Told } from '../src/engine/backgammon/backgammon-felt.ts';
 import { BACK_MOST, CUBE_MS, DROP_MOST, FLAG_MS, GAME_LEAST, GAME_MS, HISTORY, KNOCK_MS, LAST_MS, PASS_LEAST, PASS_MS, PICK_MS, ROLL_CAP, THROW_MS, WALK_MOST, createBackgammonTable, type BackgammonTable, type Facts } from '../src/engine/backgammon/backgammon-table.ts';

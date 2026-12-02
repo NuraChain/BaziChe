@@ -1,5 +1,5 @@
 import type { Notification, NotificationKind } from '../../../shared/api/api.ts';
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import type { LocaleApi } from '../../../shared/i18n/locale.store.ts';

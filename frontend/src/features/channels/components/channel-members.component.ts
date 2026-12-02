@@ -1,12 +1,12 @@
 import { createSignal, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import type { ChannelSummary } from '../../../shared/api/api.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import SheetHeader from '../../../shared/ui/sheet-header.component.ts';

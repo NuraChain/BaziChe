@@ -2,11 +2,11 @@ import { untrack, createSignal, createMemo, h, Show, componentScope } from 'azer
 
 import { SALE_HOURS, type SaleHours } from '../../../../../backend/src/contract.ts';
 import { SHOP_ITEM_STATUSES, type ShopItemStatus } from '../../../../../backend/src/contract.ts';
-import { focusFirstInvalid } from '../../../lib/form.ts';
+import { focusFirstInvalid } from '../../../shared/lib/form.ts';
 import { nuraOf, parseNura, typedNura } from '../../wallet/lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import Field from '../../../shared/ui/field.component.ts';
 import Input from '../../../shared/ui/input.component.ts';

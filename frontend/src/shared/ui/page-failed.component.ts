@@ -1,9 +1,9 @@
 import { resolveRouteComponent, untrack, useHead, useMatch, type RouteMatch, createSignal, createMemo, createEffect, onMount, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
-import { reloadPage } from '../../lib/chunks.ts';
-import { whyFailed } from '../../lib/failure.ts';
-import { runtime } from '../../lib/runtime.ts';
+import { reloadPage } from '../lib/chunks.ts';
+import { whyFailed } from '../lib/failure.ts';
+import { runtime } from '../lib/runtime.ts';
 import { useLocale } from '../i18n/locale.store.ts';
 import Button from './button.component.ts';
 

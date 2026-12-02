@@ -2,7 +2,7 @@ import { Dynamic, type MountNode, createSignal, onMount, Show, componentScope } 
 
 import type { Collection } from '../../../engine/looks/table.ts';
 import type { Voiced } from '../../../engine/core/sound-files.ts';
-import { asDynamic } from '../../../lib/dynamic.ts';
+import { asDynamic } from '../../../shared/lib/dynamic.ts';
 
 type Playground = (props: { collection: Collection; say: (voiced: Voiced) => void }) => MountNode;
 

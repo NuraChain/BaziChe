@@ -1,15 +1,15 @@
 import { createResource, createStore, createSignal, untrack, type Getter } from 'azerothjs';
 
-import { GAMES, type Game } from '../../../data/games.ts';
+import { GAMES, type Game } from '../../../shared/data/games.ts';
 import type { GroupSummary } from '../../../shared/api/api.ts';
-import type { Person } from '../../../data/person.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import type { Message } from '../../chat/data/chat.ts';
 import { client } from '../../../shared/api/api.ts';
-import type { Reading } from '../../../lib/reading.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import type { Reading } from '../../../shared/lib/reading.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { RECENTS_MAX, recallSearchTerms, rememberSearchTerms } from '../lib/search-terms.ts';
-import { pickText } from '../../../lib/text.ts';
-import { SEARCH_PAUSE_MS, fold, ranked } from '../../../services/search.service.ts';
+import { pickText } from '../../../shared/lib/text.ts';
+import { SEARCH_PAUSE_MS, fold, ranked } from '../../../shared/lib/search.service.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';

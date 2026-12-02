@@ -2,11 +2,11 @@ import { createResource, createSignal, createMemo, h, Show, componentScope } fro
 
 import { STAKE_STEP_WEI } from '../../../../../backend/src/contract.ts';
 import { client } from '../../../shared/api/api.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { amountOf, nuraOf } from '../../wallet/lib/nura.ts';
 import { whyStaffRefused } from '../lib/staff-words.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import Field from '../../../shared/ui/field.component.ts';

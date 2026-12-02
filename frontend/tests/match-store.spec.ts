@@ -1,15 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createEffect, createRoot } from 'azerothjs';
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import '../src/locales/app-catalogue.ts';
 import { en } from '../src/locales/en.ts';
 import { fa } from '../src/locales/fa.ts';
 import { useLocale } from '../src/shared/i18n/locale.store.ts';
 import { ACK_MS, MEND_MS, OPENING_MS, useBoard, type MatchEvent } from '../src/features/games/stores/match.store.ts';
 import { NUDGE_WINDOW_MS, PROBE_GRACE_MS, PROBE_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
-import { useToasts } from '../src/stores/toasts.store.ts';
+import { useToasts } from '../src/shared/stores/toasts.store.ts';
 import type { ClientFrame, MatchView, ServerFrame } from '../src/shared/api/api.ts';
 import { ApiError, client } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';

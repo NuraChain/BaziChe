@@ -1,13 +1,13 @@
 import { useNavigate, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import type { Game, GameId } from '../../../data/games.ts';
+import type { Game, GameId } from '../../../shared/data/games.ts';
 import { formatsOf } from '../../games/data/tables.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { openTable } from '../../games/lib/open-table.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLobby } from '../../games/stores/lobby.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { useParty } from '../stores/party.store.ts';
 import { usePeople } from '../stores/people.store.ts';
 import GameIcon from '../../games/components/game-icon.component.ts';

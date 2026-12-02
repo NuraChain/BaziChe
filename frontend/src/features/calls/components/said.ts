@@ -1,5 +1,5 @@
 import type { CallView } from '../../../shared/api/api.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { callRoomOf } from '../stores/calls.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';

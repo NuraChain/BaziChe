@@ -3,7 +3,7 @@ import { untrack, createMemo, createEffect, h, Show, For, componentScope } from 
 import ChessSan from './chess-san.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
-import { copyText } from '../../../lib/clipboard.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 import { pgnOf, type PgnGame } from '../lib/pgn.ts';
 import { chessOf } from '../../../engine/core/match.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

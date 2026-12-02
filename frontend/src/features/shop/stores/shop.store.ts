@@ -9,17 +9,17 @@ import {
     type ShopState
 } from '../../../shared/api/api.ts';
 import { bundleOf, bundlePriceFor, type ShopSlot } from '../../../../../backend/src/contract.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { createGuesses } from '../../../lib/guess.ts';
-import { newestRead } from '../../../lib/newest-read.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { createGuesses } from '../../../shared/lib/guess.ts';
+import { newestRead } from '../../../shared/lib/newest-read.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { failureOf, itemName, priceOf, whyShop, type Price } from '../lib/shop.ts';
 import { REFUSAL_OF, readyToSend, type SendRefusal } from '../../wallet/lib/wallet-call.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
 /** How often an order on its way is asked about while no ring has come. */

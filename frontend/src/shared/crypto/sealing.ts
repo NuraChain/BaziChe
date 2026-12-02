@@ -1,6 +1,6 @@
-import { recipientList } from '../../../backend/src/contract.ts';
-import type { ChatMessage, EpochState, PeerDevice, PeerSigner } from '../shared/api/api.ts';
-import { client } from '../shared/api/api.ts';
+import { recipientList } from '../../../../backend/src/contract.ts';
+import type { ChatMessage, EpochState, PeerDevice, PeerSigner } from '../api/api.ts';
+import { client } from '../api/api.ts';
 import {
     checkConfirmation,
     confirmationOf,

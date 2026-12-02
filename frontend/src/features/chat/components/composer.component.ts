@@ -1,11 +1,11 @@
 import { createSignal, createMemo, onMount, createEffect, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useEmojiPop } from '../stores/emoji-pop.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVoiceRooms } from '../../calls/stores/voice-rooms.store.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import TextArea from '../../../shared/ui/text-area.component.ts';

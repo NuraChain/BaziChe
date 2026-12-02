@@ -1,8 +1,8 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Message } from '../src/features/chat/data/chat.ts';
-import { setKeyStore } from '../src/lib/device-keys.ts';
-import { forgetSigners, signersFor } from '../src/lib/sealing.ts';
+import { setKeyStore } from '../src/shared/crypto/device-keys.ts';
+import { forgetSigners, signersFor } from '../src/shared/crypto/sealing.ts';
 import { createApiSource, forgetArchive, type ChatScope } from '../src/features/chat/services/chat.source.ts';
 import { ApiError, client, fixtureDevice, server } from './fake-api.ts';
 import { heldKeyStore, makeDevice, TEST_ACCOUNTS, type TestDevice } from './keys.ts';
@@ -10,9 +10,9 @@ import { heldKeyStore, makeDevice, TEST_ACCOUNTS, type TestDevice } from './keys
 /** How often a signer's proof was checked, and whether the next check throws, as the real check does when its code cannot be had. */
 const checks = vi.hoisted(() => ({ count: 0, throwNext: false }));
 
-vi.mock('../src/lib/attestation.ts', async (actual) =>
+vi.mock('../src/shared/crypto/attestation.ts', async (actual) =>
 {
-    const real = await actual<typeof import('../src/lib/attestation.ts')>();
+    const real = await actual<typeof import('../src/shared/crypto/attestation.ts')>();
 
     return {
         ...real,

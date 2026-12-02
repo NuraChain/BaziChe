@@ -2,9 +2,9 @@ import { ApiError, type MatchView } from '../../../shared/api/api.ts';
 import { inPlay } from '../../../engine/core/match.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { isTableRefusal } from '../../../../../backend/src/contract.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 
 /**
  * Goes to a table, once there is a table to go to.

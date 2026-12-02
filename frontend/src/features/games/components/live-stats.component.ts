@@ -1,6 +1,6 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

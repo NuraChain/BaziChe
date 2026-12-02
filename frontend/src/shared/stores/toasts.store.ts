@@ -1,8 +1,8 @@
 import { createStore, createSignal, untrack, type Getter } from 'azerothjs';
 
-import type { IconName } from '../shared/icons/registry.ts';
+import type { IconName } from '../icons/registry.ts';
 import { runtime } from '../lib/runtime.ts';
-import { useLocale } from '../shared/i18n/locale.store.ts';
+import { useLocale } from '../i18n/locale.store.ts';
 
 export type ToastKind = 'info' | 'success' | 'warning' | 'error' | 'live' | 'pending';
 

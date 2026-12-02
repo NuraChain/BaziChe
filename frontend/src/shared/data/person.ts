@@ -8,4 +8,4 @@
  * Kept as a named alias because `Person` is what twenty-six files call the thing they are drawing,
  * and `PersonSummary` is what the wire calls the shape it sends. Same object, two vocabularies.
  */
-export type { PersonSummary as Person } from '../shared/api/api.ts';
+export type { PersonSummary as Person } from '../api/api.ts';

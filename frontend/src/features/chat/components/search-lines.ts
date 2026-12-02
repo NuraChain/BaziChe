@@ -1,6 +1,6 @@
 import type { Message } from '../data/chat.ts';
 import { plainOf } from '../lib/markdown.ts';
-import { fold } from '../../../services/search.service.ts';
+import { fold } from '../../../shared/lib/search.service.ts';
 
 /**
  * What a line says as a search reads it: its words without their marks, folded as every search

@@ -1,8 +1,8 @@
 import { onCleanup, untrack, createSignal, createEffect, createMemo, onMount, h, componentScope } from 'azerothjs';
 
 import { createSound, type SoundHandle } from '../../../engine/core/sound.ts';
-import { haptic } from '../../../lib/haptics.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { haptic } from '../../../shared/lib/haptics.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 

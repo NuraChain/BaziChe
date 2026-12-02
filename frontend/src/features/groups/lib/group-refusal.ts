@@ -1,6 +1,6 @@
 import { GROUP_REFUSALS, type GroupRefusal } from '../../../../../backend/src/contract.ts';
 import { ApiError } from '../../../shared/api/api.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 
 /**
  * What a group's refusal is said as, in the reader's words: what went wrong on the way first, as

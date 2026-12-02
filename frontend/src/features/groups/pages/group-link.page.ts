@@ -7,13 +7,13 @@ import Button from '../../../shared/ui/button.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { whyGroup } from '../lib/group-refusal.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useGroups } from '../stores/groups.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 
 /**
  * The page a group's invitation link opens: the group as the link shows it, and the way in it offers.

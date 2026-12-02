@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SHEET_SHARE, chatNeeds, sheetNext, sheetReach, sheetRoom, watchEdge, watchFold, watchSheet, type SheetSize } from '../src/lib/sheet-room.ts';
+import { SHEET_SHARE, chatNeeds, sheetNext, sheetReach, sheetRoom, watchEdge, watchFold, watchSheet, type SheetSize } from '../src/shared/lib/sheet-room.ts';
 
 describe('how much of the screen the chat sheet may take', () =>
 {

@@ -4,13 +4,13 @@ import TableMenu from './table-menu.component.ts';
 import VoiceControl from './voice-control.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useDevice } from '../../../stores/device.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 import { useVoice } from '../../calls/stores/voice.store.ts';
 import { manageVoice } from '../../calls/lib/voice-manager.ts';
 import { openRules } from '../lib/rules-sheet.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 
 const canFullscreen = () =>
     typeof document !== 'undefined' && document.fullscreenEnabled === true;

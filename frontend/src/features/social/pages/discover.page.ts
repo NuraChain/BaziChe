@@ -15,7 +15,7 @@ import { useGroups } from '../../groups/stores/groups.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../stores/presence.store.ts';
 import { useSocial } from '../stores/social.store.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { openGroupForm } from '../../groups/lib/group-form.ts';
 
 export default function DiscoverPage()

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { boxAt, moved } from '../src/lib/reorder.ts';
+import { boxAt, moved } from '../src/shared/lib/reorder.ts';
 
 describe('a list put in another order', () =>
 {

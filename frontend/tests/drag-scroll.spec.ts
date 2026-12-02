@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { dragScroll } from '../src/lib/drag-scroll.ts';
+import { dragScroll } from '../src/shared/lib/drag-scroll.ts';
 
 const strip = (): HTMLElement =>
 {

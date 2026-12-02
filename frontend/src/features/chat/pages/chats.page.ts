@@ -7,7 +7,7 @@ import ChatPane from '../components/chat-pane.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { CHAT_WELL } from '../../../shared/ui/variants.ts';
 import { useChat } from '../stores/chat.store.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
 

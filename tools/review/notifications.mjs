@@ -11,7 +11,7 @@ import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 import { makeDevice } from '../../frontend/tests/keys.ts';
 import { encodeFile, encodeText } from '../../frontend/src/features/chat/lib/body.ts';
 import { sealFile } from '../../frontend/src/features/chat/lib/chat-file.ts';
-import { commitmentOf, confirmationOf, mintEpochKey, mintFrankingKey, sealText, signRecipients } from '../../frontend/src/lib/crypto.ts';
+import { commitmentOf, confirmationOf, mintEpochKey, mintFrankingKey, sealText, signRecipients } from '../../frontend/src/shared/crypto/crypto.ts';
 
 const database = process.env.QA_NOTIFY_DATABASE;
 const port = Number(process.env.QA_NOTIFY_PORT);

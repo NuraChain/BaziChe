@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { AT_REST, ZOOM_DOUBLE, ZOOM_MOST, doubled, fitted, held, panBy, zoomAt, type Frame, type Point, type Size } from '../src/lib/zoom.ts';
+import { AT_REST, ZOOM_DOUBLE, ZOOM_MOST, doubled, fitted, held, panBy, zoomAt, type Frame, type Point, type Size } from '../src/shared/lib/zoom.ts';
 
 /**
  * How a photo is zoomed and moved in the viewer (MS-D24): drawn whole as large as fits, in by the

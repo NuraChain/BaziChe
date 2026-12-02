@@ -10,7 +10,7 @@ import type { IconName } from '../../../shared/icons/registry.ts';
 import { client } from '../../../shared/api/api.ts';
 import type { AchievementFamily } from '../../../shared/api/api.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 
 export default function AchievementLadderSheet(props: OverlayProps & { handle: string; family: AchievementFamily; signedOut?: boolean })
 {

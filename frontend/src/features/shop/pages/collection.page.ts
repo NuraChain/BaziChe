@@ -10,7 +10,7 @@ import ErrorState from '../../../shared/ui/error-state.component.ts';
 import LoadMore from '../../../shared/ui/load-more.component.ts';
 import Panel from '../../../shared/ui/panel.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import { burstOver } from '../../../engine/looks/equip.ts';
 import { createVoices, type SoundHandle } from '../../../engine/core/sound.ts';
 import Icon from '../../../shared/icons/icon.component.ts';

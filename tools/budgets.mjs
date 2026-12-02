@@ -116,19 +116,19 @@ const SHOP_MARKS = {
 /**
  * Modules that must NOT be in the first load's initial set, and why.
  *
- * The app message catalogue, the typed api client behind `lib/guards.ts`, and the wallet chooser
+ * The app message catalogue, the typed api client behind `features/account/lib/guards.ts`, and the wallet chooser
  * behind the sign-in are load-bearing dynamic imports. A static import of any of them puts `api.ts`
  * - and its TOP-LEVEL await on `/api/_manifest` - in front of every page's first paint.
  */
 const MUST_BE_LAZY = [
     { match: /^src\/locales\/app-catalogue\.ts$/, why: 'the app message catalogue — only the shell and sign-in import it' },
-    { match: /^src\/features\/account\/stores\/session\.store\.ts$/, why: 'lib/guards.ts imports session.store.ts dynamically' },
-    { match: /^(\.\.\/backend\/src\/domains\/admin\/roles|src\/features\/admin\/lib\/admin-sections)\.ts$/, why: 'the admin\'s rules — lib/guards.ts imports them dynamically, or every constant a page of the admin reads from them rides in the first chunk' },
+    { match: /^src\/features\/account\/stores\/session\.store\.ts$/, why: 'features/account/lib/guards.ts imports session.store.ts dynamically' },
+    { match: /^(\.\.\/backend\/src\/domains\/admin\/roles|src\/features\/admin\/lib\/admin-sections)\.ts$/, why: 'the admin\'s rules — features/account/lib/guards.ts imports them dynamically, or every constant a page of the admin reads from them rides in the first chunk' },
     { match: /\/connect-dialog\.component\.ts$/, why: 'the sign-in and the public profile import connect-dialog dynamically' },
     { match: /-board(\.component)?\.ts$/, why: 'a board renderer — dynamic import inside mount, only once a match is running' },
     { match: /^src\/shared\/api\/api\.ts$/, why: 'the typed api client — its top-level await fetches the route manifest' },
     { match: /^src\/locales\/fa\/site\.ts$/, why: 'the Persian site catalogue — loaded only for a Persian reader' },
-    { match: /^src\/features\/games\/data\/tables\.ts$/, why: 'a table\'s rules, with the server\'s clocks and teams behind them — the public pages read their seat counts from data/seats.ts' }
+    { match: /^src\/features\/games\/data\/tables\.ts$/, why: 'a table\'s rules, with the server\'s clocks and teams behind them — the public pages read their seat counts from features/games/data/seats.ts' }
 ];
 
 const CHUNK_MODULES = join(DIST, '.vite', 'chunks.json');

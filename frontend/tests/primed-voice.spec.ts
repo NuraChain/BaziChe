@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { forgetPrimedVoice, primeVoice, setPrimedVoice, takePrimedVoice } from '../src/features/calls/lib/primed-voice.ts';
-import { isWebKit } from '../src/lib/webkit.ts';
+import { isWebKit } from '../src/shared/lib/webkit.ts';
 import { useSettings } from '../src/features/account/stores/settings.store.ts';
 
 /**

@@ -1,4 +1,4 @@
-import type { Box, Size } from '../../../lib/anchor.ts';
+import type { Box, Size } from '../../../shared/lib/anchor.ts';
 
 /** How far the hover bar keeps from the bubble beside it. */
 const GAP = 8;

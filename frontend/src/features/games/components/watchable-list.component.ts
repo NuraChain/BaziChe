@@ -7,7 +7,7 @@ import { playerName } from '../lib/player-name.ts';
 import { client } from '../../../shared/api/api.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 
 /**
  * Games being played right now, so there is somewhere to watch FROM.

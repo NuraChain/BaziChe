@@ -1,5 +1,5 @@
 import type { MessageKey } from '../../../locales/en.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 
 /** One section of a game's full rules: a title, and its points as one message, a point to a line. */
 export interface RuleSection

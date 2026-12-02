@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 
-import { manualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import { interpolate, relativeUnit, resolveMessage, selectForm } from '../src/locales/format.ts';
 import '../src/locales/app-catalogue.ts';
 import { useLocale } from '../src/shared/i18n/locale.store.ts';

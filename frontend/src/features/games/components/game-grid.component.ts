@@ -1,6 +1,6 @@
 import { h, For, componentScope } from 'azerothjs';
 
-import type { Game } from '../../../data/games.ts';
+import type { Game } from '../../../shared/data/games.ts';
 import GameCard from './game-card.component.ts';
 
 export default function GameGrid(props: {

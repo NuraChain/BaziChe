@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { turnChime } from '../src/features/games/components/table-cues.ts';
 import type { SoundHandle } from '../src/engine/core/sound.ts';
-import { manualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 
 beforeEach(() =>
 {

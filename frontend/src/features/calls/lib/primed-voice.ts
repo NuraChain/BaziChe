@@ -1,5 +1,5 @@
 import { useSettings } from '../../account/stores/settings.store.ts';
-import { isWebKit } from '../../../lib/webkit.ts';
+import { isWebKit } from '../../../shared/lib/webkit.ts';
 
 /**
  * The microphone and the audio a call will use, asked for inside the press that starts the call.

@@ -3,13 +3,13 @@ import { createSignal, createMemo, Show, h, componentScope } from 'azerothjs';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useRecovery } from '../stores/recovery.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import Input from '../../../shared/ui/input.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import Panel from '../../../shared/ui/panel.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { copyText } from '../../../lib/clipboard.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 
 /**
  * The recovery phrase: making one, seeing it once, and using one.

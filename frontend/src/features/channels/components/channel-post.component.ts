@@ -3,11 +3,11 @@ import { createSignal, createMemo, h, Show, For, componentScope } from 'azerothj
 import type { ChannelPost } from '../../../shared/api/api.ts';
 import type { Message } from '../../chat/data/chat.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import FileNote from '../../chat/components/file-note.component.ts';
 import RichText from '../../chat/components/rich-text.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';

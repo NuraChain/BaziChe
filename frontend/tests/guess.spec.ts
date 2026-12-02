@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEffect, createRoot } from 'azerothjs';
 
-import { createGuesses } from '../src/lib/guess.ts';
+import { createGuesses } from '../src/shared/lib/guess.ts';
 
 interface Chair
 {

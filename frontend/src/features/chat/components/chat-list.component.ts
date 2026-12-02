@@ -1,6 +1,6 @@
 import { createMemo, createSignal, onMount, createEffect, h, Show, Switch, For, Match, componentScope } from 'azerothjs';
 
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 
 import type { MenuPoint } from './actions.ts';
 import LazyCallHistory from '../../calls/components/lazy-call-history.component.ts';
@@ -15,16 +15,16 @@ import LoadMore from '../../../shared/ui/load-more.component.ts';
 import SearchInput from '../../../shared/ui/search-input.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import Tabs from '../../../shared/ui/tabs.component.ts';
-import { flip, motion, type MotionKit } from '../../../lib/motion.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { FIRST_TAB, SEARCH_FIELD, keyboardTo } from '../../../lib/way-back.ts';
-import { fold } from '../../../services/search.service.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { flip, motion, type MotionKit } from '../../../shared/lib/motion.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { FIRST_TAB, SEARCH_FIELD, keyboardTo } from '../../../shared/lib/way-back.ts';
+import { fold } from '../../../shared/lib/search.service.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useChannels } from '../../channels/stores/channels.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';
 

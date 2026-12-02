@@ -1,13 +1,13 @@
 import { createSignal, onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from '../../../../../backend/src/contract.ts';
-import { GAMES } from '../../../data/games.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { GAMES } from '../../../shared/data/games.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { SKILL_WORDS, whyStaffRefused } from '../lib/staff-words.ts';
 import { readSettings, sameSettings, typedSettings, type TypedSettings } from '../lib/system-admin.ts';
 import { useAdminSystem } from '../stores/admin-system.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import Badge from '../../../shared/ui/badge.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';

@@ -7,7 +7,7 @@ import Chip from '../../../shared/ui/chip.component.ts';
 import Segmented, { type SegmentItem } from '../../../shared/ui/segmented.component.ts';
 import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
 import { STAKE_LADDER } from '../../../../../backend/src/contract.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { formatsOf, type TableMode } from '../data/tables.ts';
 import { faceOf, paceOf } from '../lib/clocks.ts';
 import { nuraOf } from '../../wallet/lib/nura.ts';
@@ -16,8 +16,8 @@ import { cubeAsked, fitted, recallAsk, rememberAsk } from '../lib/quick-asks.ts'
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLobby } from '../stores/lobby.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../../wallet/stores/vault.store.ts';
 
 const BLINDS = ['low', 'mid', 'high'] as const;

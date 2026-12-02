@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { refusalOf } from '../src/lib/refusal.ts';
+import { refusalOf } from '../src/shared/lib/refusal.ts';
 import { en, type Dictionary, type MessageKey } from '../src/locales/en.ts';
 import { fa } from '../src/locales/fa.ts';
 import { messageText } from '../src/locales/format.ts';

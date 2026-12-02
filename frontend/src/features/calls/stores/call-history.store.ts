@@ -1,7 +1,7 @@
 import { createSignal, createStore, type Getter } from 'azerothjs';
 
 import { client, type CallHistory } from '../../../shared/api/api.ts';
-import type { Reading } from '../../../lib/reading.ts';
+import type { Reading } from '../../../shared/lib/reading.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
 

@@ -3,7 +3,7 @@ import { Link, onMount, createMemo, h, Show, Switch, For, Match, componentScope 
 import type { ChannelSummary } from '../../../shared/api/api.ts';
 import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';

@@ -1,4 +1,4 @@
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { primeVoice } from './primed-voice.ts';
 
 /**

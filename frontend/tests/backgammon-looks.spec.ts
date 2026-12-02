@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 
 import type { MatchPlayer } from '../src/engine/core/match.ts';
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
 import { BAR_LEFT, BAR_WIDTH, BOTTOM, DICE_X, HEIGHT, MIDDLE, POINT_WIDTH, RADIUS, TOP, WIDTH, columnOf } from '../src/engine/backgammon/backgammon-layout.ts';
 import { seedOf, spentBy, type Felt, type Told } from '../src/engine/backgammon/backgammon-felt.ts';
 import { OFF, slotAt } from '../src/engine/backgammon/backgammon-men.ts';

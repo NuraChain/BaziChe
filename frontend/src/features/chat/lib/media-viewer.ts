@@ -3,9 +3,9 @@ import { createSignal } from 'azerothjs';
 import type { Message } from '../data/chat.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 
 /** What the viewer walks: a list, and the way to the older ones past its first where there are any. */
 export interface Walk

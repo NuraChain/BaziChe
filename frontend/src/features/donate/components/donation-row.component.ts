@@ -1,7 +1,7 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { DonationView } from '../../../shared/api/api.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { nuraOf } from '../../wallet/lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';

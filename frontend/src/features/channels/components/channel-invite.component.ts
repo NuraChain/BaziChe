@@ -1,16 +1,16 @@
 import { createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import type { ChannelSummary } from '../../../shared/api/api.ts';
-import type { Person } from '../../../data/person.ts';
-import { whyFailed } from '../../../lib/failure.ts';
-import { copyText } from '../../../lib/clipboard.ts';
-import { namesOf, narrowed, SEARCH_FROM } from '../../../services/search.service.ts';
+import type { Person } from '../../../shared/data/person.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
+import { namesOf, narrowed, SEARCH_FROM } from '../../../shared/lib/search.service.ts';
 import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';

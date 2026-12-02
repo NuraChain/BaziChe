@@ -3,7 +3,7 @@ import type { SoundHandle } from './sound.ts';
 import type { Table } from './stage/presenter.ts';
 import type { Stage } from './stage/stage.ts';
 import type { MatchPlayer } from './match.ts';
-import type { Haptic } from '../../lib/haptics.ts';
+import type { Haptic } from '../../shared/lib/haptics.ts';
 
 export interface BoardToken
 {

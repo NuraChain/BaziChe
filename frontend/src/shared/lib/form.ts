@@ -1,5 +1,5 @@
-import { ApiError } from '../shared/api/api.ts';
-import type { MessageKey } from '../locales/en.ts';
+import { ApiError } from '../api/api.ts';
+import type { MessageKey } from '../../locales/en.ts';
 
 /**
  * The rule a refused field broke, by the schema's own code. The server's sentences are English, so

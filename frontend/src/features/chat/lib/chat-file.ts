@@ -1,6 +1,6 @@
 import { fileAad } from '../../../../../backend/src/contract.ts';
 import type { SentFile } from '../../../../../backend/src/contract.ts';
-import { fromBase64Url, toBase64Url } from '../../../lib/device-id.ts';
+import { fromBase64Url, toBase64Url } from '../../../shared/crypto/device-id.ts';
 import { judgeFile } from './file-kind.ts';
 
 /**

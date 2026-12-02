@@ -1,6 +1,6 @@
 import { createStore, createSignal, type Getter } from 'azerothjs';
 
-import { forget, recallJson, rememberJson } from '../../../lib/storage.ts';
+import { forget, recallJson, rememberJson } from '../../../shared/lib/storage.ts';
 
 export interface Settings
 {

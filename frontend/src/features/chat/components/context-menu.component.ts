@@ -1,7 +1,7 @@
 import { Portal, createSignal, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
-import { place, viewportOf, type Placed } from '../../../lib/anchor.ts';
+import { place, viewportOf, type Placed } from '../../../shared/lib/anchor.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { flips, type ChatAction, type MenuPoint, type MenuReactions } from './actions.ts';
 

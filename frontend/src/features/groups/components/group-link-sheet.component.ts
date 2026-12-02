@@ -1,11 +1,11 @@
 import { createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { LINK_HOURS, LINK_USES } from '../../../../../backend/src/contract.ts';
-import { copyText } from '../../../lib/clipboard.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 import { whyGroup } from '../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupLink } from '../stores/group-admin.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
 import Toggle from '../../../shared/ui/switch.component.ts';

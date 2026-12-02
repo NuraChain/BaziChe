@@ -13,8 +13,8 @@ import { createVfx, PAGE_CEILING, qualityOf, type Quality, type Vfx, type VfxOpt
 import { FAMILIES, FAMILY_STREAMS, type Family, type FamilyStream } from '../src/engine/core/vfx/families.ts';
 import { make, radial, rolling, seeded, TRAIL_EVERY, type Shape } from '../src/engine/core/vfx/presets.ts';
 import { drawParticle } from '../src/engine/core/vfx/shapes.ts';
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 
 let clock: ManualClock;
 let hosts: HTMLElement[];

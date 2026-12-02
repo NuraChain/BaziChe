@@ -13,15 +13,15 @@ import ErrorState from '../../../shared/ui/error-state.component.ts';
 import FilterBar from '../../../shared/ui/filter-bar.component.ts';
 import LoadMore from '../../../shared/ui/load-more.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { WATCH_WORDS } from '../../wallet/lib/check-words.ts';
-import { createGuesses } from '../../../lib/guess.ts';
-import { useAddress } from '../../../lib/page-param.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { createGuesses } from '../../../shared/lib/guess.ts';
+import { useAddress } from '../../../shared/lib/page-param.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { whyStaffRefused } from '../lib/staff-words.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useSession } from '../../account/stores/session.store.ts';
 
 interface Tail

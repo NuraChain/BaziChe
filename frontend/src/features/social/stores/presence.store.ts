@@ -2,7 +2,7 @@ import { createStore, getOwner, onCleanup } from 'azerothjs';
 
 import { SEE_MOST } from '../../../../../backend/src/contract.ts';
 import type { PresenceEntry } from '../../../shared/api/api.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
 
 /** How long the people a page shows must stay put before the server is told who they are now. */

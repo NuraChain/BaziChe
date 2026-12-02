@@ -20,24 +20,24 @@ import SearchInput from '../../../shared/ui/search-input.component.ts';
 import SectionHeading from '../../../shared/ui/section-heading.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import Tabs from '../../../shared/ui/tabs.component.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { formatsWithin } from '../../games/data/tables.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useGroupAdmin, type GroupMember } from '../stores/group-admin.store.ts';
 import { useGroups } from '../stores/groups.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
-import { useShell } from '../../../stores/shell.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { useShell } from '../../../shared/stores/shell.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { mutedWordsOf } from '../lib/group-mute.ts';
 import { whyGroup } from '../lib/group-refusal.ts';
-import { useAddress } from '../../../lib/page-param.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { SEARCH_FIELD, keyboardTo } from '../../../lib/way-back.ts';
-import { SEARCH_FROM, SEARCH_PAUSE_MS } from '../../../services/search.service.ts';
+import { useAddress } from '../../../shared/lib/page-param.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { SEARCH_FIELD, keyboardTo } from '../../../shared/lib/way-back.ts';
+import { SEARCH_FROM, SEARCH_PAUSE_MS } from '../../../shared/lib/search.service.ts';
 
 export default function GroupPage()
 {

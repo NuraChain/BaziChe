@@ -1,5 +1,5 @@
-import { ApiError } from '../shared/api/api.ts';
-import type { MessageKey } from '../locales/en.ts';
+import { ApiError } from '../api/api.ts';
+import type { MessageKey } from '../../locales/en.ts';
 
 /**
  * What a fetch that never got an answer throws. Chromium, Firefox and Safari each word it their own

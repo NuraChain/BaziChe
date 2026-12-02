@@ -2,13 +2,13 @@ import BrandLogo from '../../shared/ui/brand-logo.component.ts';
 import { Link, useMatch, useNavigate, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../../shared/icons/icon.component.ts';
-import { parentOf, routeMeta } from '../../lib/route-meta.ts';
-import { useDevice } from '../../stores/device.store.ts';
+import { parentOf, routeMeta } from '../../shared/lib/route-meta.ts';
+import { useDevice } from '../../shared/stores/device.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useNotifications } from '../../features/notifications/stores/notifications.store.ts';
 import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useSettings } from '../../features/account/stores/settings.store.ts';
-import { leave, useShell } from '../../stores/shell.store.ts';
+import { leave, useShell } from '../../shared/stores/shell.store.ts';
 import BuyNuraLink from '../../features/wallet/components/buy-nura-link.component.ts';
 import BrandMark from '../../shared/ui/brand-mark.component.ts';
 import { RAIL } from './nav-items.ts';

@@ -2,7 +2,7 @@ import { ApiError } from '../../../shared/api/api.ts';
 import { isMarketRefusal } from '../../../../../backend/src/contract.ts';
 import type { MarketChoice, MarketPositionView } from '../../../shared/api/api.ts';
 import type { MessageKey } from '../../../locales/en.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 
 /** The most positions one claim names: what the claim route takes. */
 const CLAIM_MOST = 50;

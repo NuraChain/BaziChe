@@ -2,7 +2,7 @@ import { createResource, createSignal, createStore, type Getter } from 'azerothj
 
 import { client } from '../../../shared/api/api.ts';
 import type { MatchHistoryEntry, PersonRecord } from '../../../shared/api/api.ts';
-import type { Reading } from '../../../lib/reading.ts';
+import type { Reading } from '../../../shared/lib/reading.ts';
 
 /**
  * What a person has played, and what they have earned.

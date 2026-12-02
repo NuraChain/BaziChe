@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { flip, type MotionKit } from '../src/lib/motion.ts';
+import { flip, type MotionKit } from '../src/shared/lib/motion.ts';
 
 const list = (tops: Record<string, number>): HTMLElement =>
 {

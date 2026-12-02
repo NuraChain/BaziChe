@@ -5,7 +5,7 @@ import { SHOP_COLLECTIONS } from '../../../../../backend/src/contract.ts';
 import { isSkill, type Skill } from '../../../../../backend/src/contract.ts';
 import { normalizeName } from '../../../../../backend/src/contract.ts';
 import type { StaffLog } from '../../../../../backend/src/contract.ts';
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import type { LocaleApi } from '../../../shared/i18n/locale.store.ts';
 import { handleParts } from '../../social/lib/handle-parts.ts';

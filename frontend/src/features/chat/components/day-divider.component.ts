@@ -1,7 +1,7 @@
 import { createMemo, h, componentScope } from 'azerothjs';
 
 import { dayKindOf } from '../lib/thread.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 
 export default function DayDivider(props: { at: number })

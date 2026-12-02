@@ -1,8 +1,8 @@
 import { Portal, type Child, createSignal, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
-import { boxOf, place, type Placed, type Side } from '../../lib/anchor.ts';
-import { runtime } from '../../lib/runtime.ts';
-import { useDevice } from '../../stores/device.store.ts';
+import { boxOf, place, type Placed, type Side } from '../lib/anchor.ts';
+import { runtime } from '../lib/runtime.ts';
+import { useDevice } from '../stores/device.store.ts';
 import { useLocale } from '../i18n/locale.store.ts';
 
 /**

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { FileDraft } from '../src/features/chat/data/chat.ts';
-import { manualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import { openFile } from '../src/features/chat/lib/chat-file.ts';
 import { heldFile } from '../src/features/chat/lib/file-held.ts';
 import { setChatSource, useChat } from '../src/features/chat/stores/chat.store.ts';

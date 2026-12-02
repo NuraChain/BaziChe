@@ -2,7 +2,7 @@ import { createResource, createSignal, createEffect, createMemo, h, Show, For, c
 
 import { client, type VaultGame } from '../../../shared/api/api.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../stores/vault.store.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';

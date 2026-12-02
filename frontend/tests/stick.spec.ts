@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import { attachStick, centreOn, isNearBottom, JOURNEY_MS, STICK_SLACK } from '../src/lib/stick.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
+import { attachStick, centreOn, isNearBottom, JOURNEY_MS, STICK_SLACK } from '../src/shared/lib/stick.ts';
 
 /**
  * The maths behind "should new content follow the reader down".

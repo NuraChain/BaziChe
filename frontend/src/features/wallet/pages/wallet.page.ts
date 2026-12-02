@@ -14,14 +14,14 @@ import DonationsHistory from '../../donate/components/donations-history.componen
 import LazyMarketPositions from '../../market/components/lazy-market-positions.component.ts';
 import VaultGames from '../components/vault-games.component.ts';
 import VaultMove, { type Deposits } from '../components/vault-move.component.ts';
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import { nuraOf } from '../lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useDonations } from '../../donate/stores/donations.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../stores/vault.store.ts';
 
 interface Rest

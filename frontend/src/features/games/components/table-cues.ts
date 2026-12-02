@@ -1,5 +1,5 @@
 import type { SoundHandle } from '../../../engine/core/sound.ts';
-import { haptic } from '../../../lib/haptics.ts';
+import { haptic } from '../../../shared/lib/haptics.ts';
 
 /**
  * `when` narrows it: a game whose every move already sounds as it lands asks for it only while nobody is looking at the page.

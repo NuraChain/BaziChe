@@ -2,14 +2,14 @@ import { Link, onCleanup, untrack, createSignal, createMemo, createEffect, onMou
 
 import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { describedBy, focusFirstInvalid } from '../../../lib/form.ts';
+import { describedBy, focusFirstInvalid } from '../../../shared/lib/form.ts';
 import { choiceName, claimsOf, estimateOf, handlesOf, shareOf } from '../lib/market.ts';
 import { amountOf, explorerTx, nuraOf } from '../../wallet/lib/nura.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useMarkets } from '../stores/markets.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
 import FeatureOff from '../../wallet/components/feature-off.component.ts';

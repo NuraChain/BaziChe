@@ -1,7 +1,7 @@
 import { useNavigate, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import type { Notification } from '../../../shared/api/api.ts';
-import type { Person } from '../../../data/person.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { sayOf, targetOf } from '../../notifications/lib/notifications.ts';
 import { aboutPerson } from '../lib/person-menu.ts';

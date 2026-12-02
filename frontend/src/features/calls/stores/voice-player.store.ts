@@ -1,7 +1,7 @@
 import { batch, createEffect, createRoot, createSelector, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
 import type { Message } from '../../chat/data/chat.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { NOT_SUPPORTED, readyAudio, voiceAudio, type VoiceAudio } from '../lib/voice-audio.ts';
 import { heldAudio, holdAudio, onForgotten } from '../lib/voice-held.ts';
 import { openAudio, seekable, sniffAudio } from '../../chat/lib/voice-note.ts';

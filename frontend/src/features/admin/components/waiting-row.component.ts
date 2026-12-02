@@ -2,7 +2,7 @@ import { createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { adminOutranks as outranks } from '../../../../../backend/src/contract.ts';
 import type { AdminTables } from '../../../../../backend/src/contract.ts';
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { nuraOf } from '../../wallet/lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';

@@ -25,7 +25,7 @@ vi.mock('../src/features/calls/stores/voice.store.ts', async () =>
     return { useVoice: () => ({ table }) };
 });
 
-import type { GameId } from '../src/data/games.ts';
+import type { GameId } from '../src/shared/data/games.ts';
 import { BEDS } from '../src/engine/core/bed-files.ts';
 import { useBed } from '../src/features/games/stores/bed.store.ts';
 import { useSettings } from '../src/features/account/stores/settings.store.ts';

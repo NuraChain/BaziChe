@@ -14,7 +14,7 @@ import type { MatchOutcome } from '../api/matches/entities/match.entity.ts';
 import { matchPlayer, matchView } from '../api/matches/matches.schema.ts';
 import { matchHistoryEntry } from '../api/profile/profile.schema.ts';
 import { notificationKind } from '../api/notifications/notifications.schema.ts';
-import { GAMES } from '../../../frontend/src/data/games.ts';
+import { GAMES } from '../../../frontend/src/shared/data/games.ts';
 import { TABLE_RULES, formatsOf } from '../../../frontend/src/features/games/data/tables.ts';
 
 /**

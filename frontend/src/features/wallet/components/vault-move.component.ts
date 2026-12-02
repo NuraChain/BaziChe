@@ -8,7 +8,7 @@ import Segmented from '../../../shared/ui/segmented.component.ts';
 import { parseNura, typedNura } from '../lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../stores/vault.store.ts';
 
 export type Deposits = 'open' | 'paused' | 'none';

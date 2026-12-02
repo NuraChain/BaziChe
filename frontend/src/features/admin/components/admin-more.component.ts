@@ -3,7 +3,7 @@ import { Link, h, For, componentScope } from 'azerothjs';
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/all.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 
 export interface MoreItem

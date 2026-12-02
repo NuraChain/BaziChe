@@ -5,7 +5,7 @@ import { currentSubscription, keepReach, leaveReach, pushSupported } from '../..
 import { allowNotices, noticesAllowed, noticesBlocked, noticesSupported } from '../../admin/lib/system-notice.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../stores/settings.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import Panel from '../../../shared/ui/panel.component.ts';
 

@@ -1,6 +1,6 @@
 import { createSignal, createStore, type Getter } from 'azerothjs';
 
-import type { Align } from '../../../lib/anchor.ts';
+import type { Align } from '../../../shared/lib/anchor.ts';
 
 export interface EmojiPop
 {

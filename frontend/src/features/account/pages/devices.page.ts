@@ -10,12 +10,12 @@ import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import SectionHeading from '../../../shared/ui/section-heading.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { whyFailed } from '../../../lib/failure.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useDevices } from '../stores/devices.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useRecovery } from '../stores/recovery.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 
 export default function DevicesPage()
 {

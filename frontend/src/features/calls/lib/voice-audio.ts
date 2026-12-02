@@ -1,4 +1,4 @@
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 
 /** What a voice message's player and a recording's preview need of an audio element. A spec hands one it drives itself. */
 export interface VoiceAudio

@@ -1,11 +1,11 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
 import { client, type MarketPositionView, type MarketsState, type MarketView } from '../../../shared/api/api.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { createGuesses } from '../../../lib/guess.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { createGuesses } from '../../../shared/lib/guess.ts';
 import { heldOf, whyMarket } from '../lib/market.ts';
-import { newestRead } from '../../../lib/newest-read.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { newestRead } from '../../../shared/lib/newest-read.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { REFUSAL_OF, readyToSend, type SendRefusal } from '../../wallet/lib/wallet-call.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';

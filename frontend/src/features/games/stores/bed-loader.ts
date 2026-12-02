@@ -1,4 +1,4 @@
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import type { BedState } from '../../../engine/core/bed.ts';
 
 /** Plays the background behind a table's page, fetched as a chunk of its own; answers how to stop it. */

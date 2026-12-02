@@ -16,13 +16,13 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import { usePeople } from '../stores/people.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { usePresence } from '../stores/presence.store.ts';
 import { useRecord } from '../../games/stores/record.store.ts';
-import { useShell } from '../../../stores/shell.store.ts';
+import { useShell } from '../../../shared/stores/shell.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 import { playWith } from '../../games/lib/play-with.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { whyMessage } from '../../chat/lib/message-refusal.ts';
 import Panel from '../../../shared/ui/panel.component.ts';
 

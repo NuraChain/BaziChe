@@ -1,11 +1,11 @@
 import { onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import { attempt } from '../../../lib/attempt.ts';
-import { copyText } from '../../../lib/clipboard.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 import { whyGroup } from '../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupLink } from '../stores/group-admin.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';

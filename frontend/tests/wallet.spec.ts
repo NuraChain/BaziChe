@@ -2,9 +2,9 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 import { watchSignedOut } from '../src/features/account/components/sign-out.ts';
 import { NURA_CHAIN, chainIsConfigured } from '../src/features/wallet/data/chain.ts';
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetKeyStore, setKeyStore, type DeviceKeys, type KeyStore } from '../src/lib/device-keys.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetKeyStore, setKeyStore, type DeviceKeys, type KeyStore } from '../src/shared/crypto/device-keys.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import {
     announcedWallets,
     detect,

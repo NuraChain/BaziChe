@@ -1,20 +1,25 @@
 import type { PageRoute } from '@azerothjs/kit';
 
-import { chunk } from '../lib/chunks.ts';
-import { requireSession } from '../features/account/lib/guards.ts';
-import { defineMeta } from '../lib/route-meta.ts';
-import { supportAppRoutes } from '../features/support/routes.ts';
 import { accountAppRoutes, accountRoutes } from '../features/account/routes.ts';
-import { socialAppRoutes, socialRoutes } from '../features/social/routes.ts';
-import { chatAppRoutes } from '../features/chat/routes.ts';
+import { adminRoutes } from '../features/admin/routes.ts';
 import { channelsAppRoutes } from '../features/channels/routes.ts';
+import { chatAppRoutes } from '../features/chat/routes.ts';
+import { gamesAppRoutes } from '../features/games/routes.ts';
 import { groupsAppRoutes } from '../features/groups/routes.ts';
 import { notificationsAppRoutes } from '../features/notifications/routes.ts';
-import { adminRoutes } from '../features/admin/routes.ts';
-import { gamesAppRoutes } from '../features/games/routes.ts';
 import { shopAppRoutes } from '../features/shop/routes.ts';
+import { socialAppRoutes, socialRoutes } from '../features/social/routes.ts';
+import { supportAppRoutes } from '../features/support/routes.ts';
 import { walletAppRoutes } from '../features/wallet/routes.ts';
+import { chunk } from '../shared/lib/chunks.ts';
+import { requireSession } from '../features/account/lib/guards.ts';
+import { defineMeta } from '../shared/lib/route-meta.ts';
 
+/**
+ * Every route, from the features that own them. This file only combines them: a page, its path,
+ * guard and render mode are declared in its feature's routes.ts. The router takes the first match,
+ * so the catch-all stays last.
+ */
 export const routes: PageRoute[] = [
     ...accountRoutes,
     ...socialRoutes,

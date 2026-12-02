@@ -4,7 +4,7 @@ import { ApiError, client, type ChannelPost, type ChannelSummary } from '../../.
 import type { FileDraft } from '../../chat/data/chat.ts';
 import { sealFile, sniffShown } from '../../chat/lib/chat-file.ts';
 import { holdFile } from '../../chat/lib/file-held.ts';
-import { readingOf, type Reading } from '../../../lib/reading.ts';
+import { readingOf, type Reading } from '../../../shared/lib/reading.ts';
 import { chatFiles } from '../../chat/services/chat-files.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';

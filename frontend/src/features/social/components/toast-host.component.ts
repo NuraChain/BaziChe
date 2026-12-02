@@ -2,13 +2,13 @@ import { Portal, untrack, createMemo, onMount, createEffect, h, For, Show, compo
 
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { createDrag } from '../../../lib/swipe.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { createDrag } from '../../../shared/lib/swipe.ts';
 import { usePeople } from '../stores/people.store.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay, type OverlayEntry } from '../../../stores/overlay.store.ts';
-import { useToasts, type Toast, type ToastKind } from '../../../stores/toasts.store.ts';
+import { useOverlay, type OverlayEntry } from '../../../shared/stores/overlay.store.ts';
+import { useToasts, type Toast, type ToastKind } from '../../../shared/stores/toasts.store.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import Spinner from '../../../shared/ui/spinner.component.ts';
 

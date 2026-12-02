@@ -1,8 +1,8 @@
 import { Link, useMatch, useNavigate, createMemo, h, For, componentScope } from 'azerothjs';
 
 import Icon from '../../shared/icons/icon.component.ts';
-import { haptic } from '../../lib/haptics.ts';
-import { routeMeta } from '../../lib/route-meta.ts';
+import { haptic } from '../../shared/lib/haptics.ts';
+import { routeMeta } from '../../shared/lib/route-meta.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import Badge from '../../shared/ui/badge.component.ts';
 import { useNavCounts } from './nav-counts.ts';

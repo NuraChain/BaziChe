@@ -1,7 +1,7 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import AiBadge from '../../games/components/ai-badge.component.ts';
-import type { Person } from '../../../data/person.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import { plateOf } from '../../../engine/looks/plates.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { aboutPerson } from '../lib/person-menu.ts';

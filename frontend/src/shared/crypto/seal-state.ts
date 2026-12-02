@@ -1,4 +1,4 @@
-import type { ConversationDevices, PeerDevice } from '../shared/api/api.ts';
+import type { ConversationDevices, PeerDevice } from '../api/api.ts';
 import type { Readiness } from './device-state.ts';
 
 /**

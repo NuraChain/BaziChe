@@ -1,7 +1,7 @@
 import { createMemo, h, componentScope } from 'azerothjs';
 
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 
 export default function PicturePreview(props: OverlayProps & { src: string; name: string })

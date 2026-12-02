@@ -20,11 +20,11 @@ export const OPENING_MS = 10_000;
 import { ludoOf } from '../../../engine/core/match.ts';
 import { runOf } from '../../../engine/core/stage/feed.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
-import { refusalOf } from '../../../lib/refusal.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { refusalOf } from '../../../shared/lib/refusal.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useRealtime, type ReplyFrame } from '../../../shared/api/realtime.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 
 /**
  * The board, as the server says it stands.

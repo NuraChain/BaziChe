@@ -1,4 +1,4 @@
-import type { MessageKey } from '../locales/en.ts';
+import type { MessageKey } from '../../locales/en.ts';
 
 export type GameId = 'hokm' | 'poker' | 'backgammon' | 'ludo' | 'chess';
 

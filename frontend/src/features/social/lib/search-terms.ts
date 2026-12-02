@@ -1,4 +1,4 @@
-import { recallJson, rememberJson, remember } from '../../../lib/storage.ts';
+import { recallJson, rememberJson, remember } from '../../../shared/lib/storage.ts';
 
 /**
  * The words somebody has searched for, and why they are treated as message content.

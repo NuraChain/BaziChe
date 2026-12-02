@@ -1,5 +1,5 @@
 import { Dynamic, type MountNode, createSignal, onMount, Show, componentScope } from 'azerothjs';
-import { asDynamic } from '../../../lib/dynamic.ts';
+import { asDynamic } from '../../../shared/lib/dynamic.ts';
 
 type Door = (props: { match: string }) => MountNode;
 

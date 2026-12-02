@@ -2,8 +2,8 @@ import { createMemo, Show, h, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
-import type { Readiness } from '../../../lib/device-state.ts';
-import type { MemberSealState, SendBlock } from '../../../lib/seal-state.ts';
+import type { Readiness } from '../../../shared/crypto/device-state.ts';
+import type { MemberSealState, SendBlock } from '../../../shared/crypto/seal-state.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useDevices } from '../../account/stores/devices.store.ts';
 import { useEnrolment } from '../../account/stores/enrolment.store.ts';

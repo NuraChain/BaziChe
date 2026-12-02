@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { burstOver, SPENT_CHECK_MS } from '../src/engine/looks/equip.ts';
 import { PALETTES } from '../src/engine/looks/palette.ts';
 import { burstOf, lightOf, type Collection } from '../src/engine/looks/table.ts';
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import type { SoundHandle } from '../src/engine/core/sound.ts';
 import type { Effect, Point, Tune, Vfx } from '../src/engine/core/vfx/engine.ts';
 

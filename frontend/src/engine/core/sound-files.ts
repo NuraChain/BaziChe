@@ -1,4 +1,4 @@
-import type { GameId } from '../../data/games.ts';
+import type { GameId } from '../../shared/data/games.ts';
 import type { Frame } from '../../shared/ui/frames.ts';
 
 /** A pack the engine fetches, and the cues each one holds: every cue is in exactly one. A table's are recordings; `calls` is drawn by `tools/art/call-sounds.mjs`. */

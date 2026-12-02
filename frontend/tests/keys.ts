@@ -1,10 +1,10 @@
 import { privateKeyToAccount } from 'viem/accounts';
 
 import type { PeerDevice } from '../src/shared/api/api.ts';
-import { deviceLine } from '../src/lib/attestation.ts';
-import type { DeviceSecrets } from '../src/lib/crypto.ts';
-import { deviceIdFrom, toBase64Url } from '../src/lib/device-id.ts';
-import type { DeviceKeys, KeyStore } from '../src/lib/device-keys.ts';
+import { deviceLine } from '../src/shared/crypto/attestation.ts';
+import type { DeviceSecrets } from '../src/shared/crypto/crypto.ts';
+import { deviceIdFrom, toBase64Url } from '../src/shared/crypto/device-id.ts';
+import type { DeviceKeys, KeyStore } from '../src/shared/crypto/device-keys.ts';
 
 /**
  * A device with real keys, for specs that have to actually seal something.

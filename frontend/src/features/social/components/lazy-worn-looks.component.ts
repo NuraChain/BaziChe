@@ -1,7 +1,7 @@
 import { Dynamic, type MountNode, createSignal, onMount, Show, componentScope } from 'azerothjs';
 
 import type { SeatLook } from '../../shop/components/worn-looks.component.ts';
-import { asDynamic } from '../../../lib/dynamic.ts';
+import { asDynamic } from '../../../shared/lib/dynamic.ts';
 
 type Worn = (props: { look: SeatLook; name: string; onOpen: () => void }) => MountNode;
 

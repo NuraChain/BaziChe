@@ -1,5 +1,5 @@
 import type { LocaleApi } from '../../../shared/i18n/locale.store.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 
 /** By its time alone when it ends today, and with its date on any other day: "until 14:45" for tomorrow reads as today. */
 const untilOf = (locale: LocaleApi, at: number) =>

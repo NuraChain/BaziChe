@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 
 import { createFakeSource } from './fake-realtime.ts';
 import { setRealtimeSource } from '../src/shared/api/realtime.store.ts';
-import { setKeyStore } from '../src/lib/device-keys.ts';
+import { setKeyStore } from '../src/shared/crypto/device-keys.ts';
 import { site as faSite } from '../src/locales/fa/site.ts';
 import { registerCatalogue } from '../src/shared/i18n/locale.store.ts';
 

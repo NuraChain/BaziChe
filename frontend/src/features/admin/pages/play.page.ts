@@ -10,13 +10,13 @@ import AdminHead from '../components/admin-head.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import FilterBar from '../../../shared/ui/filter-bar.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { GAMES } from '../../../data/games.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { createGuesses, type Guess } from '../../../lib/guess.ts';
-import { useAddress } from '../../../lib/page-param.ts';
+import { GAMES } from '../../../shared/data/games.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { createGuesses, type Guess } from '../../../shared/lib/guess.ts';
+import { useAddress } from '../../../shared/lib/page-param.ts';
 import { whyStaffRefused } from '../lib/staff-words.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useSession } from '../../account/stores/session.store.ts';
 
 const VIEWS = ['games', 'matches', 'tables', 'stuck'] as const;

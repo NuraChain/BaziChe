@@ -1,9 +1,9 @@
 import { createResource, createSignal, createStore, type Getter } from 'azerothjs';
 
 import { client, type RecoveryState } from '../../../shared/api/api.ts';
-import { readingOf, type Reading } from '../../../lib/reading.ts';
-import { forgetArchiveKey, heldEpochKeys, holdsArchiveKey, recallArchiveKey, rememberArchiveKey, rememberEpochKey } from '../../../lib/epoch-keys.ts';
-import { forget } from '../../../lib/crypto.ts';
+import { readingOf, type Reading } from '../../../shared/lib/reading.ts';
+import { forgetArchiveKey, heldEpochKeys, holdsArchiveKey, recallArchiveKey, rememberArchiveKey, rememberEpochKey } from '../../../shared/crypto/epoch-keys.ts';
+import { forget } from '../../../shared/crypto/crypto.ts';
 import {
     checkValueOf,
     deriveRecovery,
@@ -17,7 +17,7 @@ import {
     sealArchiveKey,
     sealForArchive,
     signRecovery
-} from '../../../lib/recovery.ts';
+} from '../../../shared/crypto/recovery.ts';
 import { useSession } from './session.store.ts';
 
 /**

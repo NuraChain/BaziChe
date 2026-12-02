@@ -1,16 +1,16 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
 import { ApiError, client, type PartyInvite, type PartyState, type PartyView } from '../../../shared/api/api.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { playWith, playingWith } from '../../games/lib/play-with.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { isPartyRefusal } from '../../../../../backend/src/contract.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from './people.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 
 export const EXPIRY_SLACK_MS = 250;
 

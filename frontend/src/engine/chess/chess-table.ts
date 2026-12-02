@@ -14,7 +14,7 @@ import type { Run, Stage } from '../core/stage/stage.ts';
 import { endCue, type Cue, type SoundHandle } from '../core/sound.ts';
 import type { Step } from '../core/vfx/engine.ts';
 import { lazyVfx } from '../core/vfx/lazy.ts';
-import type { Haptic } from '../../lib/haptics.ts';
+import type { Haptic } from '../../shared/lib/haptics.ts';
 
 /** What the table is told to show: the felt, whose colour stands at the foot, and a king mated on it. */
 export interface Lay extends Felt

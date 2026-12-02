@@ -1,7 +1,7 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { AdminPlay } from '../../../../../backend/src/contract.ts';
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import GameIcon from '../../games/components/game-icon.component.ts';

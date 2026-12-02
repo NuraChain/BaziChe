@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import type { Eip1193Provider } from '../src/features/wallet/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import '../src/locales/donate-catalogue.ts';
 import { SETTLE_MS, useDonations } from '../src/features/donate/stores/donations.store.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/features/account/stores/session.store.ts';
-import { useToasts } from '../src/stores/toasts.store.ts';
+import { useToasts } from '../src/shared/stores/toasts.store.ts';
 import { useWallet } from '../src/features/wallet/stores/wallet.store.ts';
 import type { Account } from '../../backend/src/contract.ts';
 import { NURA_TIPS, server, settleDonation } from './fake-api.ts';

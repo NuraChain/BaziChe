@@ -13,7 +13,7 @@ import {
     unwrapEpochKey,
     verifyRecipients,
     wrapEpochKey
-} from '../src/lib/crypto.ts';
+} from '../src/shared/crypto/crypto.ts';
 import { makeDevice, TEST_ACCOUNTS, type TestDevice } from './keys.ts';
 
 /**

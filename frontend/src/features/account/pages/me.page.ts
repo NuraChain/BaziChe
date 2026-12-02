@@ -15,12 +15,12 @@ import VaultChip from '../../wallet/components/vault-chip.component.ts';
 import { client } from '../../../shared/api/api.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
-import { copyText } from '../../../lib/clipboard.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 import { sectionsFor } from '../../admin/lib/admin-sections.ts';
 
 import { useAccount } from '../stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useRecord } from '../../games/stores/record.store.ts';
 import { useSession } from '../stores/session.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';

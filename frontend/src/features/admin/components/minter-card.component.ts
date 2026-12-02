@@ -1,7 +1,7 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
-import { copyText } from '../../../lib/clipboard.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 import { failureWord, STANDING_SAID, STANDING_TONES, STANDING_WORDS, standingOf, type MinterCard, type MinterChange } from '../lib/minter-words.ts';
 import { explorerTx } from '../../wallet/lib/nura.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

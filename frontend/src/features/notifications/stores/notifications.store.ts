@@ -2,8 +2,8 @@ import { createStore, createMemo, createResource, createSignal, untrack, type Ge
 
 import { client, type Notification } from '../../../shared/api/api.ts';
 import type { Notice } from '../../../../../backend/src/contract.ts';
-import { createGuesses } from '../../../lib/guess.ts';
-import { readingOf, type Reading } from '../../../lib/reading.ts';
+import { createGuesses } from '../../../shared/lib/guess.ts';
+import { readingOf, type Reading } from '../../../shared/lib/reading.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';

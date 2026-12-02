@@ -1,6 +1,6 @@
 import { onCleanup, Portal, untrack, createSignal, createMemo, createEffect, Show, h, componentScope } from 'azerothjs';
 
-import { boxOf, place, viewportOf, type Placed } from '../../../lib/anchor.ts';
+import { boxOf, place, viewportOf, type Placed } from '../../../shared/lib/anchor.ts';
 import { useEmojiPop } from '../stores/emoji-pop.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import LazyEmojiPicker from './lazy-emoji-picker.component.ts';

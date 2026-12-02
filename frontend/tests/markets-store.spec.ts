@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
 import { claimsOf, estimateOf } from '../src/features/market/lib/market.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import type { Eip1193Provider } from '../src/features/wallet/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import '../src/locales/market-catalogue.ts';
 import { CLAIM_WAIT_MS, SETTLE_MS, useMarkets } from '../src/features/market/stores/markets.store.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/features/account/stores/session.store.ts';
-import { useToasts } from '../src/stores/toasts.store.ts';
+import { useToasts } from '../src/shared/stores/toasts.store.ts';
 import { useWallet } from '../src/features/wallet/stores/wallet.store.ts';
 import type { Account, MarketPositionView, MarketView } from '../../backend/src/contract.ts';
 import { NURA_MARKETS, client, server, settleClaim, settlePosition } from './fake-api.ts';

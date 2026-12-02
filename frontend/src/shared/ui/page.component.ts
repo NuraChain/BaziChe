@@ -1,14 +1,14 @@
 import { untrack, useMatch, useNavigate, useRoute, type Child, createSignal, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
-import { attachGestures, PULL_ARM } from '../../lib/gestures.ts';
-import { haptic } from '../../lib/haptics.ts';
-import { parentOf } from '../../lib/route-meta.ts';
-import { runtime } from '../../lib/runtime.ts';
-import { scrollMemory } from '../../lib/scroll-memory.ts';
-import { useDevice } from '../../stores/device.store.ts';
+import { attachGestures, PULL_ARM } from '../lib/gestures.ts';
+import { haptic } from '../lib/haptics.ts';
+import { parentOf } from '../lib/route-meta.ts';
+import { runtime } from '../lib/runtime.ts';
+import { scrollMemory } from '../lib/scroll-memory.ts';
+import { useDevice } from '../stores/device.store.ts';
 import { useLocale } from '../i18n/locale.store.ts';
-import { leave, useShell } from '../../stores/shell.store.ts';
+import { leave, useShell } from '../stores/shell.store.ts';
 import Spinner from './spinner.component.ts';
 
 /**

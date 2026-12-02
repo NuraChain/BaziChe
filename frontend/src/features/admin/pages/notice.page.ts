@@ -18,13 +18,13 @@ import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import TextArea from '../../../shared/ui/text-area.component.ts';
 import { ROW_LINK } from '../../../shared/ui/variants.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { focusFirstInvalid } from '../../../lib/form.ts';
-import { createGuesses } from '../../../lib/guess.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { focusFirstInvalid } from '../../../shared/lib/form.ts';
+import { createGuesses } from '../../../shared/lib/guess.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { whyStaffRefused } from '../lib/staff-words.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useSession } from '../../account/stores/session.store.ts';
 
 const PENDING = 'pending';

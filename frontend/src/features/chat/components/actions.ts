@@ -1,6 +1,6 @@
 import type { Message } from '../data/chat.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
-import { copyText } from '../../../lib/clipboard.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import type { LocaleApi } from '../../../shared/i18n/locale.store.ts';
 import { albumSaid } from './gist.ts';

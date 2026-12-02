@@ -4,8 +4,8 @@ import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import '../../../shared/icons/all.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
-import { focusQuietly, tabbables } from '../../../lib/focus.ts';
-import { qrOf } from '../../../lib/qr.ts';
+import { focusQuietly, tabbables } from '../../../shared/lib/focus.ts';
+import { qrOf } from '../../../shared/lib/qr.ts';
 import {
     announcedWallets,
     discoverWallets,

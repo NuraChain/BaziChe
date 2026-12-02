@@ -2,7 +2,7 @@ import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { Notification } from '../../../shared/api/api.ts';
 import { sayOf } from '../lib/notifications.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';

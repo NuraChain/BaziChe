@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createResource, createRoot } from 'azerothjs';
 
-import { newestRead } from '../src/lib/newest-read.ts';
+import { newestRead } from '../src/shared/lib/newest-read.ts';
 
 async function settle()
 {

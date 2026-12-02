@@ -1,4 +1,4 @@
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { batch, Link, onCleanup, untrack, useHead, useNavigate, useParams, useRoute, createSignal, createMemo, createEffect, onMount, h, Show, Switch, For, Match, componentScope } from 'azerothjs';
 
 import Page from '../../../shared/ui/page.component.ts';
@@ -11,10 +11,10 @@ import LazyVoiceChatHead from '../../calls/components/lazy-voice-chat-head.compo
 import { mayIn, mayOn } from '../../../../../backend/src/contract.ts';
 import { openGallery } from '../lib/gallery.ts';
 import { mutedWordsOf } from '../../groups/lib/group-mute.ts';
-import { sendBlockOf } from '../../../lib/seal-state.ts';
-import { attachStick, centreOn, isNearBottom } from '../../../lib/stick.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { haptic } from '../../../lib/haptics.ts';
+import { sendBlockOf } from '../../../shared/crypto/seal-state.ts';
+import { attachStick, centreOn, isNearBottom } from '../../../shared/lib/stick.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { haptic } from '../../../shared/lib/haptics.ts';
 import { threadRows } from '../lib/thread.ts';
 import ChatPane from '../components/chat-pane.component.ts';
 import Composer from '../components/composer.component.ts';
@@ -31,7 +31,7 @@ import MessageMenu from '../components/message-menu.component.ts';
 import { deleteAsked, type LineHandlers, type MenuPoint } from '../components/actions.ts';
 import type { Message } from '../data/chat.ts';
 import { gistOf } from '../components/gist.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { placeCall } from '../../calls/lib/place-call.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import AvatarGroup from '../../../shared/ui/avatar-group.component.ts';
@@ -47,16 +47,16 @@ import { usePeople } from '../../social/stores/people.store.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useDevices } from '../../account/stores/devices.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
 import { useSeal } from '../../wallet/stores/seal.store.ts';
-import { leave, useShell } from '../../../stores/shell.store.ts';
+import { leave, useShell } from '../../../shared/stores/shell.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 
 const CHATS = '/app/chats';
 

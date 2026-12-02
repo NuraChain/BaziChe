@@ -1,13 +1,13 @@
 import { createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import type { GateReading } from '../services/voice.gate.ts';
 import { canDenoise, createDenoiser } from '../services/voice.denoise.ts';
 import { createVoiceInput, type InputOptions, type VoiceInput } from '../services/voice.input.ts';
 import { hearsOpus } from '../services/voice.relay.ts';
 import { createVoiceCall, type LineFacts, type PeerLink, type VoiceCall, type VoiceCallDeps } from '../services/voice.rtc.ts';
 import { takePrimedVoice } from '../lib/primed-voice.ts';
-import { isWebKit } from '../../../lib/webkit.ts';
+import { isWebKit } from '../../../shared/lib/webkit.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useRealtime, type SignalFrame, type SoundFrame, type VoiceFrame } from '../../../shared/api/realtime.store.ts';
 import { useSettings, type VoiceNoise, type VoiceQuality } from '../../account/stores/settings.store.ts';

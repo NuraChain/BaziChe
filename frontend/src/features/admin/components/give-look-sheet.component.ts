@@ -1,11 +1,11 @@
 import { untrack, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { LOOKS, SHOP_COLLECTIONS, lookOf } from '../../../../../backend/src/contract.ts';
-import { focusFirstInvalid } from '../../../lib/form.ts';
+import { focusFirstInvalid } from '../../../shared/lib/form.ts';
 import { collectionName, itemName, kindLabel } from '../../shop/lib/shop.ts';
 import '../../../locales/shop-catalogue.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import Field from '../../../shared/ui/field.component.ts';
 import Select from '../../../shared/ui/select.component.ts';

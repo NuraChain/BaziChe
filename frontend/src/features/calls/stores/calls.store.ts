@@ -4,11 +4,11 @@ import { ApiError, client, type CallView, type CallsState, type VoiceChatState }
 import { CALL_REFUSALS, type CallRefusal } from '../../../../../backend/src/contract.ts';
 import { CALL_ROOM } from '../../../../../backend/src/contract.ts';
 import { groupOutranks as outranks } from '../../../../../backend/src/contract.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { createGuesses } from '../../../lib/guess.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { createGuesses } from '../../../shared/lib/guess.ts';
 import { joinVoice } from '../lib/join-voice.ts';
 import { forgetPrimedVoice, primeVoice } from '../lib/primed-voice.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';

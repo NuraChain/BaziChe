@@ -2,8 +2,8 @@ import { secp256k1 } from '@noble/curves/secp256k1.js';
 import { keccak_256 } from '@noble/hashes/sha3.js';
 
 import { bytesOf, hexOf } from '../../../../../backend/src/contract.ts';
-import { fromBase64Url, toBase64Url } from '../../../lib/device-id.ts';
-import { forget, remember } from '../../../lib/storage.ts';
+import { fromBase64Url, toBase64Url } from '../../../shared/crypto/device-id.ts';
+import { forget, remember } from '../../../shared/lib/storage.ts';
 import { ApiError, client } from '../../../shared/api/api.ts';
 import { NURA_CHAIN } from '../data/chain.ts';
 import { chainHex, type Eip1193Provider } from './wallet.ts';

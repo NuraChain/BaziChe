@@ -11,12 +11,12 @@ import FilterBar from '../../../shared/ui/filter-bar.component.ts';
 import LoadMore from '../../../shared/ui/load-more.component.ts';
 import SearchInput from '../../../shared/ui/search-input.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { useAddress } from '../../../lib/page-param.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { SEARCH_FIELD, keyboardTo } from '../../../lib/way-back.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { useAddress } from '../../../shared/lib/page-param.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { SEARCH_FIELD, keyboardTo } from '../../../shared/lib/way-back.ts';
 import type { MessageKey } from '../../../locales/en.ts';
-import { SEARCH_PAUSE_MS } from '../../../services/search.service.ts';
+import { SEARCH_PAUSE_MS } from '../../../shared/lib/search.service.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 
 interface Asked

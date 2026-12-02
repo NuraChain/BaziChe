@@ -1,4 +1,4 @@
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 
 export const GAME_HUE: Record<GameId, number> = {
     hokm: 162,

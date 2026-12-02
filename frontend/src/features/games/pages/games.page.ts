@@ -5,8 +5,8 @@ import PageHeader from '../../../shared/ui/page-header.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import GameGrid from '../components/game-grid.component.ts';
 import FilterBar, { type FilterItem } from '../../../shared/ui/filter-bar.component.ts';
-import type { GameCategory } from '../../../data/games.ts';
-import { useAddress } from '../../../lib/page-param.ts';
+import type { GameCategory } from '../../../shared/data/games.ts';
+import { useAddress } from '../../../shared/lib/page-param.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 

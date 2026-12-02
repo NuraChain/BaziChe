@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 
-import { manualClock } from '../src/lib/clock.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
 import { FAST, HASTE, type Scene } from '../src/engine/core/stage/director.ts';
 import type { Batch } from '../src/engine/core/stage/feed.ts';
 import { BOX_SLACK, createPresenter, SETTLE, type Sight, type Table } from '../src/engine/core/stage/presenter.ts';

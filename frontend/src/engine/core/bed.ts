@@ -1,4 +1,4 @@
-import { runtime } from '../../lib/runtime.ts';
+import { runtime } from '../../shared/lib/runtime.ts';
 import { createSound, onBed, type SoundHandle } from './sound.ts';
 
 /** What the background should be doing: which bed, how loud, whether a call is on, whether the page is seen. */

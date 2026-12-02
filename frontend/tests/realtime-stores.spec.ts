@@ -2,8 +2,8 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createEffect, createRoot, createSignal } from 'azerothjs';
 
 import { FRAME_FLOORS, SEE_MOST } from '../../backend/src/contract.ts';
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import { TYPING_PING_MS, TYPING_TTL_MS, useChat } from '../src/features/chat/stores/chat.store.ts';
 import { SEE_PAUSE_MS, usePresence } from '../src/features/social/stores/presence.store.ts';
 import { BACKOFF_MS, FLOOR_MARGIN_MS, NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';

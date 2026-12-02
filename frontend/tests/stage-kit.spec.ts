@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 
-import { manualClock } from '../src/lib/clock.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
 import { TIMING } from '../src/engine/core/motion.ts';
 import { FAST, HASTE, LINGER_FLOOR, OVERRUN, OVERRUN_GRACE, createDirector } from '../src/engine/core/stage/director.ts';
 import { actsOf, runOf } from '../src/engine/core/stage/feed.ts';

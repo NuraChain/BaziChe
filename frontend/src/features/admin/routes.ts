@@ -1,6 +1,6 @@
 import type { PageRoute } from '@azerothjs/kit';
 
-import { chunk } from '../../lib/chunks.ts';
+import { chunk } from '../../shared/lib/chunks.ts';
 import { firstSection, requireAbility, requireStaff } from '../account/lib/guards.ts';
 
 /** The staff's console: its shell, and a page per section, each behind its ability. */

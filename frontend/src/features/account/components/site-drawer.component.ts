@@ -8,9 +8,9 @@ import SeatCount from '../../games/components/seat-count.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { GAMES } from '../../../data/games.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { createDrag } from '../../../lib/swipe.ts';
+import { GAMES } from '../../../shared/data/games.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { createDrag } from '../../../shared/lib/swipe.ts';
 import { LOCALES, LOCALE_LABEL, useLocale } from '../../../shared/i18n/locale.store.ts';
 
 export default function SiteDrawer(props: {

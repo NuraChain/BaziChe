@@ -1,6 +1,6 @@
 import { untrack, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import { countdown } from '../../../lib/countdown.ts';
+import { countdown } from '../../../shared/lib/countdown.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

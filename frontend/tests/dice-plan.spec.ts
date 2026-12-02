@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 
-import { manualClock } from '../src/lib/clock.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
 import { FACE_PLACE, NORMALS, faceUp, matrixOf, planThrow, restOf, restTurn, times, turnX, turnY, turnZ, yawOf, type Turn } from '../src/engine/core/stage/dice.ts';
 import { createDie, nearness } from '../src/engine/core/stage/die.ts';
 import { createStage } from '../src/engine/core/stage/stage.ts';

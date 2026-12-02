@@ -4,8 +4,8 @@ import { privateKeyToAccount } from 'viem/accounts';
 import { WALLET_FIXTURES } from '../../backend/src/contract.ts';
 import { namesDevice } from '../../backend/src/contract.ts';
 import { deviceText } from '../../backend/src/contract.ts';
-import { verifyPeerDevice } from '../src/lib/attestation.ts';
-import { deviceIdFrom, toBase64Url } from '../src/lib/device-id.ts';
+import { verifyPeerDevice } from '../src/shared/crypto/attestation.ts';
+import { deviceIdFrom, toBase64Url } from '../src/shared/crypto/device-id.ts';
 
 /**
  * The development wallet accounts, checked by the code that will judge them.

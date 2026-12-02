@@ -1,8 +1,8 @@
 import { createStore, createResource, untrack, type Getter } from 'azerothjs';
 
 import { client } from '../../../shared/api/api.ts';
-import { forgetSigners } from '../../../lib/sealing.ts';
-import { sealabilityOf, type Sealability } from '../../../lib/seal-state.ts';
+import { forgetSigners } from '../../../shared/crypto/sealing.ts';
+import { sealabilityOf, type Sealability } from '../../../shared/crypto/seal-state.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
 

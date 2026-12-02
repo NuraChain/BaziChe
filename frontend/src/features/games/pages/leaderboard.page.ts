@@ -6,7 +6,7 @@ import PageHeader from '../../../shared/ui/page-header.component.ts';
 import GameIcon from '../components/game-icon.component.ts';
 import Leaderboard from '../components/leaderboard.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { useAddress } from '../../../lib/page-param.ts';
+import { useAddress } from '../../../shared/lib/page-param.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 

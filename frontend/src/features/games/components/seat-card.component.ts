@@ -4,9 +4,9 @@ import { onCleanup, untrack, createSignal, createEffect, createMemo, h, Show, co
 import type { TableSeat } from '../../../shared/api/api.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { aboutPerson } from '../../social/lib/person-menu.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';

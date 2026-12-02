@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 import type { ClientFrame } from '../../backend/src/contract.ts';
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, runtime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, runtime, setRuntime } from '../src/shared/lib/runtime.ts';
 import type { LineFacts, VoiceCall, VoiceCallDeps, VoiceSignal } from '../src/features/calls/services/voice.rtc.ts';
 import { keyName } from '../src/features/calls/lib/talk-key.ts';
 import { SOUND_BACKLOG, useRealtime } from '../src/shared/api/realtime.store.ts';

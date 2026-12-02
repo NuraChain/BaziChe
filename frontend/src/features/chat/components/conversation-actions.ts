@@ -1,10 +1,10 @@
 import { useNavigate } from 'azerothjs';
 
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 import type { ChatAction } from './actions.ts';

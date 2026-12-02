@@ -2,7 +2,7 @@ import { batch, createSignal, createStore, untrack, type Getter } from 'azerothj
 
 import { ApiError, client } from '../../../shared/api/api.ts';
 import { runOf } from '../../../engine/core/stage/feed.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { NO_EVENTS, OPENING_MS, type EventBatch } from './match.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
 import type { MatchWatch } from '../../../shared/api/api.ts';

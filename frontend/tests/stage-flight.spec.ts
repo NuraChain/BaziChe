@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { manualClock } from '../src/lib/clock.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
 import { POP_LINEAR, SNAP_LINEAR, TIMING, easings, flightFrames, outside, type Rect } from '../src/engine/core/motion.ts';
 import { CARD_RATIO, anchor, cardAt, cardNode, drawn, stackNode, turnNode } from '../src/engine/core/stage/cards.ts';
 import { EDGE, launch, turn } from '../src/engine/core/stage/flight.ts';

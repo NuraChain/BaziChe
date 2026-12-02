@@ -1,7 +1,7 @@
 import { Link, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { TableSummary } from '../../../shared/api/api.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { faceOf } from '../lib/clocks.ts';
 import { nuraOf } from '../../wallet/lib/nura.ts';

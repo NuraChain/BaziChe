@@ -67,7 +67,7 @@ import type { Run, Stage } from '../core/stage/stage.ts';
 import { endCue, type SoundHandle } from '../core/sound.ts';
 import { lazyVfx } from '../core/vfx/lazy.ts';
 import type { MatchPlayer } from '../core/match.ts';
-import type { Haptic } from '../../lib/haptics.ts';
+import type { Haptic } from '../../shared/lib/haptics.ts';
 
 export type Invite = 'throw' | 'roll' | 'done' | null;
 

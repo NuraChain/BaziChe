@@ -1,7 +1,7 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
 import { ApiError, client, type VaultState, type WalletCall } from '../../../shared/api/api.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { whyRefused } from '../../games/lib/open-table.ts';
 import { REFUSAL_OF, readyToSend, type SendRefusal } from '../lib/wallet-call.ts';
 import type { MessageKey } from '../../../locales/en.ts';

@@ -1,7 +1,7 @@
 import { createEffect, createRoot, createSignal, createStore, untrack } from 'azerothjs';
 
 import { CALL_ROOM } from '../../../../../backend/src/contract.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { BEDS } from '../../../engine/core/bed-files.ts';
 import { createBed, type BedState, type BedWant } from '../../../engine/core/bed.ts';
 import { useSettings, type BedChoice } from '../../account/stores/settings.store.ts';

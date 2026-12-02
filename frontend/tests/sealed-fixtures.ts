@@ -12,7 +12,7 @@ import {
     sealText,
     signRecipients,
     wrapEpochKey
-} from '../src/lib/crypto.ts';
+} from '../src/shared/crypto/crypto.ts';
 import { THREAD_FIXTURES } from './fixtures.ts';
 import { makeDevice, type TestDevice } from './keys.ts';
 

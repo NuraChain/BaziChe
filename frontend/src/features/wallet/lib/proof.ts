@@ -7,7 +7,7 @@ import { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from '../..
 import type { Engine, ForfeitReason, Moment, TableConfig } from '../../../../../backend/src/contract.ts';
 import type { MatchPlay, MatchProof } from '../../../shared/api/api.ts';
 import { keccak, mac } from './fair.ts';
-import { addressFrom } from '../../../lib/signer.ts';
+import { addressFrom } from '../../../shared/crypto/signer.ts';
 
 export interface SeatCheck
 {

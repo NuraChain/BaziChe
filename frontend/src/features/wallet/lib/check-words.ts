@@ -1,7 +1,7 @@
 import type { CheckFamily, CheckKind, CheckResolution } from '../../../../../backend/src/contract.ts';
 import type { AdminCheck } from '../../../../../backend/src/contract.ts';
 import type { SaidPart } from '../../admin/components/said.component.ts';
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import type { IconName } from '../../../shared/icons/all.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import type { LocaleApi } from '../../../shared/i18n/locale.store.ts';

@@ -1,7 +1,7 @@
 import { Portal, onMount, h, For, componentScope } from 'azerothjs';
 
-import { isInside } from '../../lib/focus.ts';
-import { useOverlay } from '../../stores/overlay.store.ts';
+import { isInside } from '../lib/focus.ts';
+import { useOverlay } from '../stores/overlay.store.ts';
 import OverlayLayer from './overlay-layer.component.ts';
 
 export default function OverlayHost()

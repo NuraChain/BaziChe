@@ -10,12 +10,12 @@ import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import type { Standing } from '../../../shared/api/api.ts';
 import { client } from '../../../shared/api/api.ts';
 import { plateOf } from '../../../engine/looks/plates.ts';
-import { useAddress } from '../../../lib/page-param.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { useAddress } from '../../../shared/lib/page-param.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { aboutPerson } from '../../social/lib/person-menu.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import type { LeaderboardWindow } from '../../../shared/api/api.ts';
 
 const WINDOWS: { id: LeaderboardWindow; key: 'board.season' | 'board.today' | 'board.month' | 'board.year' | 'board.all' }[] = [

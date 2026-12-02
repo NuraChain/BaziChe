@@ -1,13 +1,13 @@
 import { createSignal, createMemo, createEffect, h, Show, For, componentScope } from 'azerothjs';
 
-import type { Person } from '../../../data/person.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useLobby } from '../stores/lobby.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';
@@ -15,8 +15,8 @@ import ErrorState from '../../../shared/ui/error-state.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import SearchInput from '../../../shared/ui/search-input.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { namesOf, narrowed } from '../../../services/search.service.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { namesOf, narrowed } from '../../../shared/lib/search.service.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { whyRefused } from '../lib/open-table.ts';
 
 interface Invitee

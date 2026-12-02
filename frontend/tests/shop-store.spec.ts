@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { BUNDLES, bundlePriceFor, lookOf } from '../../backend/src/contract.ts';
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import type { Eip1193Provider } from '../src/features/wallet/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import '../src/locales/shop-catalogue.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/features/account/stores/session.store.ts';
 import { SETTLE_MS, useShop } from '../src/features/shop/stores/shop.store.ts';
-import { useToasts } from '../src/stores/toasts.store.ts';
+import { useToasts } from '../src/shared/stores/toasts.store.ts';
 import { useWallet } from '../src/features/wallet/stores/wallet.store.ts';
 import type { Account } from '../../backend/src/contract.ts';
 import { failShopOrder, NURA_SHOP, sellShopOrder, server } from './fake-api.ts';

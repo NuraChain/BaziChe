@@ -1,10 +1,10 @@
 import { type Child, createSignal, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
-import { dragScroll } from '../../lib/drag-scroll.ts';
-import { revealIn, whenResized } from '../../lib/reveal.ts';
-import { stepAlong } from '../../lib/snap.ts';
-import { useDevice } from '../../stores/device.store.ts';
+import { dragScroll } from '../lib/drag-scroll.ts';
+import { revealIn, whenResized } from '../lib/reveal.ts';
+import { stepAlong } from '../lib/snap.ts';
+import { useDevice } from '../stores/device.store.ts';
 import { useLocale } from '../i18n/locale.store.ts';
 
 const CHOSEN = '[aria-pressed="true"], [aria-current="true"], [aria-current="page"]';

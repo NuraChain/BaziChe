@@ -7,7 +7,7 @@ import { frameOf, lookIn, setOf } from '../../../shared/ui/frames.ts';
 import { coverOf, driftOver } from '../../../engine/looks/themes.ts';
 import { createVoices, type SoundHandle } from '../../../engine/core/sound.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { copyText } from '../../../lib/clipboard.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 import Avatar, { type Facade, type Presence } from '../../../shared/ui/avatar.component.ts';

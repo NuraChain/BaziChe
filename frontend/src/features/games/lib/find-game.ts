@@ -1,8 +1,8 @@
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 
 export function findGame(game: GameId)
 {

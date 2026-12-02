@@ -7,7 +7,7 @@ import LanguageSwitch from '../../../shared/ui/language-switch.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { asDynamic } from '../../../lib/dynamic.ts';
+import { asDynamic } from '../../../shared/lib/dynamic.ts';
 
 interface DrawerProps
 {

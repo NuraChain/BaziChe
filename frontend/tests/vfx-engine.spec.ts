@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createVfx, type VfxOptions } from '../src/engine/core/vfx/engine.ts';
 import { PRESETS, STREAMS, type Preset } from '../src/engine/core/vfx/presets.ts';
 import { drawParticle } from '../src/engine/core/vfx/shapes.ts';
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 
 let clock: ManualClock;
 let host: HTMLElement;

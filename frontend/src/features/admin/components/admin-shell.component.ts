@@ -11,10 +11,10 @@ import { groupsFor, sectionsFor, tabsFor, type AdminSection, type SectionGroup }
 import { ROLE_WORDS } from '../lib/staff-words.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useReports } from '../stores/reports.store.ts';
 import { useSession } from '../../account/stores/session.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import OverlayHost from '../../../shared/ui/overlay-host.component.ts';
 import PageFailed from '../../../shared/ui/page-failed.component.ts';
 import { watchSignedOut } from '../../account/components/sign-out.ts';

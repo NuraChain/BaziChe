@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Account } from '../../backend/src/contract.ts';
 import { sectionsFor } from '../src/features/admin/lib/admin-sections.ts';
-import { manualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import { logParts, systemSettingsIn, whyStaffRefused, type LogRow } from '../src/features/admin/lib/staff-words.ts';
 import { newestFirst, readSettings, sameSettings, totalsOf, typedSettings } from '../src/features/admin/lib/system-admin.ts';
 import '../src/locales/admin-catalogue.ts';

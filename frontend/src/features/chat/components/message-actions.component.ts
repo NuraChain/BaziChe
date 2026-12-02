@@ -4,7 +4,7 @@ import type { Message } from '../data/chat.ts';
 import { QUICK_REACTIONS } from '../data/emoji.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import { flips, messageActions, type LineHandlers } from './actions.ts';
 import { gistOf } from './gist.ts';

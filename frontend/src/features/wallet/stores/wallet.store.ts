@@ -1,7 +1,7 @@
 import { createStore, createSignal, untrack, type Getter } from 'azerothjs';
 
 import { NURA_CHAIN, chainIsConfigured } from '../data/chain.ts';
-import { keyStore, type DeviceKeys } from '../../../lib/device-keys.ts';
+import { keyStore, type DeviceKeys } from '../../../shared/crypto/device-keys.ts';
 import { BROWSER_WALLET_RDNS, browserAddress, browserKey, browserWalletProvider, heldBrowserKey, isBrowserWallet, keepBrowserKey } from '../lib/browser-wallet.ts';
 import {
     detect,
@@ -24,7 +24,7 @@ import {
 } from '../lib/wallet.ts';
 import { namesDevice } from '../../../../../backend/src/contract.ts';
 import { client, ApiError, type Account } from '../../../shared/api/api.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 
 export type WalletStatus = 'idle' | 'connecting' | 'signing' | 'connected' | 'error';

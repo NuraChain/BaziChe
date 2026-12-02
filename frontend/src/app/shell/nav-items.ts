@@ -1,5 +1,5 @@
 import type { IconName } from '../../shared/icons/registry.ts';
-import type { Tab } from '../../lib/route-meta.ts';
+import type { Tab } from '../../shared/lib/route-meta.ts';
 import type { MessageKey } from '../../locales/en.ts';
 
 export interface NavItem

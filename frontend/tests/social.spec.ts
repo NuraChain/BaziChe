@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createEffect, createRoot } from 'azerothjs';
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import { fold, namesOf, narrowed, rank, ranked } from '../src/services/search.service.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
+import { fold, namesOf, narrowed, rank, ranked } from '../src/shared/lib/search.service.ts';
 import { mutualCount } from '../src/features/social/services/social.service.ts';
 import { setChatSource, useChat } from '../src/features/chat/stores/chat.store.ts';
 import { THREAD_PAGE } from '../../backend/src/contract.ts';

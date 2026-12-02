@@ -1,8 +1,8 @@
 import { bootClient } from '@azerothjs/kit/client';
 
 import App from './App.ts';
-import { watchChunks } from '../lib/chunks.ts';
-import { setRuntime } from '../lib/runtime.ts';
+import { watchChunks } from '../shared/lib/chunks.ts';
+import { setRuntime } from '../shared/lib/runtime.ts';
 import { isLocale, loadCatalogue } from '../shared/i18n/locale.store.ts';
 
 if (import.meta.env.DEV)

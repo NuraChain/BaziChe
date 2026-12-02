@@ -31,10 +31,10 @@ import { createPresenter, type Presenter, type Sight, type Table } from '../../.
 import { createStage } from '../../../engine/core/stage/stage.ts';
 import { lazyVfx } from '../../../engine/core/vfx/lazy.ts';
 import { useBoard, type EventBatch } from '../stores/match.store.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
-import { haptic } from '../../../lib/haptics.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { haptic } from '../../../shared/lib/haptics.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { turnChime } from './table-cues.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';

@@ -1,7 +1,7 @@
 import type { PageRoute } from '@azerothjs/kit';
 
-import { chunk } from '../../lib/chunks.ts';
-import { defineMeta } from '../../lib/route-meta.ts';
+import { chunk } from '../../shared/lib/chunks.ts';
+import { defineMeta } from '../../shared/lib/route-meta.ts';
 
 /** The reader's NFTs, wallet and a match's fairness check, under /app. */
 export const walletAppRoutes: PageRoute[] = [

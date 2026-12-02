@@ -1,6 +1,6 @@
 import { createMemo, onMount, Show, h, For, componentScope } from 'azerothjs';
 
-import { GAMES, type GameId } from '../../../data/games.ts';
+import { GAMES, type GameId } from '../../../shared/data/games.ts';
 import { openLook } from '../lib/look-sheet.ts';
 import { looksForGame } from '../lib/shop.ts';
 import '../../../locales/shop-catalogue.ts';

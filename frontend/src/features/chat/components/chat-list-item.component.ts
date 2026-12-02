@@ -1,13 +1,13 @@
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { Link, onMount, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { Conversation } from '../data/chat.ts';
-import { attachHold } from '../../../lib/hold.ts';
+import { attachHold } from '../../../shared/lib/hold.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { manualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import { KEYS_OF, keysOwner } from '../src/lib/key-owner.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
+import { KEYS_OF, keysOwner } from '../src/shared/crypto/key-owner.ts';
 import { useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/features/account/stores/session.store.ts';
 import { useSettings } from '../src/features/account/stores/settings.store.ts';
@@ -13,17 +13,17 @@ vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));
 
 const wiped = vi.hoisted(() => ({ epochKeys: 0, deviceKeys: 0 }));
 
-vi.mock('../src/lib/epoch-keys.ts', async (original) => ({
-    ...await original<typeof import('../src/lib/epoch-keys.ts')>(),
+vi.mock('../src/shared/crypto/epoch-keys.ts', async (original) => ({
+    ...await original<typeof import('../src/shared/crypto/epoch-keys.ts')>(),
     forgetEpochKeys: async () =>
     {
         wiped.epochKeys += 1;
     }
 }));
 
-vi.mock('../src/lib/device-keys.ts', async (original) =>
+vi.mock('../src/shared/crypto/device-keys.ts', async (original) =>
 {
-    const real = await original<typeof import('../src/lib/device-keys.ts')>();
+    const real = await original<typeof import('../src/shared/crypto/device-keys.ts')>();
 
     return {
         ...real,

@@ -2,7 +2,7 @@ import { createStore, type Getter } from 'azerothjs';
 
 import { client, type Account } from '../../../shared/api/api.ts';
 
-import type { Person } from '../../../data/person.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import { browserAddress, heldBrowserKey } from '../../wallet/lib/browser-wallet.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
 import { useSession } from './session.store.ts';

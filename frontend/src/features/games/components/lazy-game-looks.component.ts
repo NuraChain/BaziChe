@@ -1,7 +1,7 @@
 import { Dynamic, type MountNode, createSignal, onMount, Show, componentScope } from 'azerothjs';
 
-import type { GameId } from '../../../data/games.ts';
-import { asDynamic } from '../../../lib/dynamic.ts';
+import type { GameId } from '../../../shared/data/games.ts';
+import { asDynamic } from '../../../shared/lib/dynamic.ts';
 
 type Looks = (props: { game: GameId }) => MountNode;
 

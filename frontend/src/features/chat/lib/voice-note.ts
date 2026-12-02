@@ -1,6 +1,6 @@
 import { voiceAad } from '../../../../../backend/src/contract.ts';
 import { VOICE_WAVE_BARS } from '../../../../../backend/src/contract.ts';
-import { fromBase64Url, toBase64Url } from '../../../lib/device-id.ts';
+import { fromBase64Url, toBase64Url } from '../../../shared/crypto/device-id.ts';
 
 /** What a recorder is asked to make, in order: Opus first, the smallest for a voice, then AAC. */
 export const VOICE_TYPES = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4'] as const;

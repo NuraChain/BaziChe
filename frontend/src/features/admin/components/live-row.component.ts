@@ -1,7 +1,7 @@
 import { Link, createMemo, h, For, componentScope } from 'azerothjs';
 
 import type { AdminLive } from '../../../../../backend/src/contract.ts';
-import { GAMES } from '../../../data/games.ts';
+import { GAMES } from '../../../shared/data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { handleParts, ROLE_WORDS } from '../lib/staff-words.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

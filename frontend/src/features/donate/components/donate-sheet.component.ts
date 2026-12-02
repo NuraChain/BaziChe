@@ -2,12 +2,12 @@ import { Link, untrack, createSignal, createMemo, onMount, h, Show, For, compone
 
 import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { describedBy, focusFirstInvalid } from '../../../lib/form.ts';
+import { describedBy, focusFirstInvalid } from '../../../shared/lib/form.ts';
 import { amountOf, explorerTx, nuraOf } from '../../wallet/lib/nura.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
 import { useDonations } from '../stores/donations.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import Button from '../../../shared/ui/button.component.ts';

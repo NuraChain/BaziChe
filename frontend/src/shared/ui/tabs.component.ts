@@ -1,8 +1,8 @@
 import { untrack, createEffect, onMount, h, For, componentScope } from 'azerothjs';
 
-import { dragScroll } from '../../lib/drag-scroll.ts';
-import { revealIn, whenResized } from '../../lib/reveal.ts';
-import { useDevice } from '../../stores/device.store.ts';
+import { dragScroll } from '../lib/drag-scroll.ts';
+import { revealIn, whenResized } from '../lib/reveal.ts';
+import { useDevice } from '../stores/device.store.ts';
 import { useLocale } from '../i18n/locale.store.ts';
 import TabCount from './tab-count.component.ts';
 

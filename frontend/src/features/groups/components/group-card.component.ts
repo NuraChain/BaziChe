@@ -1,8 +1,8 @@
 import { Link, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { GroupSummary } from '../../../shared/api/api.ts';
-import type { GameId } from '../../../data/games.ts';
-import type { Person } from '../../../data/person.ts';
+import type { GameId } from '../../../shared/data/games.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

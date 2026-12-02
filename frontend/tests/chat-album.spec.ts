@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { gistOf } from '../src/features/chat/components/gist.ts';
 import type { FileDraft, Message } from '../src/features/chat/data/chat.ts';
-import { manualClock } from '../src/lib/clock.ts';
+import { manualClock } from '../src/shared/lib/clock.ts';
 import { heldFile } from '../src/features/chat/lib/file-held.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import { createApiSource } from '../src/features/chat/services/chat.source.ts';
 import { ChatFileError, setChatFiles, type ChatFileFailure } from '../src/features/chat/services/chat-files.ts';
 import { setVoiceFiles } from '../src/features/calls/services/voice-files.ts';

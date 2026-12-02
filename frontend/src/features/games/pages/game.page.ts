@@ -11,13 +11,13 @@ import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import SectionHeading from '../../../shared/ui/section-heading.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLobby } from '../stores/lobby.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useShell } from '../../../stores/shell.store.ts';
+import { useShell } from '../../../shared/stores/shell.store.ts';
 import { findGame } from '../lib/find-game.ts';
 import { openRules } from '../lib/rules-sheet.ts';
 

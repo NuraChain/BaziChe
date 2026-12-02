@@ -7,9 +7,9 @@ import { forgetAudio } from '../../calls/lib/voice-held.ts';
 import { decodeWave, encodeWave } from '../lib/voice-note.ts';
 import { chatFiles } from './chat-files.ts';
 import { voiceFiles } from '../../calls/services/voice-files.ts';
-import { forget } from '../../../lib/crypto.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { keyStore } from '../../../lib/device-keys.ts';
+import { forget } from '../../../shared/crypto/crypto.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { keyStore } from '../../../shared/crypto/device-keys.ts';
 import {
     currentEpoch,
     heldKey,
@@ -19,8 +19,8 @@ import {
     type EpochFailure,
     type MessageFailure,
     type OpenedMessage
-} from '../../../lib/sealing.ts';
-import type { MemberSeal } from '../../../lib/seal-state.ts';
+} from '../../../shared/crypto/sealing.ts';
+import type { MemberSeal } from '../../../shared/crypto/seal-state.ts';
 import type { AlbumMark, FileAs } from '../../../../../backend/src/contract.ts';
 import { THREAD_MOST, THREAD_PAGE, type MediaKind } from '../../../../../backend/src/contract.ts';
 

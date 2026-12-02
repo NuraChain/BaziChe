@@ -1,6 +1,6 @@
 import { createStore, createSignal, type Getter } from 'azerothjs';
 
-import { runtime } from '../../lib/runtime.ts';
+import { runtime } from '../lib/runtime.ts';
 import { useRealtime } from './realtime.store.ts';
 
 export type ConnectionState = 'online' | 'reconnecting' | 'unreached' | 'offline' | 'restored';

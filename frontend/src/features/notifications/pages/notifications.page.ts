@@ -12,11 +12,11 @@ import { NOTICES, type Notice } from '../../../../../backend/src/contract.ts';
 import SectionHeading from '../../../shared/ui/section-heading.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import type { Notification } from '../../../shared/api/api.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import { targetOf } from '../lib/notifications.ts';
-import { useAddress } from '../../../lib/page-param.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { FIRST_CHIP, keyboardTo } from '../../../lib/way-back.ts';
+import { useAddress } from '../../../shared/lib/page-param.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { FIRST_CHIP, keyboardTo } from '../../../shared/lib/way-back.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useNotifications } from '../stores/notifications.store.ts';
 

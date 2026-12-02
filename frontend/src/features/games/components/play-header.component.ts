@@ -5,13 +5,13 @@ import GameIcon from './game-icon.component.ts';
 import Badge from '../../../shared/ui/badge.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useConnection } from '../../../shared/api/connection.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { TableSummary } from '../../../shared/api/api.ts';
-import { copyText } from '../../../lib/clipboard.ts';
-import { leave, useShell } from '../../../stores/shell.store.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
+import { leave, useShell } from '../../../shared/stores/shell.store.ts';
 import { faceOf } from '../lib/clocks.ts';
 import { nuraOf } from '../../wallet/lib/nura.ts';
 

@@ -3,12 +3,12 @@ import { createResource, createSignal, createMemo, h, Show, For, componentScope 
 import type { MatchList } from '../../../../../backend/src/contract.ts';
 import type { AdminMatches } from '../../../../../backend/src/contract.ts';
 import { client } from '../../../shared/api/api.ts';
-import { GAMES } from '../../../data/games.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { createGuesses } from '../../../lib/guess.ts';
+import { GAMES } from '../../../shared/data/games.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { createGuesses } from '../../../shared/lib/guess.ts';
 import { whyStaffRefused } from '../lib/staff-words.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import LoadMore from '../../../shared/ui/load-more.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';

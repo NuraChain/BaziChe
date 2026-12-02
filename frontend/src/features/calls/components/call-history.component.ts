@@ -1,6 +1,6 @@
 import { createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { useCallHistory } from '../stores/call-history.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';

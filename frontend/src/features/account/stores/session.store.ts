@@ -1,12 +1,12 @@
 import { createStore, createSignal, untrack, type Getter } from 'azerothjs';
 
 import { ApiError, client, onUnauthorized, type Account } from '../../../shared/api/api.ts';
-import { keyStore } from '../../../lib/device-keys.ts';
-import { forgetEpochKeys } from '../../../lib/epoch-keys.ts';
-import { disownKeys, keysOwner, ownKeys } from '../../../lib/key-owner.ts';
-import { setHeldUp } from '../../../lib/held-up.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { forgetSigners } from '../../../lib/sealing.ts';
+import { keyStore } from '../../../shared/crypto/device-keys.ts';
+import { forgetEpochKeys } from '../../../shared/crypto/epoch-keys.ts';
+import { disownKeys, keysOwner, ownKeys } from '../../../shared/crypto/key-owner.ts';
+import { setHeldUp } from '../../../shared/lib/held-up.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { forgetSigners } from '../../../shared/crypto/sealing.ts';
 import { forgetArchive } from '../../chat/services/chat.source.ts';
 import { forgetWallets } from '../../wallet/lib/wallet.ts';
 import { forgetSearchTerms } from '../../social/lib/search-terms.ts';

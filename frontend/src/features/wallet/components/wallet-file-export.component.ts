@@ -7,7 +7,7 @@ import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSession } from '../../account/stores/session.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useWallet } from '../stores/wallet.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import Field from '../../../shared/ui/field.component.ts';

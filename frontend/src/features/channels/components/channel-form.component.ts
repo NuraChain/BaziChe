@@ -2,13 +2,13 @@ import { useNavigate, createSignal, createMemo, h, Show, componentScope } from '
 
 import type { ChannelSummary } from '../../../shared/api/api.ts';
 import { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST } from '../../../../../backend/src/contract.ts';
-import { whyFailed } from '../../../lib/failure.ts';
-import { shrinkPicture } from '../../../lib/picture.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
+import { shrinkPicture } from '../../../shared/lib/picture.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import Field from '../../../shared/ui/field.component.ts';
 import Input from '../../../shared/ui/input.component.ts';

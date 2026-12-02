@@ -1,4 +1,4 @@
-import type { Locale } from '../shared/i18n/locale.store.ts';
+import type { Locale } from '../i18n/locale.store.ts';
 
 /** What the server writes in two languages; every other reader is given the English. */
 export interface LocalizedText

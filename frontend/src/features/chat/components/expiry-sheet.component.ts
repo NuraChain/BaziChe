@@ -3,8 +3,8 @@ import { createMemo, createSignal, h, For, Show, componentScope } from 'azerothj
 import Icon from '../../../shared/icons/icon.component.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
-import { attempt } from '../../../lib/attempt.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
 import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
 
 /**

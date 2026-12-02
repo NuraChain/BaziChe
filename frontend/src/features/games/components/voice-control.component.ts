@@ -1,7 +1,7 @@
 import { createMemo, Show, h, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
-import { haptic } from '../../../lib/haptics.ts';
+import { haptic } from '../../../shared/lib/haptics.ts';
 import { joinVoice } from '../../calls/lib/join-voice.ts';
 import { keyName } from '../../calls/lib/talk-key.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

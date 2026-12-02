@@ -5,7 +5,7 @@ import { isShopRefusal } from '../../../../../backend/src/contract.ts';
 import type { Tone } from '../../../shared/ui/variants.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import type { LocaleApi } from '../../../shared/i18n/locale.store.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 
 /** One colour for an order's state wherever it is drawn: to whoever paid and to the staff. */
 export const ORDER_TONES: Record<OrderState, Tone> = {

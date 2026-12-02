@@ -2,12 +2,12 @@ import { untrack, createSignal, createMemo, createEffect, onMount, h, For, Show,
 
 import type { Message } from '../data/chat.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { AT_REST, doubled, fitted, held, panBy, zoomAt, type Frame, type Point, type Size } from '../../../lib/zoom.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { AT_REST, doubled, fitted, held, panBy, zoomAt, type Frame, type Point, type Size } from '../../../shared/lib/zoom.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useFileLoads } from '../stores/file-loads.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import RichText from './rich-text.component.ts';
 import ViewerMedia from './viewer-media.component.ts';

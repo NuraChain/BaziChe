@@ -4,7 +4,7 @@ import { momentOf, retune, STAGES, type TableMoment } from '../../../engine/look
 import type { Collection } from '../../../engine/looks/table.ts';
 import type { Voiced } from '../../../engine/core/sound-files.ts';
 import { lazyVfx } from '../../../engine/core/vfx/lazy.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import Select from '../../../shared/ui/select.component.ts';

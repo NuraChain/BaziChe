@@ -1,6 +1,6 @@
 import { h, componentScope } from 'azerothjs';
 
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { gameIcon } from './art.ts';
 
 export default function GameIcon(props: { game: GameId; class?: string })

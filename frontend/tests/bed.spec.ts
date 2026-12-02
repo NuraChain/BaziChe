@@ -19,8 +19,8 @@ vi.mock('../src/engine/core/sound.ts', () => ({
     }
 }));
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
 import { CROSS, DUCK, FADE_IN, FADE_OUT, createBed, type Bed, type BedState } from '../src/engine/core/bed.ts';
 
 interface Step

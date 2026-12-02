@@ -2,7 +2,7 @@ import { createEffect, createRoot, createStore, untrack } from 'azerothjs';
 
 import type { NotificationKind } from '../../../shared/api/api.ts';
 import type { Notice } from '../../../../../backend/src/contract.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import type { SoundHandle } from '../../../engine/core/sound.ts';
 import { CUE_KEYS, REQUEST_TAG, chatTag, keepWords, rowTag, wordsOf } from '../../admin/lib/notice-words.ts';
 import { NOTIFICATION_ICON, sayOf, targetOf } from '../../notifications/lib/notifications.ts';
@@ -17,7 +17,7 @@ import { usePeople } from '../../social/stores/people.store.ts';
 import { useRealtime, type GameFrame } from '../../../shared/api/realtime.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 
 export interface CuesApi
 {

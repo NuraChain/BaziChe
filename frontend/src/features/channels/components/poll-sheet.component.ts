@@ -1,11 +1,11 @@
 import { createSignal, createMemo, h, For, Show, componentScope } from 'azerothjs';
 
 import { POLL_ANSWER_MOST, POLL_ANSWERS_LEAST, POLL_ANSWERS_MOST, POLL_QUESTION_MOST } from '../../../../../backend/src/contract.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import Field from '../../../shared/ui/field.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';

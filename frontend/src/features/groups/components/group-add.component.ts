@@ -1,21 +1,21 @@
 import { createResource, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import type { GroupSummary } from '../../../shared/api/api.ts';
-import type { Person } from '../../../data/person.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { readingOf } from '../../../lib/reading.ts';
+import { readingOf } from '../../../shared/lib/reading.ts';
 import { useGroups } from '../stores/groups.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { OverlayProps } from '../../../stores/overlay.store.ts';
+import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import SearchInput from '../../../shared/ui/search-input.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { whyFailed } from '../../../lib/failure.ts';
-import { namesOf, narrowed, SEARCH_FROM } from '../../../services/search.service.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
+import { namesOf, narrowed, SEARCH_FROM } from '../../../shared/lib/search.service.ts';
 
 /**
  * Who can be brought into a group: the people this account has added who are not in it and not

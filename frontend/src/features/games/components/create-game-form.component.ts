@@ -2,8 +2,8 @@ import { Link, createMemo, createSignal, h, Show, For, componentScope } from 'az
 
 import { ApiError } from '../../../shared/api/api.ts';
 import { whyRefused } from '../lib/open-table.ts';
-import type { Game } from '../../../data/games.ts';
-import type { Person } from '../../../data/person.ts';
+import type { Game } from '../../../shared/data/games.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import { cubeLive } from '../../../../../backend/src/contract.ts';
 import { teamsOf } from '../../../../../backend/src/contract.ts';
 import { MAX_STAKE_WEI, MIN_TABLE_STAKE_WEI, STAKE_STEP_WEI, cutOf, feeFor, potOf, shareOf } from '../../../../../backend/src/contract.ts';
@@ -17,7 +17,7 @@ import { useAccount } from '../../account/stores/account.store.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLobby } from '../stores/lobby.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
 import { useVault } from '../../wallet/stores/vault.store.ts';
 import FeatureOff from '../../wallet/components/feature-off.component.ts';

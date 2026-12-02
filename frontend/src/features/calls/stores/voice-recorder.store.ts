@@ -1,7 +1,7 @@
 import { batch, createEffect, createRoot, createSignal, createStore, untrack } from 'azerothjs';
 
 import { VOICE_FILE_MOST, VOICE_MOST_MS } from '../../../../../backend/src/contract.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { onForgotten } from '../lib/voice-held.ts';
 import { forgetPrimedVoice } from '../lib/primed-voice.ts';
 import { recordingType, seekable, typeSaid, VOICE_BITRATE, VOICE_LEAST_MS, VOICE_TYPES, waveOf, waveOfLevels } from '../../chat/lib/voice-note.ts';
@@ -9,7 +9,7 @@ import type { MessageKey } from '../../../locales/en.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings, type Settings } from '../../account/stores/settings.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVoicePlayer } from './voice-player.store.ts';
 import { useVoiceRooms } from './voice-rooms.store.ts';
 

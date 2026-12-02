@@ -1,11 +1,11 @@
 import { createMemo, createStore, createResource, createSignal, untrack, type Getter } from 'azerothjs';
 
 import { client, type MuteSubject, type Privacy } from '../../../shared/api/api.ts';
-import { createGuesses, type Guess } from '../../../lib/guess.ts';
-import { readingOf, type Reading } from '../../../lib/reading.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { createGuesses, type Guess } from '../../../shared/lib/guess.ts';
+import { readingOf, type Reading } from '../../../shared/lib/reading.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 
-import type { Person } from '../../../data/person.ts';
+import type { Person } from '../../../shared/data/person.ts';
 import type { FriendRequest, Report, ReportCategory } from '../../chat/data/chat.ts';
 import type { reasonFor } from '../services/social.service.ts';
 import { useAccount } from '../../account/stores/account.store.ts';

@@ -3,15 +3,15 @@ import { createResource, createSignal, createMemo, h, Show, For, componentScope 
 import { may } from '../../../../../backend/src/contract.ts';
 import { MAX_STAKE_NURA, MAX_STAKE_WEI } from '../../../../../backend/src/contract.ts';
 import { client, type WalletCall } from '../../../shared/api/api.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { bpsOf, explorerTx, nuraOf, parseNura, typedNura } from '../../wallet/lib/nura.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useSession } from '../../account/stores/session.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../../wallet/stores/vault.store.ts';
 import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
 import Badge from '../../../shared/ui/badge.component.ts';

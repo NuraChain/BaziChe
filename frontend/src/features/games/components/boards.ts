@@ -1,7 +1,7 @@
 import type { MountNode } from 'azerothjs';
 
 import type { MatchView, TableMoney, TableSummary } from '../../../shared/api/api.ts';
-import { chunk } from '../../../lib/chunks.ts';
+import { chunk } from '../../../shared/lib/chunks.ts';
 import type { EventBatch } from '../stores/match.store.ts';
 
 export interface Staked

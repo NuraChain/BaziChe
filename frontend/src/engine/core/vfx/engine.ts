@@ -1,4 +1,4 @@
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { FAMILIES, FAMILY_STREAMS, type Family, type FamilyStream } from './families.ts';
 import { move } from './motion.ts';
 import { drawParticle } from './shapes.ts';

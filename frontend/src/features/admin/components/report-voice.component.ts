@@ -3,7 +3,7 @@ import { createSignal, createMemo, onMount, h, Show, componentScope } from 'azer
 import type { VoiceBody } from '../../chat/lib/body.ts';
 import { NOT_SUPPORTED, readyAudio, voiceAudio, type VoiceAudio } from '../../calls/lib/voice-audio.ts';
 import { decodeWave, openAudio, seekable, sniffAudio } from '../../chat/lib/voice-note.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { VoiceFileError, voiceFiles } from '../../calls/services/voice-files.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { VOICE_TICK_MS, type VoiceFault } from '../../calls/stores/voice-player.store.ts';

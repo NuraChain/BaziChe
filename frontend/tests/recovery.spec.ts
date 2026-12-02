@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
 import { recoveryChallenge } from '../../backend/src/contract.ts';
-import { fromBase64Url, toBase64Url } from '../src/lib/device-id.ts';
+import { fromBase64Url, toBase64Url } from '../src/shared/crypto/device-id.ts';
 import {
     checkValueOf,
     deriveRecovery,
@@ -16,7 +16,7 @@ import {
     sealArchiveKey,
     sealForArchive,
     signRecovery
-} from '../src/lib/recovery.ts';
+} from '../src/shared/crypto/recovery.ts';
 
 /**
  * The recovery phrase, which is the most dangerous thing in this product.

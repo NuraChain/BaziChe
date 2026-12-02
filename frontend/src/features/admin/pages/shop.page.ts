@@ -15,18 +15,18 @@ import ErrorState from '../../../shared/ui/error-state.component.ts';
 import FilterBar from '../../../shared/ui/filter-bar.component.ts';
 import Select from '../../../shared/ui/select.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import { attempt } from '../../../lib/attempt.ts';
-import { createGuesses, type Guess } from '../../../lib/guess.ts';
+import { attempt } from '../../../shared/lib/attempt.ts';
+import { createGuesses, type Guess } from '../../../shared/lib/guess.ts';
 import { nuraOf } from '../../wallet/lib/nura.ts';
-import { useAddress } from '../../../lib/page-param.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { useAddress } from '../../../shared/lib/page-param.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { collectionName, itemName } from '../../shop/lib/shop.ts';
 import { whyStaffRefused } from '../lib/staff-words.ts';
-import { FIRST_CHIP, keyboardTo } from '../../../lib/way-back.ts';
+import { FIRST_CHIP, keyboardTo } from '../../../shared/lib/way-back.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import '../../../locales/shop-catalogue.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 
 const VIEWS = ['looks', 'orders'] as const;
 

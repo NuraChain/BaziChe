@@ -1,6 +1,6 @@
 import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { GAME_HUE, gameArt } from './art.ts';
 
 export default function GameArt(props: {

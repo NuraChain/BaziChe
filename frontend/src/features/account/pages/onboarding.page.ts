@@ -5,7 +5,7 @@ import BrandMark from '../../../shared/ui/brand-mark.component.ts';
 import LanguageSwitch from '../../../shared/ui/language-switch.component.ts';
 import Spinner from '../../../shared/ui/spinner.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { shrinkPicture } from '../../../lib/picture.ts';
+import { shrinkPicture } from '../../../shared/lib/picture.ts';
 import '../../../locales/app-catalogue.ts';
 import { useAccount } from '../stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

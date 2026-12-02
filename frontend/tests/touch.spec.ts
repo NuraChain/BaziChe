@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { attachGestures, resist, PULL_ARM, PULL_MAX } from '../src/lib/gestures.ts';
-import { HAPTIC_GAP_MS, haptic, hapticsAllowed, resetHaptics, setHaptics } from '../src/lib/haptics.ts';
-import { attachHold } from '../src/lib/hold.ts';
-import { createLongPress } from '../src/lib/press.ts';
-import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import { nearestIndex, projected, settleIndex, stepAlong } from '../src/lib/snap.ts';
-import { createDrag } from '../src/lib/swipe.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import { attachGestures, resist, PULL_ARM, PULL_MAX } from '../src/shared/lib/gestures.ts';
+import { HAPTIC_GAP_MS, haptic, hapticsAllowed, resetHaptics, setHaptics } from '../src/shared/lib/haptics.ts';
+import { attachHold } from '../src/shared/lib/hold.ts';
+import { createLongPress } from '../src/shared/lib/press.ts';
+import { resetRuntime, setRuntime } from '../src/shared/lib/runtime.ts';
+import { nearestIndex, projected, settleIndex, stepAlong } from '../src/shared/lib/snap.ts';
+import { createDrag } from '../src/shared/lib/swipe.ts';
 
 let clock: ManualClock;
 

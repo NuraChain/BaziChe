@@ -1,5 +1,5 @@
 import type { AlbumMark } from '../../../../../backend/src/contract.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 
 /**
  * The chat shapes the browser renders.

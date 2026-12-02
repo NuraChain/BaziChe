@@ -26,8 +26,8 @@ import type { Rect } from '../../../engine/core/motion.ts';
 import { createDie, type Die } from '../../../engine/core/stage/die.ts';
 import { LAYER, layered } from '../../../engine/core/stage/layers.ts';
 import { lazyVfx } from '../../../engine/core/vfx/lazy.ts';
-import { runtime } from '../../../lib/runtime.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import LabStage from './lab-stage.component.ts';
 import { landOn, move, placeIn, REST_MS, type StageProps } from './lab-stage.ts';
 

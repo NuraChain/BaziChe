@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 
-import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import type { Haptic } from '../src/lib/haptics.ts';
+import { manualClock, type ManualClock } from '../src/shared/lib/clock.ts';
+import type { Haptic } from '../src/shared/lib/haptics.ts';
 import type { LudoBoard, MatchPlayer } from '../src/engine/core/match.ts';
 import { CELEBRATIONS } from '../src/engine/looks/celebrations.ts';
 import { ENTER_MOST } from '../src/engine/looks/entrances.ts';

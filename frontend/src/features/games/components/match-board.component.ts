@@ -6,7 +6,7 @@ import TableResult, { RESULT_WAIT } from './table-result.component.ts';
 import DieFace from './die-face.component.ts';
 import YardBadge from './yard-badge.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { SHORT_MAX, useDevice } from '../../../stores/device.store.ts';
+import { SHORT_MAX, useDevice } from '../../../shared/stores/device.store.ts';
 import { useBoard, type EventBatch } from '../stores/match.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
@@ -26,8 +26,8 @@ import { createPresenter, type Sight, type Table } from '../../../engine/core/st
 import { createStage } from '../../../engine/core/stage/stage.ts';
 import { coachOf, goalsOf, pieceFor } from '../../../engine/ludo/helpers/ludo.ts';
 import type { Tip } from '../../../engine/core/tip.ts';
-import { haptic } from '../../../lib/haptics.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { haptic } from '../../../shared/lib/haptics.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { TOKENS_PER_PLAYER } from '../../../../../backend/src/contract.ts';
 import { partnerOf, variantOf } from '../../../../../backend/src/contract.ts';
 

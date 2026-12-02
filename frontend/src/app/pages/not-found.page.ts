@@ -5,7 +5,7 @@ import BrandMark from '../../shared/ui/brand-mark.component.ts';
 import Button from '../../shared/ui/button.component.ts';
 import Spinner from '../../shared/ui/spinner.component.ts';
 import Icon from '../../shared/icons/icon.component.ts';
-import { heldUp } from '../../lib/held-up.ts';
+import { heldUp } from '../../shared/lib/held-up.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function NotFoundPage(props: { holding?: boolean })

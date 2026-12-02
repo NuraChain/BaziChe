@@ -2,11 +2,11 @@ import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { CHANNEL_TEXT_MOST } from '../../../../../backend/src/contract.ts';
 import type { FileDraft } from '../../chat/data/chat.ts';
-import { whyFailed } from '../../../lib/failure.ts';
+import { whyFailed } from '../../../shared/lib/failure.ts';
 import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
-import { useToasts } from '../../../stores/toasts.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
+import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import FileSheet from '../../chat/components/file-sheet.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import TextArea from '../../../shared/ui/text-area.component.ts';

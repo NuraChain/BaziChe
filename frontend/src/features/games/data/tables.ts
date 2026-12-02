@@ -1,5 +1,5 @@
 import type { TableLinkAudience } from '../../../../../backend/src/contract.ts';
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { SEATS } from './seats.ts';
 import { CLOCK_DEFAULT, type ClockId } from '../../../../../backend/src/contract.ts';
 import { teamsOf, type Partners } from '../../../../../backend/src/contract.ts';

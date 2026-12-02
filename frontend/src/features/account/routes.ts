@@ -1,7 +1,7 @@
 import type { PageRoute } from '@azerothjs/kit';
 
-import { chunk } from '../../lib/chunks.ts';
-import { defineMeta } from '../../lib/route-meta.ts';
+import { chunk } from '../../shared/lib/chunks.ts';
+import { defineMeta } from '../../shared/lib/route-meta.ts';
 import { enter, requireAnonymous } from './lib/guards.ts';
 
 /** Where a reader without a session lands: the onboarding, and the sign-in. */

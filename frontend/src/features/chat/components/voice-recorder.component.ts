@@ -3,7 +3,7 @@ import { createSignal, createMemo, createEffect, onMount, h, Show, componentScop
 import Icon from '../../../shared/icons/icon.component.ts';
 import { readyAudio, voiceAudio, type VoiceAudio } from '../../calls/lib/voice-audio.ts';
 import { liveWave, WAVE_HEIGHT, WAVE_WIDTH, wavePath } from '../lib/voice-note.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useVoicePlayer, VOICE_TICK_MS } from '../../calls/stores/voice-player.store.ts';
 import { useVoiceRecorder } from '../../calls/stores/voice-recorder.store.ts';

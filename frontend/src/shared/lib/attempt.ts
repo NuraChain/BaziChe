@@ -1,5 +1,5 @@
-import type { MessageKey } from '../locales/en.ts';
-import { useLocale } from '../shared/i18n/locale.store.ts';
+import type { MessageKey } from '../../locales/en.ts';
+import { useLocale } from '../i18n/locale.store.ts';
 import { useToasts, type ToastKind } from '../stores/toasts.store.ts';
 import { whyFailed } from './failure.ts';
 

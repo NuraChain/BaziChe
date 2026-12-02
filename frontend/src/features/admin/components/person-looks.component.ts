@@ -1,14 +1,14 @@
 import { createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { OWNED_VIA, type OwnedVia } from '../../../../../backend/src/contract.ts';
-import { pagingFor, visible } from '../../../lib/pagination.ts';
-import { useAddress, usePageParams } from '../../../lib/page-param.ts';
+import { pagingFor, visible } from '../../../shared/lib/pagination.ts';
+import { useAddress, usePageParams } from '../../../shared/lib/page-param.ts';
 import { itemName } from '../../shop/lib/shop.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import '../../../locales/shop-catalogue.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import FilterBar from '../../../shared/ui/filter-bar.component.ts';
 import Pagination from '../../../shared/ui/pagination.component.ts';
 import Panel from '../../../shared/ui/panel.component.ts';

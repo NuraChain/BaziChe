@@ -1,7 +1,7 @@
 import { Portal, createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
-import { boxOf, place, viewportOf } from '../../lib/anchor.ts';
+import { boxOf, place, viewportOf } from '../lib/anchor.ts';
 
 export interface SelectOption
 {

@@ -1,7 +1,7 @@
 import { Dynamic, type MountNode, createSignal, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
 import ErrorState from '../../../shared/ui/error-state.component.ts';
-import { asDynamic } from '../../../lib/dynamic.ts';
+import { asDynamic } from '../../../shared/lib/dynamic.ts';
 
 type History = (props: { pane: boolean }) => MountNode;
 

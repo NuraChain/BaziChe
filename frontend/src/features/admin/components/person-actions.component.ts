@@ -5,7 +5,7 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/all.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import GiveLookSheet, { type GiveAsk } from './give-look-sheet.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';
 import SuspendSheet, { type SuspendAsk } from './suspend-sheet.component.ts';

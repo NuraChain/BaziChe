@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { holdScreen } from '../src/lib/wake-lock.ts';
+import { holdScreen } from '../src/shared/lib/wake-lock.ts';
 
 interface FakeLock
 {

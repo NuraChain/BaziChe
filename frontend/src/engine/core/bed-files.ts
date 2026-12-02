@@ -1,4 +1,4 @@
-import type { GameId } from '../../data/games.ts';
+import type { GameId } from '../../shared/data/games.ts';
 
 /** The beds a table can play behind its game, each a file of its own that is fetched only when it plays: a piece
  *  of music for every game, rain and birds. */

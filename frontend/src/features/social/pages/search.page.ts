@@ -1,4 +1,4 @@
-import type { GameId } from '../../../data/games.ts';
+import type { GameId } from '../../../shared/data/games.ts';
 import { useHead, useNavigate, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import Page from '../../../shared/ui/page.component.ts';
@@ -23,10 +23,10 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSearch, SEARCH_SCOPES, type SearchScope } from '../stores/search.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 import Panel from '../../../shared/ui/panel.component.ts';
-import { pagingFor, visible } from '../../../lib/pagination.ts';
-import { useAddress, usePageParams } from '../../../lib/page-param.ts';
-import { FIRST_CHIP, keyboardTo } from '../../../lib/way-back.ts';
-import { useDevice } from '../../../stores/device.store.ts';
+import { pagingFor, visible } from '../../../shared/lib/pagination.ts';
+import { useAddress, usePageParams } from '../../../shared/lib/page-param.ts';
+import { FIRST_CHIP, keyboardTo } from '../../../shared/lib/way-back.ts';
+import { useDevice } from '../../../shared/stores/device.store.ts';
 
 const PEOPLE_PAGE = 8;
 const MESSAGE_PAGE = 10;

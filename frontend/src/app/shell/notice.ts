@@ -1,12 +1,12 @@
 import { createEffect, createRoot, untrack } from 'azerothjs';
 
 import type { SiteNotice } from '../../shared/api/api.ts';
-import { runtime } from '../../lib/runtime.ts';
+import { runtime } from '../../shared/lib/runtime.ts';
 import { useCatalogue } from '../../features/games/stores/catalogue.store.ts';
 import { useLobby } from '../../features/games/stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../features/account/stores/settings.store.ts';
-import { useToasts } from '../../stores/toasts.store.ts';
+import { useToasts } from '../../shared/stores/toasts.store.ts';
 
 export const standing = (notice: SiteNotice | null, seen: string, now: number) =>
     notice !== null && notice.id !== seen && Date.parse(notice.until) > now;

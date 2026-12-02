@@ -2,9 +2,9 @@ import { createResource, createSignal, createStore, untrack, type Getter } from 
 
 import { GROUP_RIGHTS, type GroupRight, type GroupRole } from '../../../../../backend/src/contract.ts';
 import { client, type GroupLinks, type GroupLog, type GroupMembers, type GroupReport, type GroupRequests } from '../../../shared/api/api.ts';
-import { createGuesses } from '../../../lib/guess.ts';
-import { readingOf, type Reading } from '../../../lib/reading.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { createGuesses } from '../../../shared/lib/guess.ts';
+import { readingOf, type Reading } from '../../../shared/lib/reading.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useGroups } from './groups.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';

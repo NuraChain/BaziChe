@@ -1,7 +1,7 @@
 import { createResource, createSignal, createStore, type Getter } from 'azerothjs';
 
 import { client, type ChainProfile } from '../../../shared/api/api.ts';
-import { runtime } from '../../../lib/runtime.ts';
+import { runtime } from '../../../shared/lib/runtime.ts';
 import type { WalletFailure } from '../lib/wallet.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';

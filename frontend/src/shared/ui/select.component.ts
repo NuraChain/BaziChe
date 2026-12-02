@@ -13,6 +13,55 @@ export interface SelectOption
 
 let serial = 0;
 
+/**
+ * How the select is drawn. `plain` follows the app's theme; `night` sits on the dark night screens
+ * (the `night` colours in tokens.css), where the theme's surfaces would look out of place. `glass` has
+ * no surface of its own and white ink, for a select laid inside a dark `LiquidGlass`.
+ */
+export type SelectLook = 'plain' | 'night' | 'glass';
+
+const LOOK: Record<SelectLook, { trigger: string; idle: string; open: string; chevron: string; chevronOpen: string; list: string; option: string; tick: string }> = {
+    plain: {
+        trigger: 'rounded-control bg-sunk text-text',
+        idle: 'border-line hover:border-line-strong',
+        open: 'border-accent',
+        chevron: 'text-muted',
+        chevronOpen: 'text-accent',
+        list: 'rounded-panel border-line-strong bg-lifted',
+        option: 'rounded-control text-text data-[active=true]:bg-raised',
+        tick: 'text-accent'
+    },
+    night: {
+        trigger: [
+            'rounded-[1rem] text-night-ink',
+            'bg-[linear-gradient(90deg,#2a4070_0%,#1c2c4b_30%,#1a2842_50%,#243e70_80%,#17284b_100%)]',
+            'shadow-[inset_0_1px_0_rgb(255_255_255/8%)]',
+            'hover:brightness-125 hover:shadow-[inset_0_1px_0_rgb(255_255_255/12%),0_0_0_3px_rgb(59_130_246/18%)]',
+            'active:scale-[0.97] active:brightness-110'
+        ].join(' '),
+        idle: 'border-white/10 hover:border-night-bright/50',
+        open: 'border-night-bright',
+        chevron: 'text-night-soft',
+        chevronOpen: 'text-night-bright',
+        list: 'rounded-[1rem] border-white/12 bg-[#0d1830]',
+        option: 'rounded-[0.7rem] text-night-ink data-[active=true]:bg-white/8',
+        tick: 'text-night-bright'
+    },
+    glass: {
+        trigger: [
+            'rounded-full bg-transparent font-medium tracking-tight text-white',
+            'hover:bg-white/[0.08] active:bg-white/[0.12]'
+        ].join(' '),
+        idle: 'border-transparent',
+        open: 'border-transparent bg-white/[0.08]',
+        chevron: 'text-neutral-400',
+        chevronOpen: 'text-white',
+        list: 'rounded-[1.25rem] border-white/10 bg-neutral-900/85 backdrop-blur-xl',
+        option: 'rounded-full text-white data-[active=true]:bg-white/[0.08]',
+        tick: 'text-white'
+    }
+};
+
 export default function Select(props: {
     label: string;
     value: string;
@@ -23,6 +72,7 @@ export default function Select(props: {
     invalid?: boolean;
     describedBy?: string;
     class?: string;
+    look?: SelectLook;
     onChange: (value: string) => void;
 })
 {
@@ -37,6 +87,7 @@ export default function Select(props: {
         let list: HTMLElement | null = null;
         let stop: (() => void) | null = null;
         const chosen = createMemo(() => props.options.find((one) => one.value === props.value) ?? props.options[0]);
+        const look = () => LOOK[props.look ?? 'plain'];
         const rows = createMemo(() => props.options.map((one, index) => ({ ...one, index })));
         const reveal = () =>
         {
@@ -216,10 +267,11 @@ export default function Select(props: {
                     'aria-haspopup': 'listbox',
                     ref: (element: HTMLButtonElement) => trigger = element,
                     class: () => [
-                        'flex h-11 w-full min-w-0 cursor-pointer items-center gap-2 rounded-control border bg-sunk px-3 text-start text-ui-md text-text transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50',
+                        'flex h-11 w-full min-w-0 cursor-pointer items-center gap-2 border px-3 text-start text-ui-md transition-[color,background-color,border-color,box-shadow,filter,scale] duration-150 disabled:cursor-not-allowed disabled:opacity-50',
+                        look().trigger,
                         open()
-                            ? 'border-accent'
-                            : props.invalid === true ? 'border-danger' : 'border-line hover:border-line-strong'
+                            ? look().open
+                            : props.invalid === true ? 'border-danger' : look().idle
                     ].join(' '),
                     'aria-expanded': () => open(),
                     'aria-controls': () => open() ? `${ id }-list` : undefined,
@@ -257,8 +309,8 @@ export default function Select(props: {
                     get class()
                     {
                         return open()
-                            ? 'shrink-0 rotate-180 text-accent transition-transform duration-150'
-                            : 'shrink-0 text-muted transition-transform duration-150';
+                            ? `shrink-0 rotate-180 transition-transform duration-150 ${ look().chevronOpen }`
+                            : `shrink-0 transition-transform duration-150 ${ look().chevron }`;
                     }
                 })
             ),
@@ -274,7 +326,7 @@ export default function Select(props: {
                             {
                                 role: 'listbox',
                                 tabindex: '-1',
-                                class: 'absolute left-(--x) top-(--y) min-inline-(--w) max-inline-[calc(100vw-1rem)] max-block-[min(18rem,50dvh)] overflow-y-auto overscroll-contain rounded-panel border border-line-strong bg-lifted p-1 [box-shadow:var(--shadow-2)] pointer-events-auto opacity-0 [outline:none] data-[placed=true]:opacity-100 data-[placed=true]:[animation:tooltip-in_120ms_var(--ease-ui)_both] motion-reduce:data-[placed=true]:animate-none',
+                                class: () => `${ look().list } absolute left-(--x) top-(--y) min-inline-(--w) max-inline-[calc(100vw-1rem)] max-block-[min(18rem,50dvh)] overflow-y-auto overscroll-contain border p-1 [box-shadow:var(--shadow-2)] pointer-events-auto opacity-0 [outline:none] data-[placed=true]:opacity-100 data-[placed=true]:[animation:tooltip-in_120ms_var(--ease-ui)_both] motion-reduce:data-[placed=true]:animate-none`,
                                 ref: (element: HTMLUListElement) => list = element,
                                 id: () => `${ id }-list`,
                                 'data-placed': () => at().placed ? 'true' : 'false',
@@ -293,7 +345,7 @@ export default function Select(props: {
                                 children: (one) => h('li',
                                     {
                                         role: 'option',
-                                        class: 'flex min-block-10 cursor-pointer items-center gap-2 rounded-control px-3 text-[length:var(--text-ui-md)] text-text aria-selected:font-semibold data-[active=true]:bg-raised coarse:min-block-11',
+                                        class: () => `${ look().option } flex min-block-10 cursor-pointer items-center gap-2 px-3 text-[length:var(--text-ui-md)] aria-selected:font-semibold coarse:min-block-11`,
                                         id: () => `${ id }-option-${ one().index }`,
                                         'data-index': () => one().index,
                                         'data-active': () => one().index === active() ? 'true' : undefined,
@@ -321,7 +373,7 @@ export default function Select(props: {
                                         children: () => Icon({
                                             name: 'selected',
                                             get size() { return 16; },
-                                            class: 'shrink-0 text-accent'
+                                            get class() { return `shrink-0 ${ look().tick }`; }
                                         })
                                     })
                                 )

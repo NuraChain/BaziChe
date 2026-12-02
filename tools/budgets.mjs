@@ -10,7 +10,7 @@
  * The four DYNAMIC-import rules are the valuable half. Each one exists for a reason written down
  * beside it, each is one keystroke from being undone, and each failure is silent: the page still
  * works, it just pays for the whole typed api client - and its top-level await on the route
- * manifest - on a route whose entire promise is that it paints with no JavaScript and no server.
+ * manifest - before it can draw anything at all.
  *
  * The last check is a different kind of silence. `class={ [ ..., signal() ? 'a' : 'b' ].join(' ') }`
  * compiles to a bare `setProp`, not a `createEffect`, so the class is written once and never again:
@@ -33,7 +33,6 @@ import { BUNDLES, LOOKS, SHOP_COLLECTIONS } from '../backend/src/api/shop/shop.c
 import { SEAT_RAMPS } from '../frontend/src/game/looks/palette.ts';
 import { MOMENTS } from '../frontend/src/game/sound-files.ts';
 import { KINDS } from './art/chess-set.mjs';
-import { POSTERS, fingerprint } from './art/poster.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, '.dist-frontend');
@@ -43,10 +42,9 @@ const SSR_ASSETS = join(ROOT, '.dist-server', 'assets');
 const KB = 1024;
 
 /**
- * The landing page's whole JavaScript payload: the entry plus everything it preloads. It was 60 KB
- * until the footer of every public page took its links to the community, the source and the chain
- * (1.6 KB), which have to be in the prerendered page and so in the script that draws it. It was
- * 62 KB until the route table grew (63,493 bytes against 63,488 on 2026-11-12): routes are in the entry by design, every lazy page a line of it.
+ * The first load's whole JavaScript payload: the entry plus everything it preloads, which every
+ * page waits on. It was 62 KB until the route table grew (63,493 bytes against 63,488 on
+ * 2026-11-12): routes are in the entry by design, every lazy page a line of it.
  *
  * Where a real saving is: the framework's server renderers (`azerothjs/dist/renderer/ssr.js`,
  * `reactivity/ssr.js`) are in the browser's entry, which only a hydrating client should need.
@@ -116,30 +114,24 @@ const SHOP_MARKS = {
 };
 
 /**
- * Modules that must NOT be in the landing page's initial set, and why.
+ * Modules that must NOT be in the first load's initial set, and why.
  *
- * `world` is three.js and is a dynamic import inside `mount`, so it never reaches the prerenderer
- * and never blocks first paint. The other three are load-bearing imports:
- * the app message catalogue, the typed api client behind `lib/guards.ts`, and the wallet chooser
- * behind `public-shell`. A static import of any of them puts `api.ts` - and its TOP-LEVEL await on
- * `/api/_manifest` - into a page that is prerendered to a file and is supposed to need no server.
+ * The app message catalogue, the typed api client behind `lib/guards.ts`, and the wallet chooser
+ * behind the sign-in are load-bearing dynamic imports. A static import of any of them puts `api.ts`
+ * - and its TOP-LEVEL await on `/api/_manifest` - in front of every page's first paint.
  */
 const MUST_BE_LAZY = [
-    { match: /(^|\/)node_modules\/three\//, why: 'three.js — dynamic import inside mount, after first paint' },
-    { match: /^src\/world\/world\.ts$/, why: 'the world — dynamic import inside mount, after first paint' },
     { match: /^src\/locales\/app-catalogue\.ts$/, why: 'the app message catalogue — only the shell and sign-in import it' },
     { match: /^src\/stores\/session\.store\.ts$/, why: 'lib/guards.ts imports session.store.ts dynamically' },
     { match: /^(\.\.\/backend\/src\/domains\/admin\/roles|src\/lib\/admin-sections)\.ts$/, why: 'the admin\'s rules — lib/guards.ts imports them dynamically, or every constant a page of the admin reads from them rides in the first chunk' },
-    { match: /\/connect-dialog\.component\.azeroth$/, why: 'public-shell imports connect-dialog dynamically' },
+    { match: /\/connect-dialog\.component\.azeroth$/, why: 'the sign-in and the public profile import connect-dialog dynamically' },
     { match: /-board(\.component)?\.(ts|azeroth)$/, why: 'a board renderer — dynamic import inside mount, only once a match is running' },
     { match: /^src\/api\.ts$/, why: 'the typed api client — its top-level await fetches the route manifest' },
-    { match: /^src\/locales\/fa\/landing\.ts$/, why: 'the Persian landing catalogue — loaded only for a Persian reader' },
-    { match: /^src\/data\/tables\.ts$/, why: 'a table\'s rules, with the server\'s clocks and teams behind them — the landing reads its seat counts from data/seats.ts' }
+    { match: /^src\/locales\/fa\/site\.ts$/, why: 'the Persian site catalogue — loaded only for a Persian reader' },
+    { match: /^src\/data\/tables\.ts$/, why: 'a table\'s rules, with the server\'s clocks and teams behind them — the public pages read their seat counts from data/seats.ts' }
 ];
 
 const CHUNK_MODULES = join(DIST, '.vite', 'chunks.json');
-
-const WORLD_BUDGET = 200 * KB;
 
 const BOARD_BUDGET = 16 * KB;
 
@@ -171,7 +163,7 @@ function initialChunks()
 
 const problems = [];
 
-// ---------------------------------------------------------------- the landing page's payload
+// ---------------------------------------------------------------- the first load's payload
 const initial = initialChunks();
 
 if (initial.length === 0)
@@ -200,7 +192,7 @@ let initialModules = 0;
 
 if (chunkModules === null)
 {
-    problems.push(`${ relative(ROOT, CHUNK_MODULES) } is missing, so nothing said which modules the landing page loads - this check cannot pass by finding nothing`);
+    problems.push(`${ relative(ROOT, CHUNK_MODULES) } is missing, so nothing said which modules the first load holds - this check cannot pass by finding nothing`);
 }
 else
 {
@@ -211,7 +203,7 @@ else
 
     for (const name of initial.filter((one) => chunkModules[`assets/${ one }`] === undefined))
     {
-        problems.push(`${ name } is in the landing page's initial set but not in ${ relative(ROOT, CHUNK_MODULES) }, so its modules were never read`);
+        problems.push(`${ name } is in the first load's initial set but not in ${ relative(ROOT, CHUNK_MODULES) }, so its modules were never read`);
     }
 
     for (const rule of MUST_BE_LAZY)
@@ -223,14 +215,14 @@ else
 
         for (const found of loaded.filter((one) => rule.match.test(one.module)))
         {
-            problems.push(`${ found.module } is in the landing page's initial set (${ found.name }) and must be lazy — ${ rule.why }`);
+            problems.push(`${ found.module } is in the first load's initial set (${ found.name }) and must be lazy — ${ rule.why }`);
         }
     }
 }
 
 if (initial.length > 1)
 {
-    problems.push(`the landing page's initial set is ${ initial.length } chunks, not one — every page loads every module the entry reaches statically, so the boot group in vite.config.ts keeps them together`);
+    problems.push(`the first load's initial set is ${ initial.length } chunks, not one — every page loads every module the entry reaches statically, so the boot group in vite.config.ts keeps them together`);
 }
 
 // ---------------------------------------------------------------- per-chunk ceilings
@@ -255,7 +247,7 @@ for (const name of all)
 //
 // The scenes come from the registry rather than from a filename, so a second game's renderer is
 // measured by the same rule. Each one is a dynamic import inside `mount`: it has to land in a chunk of
-// its own, never in the landing page's initial set and never folded into a route or a component.
+// its own, never in the first load's initial set and never folded into a route or a component.
 const SCENES = join(ROOT, 'frontend', 'src', 'game', 'scenes.ts');
 
 let boardChunk = null;
@@ -299,7 +291,7 @@ if (existsSync(SCENES))
 
         if (initial.includes(chunk))
         {
-            problems.push(`${ chunk } is in the landing page's initial set`);
+            problems.push(`${ chunk } is in the first load's initial set`);
         }
 
         if (gzip(chunk) > BOARD_BUDGET)
@@ -348,7 +340,7 @@ if (chunkModules !== null && existsSync(BOARDS))
 
         if (initial.includes(chunk))
         {
-            problems.push(`${ chunk } holds a table and is in the landing page's initial set`);
+            problems.push(`${ chunk } holds a table and is in the first load's initial set`);
         }
 
         if (gzip(chunk) > TABLE_BUDGET)
@@ -374,7 +366,7 @@ if (chunkModules !== null && existsSync(BOARDS))
 
         if (initial.includes(stage))
         {
-            problems.push(`${ stage } holds the stage and is in the landing page's initial set`);
+            problems.push(`${ stage } holds the stage and is in the first load's initial set`);
         }
 
         if (stageBytes > STAGE_BUDGET)
@@ -395,7 +387,7 @@ if (chunkModules !== null && existsSync(BOARDS))
 
         if (initial.includes(vfx) || vfx === stage || tables.some((module) => holding(module) === vfx))
         {
-            problems.push(`${ vfx } holds the particle engine beside the landing, the stage or a table: it is fetched only when an effect plays`);
+            problems.push(`${ vfx } holds the particle engine beside the first load, the stage or a table: it is fetched only when an effect plays`);
         }
 
         if (vfxBytes > VFX_BUDGET)
@@ -719,49 +711,6 @@ if (readdirSync(ASSETS).some((name) => /.(mp3|ogg|wav|m4a)$/.test(name)))
     problems.push('an audio file with a media extension reached dist/assets - a download manager grabs those and hands the page an empty 204');
 }
 
-const world = all.find((name) => /^world-/.test(name));
-const worldBytes = world === undefined ? 0 : gzip(world);
-
-if (world === undefined)
-{
-    problems.push('no world chunk reached dist/assets');
-}
-else if (worldBytes > WORLD_BUDGET)
-{
-    problems.push(`the world chunk is ${ size(worldBytes) }, over ${ size(WORLD_BUDGET) }`);
-}
-
-for (const locale of ['en', 'fa', 'ar', 'es', 'pt', 'hi', 'zh', 'ru', 'fr', 'tr'])
-{
-    if (!existsSync(join(DIST, `index.${ locale }.html`)))
-    {
-        problems.push(`index.${ locale }.html was not prerendered - a ${ locale } reader would get the other language at first paint`);
-    }
-}
-
-const posterBytes = POSTERS.map((poster) =>
-{
-    const path = join(DIST, 'world', poster.file);
-    if (!existsSync(path))
-    {
-        problems.push(`${ poster.file } is missing - run node tools/art/poster.mjs against the built server`);
-        return 0;
-    }
-    const bytes = statSync(path).size;
-    if (bytes > poster.budget)
-    {
-        problems.push(`${ poster.file } is ${ size(bytes) }, over ${ size(poster.budget) }`);
-    }
-    return bytes;
-});
-
-const stamp = join(ROOT, 'frontend', 'public', 'world', 'poster.json');
-const captured = existsSync(stamp) ? JSON.parse(readFileSync(stamp, 'utf8')).inputs : null;
-if (captured !== fingerprint())
-{
-    problems.push('the posters were captured from a different scene than the one that ships - run node tools/art/poster.mjs against the built server');
-}
-
 // ---------------------------------------------------------------- say what was measured, always
 const shell = all.find((name) => /^app-shell\.component-/.test(name));
 const pages = all.filter((name) => /\.page-/.test(name)).map((name) => gzip(name));
@@ -781,8 +730,6 @@ console.log(`  looks        ${ lookFiles.length } drawings, ${ size(lookTotal) }
 console.log(`  profile      ${ profile.count } frames, plates and covers, ${ size(profile.total) } in all, none over its folder's ceiling`);
 console.log(`  table looks  ${ table.count } pawns, decks, backs, yards, felts, checkers, home boards and chess pieces, ${ size(table.total) } in all, none over its folder's ceiling`);
 console.log(`  sigils       ${ marks.count } sigils, ${ size(marks.total) } in all, none over ${ size(SHOP_MARKS.sigils.budget) }`);
-console.log(`  world        ${ size(worldBytes) } / ${ size(WORLD_BUDGET) }`);
-console.log(`  posters      ${ posterBytes.map(size).join(', ') }`);
 console.log(`  class binds  ${ classBindsRead } read, ${ problems.length === 0 ? 'every one that reads a signal effect-wrapped' : 'see below' }`);
 
 if (problems.length > 0)

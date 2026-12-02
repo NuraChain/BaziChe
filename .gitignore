@@ -38,12 +38,12 @@ CLAUDE.md
 .playwright-mcp/
 
 # Blender writes these beside a .blend when a script saves one. The asset pipeline is
-# script-in / GLB-out and never needs a .blend, so any that appear are scratch.
+# script-in / image-out and never needs a .blend, so any that appear are scratch.
 *.blend1
 tools/blender/scratch/
 
 # Cycles review renders and browser screenshots. Every asset script writes previews here so a
-# model can be judged before it ships; the GLBs in frontend/public/world are the deliverable.
+# surface can be judged before it ships; the files in frontend/public/board are the deliverable.
 tools/blender/out/
 tools/blender/preview.png
 *-browser.png

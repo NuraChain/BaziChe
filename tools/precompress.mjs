@@ -17,7 +17,7 @@ let before = 0;
 let after = 0;
 let files = 0;
 
-for (const folder of ['assets', 'world'])
+for (const folder of ['assets'])
 {
     for (const name of readdirSync(join(DIST, folder)))
     {

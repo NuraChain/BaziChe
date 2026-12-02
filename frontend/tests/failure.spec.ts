@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { whyDonate } from '../src/features/donate/lib/donate.ts';
 import { whyFailed } from '../src/lib/failure.ts';
-import { whyMarket } from '../src/lib/market.ts';
-import { whyShop } from '../src/lib/shop.ts';
+import { whyMarket } from '../src/features/market/lib/market.ts';
+import { whyShop } from '../src/features/shop/lib/shop.ts';
 import { en, type MessageKey } from '../src/locales/en.ts';
 import { fa } from '../src/locales/fa.ts';
 import { ApiError } from './fake-api.ts';

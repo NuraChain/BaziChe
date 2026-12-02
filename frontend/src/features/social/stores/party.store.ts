@@ -2,7 +2,7 @@ import { createResource, createSignal, createStore, untrack, type Getter } from 
 
 import { ApiError, client, type PartyInvite, type PartyState, type PartyView } from '../../../shared/api/api.ts';
 import { attempt } from '../../../lib/attempt.ts';
-import { playWith, playingWith } from '../../../lib/play-with.ts';
+import { playWith, playingWith } from '../../games/lib/play-with.ts';
 import { runtime } from '../../../lib/runtime.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { isPartyRefusal } from '../../../../../backend/src/contract.ts';

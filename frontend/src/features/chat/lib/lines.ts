@@ -1,6 +1,6 @@
 import type { MessageVars } from '../../../locales/format.ts';
 import type { LocaleApi } from '../../../shared/i18n/locale.store.ts';
-import { nuraOf } from '../../../lib/nura.ts';
+import { nuraOf } from '../../wallet/lib/nura.ts';
 
 /**
  * The server-authored lines this client knows how to say.

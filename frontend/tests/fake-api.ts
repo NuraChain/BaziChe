@@ -32,7 +32,7 @@ import {
     THREAD_FIXTURES
 } from './fixtures.ts';
 import { accountIdOf, buildSealedFixtures } from './sealed-fixtures.ts';
-import { TABLE_RULES } from '../src/data/tables.ts';
+import { TABLE_RULES } from '../src/features/games/data/tables.ts';
 import { runtime } from '../src/lib/runtime.ts';
 
 export type Refusal = 'challenge-unreachable' | 'challenge-busy' | 'bad-signature' | 'wallet-unreachable' | 'wallet-busy' | 'wallet-suspended' | 'chain-unreachable';

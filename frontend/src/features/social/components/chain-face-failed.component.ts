@@ -1,6 +1,6 @@
 import { h, componentScope } from 'azerothjs';
 
-import { NURA_CHAIN } from '../../../data/chain.ts';
+import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import Button from '../../../shared/ui/button.component.ts';

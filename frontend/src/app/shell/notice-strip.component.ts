@@ -2,7 +2,7 @@ import { onCleanup, untrack, createSignal, createMemo, createEffect, Show, h, co
 
 import Icon from '../../shared/icons/icon.component.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { useCatalogue } from '../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../features/games/stores/catalogue.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../features/account/stores/settings.store.ts';
 import IconButton from '../../shared/ui/icon-button.component.ts';

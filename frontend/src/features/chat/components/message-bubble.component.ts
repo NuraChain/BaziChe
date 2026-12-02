@@ -3,7 +3,7 @@ import { useNavigate, createMemo, onMount, Show, h, For, componentScope } from '
 import type { Message, MessageLock } from '../data/chat.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { attachHold } from '../../../lib/hold.ts';
 import { boxOf } from '../../../lib/anchor.ts';

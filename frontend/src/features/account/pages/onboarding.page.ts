@@ -9,7 +9,7 @@ import { shrinkPicture } from '../../../lib/picture.ts';
 import '../../../locales/app-catalogue.ts';
 import { useAccount } from '../stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useWallet } from '../../../stores/wallet.store.ts';
+import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
 /** The starter faces in `public/faces`, drawn by `tools/art/faces.mjs`. The first is chosen to begin with. */
 export const FACES = ['hoodie', 'bob', 'glasses', 'bun'] as const;

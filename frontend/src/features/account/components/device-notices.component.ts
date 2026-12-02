@@ -2,7 +2,7 @@ import { createSignal, onMount, Show, h, componentScope } from 'azerothjs';
 
 import { client } from '../../../shared/api/api.ts';
 import { currentSubscription, keepReach, leaveReach, pushSupported } from '../../notifications/lib/push.ts';
-import { allowNotices, noticesAllowed, noticesBlocked, noticesSupported } from '../../../lib/system-notice.ts';
+import { allowNotices, noticesAllowed, noticesBlocked, noticesSupported } from '../../admin/lib/system-notice.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../stores/settings.store.ts';
 import { useToasts } from '../../../stores/toasts.store.ts';

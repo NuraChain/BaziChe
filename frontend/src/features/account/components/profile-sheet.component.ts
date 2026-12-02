@@ -2,13 +2,13 @@ import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { checkHandle, normalizeHandle, type HandleRefusal } from '../../../../../backend/src/contract.ts';
 import { ApiError } from '../../../shared/api/api.ts';
-import { NURA_CHAIN } from '../../../data/chain.ts';
+import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import { whyFailed } from '../../../lib/failure.ts';
 import { describedBy, focusFirstInvalid, refusedFields } from '../../../lib/form.ts';
 import { shrinkPicture } from '../../../lib/picture.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../stores/account.store.ts';
-import { PUBLISH_COPY, useChain } from '../../../stores/chain.store.ts';
+import { PUBLISH_COPY, useChain } from '../../wallet/stores/chain.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../stores/overlay.store.ts';
 import { useToasts } from '../../../stores/toasts.store.ts';

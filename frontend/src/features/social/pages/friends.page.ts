@@ -23,7 +23,7 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../stores/presence.store.ts';
 import { useDevice } from '../../../stores/device.store.ts';
 import { useSocial } from '../stores/social.store.ts';
-import { playWith } from '../../../lib/play-with.ts';
+import { playWith } from '../../games/lib/play-with.ts';
 import { attempt } from '../../../lib/attempt.ts';
 import { whyMessage } from '../../chat/lib/message-refusal.ts';
 import { pagingFor, visible } from '../../../lib/pagination.ts';

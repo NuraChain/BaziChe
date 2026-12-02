@@ -15,7 +15,7 @@ import { matchPlayer, matchView } from '../api/matches/matches.schema.ts';
 import { matchHistoryEntry } from '../api/profile/profile.schema.ts';
 import { notificationKind } from '../api/notifications/notifications.schema.ts';
 import { GAMES } from '../../../frontend/src/data/games.ts';
-import { TABLE_RULES, formatsOf } from '../../../frontend/src/data/tables.ts';
+import { TABLE_RULES, formatsOf } from '../../../frontend/src/features/games/data/tables.ts';
 
 /**
  * The catalogue is split on purpose.

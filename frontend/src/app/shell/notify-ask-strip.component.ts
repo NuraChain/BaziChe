@@ -2,7 +2,7 @@ import { createSignal, createMemo, onMount, h, Show, componentScope } from 'azer
 
 import Icon from '../../shared/icons/icon.component.ts';
 import { keepReach } from '../../features/notifications/lib/push.ts';
-import { allowNotices, noticesAllowed, noticesBlocked, noticesSupported } from '../../lib/system-notice.ts';
+import { allowNotices, noticesAllowed, noticesBlocked, noticesSupported } from '../../features/admin/lib/system-notice.ts';
 import { isAppleMobile } from '../../lib/webkit.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';

@@ -53,7 +53,7 @@ async function staffRules()
     const [{ useSession }, { may }, { sectionsFor }] = await Promise.all([
         import('../stores/session.store.ts'),
         import('../../../../../backend/src/contract.ts'),
-        import('../../../lib/admin-sections.ts')
+        import('../../admin/lib/admin-sections.ts')
     ]);
     const session = useSession();
     await session.ready();

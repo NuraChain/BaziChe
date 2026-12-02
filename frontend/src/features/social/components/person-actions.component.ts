@@ -1,4 +1,4 @@
-import AiBadge from '../../../components/games/ai-badge.component.ts';
+import AiBadge from '../../games/components/ai-badge.component.ts';
 import { untrack, useNavigate, createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import type { MatchPlayer } from '../../../data/match.ts';
@@ -13,7 +13,7 @@ import type { OverlayProps } from '../../../stores/overlay.store.ts';
 import { useOverlay } from '../../../stores/overlay.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 import { LOUDEST, useVoice } from '../../calls/stores/voice.store.ts';
-import { useWatch } from '../../../stores/watch.store.ts';
+import { useWatch } from '../../games/stores/watch.store.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import Slider from '../../../shared/ui/slider.component.ts';
@@ -22,7 +22,7 @@ import ReportSheet from './report-sheet.component.ts';
 import { copyText } from '../../../lib/clipboard.ts';
 import { attempt } from '../../../lib/attempt.ts';
 import { whyMessage } from '../../chat/lib/message-refusal.ts';
-import { playWith } from '../../../lib/play-with.ts';
+import { playWith } from '../../games/lib/play-with.ts';
 import { placeCall } from '../../calls/lib/place-call.ts';
 import { giveTo } from '../../donate/lib/donate-sheet.ts';
 

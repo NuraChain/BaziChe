@@ -12,7 +12,7 @@ import { shrinkPicture } from '../../../lib/picture.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { namesOf, narrowed, SEARCH_FROM } from '../../../services/search.service.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useGroups } from '../stores/groups.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../stores/overlay.store.ts';

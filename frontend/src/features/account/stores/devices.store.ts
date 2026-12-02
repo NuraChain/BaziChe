@@ -7,7 +7,7 @@ import { deviceState, readinessOf, type DeviceState, type Readiness } from '../.
 import { readingOf, type Reading } from '../../../lib/reading.ts';
 import { useAccount } from './account.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
-import { useWallet } from '../../../stores/wallet.store.ts';
+import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
 export type EnrolFailure = 'unsupported' | 'refused' | 'unavailable';
 

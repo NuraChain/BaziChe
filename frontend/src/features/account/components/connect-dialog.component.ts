@@ -1,6 +1,6 @@
 import { Portal, createSignal, onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import { NURA_CHAIN } from '../../../data/chain.ts';
+import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import '../../../shared/icons/all.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
@@ -12,14 +12,14 @@ import {
     NURA_RDNS,
     type AnnouncedWallet,
     type WalletFailure
-} from '../../../lib/wallet.ts';
+} from '../../wallet/lib/wallet.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import '../../../locales/wallet-catalogue.ts';
 import { useAccount } from '../stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useWallet } from '../../../stores/wallet.store.ts';
-import BrowserWalletPanel from '../../../components/app/browser-wallet-panel.component.ts';
-import NuraWalletLinks from '../../../components/layout/nura-wallet-links.component.ts';
+import { useWallet } from '../../wallet/stores/wallet.store.ts';
+import BrowserWalletPanel from '../../wallet/components/browser-wallet-panel.component.ts';
+import NuraWalletLinks from '../../wallet/components/nura-wallet-links.component.ts';
 import SuspendedNotice from './suspended-notice.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';

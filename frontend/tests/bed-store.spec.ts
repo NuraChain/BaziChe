@@ -27,7 +27,7 @@ vi.mock('../src/features/calls/stores/voice.store.ts', async () =>
 
 import type { GameId } from '../src/data/games.ts';
 import { BEDS } from '../src/game/bed-files.ts';
-import { useBed } from '../src/stores/bed.store.ts';
+import { useBed } from '../src/features/games/stores/bed.store.ts';
 import { useSettings } from '../src/features/account/stores/settings.store.ts';
 
 const flush = async () =>

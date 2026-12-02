@@ -1,4 +1,4 @@
-import AiBadge from '../../../components/games/ai-badge.component.ts';
+import AiBadge from '../../games/components/ai-badge.component.ts';
 import { Link, onCleanup, untrack, type Child, createMemo, createSignal, createEffect, h, Show, For, componentScope } from 'azerothjs';
 
 import type { Progress } from '../../../shared/api/api.ts';

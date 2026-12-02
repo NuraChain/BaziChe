@@ -1,6 +1,6 @@
 import { Dynamic, type MountNode, createSignal, onMount, Show, componentScope } from 'azerothjs';
 
-import type { SeatLook } from '../../../components/shop/worn-looks.component.ts';
+import type { SeatLook } from '../../shop/components/worn-looks.component.ts';
 import { asDynamic } from '../../../lib/dynamic.ts';
 
 type Worn = (props: { look: SeatLook; name: string; onOpen: () => void }) => MountNode;
@@ -13,7 +13,7 @@ export default function LazyWornLooks(props: { look: SeatLook; name: string; onO
         let Worn: Worn | null = null;
         const [loaded, setLoaded] = createSignal(false);
         onMount(() => {
-            void import('../../../components/shop/worn-looks.component.ts').then((module) =>
+            void import('../../shop/components/worn-looks.component.ts').then((module) =>
             {
                 Worn = module.default as Worn;
                 setLoaded.set(true);

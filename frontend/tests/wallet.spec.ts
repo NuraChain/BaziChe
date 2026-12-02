@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 import { watchSignedOut } from '../src/features/account/components/sign-out.ts';
-import { NURA_CHAIN, chainIsConfigured } from '../src/data/chain.ts';
+import { NURA_CHAIN, chainIsConfigured } from '../src/features/wallet/data/chain.ts';
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetKeyStore, setKeyStore, type DeviceKeys, type KeyStore } from '../src/lib/device-keys.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
@@ -16,10 +16,10 @@ import {
     shortAddress,
     walletName,
     type Eip1193Provider
-} from '../src/lib/wallet.ts';
+} from '../src/features/wallet/lib/wallet.ts';
 import { personFor, useAccount } from '../src/features/account/stores/account.store.ts';
 import { useSession } from '../src/features/account/stores/session.store.ts';
-import { useWallet } from '../src/stores/wallet.store.ts';
+import { useWallet } from '../src/features/wallet/stores/wallet.store.ts';
 import { fixtureAccount, server, walletAccount } from './fake-api.ts';
 
 vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));

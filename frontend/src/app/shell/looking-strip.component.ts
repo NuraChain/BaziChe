@@ -2,10 +2,10 @@ import { createSignal, createMemo, h, For, componentScope } from 'azerothjs';
 
 import type { TableSummary } from '../../shared/api/api.ts';
 import type { GameId } from '../../data/games.ts';
-import { looking } from '../../lib/looking.ts';
-import { whyRefused } from '../../lib/open-table.ts';
-import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLobby } from '../../stores/lobby.store.ts';
+import { looking } from '../../features/games/lib/looking.ts';
+import { whyRefused } from '../../features/games/lib/open-table.ts';
+import { useCatalogue } from '../../features/games/stores/catalogue.store.ts';
+import { useLobby } from '../../features/games/stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import Button from '../../shared/ui/button.component.ts';

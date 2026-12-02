@@ -2,8 +2,8 @@ import { createEffect, createRoot, untrack } from 'azerothjs';
 
 import type { SiteNotice } from '../../shared/api/api.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLobby } from '../../stores/lobby.store.ts';
+import { useCatalogue } from '../../features/games/stores/catalogue.store.ts';
+import { useLobby } from '../../features/games/stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../features/account/stores/settings.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';

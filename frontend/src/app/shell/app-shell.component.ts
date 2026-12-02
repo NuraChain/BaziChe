@@ -1,6 +1,6 @@
 import { ErrorBoundary, Outlet, untrack, useHead, useMatch, useNavigate, useRoute, type MountNode, createSignal, createEffect, onMount, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import { startCues, type CuesHand } from '../../stores/cues-loader.ts';
+import { startCues, type CuesHand } from '../../features/games/stores/cues-loader.ts';
 import { startParty } from '../../features/social/stores/party-loader.ts';
 import { startCalls } from '../../features/calls/stores/call-loader.ts';
 
@@ -9,14 +9,14 @@ import '../../locales/app-catalogue.ts';
 import { setHaptics } from '../../lib/haptics.ts';
 import { keepWorker } from '../../features/notifications/lib/push.ts';
 import { routeMeta } from '../../lib/route-meta.ts';
-import { useCatalogue } from '../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../features/games/stores/catalogue.store.ts';
 import { useChat } from '../../features/chat/stores/chat.store.ts';
-import { useSeal } from '../../stores/seal.store.ts';
+import { useSeal } from '../../features/wallet/stores/seal.store.ts';
 import { useChannels } from '../../features/channels/stores/channels.store.ts';
 import { useGroups } from '../../features/groups/stores/groups.store.ts';
-import { useLobby } from '../../stores/lobby.store.ts';
-import { useBoard } from '../../stores/match.store.ts';
-import { useWatch } from '../../stores/watch.store.ts';
+import { useLobby } from '../../features/games/stores/lobby.store.ts';
+import { useBoard } from '../../features/games/stores/match.store.ts';
+import { useWatch } from '../../features/games/stores/watch.store.ts';
 import { bareFor, useDevice } from '../../stores/device.store.ts';
 import { useDevices } from '../../features/account/stores/devices.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
@@ -26,7 +26,7 @@ import { useRealtime } from '../../shared/api/realtime.store.ts';
 import { useSession } from '../../features/account/stores/session.store.ts';
 import { useSettings } from '../../features/account/stores/settings.store.ts';
 import { useSocial } from '../../features/social/stores/social.store.ts';
-import { useWallet } from '../../stores/wallet.store.ts';
+import { useWallet } from '../../features/wallet/stores/wallet.store.ts';
 import { useShell } from '../../stores/shell.store.ts';
 import BottomNav from './bottom-nav.component.ts';
 import { watchSignedOut } from '../../features/account/components/sign-out.ts';

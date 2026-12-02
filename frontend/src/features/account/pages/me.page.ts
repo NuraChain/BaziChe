@@ -10,18 +10,18 @@ import ProfileSheet from '../components/profile-sheet.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import { COPY_CHIP } from '../../../shared/ui/variants.ts';
-import ShopChip from '../../../components/shop/shop-chip.component.ts';
-import VaultChip from '../../../components/vault/vault-chip.component.ts';
+import ShopChip from '../../shop/components/shop-chip.component.ts';
+import VaultChip from '../../wallet/components/vault-chip.component.ts';
 import { client } from '../../../shared/api/api.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { shortAddress } from '../../../lib/wallet.ts';
+import { shortAddress } from '../../wallet/lib/wallet.ts';
 import { copyText } from '../../../lib/clipboard.ts';
-import { sectionsFor } from '../../../lib/admin-sections.ts';
+import { sectionsFor } from '../../admin/lib/admin-sections.ts';
 
 import { useAccount } from '../stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../stores/overlay.store.ts';
-import { useRecord } from '../../../stores/record.store.ts';
+import { useRecord } from '../../games/stores/record.store.ts';
 import { useSession } from '../stores/session.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 

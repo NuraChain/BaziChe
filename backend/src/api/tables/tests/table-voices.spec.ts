@@ -10,7 +10,7 @@ import '../../../core/db/entities.ts';
 import { VOICE_SCOPES, callOf, scopeFor } from '../tables.voices.ts';
 import { tableCreateInput } from '../tables.schema.ts';
 import { voiceSwitch } from '../tables.schema.ts';
-import { defaultTable } from '../../../../../frontend/src/data/tables.ts';
+import { defaultTable } from '../../../../../frontend/src/features/games/data/tables.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 

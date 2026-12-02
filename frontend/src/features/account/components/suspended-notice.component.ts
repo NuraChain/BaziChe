@@ -1,9 +1,9 @@
 import { createMemo, h, componentScope } from 'azerothjs';
 
-import { NURA_CHAIN } from '../../../data/chain.ts';
+import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import type { Suspended } from '../../../stores/wallet.store.ts';
+import type { Suspended } from '../../wallet/stores/wallet.store.ts';
 
 const WHY: Readonly<Record<string, MessageKey>> = {
     harassment: 'wallet.suspended.harassment',

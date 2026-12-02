@@ -2,20 +2,20 @@ import { createMemoryHistory, createRouter, renderToString, RouterProvider } fro
 import { renderWithLocale } from 'azerothjs/internal';
 import { expect, it } from 'vitest';
 
-import AiBadge from '../src/components/games/ai-badge.component.ts';
-import SeatCard from '../src/components/games/seat-card.component.ts';
-import MatchResult from '../src/components/games/match-result.component.ts';
+import AiBadge from '../src/features/games/components/ai-badge.component.ts';
+import SeatCard from '../src/features/games/components/seat-card.component.ts';
+import MatchResult from '../src/features/games/components/match-result.component.ts';
 import type { Engine } from '../../backend/src/contract.ts';
 import { backgammonEngine } from '../../backend/src/contract.ts';
 import { hokmEngine } from '../../backend/src/contract.ts';
 import { ludoEngine } from '../../backend/src/contract.ts';
 import { pokerEngine } from '../../backend/src/contract.ts';
-import { BOARDS } from '../src/components/games/boards.ts';
-import { NO_EVENTS } from '../src/stores/match.store.ts';
+import { BOARDS } from '../src/features/games/components/boards.ts';
+import { NO_EVENTS } from '../src/features/games/stores/match.store.ts';
 import { chessEngine } from '../../backend/src/contract.ts';
-import TablePlate from '../src/components/games/table-plate.component.ts';
+import TablePlate from '../src/features/games/components/table-plate.component.ts';
 import '../src/locales/app-catalogue.ts';
-import { playerName } from '../src/lib/player-name.ts';
+import { playerName } from '../src/features/games/lib/player-name.ts';
 import { useLocale } from '../src/shared/i18n/locale.store.ts';
 
 it('labels an AI seat visibly in Persian and leaves a human with the same name unmarked', () =>

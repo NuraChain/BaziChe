@@ -1,7 +1,7 @@
 import { createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import Panel from '../../../shared/ui/panel.component.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { PlayerRecord } from '../../../shared/api/api.ts';
 

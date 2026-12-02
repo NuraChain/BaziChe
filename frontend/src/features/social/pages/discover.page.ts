@@ -2,7 +2,7 @@ import { useHead, useNavigate, onMount, createMemo, h, Show, For, componentScope
 
 import Page from '../../../shared/ui/page.component.ts';
 import PageHeader from '../../../shared/ui/page-header.component.ts';
-import GameGrid from '../../../components/games/game-grid.component.ts';
+import GameGrid from '../../games/components/game-grid.component.ts';
 import GroupCard from '../../groups/components/group-card.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
@@ -10,7 +10,7 @@ import UserCard from '../components/user-card.component.ts';
 import SectionHeading from '../../../shared/ui/section-heading.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
 
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../stores/presence.store.ts';

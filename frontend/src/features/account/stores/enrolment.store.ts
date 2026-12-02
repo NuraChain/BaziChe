@@ -3,9 +3,9 @@ import { createStore } from 'azerothjs';
 import { useDevice } from '../../../stores/device.store.ts';
 import { useDevices } from './devices.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useSeal } from '../../../stores/seal.store.ts';
+import { useSeal } from '../../wallet/stores/seal.store.ts';
 import { useToasts } from '../../../stores/toasts.store.ts';
-import { useWallet } from '../../../stores/wallet.store.ts';
+import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
 export interface EnrolmentApi
 {

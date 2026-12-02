@@ -15,10 +15,10 @@ import {
     openWalletFile,
     sealWalletFile,
     signWithKey
-} from '../src/lib/browser-wallet.ts';
+} from '../src/features/wallet/lib/browser-wallet.ts';
 import { ApiError } from '../src/shared/api/api.ts';
-import { NURA_CHAIN } from '../src/data/chain.ts';
-import { chainHex, failureOf, personalSign, sendTransaction, signTypedData } from '../src/lib/wallet.ts';
+import { NURA_CHAIN } from '../src/features/wallet/data/chain.ts';
+import { chainHex, failureOf, personalSign, sendTransaction, signTypedData } from '../src/features/wallet/lib/wallet.ts';
 import { memoryStorage } from './memory-storage.ts';
 
 /** The server's `/wallet` relay; the browser wallet reaches the chain through nothing else. */

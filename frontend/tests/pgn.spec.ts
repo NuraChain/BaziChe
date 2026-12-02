@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { pairsOf, pgnOf, type PgnGame } from '../src/lib/pgn.ts';
+import { pairsOf, pgnOf, type PgnGame } from '../src/features/games/lib/pgn.ts';
 
 const LEGAL = ['e4', 'e5', 'Nf3', 'd6', 'Bc4', 'Bg4', 'Nc3', 'g6', 'Nxe5', 'Bxd1', 'Bxf7+', 'Ke7', 'Nd5#'];
 

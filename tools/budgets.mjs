@@ -123,12 +123,12 @@ const SHOP_MARKS = {
 const MUST_BE_LAZY = [
     { match: /^src\/locales\/app-catalogue\.ts$/, why: 'the app message catalogue — only the shell and sign-in import it' },
     { match: /^src\/features\/account\/stores\/session\.store\.ts$/, why: 'lib/guards.ts imports session.store.ts dynamically' },
-    { match: /^(\.\.\/backend\/src\/domains\/admin\/roles|src\/lib\/admin-sections)\.ts$/, why: 'the admin\'s rules — lib/guards.ts imports them dynamically, or every constant a page of the admin reads from them rides in the first chunk' },
+    { match: /^(\.\.\/backend\/src\/domains\/admin\/roles|src\/features\/admin\/lib\/admin-sections)\.ts$/, why: 'the admin\'s rules — lib/guards.ts imports them dynamically, or every constant a page of the admin reads from them rides in the first chunk' },
     { match: /\/connect-dialog\.component\.ts$/, why: 'the sign-in and the public profile import connect-dialog dynamically' },
     { match: /-board(\.component)?\.ts$/, why: 'a board renderer — dynamic import inside mount, only once a match is running' },
     { match: /^src\/shared\/api\/api\.ts$/, why: 'the typed api client — its top-level await fetches the route manifest' },
     { match: /^src\/locales\/fa\/site\.ts$/, why: 'the Persian site catalogue — loaded only for a Persian reader' },
-    { match: /^src\/data\/tables\.ts$/, why: 'a table\'s rules, with the server\'s clocks and teams behind them — the public pages read their seat counts from data/seats.ts' }
+    { match: /^src\/features\/games\/data\/tables\.ts$/, why: 'a table\'s rules, with the server\'s clocks and teams behind them — the public pages read their seat counts from data/seats.ts' }
 ];
 
 const CHUNK_MODULES = join(DIST, '.vite', 'chunks.json');
@@ -307,7 +307,7 @@ if (existsSync(SCENES))
 // The tables come from their registry, as the scenes do, so a fifth game is measured by the same
 // rule. Which chunk holds a module is read from the build's own list, never guessed from a name:
 // the bundler cuts the stage kit into several chunks and folds a module with one user into it.
-const BOARDS = join(ROOT, 'frontend', 'src', 'components', 'games', 'boards.ts');
+const BOARDS = join(ROOT, 'frontend', 'src', 'features', 'games', 'components', 'boards.ts');
 const STAGE = 'src/game/stage/stage.ts';
 const VFX = 'src/game/vfx/engine.ts';
 
@@ -319,7 +319,7 @@ let vfxBytes = null;
 if (chunkModules !== null && existsSync(BOARDS))
 {
     const holding = (module) => Object.keys(chunkModules).find((chunk) => chunkModules[chunk].includes(module))?.replace(/^assets\//, '');
-    const tables = [...readFileSync(BOARDS, 'utf8').matchAll(/chunk\(\(\) => import\('\.\/([^']+)'\)\)/g)].map((one) => `src/components/games/${ one[1] }`);
+    const tables = [...readFileSync(BOARDS, 'utf8').matchAll(/chunk\(\(\) => import\('\.\/([^']+)'\)\)/g)].map((one) => `src/features/games/components/${ one[1] }`);
 
     if (tables.length === 0)
     {

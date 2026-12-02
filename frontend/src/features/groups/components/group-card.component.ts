@@ -4,7 +4,7 @@ import type { GroupSummary } from '../../../shared/api/api.ts';
 import type { GameId } from '../../../data/games.ts';
 import type { Person } from '../../../data/person.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
 import AvatarGroup from '../../../shared/ui/avatar-group.component.ts';

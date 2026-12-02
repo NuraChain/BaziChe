@@ -3,7 +3,7 @@ import { GAMES } from '../../../data/games.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import type { LocaleApi } from '../../../shared/i18n/locale.store.ts';
-import { nuraOf } from '../../../lib/nura.ts';
+import { nuraOf } from '../../wallet/lib/nura.ts';
 
 export const NOTIFICATION_ICON: Record<NotificationKind, IconName> = {
     'friend-request': 'friend-add',

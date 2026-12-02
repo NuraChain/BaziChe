@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Account } from '../../backend/src/contract.ts';
-import { sectionsFor } from '../src/lib/admin-sections.ts';
+import { sectionsFor } from '../src/features/admin/lib/admin-sections.ts';
 import { manualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import { logParts, systemSettingsIn, whyStaffRefused, type LogRow } from '../src/lib/staff-words.ts';
-import { newestFirst, readSettings, sameSettings, totalsOf, typedSettings } from '../src/lib/system-admin.ts';
+import { logParts, systemSettingsIn, whyStaffRefused, type LogRow } from '../src/features/admin/lib/staff-words.ts';
+import { newestFirst, readSettings, sameSettings, totalsOf, typedSettings } from '../src/features/admin/lib/system-admin.ts';
 import '../src/locales/admin-catalogue.ts';
-import { useAdminSystem } from '../src/stores/admin-system.store.ts';
+import { useAdminSystem } from '../src/features/admin/stores/admin-system.store.ts';
 import { useLocale } from '../src/shared/i18n/locale.store.ts';
 import { useSession } from '../src/features/account/stores/session.store.ts';
 import { ApiError, server, systemPlayer } from './fake-api.ts';

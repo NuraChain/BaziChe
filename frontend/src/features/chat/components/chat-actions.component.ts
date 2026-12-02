@@ -6,7 +6,7 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../stores/overlay.store.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';

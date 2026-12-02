@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { explorerTx, nuraOf, parseNura, typedNura } from '../src/lib/nura.ts';
+import { explorerTx, nuraOf, parseNura, typedNura } from '../src/features/wallet/lib/nura.ts';
 
 const NURA = 10n ** 18n;
 

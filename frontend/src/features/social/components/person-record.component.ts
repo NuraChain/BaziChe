@@ -1,6 +1,6 @@
 import { onMount, createMemo, Show, h, For, componentScope } from 'azerothjs';
 
-import { playerName } from '../../../lib/player-name.ts';
+import { playerName } from '../../games/lib/player-name.ts';
 import LoadMore from '../../../shared/ui/load-more.component.ts';
 import AchievementFamilyCard from './achievement-family.component.ts';
 import AchievementTile from './achievement-tile.component.ts';
@@ -15,11 +15,11 @@ import LevelBar from './level-bar.component.ts';
 import SectionHeading from '../../../shared/ui/section-heading.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import { useAddress } from '../../../lib/page-param.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../stores/overlay.store.ts';
 import { usePeople } from '../stores/people.store.ts';
-import { useRecord } from '../../../stores/record.store.ts';
+import { useRecord } from '../../games/stores/record.store.ts';
 
 export type RecordPart = 'level' | 'record' | 'achievements' | 'history';
 

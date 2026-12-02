@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Notification } from '../src/shared/api/api.ts';
-import { WORDS, wordsOf } from '../src/lib/notice-words.ts';
-import { wentTo } from '../src/lib/system-notice.ts';
+import { WORDS, wordsOf } from '../src/features/admin/lib/notice-words.ts';
+import { wentTo } from '../src/features/admin/lib/system-notice.ts';
 import { LOCALE_TAG } from '../src/shared/i18n/locale.store.ts';
 import { fakeWorker, Refused, tabAt, type WorkerNotice } from './fake-worker.ts';
 import { PEOPLE_FIXTURES } from './fixtures.ts';

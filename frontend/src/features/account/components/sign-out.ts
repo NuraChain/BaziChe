@@ -1,6 +1,6 @@
 import { leaveReach } from '../../notifications/lib/push.ts';
 import { useSession } from '../stores/session.store.ts';
-import { useWallet } from '../../../stores/wallet.store.ts';
+import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
 /** Why the app sent the reader to sign in, said on that page (`pages/sign-in.page`); a sign-out of their own says nothing. */
 export type SignedOutWhy = 'ended' | 'wallet';

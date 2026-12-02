@@ -9,7 +9,7 @@ import { useNotifications } from '../../features/notifications/stores/notificati
 import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useSettings } from '../../features/account/stores/settings.store.ts';
 import { leave, useShell } from '../../stores/shell.store.ts';
-import BuyNuraLink from '../../components/layout/buy-nura-link.component.ts';
+import BuyNuraLink from '../../features/wallet/components/buy-nura-link.component.ts';
 import BrandMark from '../../shared/ui/brand-mark.component.ts';
 import { RAIL } from './nav-items.ts';
 import Avatar from '../../shared/ui/avatar.component.ts';

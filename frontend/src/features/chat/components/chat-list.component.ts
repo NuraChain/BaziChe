@@ -22,7 +22,7 @@ import { fold } from '../../../services/search.service.ts';
 import { useDevice } from '../../../stores/device.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useChat } from '../stores/chat.store.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../stores/overlay.store.ts';
 import { useChannels } from '../../channels/stores/channels.store.ts';

@@ -2,8 +2,8 @@ import { useHead, useNavigate, useQuery, type MountNode, createMemo, onMount, cr
 
 import '../../../shared/icons/all.ts';
 import type { SignedOutWhy } from '../components/sign-out.ts';
-import BrowserWalletPanel from '../../../components/app/browser-wallet-panel.component.ts';
-import WalletPanel from '../../../components/app/wallet-panel.component.ts';
+import BrowserWalletPanel from '../../wallet/components/browser-wallet-panel.component.ts';
+import WalletPanel from '../../wallet/components/wallet-panel.component.ts';
 import SiteFooter from '../components/site-footer.component.ts';
 import SiteHeader from '../components/site-header.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
@@ -12,7 +12,7 @@ import type { MessageKey } from '../../../locales/en.ts';
 import { safeNext } from '../lib/guards.ts';
 import { useAccount } from '../stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useWallet } from '../../../stores/wallet.store.ts';
+import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
 const WHY: Record<SignedOutWhy, MessageKey> = { ended: 'wallet.ended', wallet: 'wallet.left' };
 

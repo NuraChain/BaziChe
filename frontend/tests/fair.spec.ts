@@ -5,8 +5,8 @@ import { STAKE_FIELDS, commitOf, stakeDigest as serverDigest } from '../../backe
 import { OPENING, bytesOf, hexOf, seedOf, stakeDraws } from '../../backend/src/contract.ts';
 import { hmacSha256, keccak as serverKeccak } from '../../backend/src/contract.ts';
 import type { MatchProof } from '../src/shared/api/api.ts';
-import { keccak, mac } from '../src/lib/fair.ts';
-import { check, stakeDigest } from '../src/lib/proof.ts';
+import { keccak, mac } from '../src/features/wallet/lib/fair.ts';
+import { check, stakeDigest } from '../src/features/wallet/lib/proof.ts';
 import { PLAYERS, STRANGER, VAULT, proofOf, signed, type Played } from './proofs.ts';
 
 const bytes = (length: number, start: number) => Uint8Array.from({ length }, (_, at) => (start + at * 37) % 256);

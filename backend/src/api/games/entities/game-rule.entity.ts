@@ -13,7 +13,7 @@ export type Stakes = 'none' | 'play-money';
  * These are the ONLY legal values, and the server is the one that says so. The client renders
  * pickers from this row and then the server validates a create against the same row — the
  * browser's copy is a convenience, never the authority. `isValidTable()` in
- * `frontend/src/data/tables.ts` moves here in PR 9.
+ * `frontend/src/features/games/data/tables.ts` moves here in PR 9.
  *
  * Every list is a Postgres array rather than a join table: they are short, fixed, read whole,
  * and never queried across. A `game_seat_options` table would be four rows of ceremony.

@@ -12,7 +12,7 @@ import { variantOf, type Variant } from '../../../engines/shared/sides.ts';
 import { PARTNERS, teamsOf } from '../tables.teams.ts';
 import { tableCreateInput } from '../tables.schema.ts';
 import { tableRules } from '../../games/games.schema.ts';
-import { TABLE_RULES, defaultTable } from '../../../../../frontend/src/data/tables.ts';
+import { TABLE_RULES, defaultTable } from '../../../../../frontend/src/features/games/data/tables.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 

@@ -1,10 +1,10 @@
 import { Link, untrack, createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import { NURA_CHAIN } from '../../../data/chain.ts';
+import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { describedBy, focusFirstInvalid } from '../../../lib/form.ts';
-import { amountOf, explorerTx, nuraOf } from '../../../lib/nura.ts';
-import { shortAddress } from '../../../lib/wallet.ts';
+import { amountOf, explorerTx, nuraOf } from '../../wallet/lib/nura.ts';
+import { shortAddress } from '../../wallet/lib/wallet.ts';
 import { useDonations } from '../stores/donations.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../stores/overlay.store.ts';

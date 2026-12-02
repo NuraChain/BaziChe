@@ -14,8 +14,8 @@ import Panel from '../../../shared/ui/panel.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import '../../../locales/app-catalogue.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useRecord } from '../../../stores/record.store.ts';
-import { useWallet } from '../../../stores/wallet.store.ts';
+import { useRecord } from '../../games/stores/record.store.ts';
+import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
 /**
  * A profile for somebody who has not connected a wallet, so a link to one opens for anybody.

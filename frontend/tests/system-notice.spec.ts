@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { allowNotices, clearSystem, noticesAllowed, noticesBlocked, noticesSupported, tellSystem } from '../src/lib/system-notice.ts';
+import { allowNotices, clearSystem, noticesAllowed, noticesBlocked, noticesSupported, tellSystem } from '../src/features/admin/lib/system-notice.ts';
 import { fakeNotices, type FakeNotices } from './fake-notices.ts';
 
 const NOTICE = { title: 'Sara sent a message', tag: 'chat:c-sara', target: '/app/chats/c-sara', lang: 'en', dir: 'ltr' as const, pushed: false };

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import { useCatalogue, type GameStatus } from '../src/stores/catalogue.store.ts';
+import { useCatalogue, type GameStatus } from '../src/features/games/stores/catalogue.store.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { client, server } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';

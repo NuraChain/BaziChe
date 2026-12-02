@@ -8,7 +8,7 @@ import { setHeldUp } from '../../../lib/held-up.ts';
 import { runtime } from '../../../lib/runtime.ts';
 import { forgetSigners } from '../../../lib/sealing.ts';
 import { forgetArchive } from '../../chat/services/chat.source.ts';
-import { forgetWallets } from '../../../lib/wallet.ts';
+import { forgetWallets } from '../../wallet/lib/wallet.ts';
 import { forgetSearchTerms } from '../../social/lib/search-terms.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
 import { useSettings } from './settings.store.ts';

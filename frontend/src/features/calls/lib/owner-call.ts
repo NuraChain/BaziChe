@@ -1,7 +1,7 @@
 import type { WalletCall } from '../../../shared/api/api.ts';
 import type { MessageKey } from '../../../locales/en.ts';
-import type { VaultApi } from '../../../stores/vault.store.ts';
-import { whyStaffRefused } from '../../../lib/staff-words.ts';
+import type { VaultApi } from '../../wallet/stores/vault.store.ts';
+import { whyStaffRefused } from '../../admin/lib/staff-words.ts';
 
 /**
  * A call the owner's wallet sends, through the vault's own way to a wallet: `null` once it is mined,

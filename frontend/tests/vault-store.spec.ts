@@ -2,12 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import type { Eip1193Provider } from '../src/lib/wallet.ts';
+import type { Eip1193Provider } from '../src/features/wallet/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/features/account/stores/session.store.ts';
-import { useVault } from '../src/stores/vault.store.ts';
-import { useWallet } from '../src/stores/wallet.store.ts';
+import { useVault } from '../src/features/wallet/stores/vault.store.ts';
+import { useWallet } from '../src/features/wallet/stores/wallet.store.ts';
 import type { Account } from '../../backend/src/contract.ts';
 import { client, NURA_VAULT, nuraState, server } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';

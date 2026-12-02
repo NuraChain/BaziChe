@@ -1,6 +1,6 @@
 import type { Tone } from '../../shared/ui/variants.ts';
 import { useChat } from '../../features/chat/stores/chat.store.ts';
-import { useLobby } from '../../stores/lobby.store.ts';
+import { useLobby } from '../../features/games/stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useNotifications } from '../../features/notifications/stores/notifications.store.ts';
 import { useSocial } from '../../features/social/stores/social.store.ts';

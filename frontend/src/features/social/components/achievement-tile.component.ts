@@ -6,7 +6,7 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { AchievementRarity, AchievementTier } from '../../../shared/api/api.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import type { LocalizedText } from '../../../lib/text.ts';
-import NftMark from '../../../components/shop/nft-mark.component.ts';
+import NftMark from '../../shop/components/nft-mark.component.ts';
 import Badge from '../../../shared/ui/badge.component.ts';
 import { MEDAL } from '../../../shared/ui/variants.ts';
 

@@ -2,12 +2,12 @@ import { untrack, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { countdown } from '../../../lib/countdown.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useParty } from '../stores/party.store.ts';
 import { usePeople } from '../stores/people.store.ts';
 import { INVITE_MS } from '../../../../../backend/src/contract.ts';
-import GameIcon from '../../../components/games/game-icon.component.ts';
+import GameIcon from '../../games/components/game-icon.component.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import Panel from '../../../shared/ui/panel.component.ts';

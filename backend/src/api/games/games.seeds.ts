@@ -13,7 +13,7 @@ import type { Partners } from '../tables/tables.contract.ts';
  * that refuse to run outside development. The arrangement the browser specs are written against is
  * `frontend/tests/fixtures.ts`, which seeds nothing.
  *
- * Kept in step with `frontend/src/data/games.ts` and `frontend/src/data/tables.ts` by
+ * Kept in step with `frontend/src/data/games.ts` and `frontend/src/features/games/data/tables.ts` by
  * `tests/reference-parity.spec.ts`, which fails if the two ever disagree.
  */
 interface GameSeed

@@ -1,7 +1,7 @@
 import { Dynamic, type MountNode, createSignal, h, Show, componentScope } from 'azerothjs';
 
 import BrandLogo from '../../../shared/ui/brand-logo.component.ts';
-import BuyNuraLink from '../../../components/layout/buy-nura-link.component.ts';
+import BuyNuraLink from '../../wallet/components/buy-nura-link.component.ts';
 import BrandMark from '../../../shared/ui/brand-mark.component.ts';
 import LanguageSwitch from '../../../shared/ui/language-switch.component.ts';
 import Button from '../../../shared/ui/button.component.ts';

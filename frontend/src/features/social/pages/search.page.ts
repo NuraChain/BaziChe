@@ -3,7 +3,7 @@ import { useHead, useNavigate, createMemo, onMount, h, Show, For, componentScope
 
 import Page from '../../../shared/ui/page.component.ts';
 import { gameNameOf, groupNameOf, titleOf } from '../../chat/components/chat-title.ts';
-import GameIcon from '../../../components/games/game-icon.component.ts';
+import GameIcon from '../../games/components/game-icon.component.ts';
 import FriendRow from '../components/friend-row.component.ts';
 import GroupCard from '../../groups/components/group-card.component.ts';
 import FilterBar from '../../../shared/ui/filter-bar.component.ts';
@@ -18,7 +18,7 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import { usePeople } from '../stores/people.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSearch, SEARCH_SCOPES, type SearchScope } from '../stores/search.store.ts';
 import { useSocial } from '../stores/social.store.ts';

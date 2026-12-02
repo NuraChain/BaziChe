@@ -5,7 +5,7 @@ import type { Conversation, Message } from '../data/chat.ts';
 import type { GameId } from '../../../data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { runtime } from '../../../lib/runtime.ts';
-import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

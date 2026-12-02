@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { User } from '../../auth/index.ts';
 
 /** Which authority vouched for a device: a wallet that signed for it, or the contract wallet it belongs to. */
@@ -76,5 +76,5 @@ export class Device
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

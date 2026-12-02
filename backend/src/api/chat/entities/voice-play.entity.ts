@@ -1,4 +1,4 @@
-import { CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 
 import { Message } from './message.entity.ts';
 import { User } from '../../auth/index.ts';
@@ -21,9 +21,9 @@ export class VoicePlay
 
     @ManyToOne(() => Message, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'message_id', referencedColumnName: 'id' })
-    message!: Message;
+    message!: Relation<Message>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

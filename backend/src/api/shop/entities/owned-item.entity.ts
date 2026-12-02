@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { ShopItem } from './shop-item.entity.ts';
 import { ShopOrder } from './shop-order.entity.ts';
 import { User } from '../../auth/index.ts';
@@ -32,11 +32,11 @@ export class OwnedItem
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 
     @ManyToOne(() => ShopItem)
     @JoinColumn({ name: 'item_id', referencedColumnName: 'id' })
-    item!: ShopItem;
+    item!: Relation<ShopItem>;
 
     @ManyToOne(() => ShopOrder, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'order_id', referencedColumnName: 'id' })

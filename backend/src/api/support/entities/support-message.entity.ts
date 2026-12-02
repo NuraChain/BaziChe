@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 
 import { SupportTicket } from './support-ticket.entity.ts';
 
@@ -11,7 +11,7 @@ export class SupportMessage
 
     @ManyToOne(() => SupportTicket, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'ticket_id' })
-    ticket!: SupportTicket;
+    ticket!: Relation<SupportTicket>;
 
     @PrimaryColumn({ type: 'integer' })
     sequence!: number;

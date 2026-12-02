@@ -1,4 +1,4 @@
-import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Match } from './match.entity.ts';
 import { User } from '../../auth/index.ts';
 
@@ -65,9 +65,9 @@ export class MatchPlayer
 
     @ManyToOne(() => Match, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'match_id', referencedColumnName: 'id' })
-    match!: Match;
+    match!: Relation<Match>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

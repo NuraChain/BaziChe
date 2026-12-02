@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { Match } from '../../matches/index.ts';
 import { Table } from '../../tables/index.ts';
 
@@ -92,9 +92,9 @@ export class Market
 
     @ManyToOne(() => Match, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'match_id', referencedColumnName: 'id' })
-    match!: Match;
+    match!: Relation<Match>;
 
     @ManyToOne(() => Table, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'table_id', referencedColumnName: 'id' })
-    table!: Table;
+    table!: Relation<Table>;
 }

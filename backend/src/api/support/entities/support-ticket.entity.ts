@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn, type Relation } from 'typeorm';
 
 import { User } from '../../auth/index.ts';
 
@@ -17,7 +17,7 @@ export class SupportTicket
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'owner_id' })
-    owner!: User;
+    owner!: Relation<User>;
 
     @Column({ type: 'varchar', length: 120 })
     subject!: string;

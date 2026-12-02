@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 
 import { GROUP_RIGHTS, GROUP_ROLES, type GroupRight, type GroupRole } from '../groups.roles.ts';
 import { Group } from './group.entity.ts';
@@ -49,9 +49,9 @@ export class GroupMember
 
     @ManyToOne(() => Group, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'group_id', referencedColumnName: 'id' })
-    group!: Group;
+    group!: Relation<Group>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

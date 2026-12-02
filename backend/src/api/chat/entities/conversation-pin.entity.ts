@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Conversation } from './conversation.entity.ts';
 import { Message } from './message.entity.ts';
 import { User } from '../../auth/index.ts';
@@ -27,11 +27,11 @@ export class ConversationPin
 
     @ManyToOne(() => Conversation, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'conversation_id', referencedColumnName: 'id' })
-    conversation!: Conversation;
+    conversation!: Relation<Conversation>;
 
     @ManyToOne(() => Message, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'message_id', referencedColumnName: 'id' })
-    message!: Message;
+    message!: Relation<Message>;
 
     @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'pinned_by', referencedColumnName: 'id' })

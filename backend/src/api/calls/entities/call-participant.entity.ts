@@ -1,4 +1,4 @@
-import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 
 import { Call } from './call.entity.ts';
 import { User } from '../../auth/index.ts';
@@ -47,9 +47,9 @@ export class CallParticipant
 
     @ManyToOne(() => Call, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'call_id', referencedColumnName: 'id' })
-    call!: Call;
+    call!: Relation<Call>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

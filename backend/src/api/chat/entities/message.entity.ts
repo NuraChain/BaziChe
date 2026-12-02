@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import type { FileAs } from '../chat.files.ts';
 import { ChatFile } from './chat-file.entity.ts';
 import { Conversation } from './conversation.entity.ts';
@@ -157,7 +157,7 @@ export class Message
 
     @ManyToOne(() => Conversation, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'conversation_id', referencedColumnName: 'id' })
-    conversation!: Conversation;
+    conversation!: Relation<Conversation>;
 
     @ManyToOne(() => Device, { nullable: true })
     @JoinColumn({ name: 'sender_device_id', referencedColumnName: 'id' })

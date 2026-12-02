@@ -1,4 +1,4 @@
-import { CreateDateColumn, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { CreateDateColumn, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Group } from './group.entity.ts';
 import { User } from '../../auth/index.ts';
 
@@ -20,11 +20,11 @@ export class GroupBan
 
     @ManyToOne(() => Group, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'group_id', referencedColumnName: 'id' })
-    group!: Group;
+    group!: Relation<Group>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 
     @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'banned_by', referencedColumnName: 'id' })

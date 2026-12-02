@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 
 import type { SentFile } from '../../chat/chat.contract.ts';
 import { CHANNEL_TEXT_MOST, type ChannelPostKind, type Poll } from '../channels.rules.ts';
@@ -61,7 +61,7 @@ export class ChannelPost
 
     @ManyToOne(() => Channel, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'channel_id', referencedColumnName: 'id' })
-    channel!: Channel;
+    channel!: Relation<Channel>;
 
     @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'author_id', referencedColumnName: 'id' })

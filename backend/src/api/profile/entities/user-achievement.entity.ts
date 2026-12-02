@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Achievement } from './achievement.entity.ts';
 import { Match } from '../../matches/index.ts';
 import { User } from '../../auth/index.ts';
@@ -37,11 +37,11 @@ export class UserAchievement
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 
     @ManyToOne(() => Achievement, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'achievement_id', referencedColumnName: 'id' })
-    achievement!: Achievement;
+    achievement!: Relation<Achievement>;
 
     @ManyToOne(() => Match, { onDelete: 'SET NULL' })
     @JoinColumn({ name: 'match_id', referencedColumnName: 'id' })

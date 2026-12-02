@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { GroupInvite } from './group-invite.entity.ts';
 import { Group } from './group.entity.ts';
 import { User } from '../../auth/index.ts';
@@ -22,11 +22,11 @@ export class GroupRequest
 
     @ManyToOne(() => Group, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'group_id', referencedColumnName: 'id' })
-    group!: Group;
+    group!: Relation<Group>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 
     @ManyToOne(() => GroupInvite, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'invite_id', referencedColumnName: 'id' })

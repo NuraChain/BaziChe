@@ -1,4 +1,4 @@
-import { CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Table } from './table.entity.ts';
 import { User } from '../../auth/index.ts';
 
@@ -16,9 +16,9 @@ export class TableRemoval
 
     @ManyToOne(() => Table, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'table_id', referencedColumnName: 'id' })
-    table!: Table;
+    table!: Relation<Table>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

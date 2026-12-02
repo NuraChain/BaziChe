@@ -1,4 +1,4 @@
-import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Table } from './table.entity.ts';
 
 @Check('table_stakes_amount_positive', `amount > 0`)
@@ -13,5 +13,5 @@ export class TableStake
 
     @ManyToOne(() => Table, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'table_id', referencedColumnName: 'id' })
-    table!: Table;
+    table!: Relation<Table>;
 }

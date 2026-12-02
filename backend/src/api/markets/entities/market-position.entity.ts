@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { Market } from './market.entity.ts';
 import { User } from '../../auth/index.ts';
 
@@ -89,9 +89,9 @@ export class MarketPosition
 
     @ManyToOne(() => Market, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'market_id', referencedColumnName: 'id' })
-    market!: Market;
+    market!: Relation<Market>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'bettor_id', referencedColumnName: 'id' })
-    bettor!: User;
+    bettor!: Relation<User>;
 }

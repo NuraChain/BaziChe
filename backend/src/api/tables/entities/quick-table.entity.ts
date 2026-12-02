@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Table } from './table.entity.ts';
 
 @Entity('quick_tables')
@@ -12,5 +12,5 @@ export class QuickTable
 
     @ManyToOne(() => Table, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'table_id', referencedColumnName: 'id' })
-    table!: Table;
+    table!: Relation<Table>;
 }

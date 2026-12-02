@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { Match } from '../../matches/index.ts';
 import { Table } from '../../tables/index.ts';
 
@@ -62,7 +62,7 @@ export class Escrow
 
     @ManyToOne(() => Table, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'table_id', referencedColumnName: 'id' })
-    table!: Table;
+    table!: Relation<Table>;
 
     @ManyToOne(() => Match, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'match_id', referencedColumnName: 'id' })

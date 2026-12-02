@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 
 import type { CallEnding, CallKind, CallState } from '../calls.rules.ts';
 import { Conversation } from '../../chat/index.ts';
@@ -52,7 +52,7 @@ export class Call
 
     @ManyToOne(() => Conversation, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'conversation_id', referencedColumnName: 'id' })
-    conversation!: Conversation;
+    conversation!: Relation<Conversation>;
 
     @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'started_by', referencedColumnName: 'id' })

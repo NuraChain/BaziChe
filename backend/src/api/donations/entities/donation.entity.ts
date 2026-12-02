@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { Match } from '../../matches/index.ts';
 import { User } from '../../auth/index.ts';
 
@@ -73,13 +73,13 @@ export class Donation
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'giver_id', referencedColumnName: 'id' })
-    giver!: User;
+    giver!: Relation<User>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'receiver_id', referencedColumnName: 'id' })
-    receiver!: User;
+    receiver!: Relation<User>;
 
     @ManyToOne(() => Match, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'match_id', referencedColumnName: 'id' })
-    match!: Match;
+    match!: Relation<Match>;
 }

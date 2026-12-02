@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import type { TableLinkAudience } from '../tables.types.ts';
 import { Conversation } from '../../chat/index.ts';
 import { Game } from '../../games/index.ts';
@@ -129,7 +129,7 @@ export class Table
 
     @ManyToOne(() => Game)
     @JoinColumn({ name: 'game', referencedColumnName: 'id' })
-    gameRef!: Game;
+    gameRef!: Relation<Game>;
 
     /**
      * `SET NULL`, and the CHECK beside it is written to survive that.

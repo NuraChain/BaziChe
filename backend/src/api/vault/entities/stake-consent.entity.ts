@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Table } from '../../tables/index.ts';
 import { User } from '../../auth/index.ts';
 
@@ -51,7 +51,7 @@ export class StakeConsent
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 
     @ManyToOne(() => Table, { onDelete: 'CASCADE', nullable: true })
     @JoinColumn({ name: 'table_id', referencedColumnName: 'id' })

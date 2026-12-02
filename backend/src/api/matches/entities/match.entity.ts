@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { Game } from '../../games/index.ts';
 import { Table } from '../../tables/index.ts';
 import type { Variant } from '../../../engines/shared/sides.ts';
@@ -75,9 +75,9 @@ export class Match
 
     @ManyToOne(() => Game)
     @JoinColumn({ name: 'game', referencedColumnName: 'id' })
-    gameRef!: Game;
+    gameRef!: Relation<Game>;
 
     @ManyToOne(() => Table, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'table_id', referencedColumnName: 'id' })
-    table!: Table;
+    table!: Relation<Table>;
 }

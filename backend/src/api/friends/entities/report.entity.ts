@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { ChatFile } from '../../chat/index.ts';
 import { Message } from '../../chat/index.ts';
 import { User } from '../../auth/index.ts';
@@ -81,7 +81,7 @@ export class Report
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'against', referencedColumnName: 'id' })
-    accused!: User;
+    accused!: Relation<User>;
 
     @ManyToOne(() => Message, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'message_id', referencedColumnName: 'id' })
@@ -97,5 +97,5 @@ export class Report
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'reporter', referencedColumnName: 'id' })
-    filedBy!: User;
+    filedBy!: Relation<User>;
 }

@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Conversation } from './conversation.entity.ts';
 import { Device } from '../../devices/index.ts';
 
@@ -42,9 +42,9 @@ export class ConversationEpoch
 
     @ManyToOne(() => Conversation, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'conversation_id', referencedColumnName: 'id' })
-    conversation!: Conversation;
+    conversation!: Relation<Conversation>;
 
     @ManyToOne(() => Device)
     @JoinColumn({ name: 'minted_by', referencedColumnName: 'id' })
-    minter!: Device;
+    minter!: Relation<Device>;
 }

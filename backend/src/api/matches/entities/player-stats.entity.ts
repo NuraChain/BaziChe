@@ -1,4 +1,4 @@
-import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
+import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn, type Relation } from 'typeorm';
 import { Game } from '../../games/index.ts';
 import { User } from '../../auth/index.ts';
 
@@ -118,9 +118,9 @@ export class PlayerStats
 
     @ManyToOne(() => Game, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'game', referencedColumnName: 'id' })
-    gameRef!: Game;
+    gameRef!: Relation<Game>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

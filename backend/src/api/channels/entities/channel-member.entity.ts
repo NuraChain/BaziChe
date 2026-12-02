@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 
 import type { ChannelRole } from '../channels.rules.ts';
 import { Channel } from './channel.entity.ts';
@@ -34,9 +34,9 @@ export class ChannelMember
 
     @ManyToOne(() => Channel, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'channel_id', referencedColumnName: 'id' })
-    channel!: Channel;
+    channel!: Relation<Channel>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

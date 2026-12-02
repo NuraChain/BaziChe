@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { Match } from './match.entity.ts';
 import { User } from '../../auth/index.ts';
 import type { RandomnessAudit } from '../../../engines/shared/randomness.ts';
@@ -112,7 +112,7 @@ export class MatchAction
 
     @ManyToOne(() => Match, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'match_id', referencedColumnName: 'id' })
-    match!: Match;
+    match!: Relation<Match>;
 
     @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })

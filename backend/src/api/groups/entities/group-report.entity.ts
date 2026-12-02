@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { GROUP_REPORT_STATES, type GroupReportState } from '../groups.roles.ts';
 import { Group } from './group.entity.ts';
 import { Report } from '../../friends/index.ts';
@@ -42,11 +42,11 @@ export class GroupReport
 
     @ManyToOne(() => Group, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'group_id', referencedColumnName: 'id' })
-    group!: Group;
+    group!: Relation<Group>;
 
     @ManyToOne(() => Report, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'report_id', referencedColumnName: 'id' })
-    report!: Report;
+    report!: Relation<Report>;
 
     @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
     @JoinColumn({ name: 'closed_by', referencedColumnName: 'id' })

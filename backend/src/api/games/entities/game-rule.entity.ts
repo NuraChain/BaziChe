@@ -1,4 +1,4 @@
-import { Check, Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, Entity, JoinColumn, OneToOne, PrimaryColumn, type Relation } from 'typeorm';
 
 import { Game } from './game.entity.ts';
 import type { Partners } from '../../tables/tables.contract.ts';
@@ -31,7 +31,7 @@ export class GameRule
 
     @OneToOne(() => Game, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'game_id' })
-    game!: Game;
+    game!: Relation<Game>;
 
     /** Legal seat counts, ascending. Hokm is exactly [4]; poker is [2, 4, 6, 8]. */
     @Column({ type: 'smallint', array: true })

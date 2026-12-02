@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { User } from '../../auth/index.ts';
 
 export type RequestOutcome = 'accepted' | 'declined' | 'withdrawn';
@@ -38,9 +38,9 @@ export class FriendRequest
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'from_user', referencedColumnName: 'id' })
-    sender!: User;
+    sender!: Relation<User>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'to_user', referencedColumnName: 'id' })
-    recipient!: User;
+    recipient!: Relation<User>;
 }

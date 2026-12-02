@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Device } from './device.entity.ts';
 import { User } from '../../auth/index.ts';
 
@@ -33,9 +33,9 @@ export class RecoveryNonce
 
     @ManyToOne(() => Device, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'device_id', referencedColumnName: 'id' })
-    device!: Device;
+    device!: Relation<Device>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

@@ -14,6 +14,9 @@ from `DATABASE_POOL_MAX`, a 30 s `statement_timeout`.
   `index.ts` and its `<M>_ENTITIES`.
 - `core/db/entities.ts` names every entity by hand. No globs, here or in `core/db/migrations/index.ts`:
   TypeORM resolves a glob against the working directory and can load stale compiled files.
+- A relation field is typed `Relation<X>` (or a union such as `X | null`), never a bare `X`: the modules import
+  each other in a loop, and a bare class in the decorator metadata crashes the start with "Cannot access 'X'
+  before initialization" (`core/db/tests/relation-types.spec.ts`).
 - snake_case table and column names; `!` on fields. Decorators need `useDefineForClassFields: false`
   (pinned by `core/db/tests/decorator-metadata.spec.ts`).
 

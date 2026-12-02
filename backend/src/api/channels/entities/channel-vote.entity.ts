@@ -1,4 +1,4 @@
-import { Check, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 
 import { POLL_ANSWERS_MOST } from '../channels.rules.ts';
 import { ChannelPost } from './channel-post.entity.ts';
@@ -28,9 +28,9 @@ export class ChannelVote
 
     @ManyToOne(() => ChannelPost, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'post_id', referencedColumnName: 'id' })
-    post!: ChannelPost;
+    post!: Relation<ChannelPost>;
 
     @ManyToOne(() => User, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

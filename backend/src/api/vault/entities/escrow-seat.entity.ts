@@ -1,4 +1,4 @@
-import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, type Relation } from 'typeorm';
 import { Escrow } from './escrow.entity.ts';
 import { User } from '../../auth/index.ts';
 
@@ -41,9 +41,9 @@ export class EscrowSeat
 
     @ManyToOne(() => Escrow, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'escrow_id', referencedColumnName: 'id' })
-    escrow!: Escrow;
+    escrow!: Relation<Escrow>;
 
     @ManyToOne(() => User)
     @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-    user!: User;
+    user!: Relation<User>;
 }

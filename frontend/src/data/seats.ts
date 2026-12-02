@@ -3,8 +3,8 @@ import type { GameId } from './games.ts';
 /**
  * How many can sit at each game's table, smallest first.
  *
- * Apart from the rest of a table's rules because the landing says these and nothing else: through
- * `TABLE_RULES` it carried the server's clocks and teams into a first chunk with no room for them.
+ * Apart from the rest of a table's rules because the public pages say these and nothing else: through
+ * `TABLE_RULES` they would carry the server's clocks and teams into a chunk with no use for them.
  */
 export const SEATS: Readonly<Record<GameId, readonly number[]>> = {
     hokm: [2, 3, 4],

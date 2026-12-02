@@ -1,6 +1,6 @@
 import type { Dictionary } from '../en/index.ts';
 import { app } from './app.ts';
-import { landing } from './landing.ts';
+import { site } from './site.ts';
 import { play } from './play.ts';
 import { social } from './social.ts';
 import { me } from './me.ts';
@@ -18,4 +18,4 @@ import { helpersBackgammon } from './helpers-backgammon.ts';
 import { helpersPoker } from './helpers-poker.ts';
 import { helpersChess } from './helpers-chess.ts';
 
-export const ru: Dictionary = { ...landing, ...app, ...play, ...social, ...wallet, ...vault, ...admin, ...shop, ...donate, ...market, ...rules, ...me, ...helpers, ...helpersLudo, ...helpersHokm, ...helpersBackgammon, ...helpersPoker, ...helpersChess };
+export const ru: Dictionary = { ...site, ...app, ...play, ...social, ...wallet, ...vault, ...admin, ...shop, ...donate, ...market, ...rules, ...me, ...helpers, ...helpersLudo, ...helpersHokm, ...helpersBackgammon, ...helpersPoker, ...helpersChess };

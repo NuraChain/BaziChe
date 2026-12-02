@@ -3,14 +3,14 @@ import { vi } from 'vitest';
 import { createFakeSource } from './fake-realtime.ts';
 import { setRealtimeSource } from '../src/stores/realtime.store.ts';
 import { setKeyStore } from '../src/lib/device-keys.ts';
-import { landing as faLanding } from '../src/locales/fa/landing.ts';
+import { site as faSite } from '../src/locales/fa/site.ts';
 import { registerCatalogue } from '../src/stores/locale.store.ts';
 
 vi.mock('../src/api.ts', async () => await import('./fake-api.ts'));
 
 setRealtimeSource(createFakeSource());
 
-registerCatalogue({ en: {}, fa: faLanding });
+registerCatalogue({ en: {}, fa: faSite });
 
 /**
  * The fake server, read on first use. It is thousands of lines and half the backend's rules, and

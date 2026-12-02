@@ -1,6 +1,5 @@
 import { createStore, createSignal, untrack, type Getter } from 'azerothjs';
 
-import { rememberBeenHere } from '../lib/been-here.ts';
 import { ApiError, client, onUnauthorized, type Account } from '../api.ts';
 import { keyStore } from '../lib/device-keys.ts';
 import { forgetEpochKeys } from '../lib/epoch-keys.ts';
@@ -129,7 +128,6 @@ export const useSession = createStore((): SessionApi =>
                 }
 
                 setAccount(state.account ?? null);
-                rememberBeenHere(state.account != null);
                 setHeldUp(false);
 
                 return;
@@ -166,7 +164,6 @@ export const useSession = createStore((): SessionApi =>
     const forget = () =>
     {
         setAccount(null);
-        rememberBeenHere(false);
         settled = Promise.resolve();
     };
 
@@ -224,7 +221,6 @@ export const useSession = createStore((): SessionApi =>
         {
             claimKeys(next.id);
             setAccount(next);
-            rememberBeenHere(true);
             settled = Promise.resolve();
         },
 

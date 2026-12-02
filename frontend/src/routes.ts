@@ -1,19 +1,21 @@
 import type { PageRoute } from '@azerothjs/kit';
 
-import PublicShell from './components/layout/public-shell.component.azeroth';
 import { chunk } from './lib/chunks.ts';
-import { firstSection, requireAbility, requireAnonymous, requireSession, requireStaff, signedOutPerson } from './lib/guards.ts';
+import { enter, firstSection, requireAbility, requireAnonymous, requireSession, requireStaff, signedOutPerson } from './lib/guards.ts';
 import { defineMeta } from './lib/route-meta.ts';
-import Landing from './pages/landing.page.azeroth';
 
 export const routes: PageRoute[] = [
     {
         path: '/',
-        component: PublicShell,
-        render: 'static',
-        children: [
-            { path: '', component: Landing }
-        ]
+        lazy: chunk(() => import('./pages/onboarding.page.azeroth')),
+        render: 'client',
+        guard: enter
+    },
+    {
+        path: '/onboarding',
+        lazy: chunk(() => import('./pages/onboarding.page.azeroth')),
+        render: 'client',
+        guard: requireAnonymous
     },
     {
         path: '/sign-in',

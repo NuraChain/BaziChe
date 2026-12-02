@@ -45,8 +45,7 @@ export default component SignInPage()
      *
      * `WalletPanel` connects to whichever provider EIP-6963 put first, which is the right default
      * and the wrong only option: somebody with both MetaMask and Trust Wallet installed had no way
-     * to say which one, and somebody with neither was told to install MetaMask specifically. The
-     * landing page has had the chooser all along and this page did not.
+     * to say which one, and somebody with neither was told to install MetaMask specifically.
      *
      * Held in a plain `let` with a separate boolean, because a setter treats a bare function as an
      * updater - assigning a component into a signal CALLS it with the previous value.

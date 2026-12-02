@@ -1,19 +1,19 @@
 import { createPageRenderer } from '@azerothjs/kit/ssr';
 
 import App from './App.azeroth';
-import { landing as arLanding } from './locales/ar/landing.ts';
-import { landing as esLanding } from './locales/es/landing.ts';
-import { landing as faLanding } from './locales/fa/landing.ts';
-import { landing as frLanding } from './locales/fr/landing.ts';
-import { landing as hiLanding } from './locales/hi/landing.ts';
-import { landing as ptLanding } from './locales/pt/landing.ts';
-import { landing as ruLanding } from './locales/ru/landing.ts';
-import { landing as trLanding } from './locales/tr/landing.ts';
-import { landing as zhLanding } from './locales/zh/landing.ts';
+import { site as arSite } from './locales/ar/site.ts';
+import { site as esSite } from './locales/es/site.ts';
+import { site as faSite } from './locales/fa/site.ts';
+import { site as frSite } from './locales/fr/site.ts';
+import { site as hiSite } from './locales/hi/site.ts';
+import { site as ptSite } from './locales/pt/site.ts';
+import { site as ruSite } from './locales/ru/site.ts';
+import { site as trSite } from './locales/tr/site.ts';
+import { site as zhSite } from './locales/zh/site.ts';
 import { routes } from './routes.ts';
 import { registerCatalogue } from './stores/locale.store.ts';
 
-registerCatalogue({ fa: faLanding, ar: arLanding, es: esLanding, pt: ptLanding, hi: hiLanding, zh: zhLanding, ru: ruLanding, fr: frLanding, tr: trLanding });
+registerCatalogue({ fa: faSite, ar: arSite, es: esSite, pt: ptSite, hi: hiSite, zh: zhSite, ru: ruSite, fr: frSite, tr: trSite });
 
 export { routes };
 export const renderPage = createPageRenderer(App, routes);

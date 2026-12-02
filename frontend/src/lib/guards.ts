@@ -16,6 +16,14 @@ async function settled(): Promise<{ signedIn: () => boolean }>
     return session;
 }
 
+/**
+ * `/` shows nothing of its own: a signed-in reader goes to Home, anybody else to the onboarding.
+ */
+export async function enter(): Promise<GuardVerdict>
+{
+    return redirect((await settled()).signedIn() ? '/app' : '/onboarding');
+}
+
 const PERSON = /^\/app\/people\/([^/]+)\/?$/;
 
 export async function requireSession(context: GuardContext): Promise<GuardVerdict>

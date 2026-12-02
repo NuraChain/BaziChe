@@ -1,0 +1,155 @@
+import { useHead, useNavigate } from 'azerothjs';
+
+import '../icons/all.ts';
+import SiteFooter from '../components/layout/site-footer.component.azeroth';
+import SiteHeader from '../components/layout/site-header.component.azeroth';
+import Button from '../components/ui/button.component.azeroth';
+import Icon from '../icons/icon.component.azeroth';
+import type { IconName } from '../icons/all.ts';
+import '../locales/app-catalogue.ts';
+import type { MessageKey } from '../locales/en.ts';
+import { useLocale } from '../stores/locale.store.ts';
+
+interface Row
+{
+    icon: IconName;
+    title: MessageKey;
+    body: MessageKey;
+}
+
+interface Step
+{
+    id: string;
+    title: MessageKey;
+    lead: MessageKey;
+    rows: Row[];
+}
+
+const TOGETHER: Row[] = [
+    { icon: 'friend-add', title: 'onboarding.together.friends.title', body: 'onboarding.together.friends.body' },
+    { icon: 'lock', title: 'onboarding.together.chats.title', body: 'onboarding.together.chats.body' },
+    { icon: 'people', title: 'onboarding.together.groups.title', body: 'onboarding.together.groups.body' },
+    { icon: 'chats', title: 'onboarding.together.tables.title', body: 'onboarding.together.tables.body' },
+    { icon: 'voice', title: 'onboarding.together.voice.title', body: 'onboarding.together.voice.body' }
+];
+
+const COMPETE: Row[] = [
+    { icon: 'trophy', title: 'onboarding.compete.boards.title', body: 'onboarding.compete.boards.body' },
+    { icon: 'activity', title: 'onboarding.compete.rating.title', body: 'onboarding.compete.rating.body' },
+    { icon: 'medal', title: 'onboarding.compete.medals.title', body: 'onboarding.compete.medals.body' },
+    { icon: 'star', title: 'onboarding.compete.levels.title', body: 'onboarding.compete.levels.body' }
+];
+
+/** The welcome, then what the product is for, then the way in. The first step is drawn on its own. */
+const STEPS: Step[] = [
+    { id: 'welcome', title: 'brand.tagLead', lead: 'onboarding.body', rows: [] },
+    { id: 'together', title: 'onboarding.together.title', lead: 'onboarding.together.lead', rows: TOGETHER },
+    { id: 'compete', title: 'onboarding.compete.title', lead: 'onboarding.compete.lead', rows: COMPETE },
+    { id: 'start', title: 'onboarding.finale.title', lead: 'onboarding.finale.lead', rows: [] }
+];
+
+/**
+ * Where somebody who is not signed in lands when they open the site: `/` sends them here, and a
+ * signed-in reader to `/app`. A few steps that say what the product is, then `/sign-in`, which is
+ * the way in for a wallet or a guest. Skipping goes straight there.
+ */
+export default component OnboardingPage()
+{
+    const locale = useLocale();
+    const { navigate } = useNavigate();
+
+    state at = 0;
+
+    derived step = STEPS[at];
+    derived last = at === STEPS.length - 1;
+
+    useHead({ title: () => `${ locale.t('brand.tagLead') } ${ locale.t('brand.tagAccent') } · ${ locale.t('brand.name') }` });
+
+    const begin = () => navigate('/sign-in');
+
+    /** A new step starts at its top: the one before may have been read further down. */
+    const go = (to: number) =>
+    {
+        at = to;
+        scrollTo({ top: 0 });
+    };
+
+    const next = () =>
+    {
+        if (last)
+        {
+            begin();
+            return;
+        }
+        go(at + 1);
+    };
+
+    <div class="[--page-pad:max(1rem,env(safe-area-inset-left),env(safe-area-inset-right))] sm:[--page-pad:max(1.5rem,env(safe-area-inset-left),env(safe-area-inset-right))] lg:[--page-pad:max(2rem,env(safe-area-inset-left),env(safe-area-inset-right))] relative flex min-h-dvh flex-col overflow-clip bg-void text-text">
+        <div class="pointer-events-none absolute -top-40 start-1/2 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-48 -end-24 h-[26rem] w-[26rem] rounded-full bg-live/10 blur-3xl" aria-hidden="true"></div>
+
+        <SiteHeader />
+
+        <main id="main" class="page-pad safe-b relative mx-auto flex w-full max-w-[40rem] flex-1 flex-col gap-8 pb-12 pt-24 sm:pt-28" data-onboarding={ step.id }>
+            <div class="flex items-center justify-between gap-3">
+                <ol class="flex gap-1.5" aria-label={ locale.t('onboarding.step', { step: at + 1, total: STEPS.length }) }>
+                    <For each={ STEPS } key={ (one) => one.id } let={ one }>
+                        <li
+                            class={ () => `h-1.5 rounded-full transition-[width,background-color] duration-200 ${ one.id === step.id ? 'w-6 bg-accent' : 'w-1.5 bg-line-strong' }` }
+                            aria-current={ one.id === step.id ? 'step' : undefined }
+                        ></li>
+                    </For>
+                </ol>
+                <Show when={ !last }>
+                    { () => <Button variant="ghost" size="sm" onClick={ begin }>{ locale.t('onboarding.skip') }</Button> }
+                </Show>
+            </div>
+
+            <section class="flex flex-col gap-4" aria-live="polite">
+                <Show
+                    when={ step.id === 'welcome' }
+                    fallback={ <h1 class="text-display-md font-bold leading-tight tracking-tight text-text">{ locale.t(step.title) }</h1> }
+                >
+                    { () => <>
+                        <p class="label text-ui-xs text-accent">{ locale.t('onboarding.eyebrow') }</p>
+                        <h1 class="text-display-lg font-bold leading-tight tracking-tight text-text">
+                            { locale.t('brand.tagLead') } <span class="text-accent">{ locale.t('brand.tagAccent') }</span>
+                        </h1>
+                    </> }
+                </Show>
+                <p class="text-ui-md text-muted">{ locale.t(step.lead) }</p>
+
+                <Show when={ step.rows.length > 0 }>
+                    { () =>
+                        <ul class="mt-2 flex flex-col divide-y divide-line overflow-hidden rounded-panel border border-line bg-field">
+                            <For each={ step.rows } key={ (row) => row.title } let={ row }>
+                                <li class="flex items-start gap-3 p-4">
+                                    <span class="flex size-10 shrink-0 items-center justify-center rounded-control bg-accent/10 text-accent">
+                                        <Icon name={ row.icon } size={ 20 } />
+                                    </span>
+                                    <span class="flex min-w-0 flex-col gap-1">
+                                        <span class="text-ui-md font-semibold text-text">{ locale.t(row.title) }</span>
+                                        <span class="text-ui-sm text-muted">{ locale.t(row.body) }</span>
+                                    </span>
+                                </li>
+                            </For>
+                        </ul>
+                    }
+                </Show>
+            </section>
+
+            <div class="mt-auto flex items-center gap-3">
+                <Show when={ at > 0 }>
+                    { () => <Button variant="secondary" size="lg" onClick={ () => go(at - 1) }>{ locale.t('onboarding.back') }</Button> }
+                </Show>
+                <span class="glow-cta ms-auto rounded-control">
+                    <Button variant="primary" size="lg" leading={ last ? 'wallet' : undefined } onClick={ next }>
+                        { locale.t(last ? 'nav.start' : 'onboarding.next') }
+                    </Button>
+                </span>
+            </div>
+        </main>
+
+        <SiteFooter />
+    </div>
+}

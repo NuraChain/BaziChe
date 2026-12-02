@@ -16,15 +16,14 @@ interface FooterLink
     href: string;
 }
 
-/** The columns as one list, so the landing's first script carries one row of markup however many links there are. */
+/** The columns as one list, so the markup has one row however many links there are. */
 const COLUMNS: { title: MessageKey; links: FooterLink[] }[] = [
     {
         title: 'footer.play',
         links: [
-            { key: 'nav.games', href: '/#games' },
-            { key: 'footer.together', href: '/#together' },
-            { key: 'footer.compete', href: '/#compete' },
-            { key: 'landing.cta.start', href: '/app' }
+            { key: 'nav.start', href: '/' },
+            { key: 'nav.games', href: '/app/games' },
+            { key: 'footer.compete', href: '/app/leaderboard' }
         ]
     },
     {
@@ -81,7 +80,7 @@ export default component SiteFooter()
                         <BrandLogo size="md" />
                         <BrandMark class="text-ui-lg text-text" />
                     </a>
-                    <p class="text-ui-sm text-muted">{ locale.t('landing.arrival.lead') } { locale.t('landing.arrival.accent') }</p>
+                    <p class="text-ui-sm text-muted">{ locale.t('brand.tagLead') } { locale.t('brand.tagAccent') }</p>
                     <ul class="mt-1 flex gap-2" aria-label={ locale.t('footer.follow') }>
                         <For each={ ELSEWHERE } key={ (one) => one.href } let={ one }>
                             <li>

@@ -5957,22 +5957,6 @@ nav[data-island] [aria-current='page'] .nav-pill
     background: linear-gradient(135deg, #FFFFFF 0 45%, #3E69DE 46%);
 }
 
-.arrival-eyebrow
-{
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: var(--gold);
-}
-
-.arrival-eyebrow::before
-{
-    content: '';
-    inline-size: 1.75rem;
-    block-size: 2px;
-    background: currentColor;
-}
-
 @media (forced-colors: active)
 {
     .nav-row[aria-current='page'],

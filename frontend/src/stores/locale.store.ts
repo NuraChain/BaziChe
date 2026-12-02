@@ -4,7 +4,7 @@ import { runtime } from '../lib/runtime.ts';
 import { pickText, type LocalizedText } from '../lib/text.ts';
 
 import type { MessageKey } from '../locales/en.ts';
-import { landing as enLanding } from '../locales/en/landing.ts';
+import { site as enSite } from '../locales/en/site.ts';
 import { interpolate, relativeUnit, resolveMessage, type Message, type MessageVars } from '../locales/format.ts';
 
 export type Locale = 'en' | 'fa' | 'ar' | 'es' | 'pt' | 'hi' | 'zh' | 'ru' | 'fr' | 'tr';
@@ -53,7 +53,7 @@ export const LOCALE_TAG: Record<Locale, string> = {
 
 type Catalogue = Partial<Record<MessageKey, Message>>;
 
-const CATALOG = Object.fromEntries(LOCALES.map((locale) => [locale, locale === 'en' ? { ...enLanding } : {}])) as Record<Locale, Catalogue>;
+const CATALOG = Object.fromEntries(LOCALES.map((locale) => [locale, locale === 'en' ? { ...enSite } : {}])) as Record<Locale, Catalogue>;
 
 const present = new Set<Locale>(['en']);
 
@@ -94,8 +94,8 @@ export async function loadCatalogue(locale: Locale)
         registerCatalogue({ [locale]: await whole() });
         return;
     }
-    const { landing } = await import('../locales/fa/landing.ts');
-    registerCatalogue({ fa: landing });
+    const { site } = await import('../locales/fa/site.ts');
+    registerCatalogue({ fa: site });
 }
 
 export function messageOf(at: Locale, key: MessageKey)

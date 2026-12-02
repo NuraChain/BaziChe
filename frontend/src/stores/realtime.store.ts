@@ -73,7 +73,7 @@ export interface RealtimeApi
      * Not "is it down": a socket that has never connected leaves the app exactly as it is
      * today - a working pull-model app - and says nothing. Announcing a connection problem on
      * every page of an environment where the socket cannot be established is worse than being
-     * quiet, and it is the same rule the landing page follows about WebGL.
+     * quiet.
      */
     interrupted: Getter<boolean>;
 

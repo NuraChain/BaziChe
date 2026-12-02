@@ -11,7 +11,7 @@ import { social as socialFa } from './fa/social.ts';
 import { me as meFa } from './fa/me.ts';
 import { wallet as walletFa } from './fa/wallet.ts';
 import { vault as vaultFa } from './fa/vault.ts';
-import { landing as landingFa } from './fa/landing.ts';
+import { site as siteFa } from './fa/site.ts';
 import { helpers as helpersEn } from './en/helpers.ts';
 import { helpersLudo as helpersLudoEn } from './en/helpers-ludo.ts';
 import { helpersHokm as helpersHokmEn } from './en/helpers-hokm.ts';
@@ -25,4 +25,4 @@ import { helpersBackgammon as helpersBackgammonFa } from './fa/helpers-backgammo
 import { helpersPoker as helpersPokerFa } from './fa/helpers-poker.ts';
 import { helpersChess as helpersChessFa } from './fa/helpers-chess.ts';
 
-registerCatalogue({ en: { ...appEn, ...playEn, ...socialEn, ...walletEn, ...vaultEn, ...meEn, ...helpersEn, ...helpersLudoEn, ...helpersHokmEn, ...helpersBackgammonEn, ...helpersPokerEn, ...helpersChessEn }, fa: { ...landingFa, ...appFa, ...playFa, ...socialFa, ...walletFa, ...vaultFa, ...meFa, ...helpersFa, ...helpersLudoFa, ...helpersHokmFa, ...helpersBackgammonFa, ...helpersPokerFa, ...helpersChessFa } });
+registerCatalogue({ en: { ...appEn, ...playEn, ...socialEn, ...walletEn, ...vaultEn, ...meEn, ...helpersEn, ...helpersLudoEn, ...helpersHokmEn, ...helpersBackgammonEn, ...helpersPokerEn, ...helpersChessEn }, fa: { ...siteFa, ...appFa, ...playFa, ...socialFa, ...walletFa, ...vaultFa, ...meFa, ...helpersFa, ...helpersLudoFa, ...helpersHokmFa, ...helpersBackgammonFa, ...helpersPokerFa, ...helpersChessFa } });

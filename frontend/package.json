@@ -27,8 +27,7 @@
         "azerothjs": "2.1.0",
         "lucide": "^1.85.0",
         "motion": "14.14.0",
-        "qrcode-generator": "^2.0.4",
-        "three": "0.187.0"
+        "qrcode-generator": "^2.0.4"
     },
     "devDependencies": {
         "@azerothjs/cli": "2.1.0",
@@ -37,7 +36,6 @@
         "@azerothjs/language-server": "2.1.0",
         "@azerothjs/typescript-plugin": "2.1.0",
         "@tailwindcss/vite": "^4.3.5",
-        "@types/three": "0.187.0",
         "happy-dom": "^21.0.4",
         "tailwindcss": "^4.3.5",
         "typescript": "^6.0.3",

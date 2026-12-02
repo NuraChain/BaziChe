@@ -17,8 +17,6 @@ export interface Game
 
     minPlayers: number;
     maxPlayers: number;
-
-    anchor: readonly [number, number, number];
 }
 
 export const GAMES: Game[] = [
@@ -30,8 +28,7 @@ export const GAMES: Game[] = [
         categoryKey: 'games.category.cards',
         category: 'cards',
         minPlayers: 2,
-        maxPlayers: 4,
-        anchor: [-3.2, 0, 0]
+        maxPlayers: 4
     },
     {
         id: 'poker',
@@ -41,8 +38,7 @@ export const GAMES: Game[] = [
         categoryKey: 'games.category.cards',
         category: 'cards',
         minPlayers: 2,
-        maxPlayers: 9,
-        anchor: [-1.6, 0, 0]
+        maxPlayers: 9
     },
     {
         id: 'backgammon',
@@ -52,8 +48,7 @@ export const GAMES: Game[] = [
         categoryKey: 'games.category.board',
         category: 'board',
         minPlayers: 2,
-        maxPlayers: 2,
-        anchor: [0, 0, 0]
+        maxPlayers: 2
     },
     {
         id: 'ludo',
@@ -63,8 +58,7 @@ export const GAMES: Game[] = [
         categoryKey: 'games.category.board',
         category: 'board',
         minPlayers: 2,
-        maxPlayers: 4,
-        anchor: [1.6, 0, 0]
+        maxPlayers: 4
     },
     {
         id: 'chess',
@@ -74,8 +68,7 @@ export const GAMES: Game[] = [
         categoryKey: 'games.category.board',
         category: 'board',
         minPlayers: 2,
-        maxPlayers: 2,
-        anchor: [3.2, 0, 0]
+        maxPlayers: 2
     }
 ];
 

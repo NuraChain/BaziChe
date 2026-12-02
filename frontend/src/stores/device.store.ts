@@ -45,7 +45,7 @@ export interface DeviceApi
      * document only ever built one store, so nothing accumulated in a browser; a test file that
      * builds a fresh store scope per render accumulated four listeners a time.
      *
-     * It is started from `App.azeroth` rather than the app shell, because the landing page reads this
+     * It is started from `App.azeroth` rather than the app shell, because the public pages read this
      * store too - through `Tooltip` and the theme controls - and a store started only behind the
      * sign-in would leave the public half of the site deaf to a resize.
      *

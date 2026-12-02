@@ -19,7 +19,9 @@ from `DATABASE_POOL_MAX`, a 30 s `statement_timeout`.
 
 ## What every start does
 
-`prepareDatabase` (`backend/src/start/database.ts`) calls `migrate()` (`core/db/migrate.ts`) on its own
+`prepareDatabase` (`backend/src/start/database.ts`) first makes the database `DATABASE_URL` names when Postgres
+has none of that name (`ensureDatabase`, `core/db/create-database.ts`: it tries the database, and only on
+`3D000` runs `create database` from the server's `postgres` database). Then it calls `migrate()` (`core/db/migrate.ts`) on its own
 two-connection DataSource (`migrationSource`: long statement timeout, short lock timeout), under a Postgres
 advisory lock, so servers starting together migrate once:
 

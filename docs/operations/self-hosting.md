@@ -26,9 +26,9 @@ another one using its database says so in its log.
 1. As an ordinary account, not root (`sudo adduser nura`, say), clone the repository and run
    `npm ci` at its root. The server runs as whoever owns the clone.
 
-2. Write the root `.env`: copy `.env.example` and fill it in, and make the database once
-   (`psql -U postgres -c "create database baziche"`). Every name must stay written, and three are
-   yours to check:
+2. Write the root `.env`: copy `.env.example` and fill it in. The server makes the database on its
+   first start when Postgres has none of that name (the user needs CREATEDB; otherwise make it once
+   with `create database baziche`). Every name must stay written, and three are yours to check:
 
    - `DATABASE_URL`: the database, empty the first time;
    - `SESSION_SECRET`: a long random string, such as the output of `openssl rand -hex 32`;

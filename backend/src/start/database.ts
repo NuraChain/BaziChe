@@ -1,5 +1,6 @@
 import type { Logger } from '@azerothjs/logger';
 
+import { ensureDatabase } from '../core/db/create-database.ts';
 import { dataSource } from '../core/db/data-source.ts';
 import { migrate, migrationSource, targetOf } from '../core/db/migrate.ts';
 import { behindTheEntities } from '../core/db/schema.ts';
@@ -7,11 +8,13 @@ import type { ServerConfig } from '../core/env.ts';
 import { seedReference } from '../seeds/reference.ts';
 
 /**
- * The database, ready to serve: connected, brought to the entities, and holding the rows every
- * environment needs. A database that cannot be brought there stops the start, saying why.
+ * The database, ready to serve: made when Postgres has none of that name, connected, brought to the
+ * entities, and holding the rows every environment needs. A database that cannot be brought there
+ * stops the start, saying why.
  */
 export async function prepareDatabase(config: ServerConfig, log: Logger)
 {
+    await makeDatabase(config, log);
     await dataSource.initialize();
     log.info('database ready', { pool: config.databasePoolMax });
 
@@ -28,6 +31,29 @@ export async function prepareDatabase(config: ServerConfig, log: Logger)
 
         await seedWalletFixtures(dataSource, { origin: config.origin, chainId: config.chainId });
         log.info('development fixtures seeded');
+    }
+}
+
+/**
+ * A fresh Postgres needs nothing done by hand: the database `DATABASE_URL` names is made here when it
+ * is missing (core/db/create-database.ts), and migrateDatabase then builds its tables.
+ */
+async function makeDatabase(config: ServerConfig, log: Logger)
+{
+    try
+    {
+        if (await ensureDatabase(config.databaseUrl) === 'made')
+        {
+            log.info('database made', { name: new URL(config.databaseUrl).pathname.slice(1) });
+        }
+    }
+    catch (error)
+    {
+        log.error('the database could not be reached', {
+            reason: error instanceof Error ? error.message : String(error),
+            fix: 'check that Postgres is running and that DATABASE_URL names its host, port, user and password'
+        });
+        process.exit(1);
     }
 }
 

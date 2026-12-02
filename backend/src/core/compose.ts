@@ -24,6 +24,7 @@ import type { FillSweep } from '../api/system/index.ts';
 import type { AiFigures } from '../api/system/system.contract.ts';
 import { createPartyPort, createTablePort } from '../api/tables/index.ts';
 import { createVaultPort, type StakeSweep } from '../api/vault/index.ts';
+import { createWalletPort } from '../api/wallet/index.ts';
 import type { Ports } from '../api.ts';
 import type { AiError } from '../engines/ai/runtime.ts';
 import type { MarketsChain } from './chain/markets.ts';
@@ -183,6 +184,8 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
         admin: createAdminPort({ ableTo, accounts, table, courtesy, walkAway, live, recall, notify, ringProfile, match, party, vaults, reconciler, looksShop, ops, presence, db, notices, aiFigures, ai, shownOwners, forecasts, minting, pushMatch, nudgeTurn, finished, stakes, stuckMatches, owners }),
 
         chain: createChainPort({ config, identity, social, achieve, db, sponsorChain }),
+
+        wallet: createWalletPort({ rpcUrl: config.rpcUrl, chainId: config.chainId }),
 
         support: createSupportPort({ ableTo, db }),
         social: createSocialPort({ social, seenBy, tell, retract, live, courtesy, party, recall, chat, franking, group }),

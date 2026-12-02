@@ -36,6 +36,8 @@ import type { PartyPort, TablePort } from './api/tables/tables.contract.ts';
 import { tablesRoutes } from './api/tables/tables.routes.ts';
 import type { VaultPort } from './api/vault/vault.contract.ts';
 import { vaultRoutes } from './api/vault/vault.routes.ts';
+import type { WalletPort } from './api/wallet/wallet.contract.ts';
+import { walletRoutes } from './api/wallet/wallet.routes.ts';
 import { requireSession } from './core/http/auth.ts';
 
 /**
@@ -56,6 +58,7 @@ export type Ports =
     & { calls: CallPort }
     & { shop: ShopPort }
     & { vault: VaultPort }
+    & { wallet: WalletPort }
     & { donate: DonatePort }
     & { markets: MarketPort }
     & { table: TablePort; party: PartyPort }
@@ -85,6 +88,7 @@ export function buildApi(ports: Ports)
         ...profileRoutes(ports, session),
         ...adminRoutes(ports, session),
         ...vaultRoutes(ports, session),
+        ...walletRoutes(ports, session),
         ...shopRoutes(ports, session),
         ...donationsRoutes(ports, session),
         ...marketsRoutes(ports, session),

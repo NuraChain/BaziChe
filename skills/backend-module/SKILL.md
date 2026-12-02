@@ -69,8 +69,9 @@ Binary or non-JSON endpoints (voice, chat files, avatars, `/api/healthz`) are ra
 ## Auth and errors
 
 - `requireSession` (`core/http/auth.ts`) builds the `SessionGuard`; put it on the whole `feature(...)`, so a route
-  added later is guarded by default. `ctx.principal` is `{ userId, handle, isMinor, sessionId, guest? }`;
-  `offChain(principal)` refuses a guest with 403.
+  added later is guarded by default. `ctx.principal` is `{ userId, handle, isMinor, sessionId }`. There is
+  one kind of member: a wallet app and the wallet a browser keeps for its owner (`api/wallet/`, the relay
+  it signs through) sign in the same way and reach the same routes.
 - Abilities are checked in the port: `await ableTo(me, 'support') === null ? null : ...`.
 - `onlyAdmin` (`core/http/found.ts`) turns a port's `null` into a 404. Forbidden looks the same as missing on
   purpose.

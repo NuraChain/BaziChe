@@ -1,0 +1,118 @@
+---
+name: frontend-ui
+description: Use when adding or changing anything the user sees in frontend/src: a page, a component, a class, a colour, a size, a motion or a layout. Styling is done with Tailwind classes in the .ts component, never in a .css file, and a piece more than one feature could use lives in components/ui.
+---
+
+# Changing the UI
+
+The app is `frontend/`: AzerothJS components written as plain TypeScript, styled with Tailwind CSS v4
+(`@tailwindcss/vite`). Every look is a class on the element in the component's `.ts` file. A new `.css`
+file, or a new rule in one, is the last resort, and there are only three places for that (below).
+
+## What a component is
+
+```ts
+import { componentScope, createMemo, h, Show } from 'azerothjs';
+
+import Icon from '../../icons/icon.component.ts';
+
+/** Why it exists, not what it renders. */
+export default function SeatNote(props: { text: string; warn?: boolean; class?: string })
+{
+    return componentScope(() =>
+    {
+        const tone = createMemo(() => (props.warn === true ? 'border-danger/40 text-danger' : 'border-line text-muted'));
+
+        return h('p',
+            {
+                class: () => ['flex items-center gap-2 rounded-tile border px-3 py-2 text-ui-sm', tone(), props.class ?? ''].join(' ')
+            },
+            Icon({ name: 'info', size: 16 }),
+            () => props.text);
+    });
+}
+```
+
+- One default export per `*.component.ts`, named in PascalCase, its body wrapped in `componentScope`.
+- `h(tag, props, ...children)`. A prop or child that reads a signal is a function: `class: () => ...`,
+  `() => props.text`. The build refuses a class that reads a signal unwrapped (`tools/budgets.mjs`).
+- Components are called, not written as tags: `Button({ variant: 'primary', onClick, children: () => 'Go' })`.
+  A prop that must stay reactive is a getter: `get value() { return name(); }`.
+- `Show`, `For`, `Switch`/`Match` and `Dynamic` come from `azerothjs`. `For` and `Show` hand `children`
+  an accessor: call it (`one()`), don't read it as a value.
+- Props whose fields are all optional default to `= {}`, so a caller writes `QuietNote()`.
+- The house style holds here too: 4 spaces, single quotes, Allman braces, `.ts` on relative imports.
+- Run `npm run check --workspace frontend` (tsc) after a change; there is no other compile step.
+
+## Styling: Tailwind first
+
+1. **A class on the element.** Spacing, layout, colour, type, borders, shadows, states, motion: all of it
+   is utilities in the component. The project's own scales come first:
+   - colours: `bg-void`, `bg-sunk`, `bg-field`, `bg-raised`, `text-text`, `text-muted`, `text-faint`, `accent`,
+     `live`, `gold`, `win`, `danger`, ... (`styles/tokens.css`, both themes)
+   - type: `text-ui-2xs` through `text-ui-4xl`, plus the `title` and `label` utilities
+   - radii and motion: `rounded-tile`, `rounded-panel`, `rounded-control`, `ease-ui`, `ease-pop`, `ease-reveal`,
+     `duration-(--duration-ui)`
+   - variants: `coarse:`, `fine:`, `phone:`, `rail:`, `sidebar:`, `sideways:`, `slim:` (`styles/base.css`)
+2. **An arbitrary value** when no scale fits: `max-w-[23rem]`, `shadow-[0_0_0_3px_rgb(59_130_246/25%)]`,
+   `bg-[linear-gradient(180deg,#4A8DFF_0%,#1F5FEA_100%)]`, `[transform:translate(-50%,-30%)_rotate(-12deg)]`,
+   `[@media(min-height:46rem)]:pt-0`, `[&_.text-accent]:text-text`. Underscores stand for spaces.
+3. **State without CSS:** `group`/`group-hover:`, `peer`/`peer-checked:`, `focus-visible:`, `focus-within:`,
+   `aria-busy:`, `data-refused:` (true while the attribute is present), `disabled:`, `motion-safe:`,
+   `placeholder:`, `rtl:`. Name the group when groups nest: `group/start` and `group-aria-busy/start:invisible`.
+
+Rules that keep Tailwind's scanner working:
+
+- Every class is written out whole in the source. `` `bg-${ tone }` `` produces nothing; keep a
+  `Record<Tone, string>` of full class strings instead (`components/ui/variants.ts` is the model).
+- A long list of classes is an array joined with `' '`, one concern a line, not one 300-character string.
+- A long arbitrary value used once (a background of many gradients) can be a module constant
+  (`const SKY = 'bg-[...]'`), as long as the whole class is in it.
+- `rounded-full` is a pill on a box that isn't square. For an ellipse use `rounded-[50%]`.
+
+## When it has to be CSS
+
+Only these, and only when the rule above cannot express it:
+
+| What | Where |
+|---|---|
+| A colour, size, easing or animation the whole app can use | `@theme` in `styles/tokens.css`: `--color-*`, `--text-*`, `--ease-*`, `--animate-*` with its `@keyframes` beside it. Each becomes a utility (`bg-night`, `animate-arrive`). |
+| A pattern reused across many components that a utility list can't carry (a mask, a scroll timeline) | `@utility` or `@custom-variant` in `styles/base.css` |
+| Anything else | not a new file, not a new rule. `styles/app.css` is the old stylesheet, waiting to be emptied |
+
+`styles/app.css` only shrinks. When you change a component that still has rules there, move them onto the
+element as utilities and delete the rules, then check the selector is not used anywhere else
+(`grep -rn "the-class" frontend/src frontend/tests`). Don't add an `import './x.css'` to a component, and
+don't add `@import` lines to `src/styles.css`.
+
+## Where a component lives
+
+| Folder | Holds |
+|---|---|
+| `components/ui/` | The building blocks: no store, no API, no feature words. `Button`, `Panel`, `Tabs`, `Segmented`, `Field`, `Input`, `Tooltip`, `ConfirmSheet`, `PageHeader`, `When`, ... and `variants.ts`, the shared class maps. |
+| `components/<feature>/` | Pieces of one feature (`chat/`, `games/`, `shop/`, ...). They may use `ui/`; `ui/` never imports them. |
+| `pages/` | One file per route. Composes components; holds as little markup of its own as it can. |
+| `icons/` | `Icon` and the registry. |
+
+Before writing a new piece, look in `components/ui/` for one that does it: reach for `Button`, `IconButton`,
+`Panel`, `Chip`, `Badge`, `Field`, `EmptyState` and `Tabs` rather than styling a raw element to look like them.
+
+A component belongs in `ui/` when it is used, or plainly could be used, by two or more features, and it
+knows nothing about any one of them: it takes text and callbacks as props and reads no feature store.
+When you find one under a feature folder:
+
+1. `git mv` it into `components/ui/`, keeping its file name.
+2. Rewrite every relative import of it in `frontend/src` and `frontend/tests`, and its own imports.
+3. Strip the feature out of it: copy it receives as a prop, not a locale key it chose itself.
+4. Run `npm run check --workspace frontend`, then `npx vitest run` in `frontend/`.
+
+## Checking a change
+
+- `npm run check --workspace frontend`: types.
+- `npx vitest run` in `frontend/`: specs (happy-dom).
+- `npm run build` at the root: the client, the server render, and `tools/budgets.mjs`, which fails on
+  oversized chunks and on unwrapped class binds.
+- Look at it: with the dev server running, open the page at a phone width (390px) and a desktop width, in
+  both themes, in a right-to-left language (`fa`), and with reduced motion. Logical utilities
+  (`ps-`, `pe-`, `start-`, `end-`) keep it right in right-to-left; `left`/`right` only where the side is
+  physical, like a planet at an edge.

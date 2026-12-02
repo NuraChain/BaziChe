@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Instructions for coding agents working in this repository. Baziche is an npm workspace: `backend/` (the
-server: API, realtime, game engines, database) and `frontend/` (the app). This file covers the backend.
+server: API, realtime, game engines, database) and `frontend/` (the app). Each has its section below.
 
 ## Backend
 
@@ -41,7 +41,7 @@ monolith in `backend/src`: features in `api/<module>/`, game rules in `engines/`
 
 Each skill is a folder in `skills/` with a `SKILL.md`. This table and the skills say the same
 (`backend/src/tests/agents-skills.spec.ts` fails when they don't); `skills/PROMPT.md` is the prompt that
-rewrites them when the backend changes.
+rewrites the backend ones when the backend changes.
 
 | Skill | Path | Use when |
 |---|---|---|
@@ -53,3 +53,14 @@ rewrites them when the backend changes.
 | `backend-realtime` | `skills/backend-realtime/SKILL.md` | Use when adding or changing a WebSocket frame, a frame handler, the hub, presence, calls or voice over the socket, or a live notice sent after a write: how frames are parsed, limited, handled and sent. |
 | `backend-runtime` | `skills/backend-runtime/SKILL.md` | Use when changing how the backend is built, started or stopped, the HTTP pipeline in start/http.ts, or anything the reverse proxy is relied on for: the build, main.ts and the start/ stages, and the proxy contract. |
 | `backend-testing` | `skills/backend-testing/SKILL.md` | Use when writing, moving or running backend specs, or when one fails: the vitest modes, where specs live, the Postgres specs that only run when asked, the specs that read source as text, and which slow ones time out under load. |
+| `frontend-ui` | `skills/frontend-ui/SKILL.md` | Use when adding or changing anything the user sees in frontend/src: a page, a component, a class, a colour, a size, a motion or a layout. Styling is done with Tailwind classes in the .ts component, never in a .css file, and a piece more than one feature could use lives in components/ui. |
+
+## Frontend
+
+AzerothJS components written as plain TypeScript (`componentScope` and `h()`, no templates and no compiler),
+styled with Tailwind CSS v4. Before changing anything the user sees, load `frontend-ui`.
+
+- `npm run check --workspace frontend` typechecks it; `npx vitest run` in `frontend/` runs its specs.
+- Style with Tailwind classes in the component. No new `.css` file and no new rule in `styles/app.css`;
+  a theme token goes in `styles/tokens.css`, a shared utility in `styles/base.css`.
+- A component more than one feature can use lives in `frontend/src/components/ui/`.

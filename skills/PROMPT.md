@@ -25,6 +25,8 @@ and keep AGENTS.md in sync with them.
    - backend-runtime: the build, main.ts and start/, the reverse-proxy contract
    Add a skill only when a change in the backend needs knowledge none of these holds; remove one whose subject
    is gone.
+   skills/frontend-ui and AGENTS.md's Frontend section are not this prompt's: keep them as they are, and keep
+   frontend-ui's row in the table.
 3. Write the root AGENTS.md with a Backend section: the commands (npm run backend:test, backend:test:ws,
    check:full, build, backend:migration:new), the hard rules
    (the database changes only at a server start; contract.ts and *.contract.ts stay pure; entities and migrations are registered by hand; engines' rules are

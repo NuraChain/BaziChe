@@ -76,7 +76,6 @@ The independent suite from the sibling SmartContract checkout at `97e190d` had 4
 | `npm run test:ws -w backend` | All 17 tests passed on real loopback sockets. The first isolated run found two test cases that sent an outdated play-frame shape. The corrected cases exercise ordered acknowledgements for consecutive actions, a refused play and validation of unexpected fields. |
 | `npm run check:full` | The frontend check covered 1,075 files. API and backend test type checks passed. The repository declares no standalone lint command. |
 | `npm run build` in an isolated copy | Backend compile, browser/server bundling, prerender, precompression and bundle/asset budgets passed. |
-| `tools/review/interface.mjs` | Repeatable browser regression for all ten locales and four theme, viewport and keyboard scenarios. Set `QA_BASE` to a running local instance. |
 | `tools/review/contrast.mjs` | Checks rendered English desktop and Persian mobile routes against axe-core’s text contrast rule. The light-theme review includes setup and separate measurements over gradients and artwork. |
 
 The local evidence directories are excluded from Git. `.playwright-mcp/product-review/` holds the route records, screenshots, network receipts, heap series, performance samples and SQL trials. `.playwright-mcp/game-audit/` holds board screenshots and per-game measurements. `.playwright-mcp/responsive-ux-check/` holds the focused shell, wallet and localization captures. The disposable accounts and database are local to the review.

@@ -14,8 +14,7 @@ never does. The design and its decisions are
 
 Hundreds of particles at once, never thousands: a 2D canvas with each glow stamped from a sprite
 cached per colour and drawn additively holds 60 frames a second on a mid phone, and needs no second
-renderer and no WebGL context beside the landing's (VX-D1, LG-D3). No WebGL, three.js, Lottie or
-Rive outside the landing. A frame round a picture is SVG with its motion inside it (SMIL) and a
+renderer and no WebGL context (VX-D1). No WebGL, three.js, Lottie or Rive. A frame round a picture is SVG with its motion inside it (SMIL) and a
 still twin, and a card's tilt and holographic edge are CSS. The canvas is for what moves freely.
 
 ## A canvas over a host
@@ -46,7 +45,7 @@ page or a board gets the engine: `warm()` fetches it ahead of the first effect, 
 with the engine once it is here (and settles once it has run, or once the engine could not come),
 and `dispose()` lets go; a host let go before the engine arrives never gets a canvas. A page or a
 table where nobody wears an effect never loads the chunk. The build holds it to 16 KB gzip and keeps
-it out of the landing's first set, the stage's chunk and every table's (`tools/budgets.mjs`).
+it out of the first load, the stage's chunk and every table's (`tools/budgets.mjs`).
 
 ## What a tune says
 

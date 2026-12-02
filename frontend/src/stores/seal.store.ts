@@ -3,8 +3,8 @@ import { createStore, createResource, untrack, type Getter } from 'azerothjs';
 import { client } from '../shared/api/api.ts';
 import { forgetSigners } from '../lib/sealing.ts';
 import { sealabilityOf, type Sealability } from '../lib/seal-state.ts';
-import { useAccount } from './account.store.ts';
-import { useChat } from './chat.store.ts';
+import { useAccount } from '../features/account/stores/account.store.ts';
+import { useChat } from '../features/chat/stores/chat.store.ts';
 
 export interface SealApi
 {

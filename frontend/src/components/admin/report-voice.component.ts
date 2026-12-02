@@ -1,14 +1,14 @@
 import { createSignal, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
-import type { VoiceBody } from '../../lib/body.ts';
-import { NOT_SUPPORTED, readyAudio, voiceAudio, type VoiceAudio } from '../../lib/voice-audio.ts';
-import { decodeWave, openAudio, seekable, sniffAudio } from '../../lib/voice-note.ts';
+import type { VoiceBody } from '../../features/chat/lib/body.ts';
+import { NOT_SUPPORTED, readyAudio, voiceAudio, type VoiceAudio } from '../../features/calls/lib/voice-audio.ts';
+import { decodeWave, openAudio, seekable, sniffAudio } from '../../features/chat/lib/voice-note.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { VoiceFileError, voiceFiles } from '../../services/voice-files.ts';
+import { VoiceFileError, voiceFiles } from '../../features/calls/services/voice-files.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { VOICE_TICK_MS, type VoiceFault } from '../../stores/voice-player.store.ts';
-import { voiceClock } from '../chat/gist.ts';
-import VoiceWave from '../chat/voice-wave.component.ts';
+import { VOICE_TICK_MS, type VoiceFault } from '../../features/calls/stores/voice-player.store.ts';
+import { voiceClock } from '../../features/chat/components/gist.ts';
+import VoiceWave from '../../features/chat/components/voice-wave.component.ts';
 import IconButton from '../../shared/ui/icon-button.component.ts';
 import Spinner from '../../shared/ui/spinner.component.ts';
 

@@ -15,7 +15,7 @@ import {
     lawOf,
     silent,
     unlaw
-} from '../src/services/voice.relay.ts';
+} from '../src/features/calls/services/voice.relay.ts';
 
 afterEach(() =>
 {

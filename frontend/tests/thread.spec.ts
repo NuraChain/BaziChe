@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Message } from '../src/data/chat.ts';
-import { GROUP_GAP_MS, dayKindOf, seenKindOf, stampKindOf, threadRows } from '../src/lib/thread.ts';
+import type { Message } from '../src/features/chat/data/chat.ts';
+import { GROUP_GAP_MS, dayKindOf, seenKindOf, stampKindOf, threadRows } from '../src/features/chat/lib/thread.ts';
 
 const NOON = new Date(2026, 8, 23, 12, 0).getTime();
 

@@ -3,11 +3,11 @@ import { createResource, Link, createSignal, createMemo, h, Show, componentScope
 import { may } from '../../../../backend/src/contract.ts';
 import { client, type WalletCall } from '../../shared/api/api.ts';
 import { nuraOf, parseNura } from '../../lib/nura.ts';
-import { ownerSends } from '../../lib/owner-call.ts';
+import { ownerSends } from '../../features/calls/lib/owner-call.ts';
 import { shortAddress } from '../../lib/wallet.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import { useSession } from '../../stores/session.store.ts';
+import { useSession } from '../../features/account/stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
 import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';

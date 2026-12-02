@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
-import { sealSentenceOf } from '../src/components/chat/chat-title.ts';
-import { SealFailure } from '../src/services/chat.source.ts';
+import { sealSentenceOf } from '../src/features/chat/components/chat-title.ts';
+import { SealFailure } from '../src/features/chat/services/chat.source.ts';
 import { useLocale } from '../src/shared/i18n/locale.store.ts';
 import '../src/locales/app-catalogue.ts';
 

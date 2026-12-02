@@ -20,7 +20,7 @@ import { FIRST_CHIP, keyboardTo } from '../../lib/way-back.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import { useRealtime } from '../../shared/api/realtime.store.ts';
 
 const MINUTE_MS = 60_000;

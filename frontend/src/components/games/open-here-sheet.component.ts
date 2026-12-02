@@ -4,7 +4,7 @@ import Button from '../../shared/ui/button.component.ts';
 import Segmented from '../../shared/ui/segmented.component.ts';
 import { openTable } from '../../lib/open-table.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useChat } from '../../stores/chat.store.ts';
+import { useChat } from '../../features/chat/stores/chat.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { Game, GameId } from '../../data/games.ts';

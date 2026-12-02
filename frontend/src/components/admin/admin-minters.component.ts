@@ -2,10 +2,10 @@ import { createResource, createSignal, createMemo, h, Show, For, componentScope 
 
 import { client } from '../../shared/api/api.ts';
 import { lastOf, type MinterCard as MinterContract } from '../../lib/minter-words.ts';
-import { ownerSends } from '../../lib/owner-call.ts';
+import { ownerSends } from '../../features/calls/lib/owner-call.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import { useSession } from '../../stores/session.store.ts';
+import { useSession } from '../../features/account/stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
 import MinterCard from './minter-card.component.ts';

@@ -3,7 +3,7 @@ import { Link, useMatch, createMemo, h, For, componentScope } from 'azerothjs';
 
 import Icon from '../../shared/icons/icon.component.ts';
 import { routeMeta } from '../../lib/route-meta.ts';
-import { useAccount } from '../../stores/account.store.ts';
+import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useRealtime } from '../../shared/api/realtime.store.ts';
 import Avatar from '../../shared/ui/avatar.component.ts';

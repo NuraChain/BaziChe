@@ -1,6 +1,6 @@
 import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useOverlay } from '../stores/overlay.store.ts';
-import { usePeople } from '../stores/people.store.ts';
+import { usePeople } from '../features/social/stores/people.store.ts';
 import { useToasts } from '../stores/toasts.store.ts';
 import { whyFailed } from './failure.ts';
 
@@ -10,7 +10,7 @@ export const playingWith = () => useOverlay().items().some((entry) => entry.id =
 
 export function playWith(personId: string, teamable: boolean)
 {
-    void import('../components/social/play-with-sheet.component.ts')
+    void import('../features/social/components/play-with-sheet.component.ts')
         .then((module) => useOverlay().open(
             module.default,
             { personId, teamable },

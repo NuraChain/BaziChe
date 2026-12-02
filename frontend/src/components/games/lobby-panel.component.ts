@@ -10,7 +10,7 @@ import { attempt } from '../../lib/attempt.ts';
 import { explorerTx, nuraOf } from '../../lib/nura.ts';
 import { looking } from '../../lib/looking.ts';
 import { whyRefused } from '../../lib/open-table.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';

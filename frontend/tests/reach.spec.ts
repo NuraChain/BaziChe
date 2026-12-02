@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { signOut } from '../src/components/app/sign-out.ts';
-import { decodeKey, keepReach, leaveReach } from '../src/lib/push.ts';
+import { signOut } from '../src/features/account/components/sign-out.ts';
+import { decodeKey, keepReach, leaveReach } from '../src/features/notifications/lib/push.ts';
 import { ApiError, client, server } from './fake-api.ts';
 import { fakeNotices, type FakeNotices } from './fake-notices.ts';
 

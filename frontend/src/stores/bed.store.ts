@@ -4,8 +4,8 @@ import { CALL_ROOM } from '../../../backend/src/contract.ts';
 import type { GameId } from '../data/games.ts';
 import { BEDS } from '../game/bed-files.ts';
 import { createBed, type BedState, type BedWant } from '../game/bed.ts';
-import { useSettings, type BedChoice } from './settings.store.ts';
-import { useVoice } from './voice.store.ts';
+import { useSettings, type BedChoice } from '../features/account/stores/settings.store.ts';
+import { useVoice } from '../features/calls/stores/voice.store.ts';
 
 export interface BedApi
 {

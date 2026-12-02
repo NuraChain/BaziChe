@@ -1,12 +1,12 @@
 import { createSignal, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../../shared/icons/icon.component.ts';
-import { keepReach } from '../../lib/push.ts';
+import { keepReach } from '../../features/notifications/lib/push.ts';
 import { allowNotices, noticesAllowed, noticesBlocked, noticesSupported } from '../../lib/system-notice.ts';
 import { isAppleMobile } from '../../lib/webkit.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { useSettings } from '../../stores/settings.store.ts';
+import { useSettings } from '../../features/account/stores/settings.store.ts';
 import Button from '../../shared/ui/button.component.ts';
 
 /**

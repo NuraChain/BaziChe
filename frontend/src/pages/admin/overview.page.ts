@@ -20,7 +20,7 @@ import { whileSeen } from '../../lib/while-seen.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useReports } from '../../stores/reports.store.ts';
-import { useSession } from '../../stores/session.store.ts';
+import { useSession } from '../../features/account/stores/session.store.ts';
 
 const MB = 1_000_000;
 

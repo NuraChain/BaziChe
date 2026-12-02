@@ -7,7 +7,7 @@ import Skeleton from '../../shared/ui/skeleton.component.ts';
 import Icon from '../../shared/icons/icon.component.ts';
 import { reloadPage } from '../../lib/chunks.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import type { EventBatch } from '../../stores/match.store.ts';
 import type { Watched } from '../../stores/watch.store.ts';
 import { BOARDS, drawable, type BoardComponent } from './boards.ts';

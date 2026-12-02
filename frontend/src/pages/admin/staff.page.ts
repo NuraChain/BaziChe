@@ -23,8 +23,8 @@ import { isAddress, shortAddress } from '../../lib/wallet.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
-import { useSession } from '../../stores/session.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
+import { useSession } from '../../features/account/stores/session.store.ts';
 
 type Choice = GrantedRole | 'none';
 

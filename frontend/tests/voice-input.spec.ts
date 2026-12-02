@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 
-import { INPUT_LOUDEST, createVoiceInput, type InputOptions } from '../src/services/voice.input.ts';
+import { INPUT_LOUDEST, createVoiceInput, type InputOptions } from '../src/features/calls/services/voice.input.ts';
 
 afterEach(() =>
 {

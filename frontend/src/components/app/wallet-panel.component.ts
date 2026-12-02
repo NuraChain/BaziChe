@@ -7,7 +7,7 @@ import type { MessageKey } from '../../locales/en.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useWallet } from '../../stores/wallet.store.ts';
 import NuraWalletLinks from '../layout/nura-wallet-links.component.ts';
-import SuspendedNotice from '../layout/suspended-notice.component.ts';
+import SuspendedNotice from '../../features/account/components/suspended-notice.component.ts';
 import Button from '../../shared/ui/button.component.ts';
 import Spinner from '../../shared/ui/spinner.component.ts';
 import Tooltip from '../../shared/ui/tooltip.component.ts';

@@ -10,7 +10,7 @@ import type { MessageKey } from '../../locales/en.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import { useSession } from '../../stores/session.store.ts';
+import { useSession } from '../../features/account/stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
 import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';

@@ -5,7 +5,7 @@ import Panel from '../../shared/ui/panel.component.ts';
 import Icon from '../../shared/icons/icon.component.ts';
 import { explorerTx, nuraOf } from '../../lib/nura.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import type { GameId } from '../../data/games.ts';
 import { playersOf, scoreOf, type MatchPlayer } from '../../data/match.ts';

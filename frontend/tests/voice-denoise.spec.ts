@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 
-import { DENOISE_RATE, createDenoiser, setDenoiseKit, type DenoiseKit } from '../src/services/voice.denoise.ts';
+import { DENOISE_RATE, createDenoiser, setDenoiseKit, type DenoiseKit } from '../src/features/calls/services/voice.denoise.ts';
 
 afterEach(() =>
 {

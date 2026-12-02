@@ -6,7 +6,7 @@ import TurnClock from './turn-clock.component.ts';
 import { goneKey, type PlateTone } from './plate-tag.ts';
 import { INITIAL } from './seats.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import { nextMissForfeits } from '../../../../backend/src/contract.ts';
 import type { LudoSeat, MatchPlayer } from '../../data/match.ts';
 

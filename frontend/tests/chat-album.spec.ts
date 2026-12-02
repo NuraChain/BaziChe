@@ -1,21 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { gistOf } from '../src/components/chat/gist.ts';
-import type { FileDraft, Message } from '../src/data/chat.ts';
+import { gistOf } from '../src/features/chat/components/gist.ts';
+import type { FileDraft, Message } from '../src/features/chat/data/chat.ts';
 import { manualClock } from '../src/lib/clock.ts';
-import { heldFile } from '../src/lib/file-held.ts';
+import { heldFile } from '../src/features/chat/lib/file-held.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import { createApiSource } from '../src/services/chat.source.ts';
-import { ChatFileError, setChatFiles, type ChatFileFailure } from '../src/services/chat-files.ts';
-import { setVoiceFiles } from '../src/services/voice-files.ts';
-import { setChatSource, useChat } from '../src/stores/chat.store.ts';
-import { useGroups } from '../src/stores/groups.store.ts';
+import { createApiSource } from '../src/features/chat/services/chat.source.ts';
+import { ChatFileError, setChatFiles, type ChatFileFailure } from '../src/features/chat/services/chat-files.ts';
+import { setVoiceFiles } from '../src/features/calls/services/voice-files.ts';
+import { setChatSource, useChat } from '../src/features/chat/stores/chat.store.ts';
+import { useGroups } from '../src/features/groups/stores/groups.store.ts';
 import { useLocale } from '../src/shared/i18n/locale.store.ts';
-import { useNotifications } from '../src/stores/notifications.store.ts';
-import { useSearch } from '../src/stores/search.store.ts';
-import { useSession } from '../src/stores/session.store.ts';
-import { useSettings } from '../src/stores/settings.store.ts';
-import { useSocial } from '../src/stores/social.store.ts';
+import { useNotifications } from '../src/features/notifications/stores/notifications.store.ts';
+import { useSearch } from '../src/features/social/stores/search.store.ts';
+import { useSession } from '../src/features/account/stores/session.store.ts';
+import { useSettings } from '../src/features/account/stores/settings.store.ts';
+import { useSocial } from '../src/features/social/stores/social.store.ts';
 import { ApiError, client, server } from './fake-api.ts';
 import '../src/locales/app-catalogue.ts';
 

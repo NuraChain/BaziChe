@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { Framer } from '../src/services/voice.framer.ts';
+import { Framer } from '../src/features/calls/services/voice.framer.ts';
 
 describe('the microphone, cut into frames', () =>
 {

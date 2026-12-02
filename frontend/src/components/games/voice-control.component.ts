@@ -2,11 +2,11 @@ import { createMemo, Show, h, componentScope } from 'azerothjs';
 
 import Icon from '../../shared/icons/icon.component.ts';
 import { haptic } from '../../lib/haptics.ts';
-import { joinVoice } from '../../lib/join-voice.ts';
-import { keyName } from '../../lib/talk-key.ts';
+import { joinVoice } from '../../features/calls/lib/join-voice.ts';
+import { keyName } from '../../features/calls/lib/talk-key.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { useSettings } from '../../stores/settings.store.ts';
-import { useVoice } from '../../stores/voice.store.ts';
+import { useSettings } from '../../features/account/stores/settings.store.ts';
+import { useVoice } from '../../features/calls/stores/voice.store.ts';
 import IconButton from '../../shared/ui/icon-button.component.ts';
 import Spinner from '../../shared/ui/spinner.component.ts';
 import Tooltip from '../../shared/ui/tooltip.component.ts';

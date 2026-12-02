@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { FILE_CAPTION_MOST, FILE_MOST, FILE_NAME_MOST, FILE_PHOTO_MOST, FILE_THUMB_MOST } from '../../backend/src/contract.ts';
-import { decodeDisclosed, decodeFile, encodeFile, type FileBody } from '../src/lib/body.ts';
-import { openFile, sealFile, sniffShown } from '../src/lib/chat-file.ts';
+import { decodeDisclosed, decodeFile, encodeFile, type FileBody } from '../src/features/chat/lib/body.ts';
+import { openFile, sealFile, sniffShown } from '../src/features/chat/lib/chat-file.ts';
 
 /**
  * A photo, a video or a file's sealed document, exactly, and the file itself sealed under a key of its

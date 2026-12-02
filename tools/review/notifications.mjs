@@ -9,8 +9,8 @@ import { DataSource } from 'typeorm';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 
 import { makeDevice } from '../../frontend/tests/keys.ts';
-import { encodeFile, encodeText } from '../../frontend/src/lib/body.ts';
-import { sealFile } from '../../frontend/src/lib/chat-file.ts';
+import { encodeFile, encodeText } from '../../frontend/src/features/chat/lib/body.ts';
+import { sealFile } from '../../frontend/src/features/chat/lib/chat-file.ts';
 import { commitmentOf, confirmationOf, mintEpochKey, mintFrankingKey, sealText, signRecipients } from '../../frontend/src/lib/crypto.ts';
 
 const database = process.env.QA_NOTIFY_DATABASE;

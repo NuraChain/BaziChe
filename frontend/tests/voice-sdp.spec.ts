@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { OPUS_CEILING, tuneOpus } from '../src/services/voice.sdp.ts';
+import { OPUS_CEILING, tuneOpus } from '../src/features/calls/services/voice.sdp.ts';
 
 const OFFER = [
     'v=0',

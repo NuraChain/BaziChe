@@ -5,18 +5,18 @@ import type { Notice } from '../../../backend/src/contract.ts';
 import type { GameId } from '../data/games.ts';
 import type { SoundHandle } from '../game/sound.ts';
 import { CUE_KEYS, REQUEST_TAG, chatTag, keepWords, rowTag, wordsOf } from '../lib/notice-words.ts';
-import { NOTIFICATION_ICON, sayOf, targetOf } from '../lib/notifications.ts';
-import { keepReach } from '../lib/push.ts';
+import { NOTIFICATION_ICON, sayOf, targetOf } from '../features/notifications/lib/notifications.ts';
+import { keepReach } from '../features/notifications/lib/push.ts';
 import { clearSystem, onWent, tellSystem } from '../lib/system-notice.ts';
 import { useCatalogue } from './catalogue.store.ts';
-import { useChat } from './chat.store.ts';
+import { useChat } from '../features/chat/stores/chat.store.ts';
 import { useLobby } from './lobby.store.ts';
 import { useLocale } from '../shared/i18n/locale.store.ts';
-import { useNotifications } from './notifications.store.ts';
-import { usePeople } from './people.store.ts';
+import { useNotifications } from '../features/notifications/stores/notifications.store.ts';
+import { usePeople } from '../features/social/stores/people.store.ts';
 import { useRealtime, type GameFrame } from '../shared/api/realtime.store.ts';
-import { useSettings } from './settings.store.ts';
-import { useSocial } from './social.store.ts';
+import { useSettings } from '../features/account/stores/settings.store.ts';
+import { useSocial } from '../features/social/stores/social.store.ts';
 import { useToasts } from './toasts.store.ts';
 
 export interface CuesApi

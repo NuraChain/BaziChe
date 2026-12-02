@@ -8,11 +8,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const session = { signedIn: false };
 
-vi.mock('../src/stores/session.store.ts', () => ({
+vi.mock('../src/features/account/stores/session.store.ts', () => ({
     useSession: () => ({ ready: async () => undefined, signedIn: () => session.signedIn })
 }));
 
-const { enter } = await import('../src/lib/guards.ts');
+const { enter } = await import('../src/features/account/lib/guards.ts');
 
 describe('opening the site at /', () =>
 {

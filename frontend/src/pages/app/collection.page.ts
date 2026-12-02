@@ -18,8 +18,8 @@ import { itemName } from '../../lib/shop.ts';
 import '../../locales/shop-catalogue.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
-import { useSettings } from '../../stores/settings.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
+import { useSettings } from '../../features/account/stores/settings.store.ts';
 import { useShop } from '../../stores/shop.store.ts';
 
 interface Area

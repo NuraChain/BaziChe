@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { albumRows, rowSizes } from '../src/components/chat/album-rows.ts';
-import type { Message } from '../src/data/chat.ts';
+import { albumRows, rowSizes } from '../src/features/chat/components/album-rows.ts';
+import type { Message } from '../src/features/chat/data/chat.ts';
 
 /** How an album's photos and videos stand in its grid: rows of up to three, each at its own shape. */
 

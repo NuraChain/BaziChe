@@ -6,7 +6,7 @@ import { nuraOf } from '../../../lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useCatalogue } from '../../../stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../../stores/people.store.ts';
+import { usePeople } from '../../social/stores/people.store.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import Badge from '../../../shared/ui/badge.component.ts';
 import type { Tone } from '../../../shared/ui/variants.ts';

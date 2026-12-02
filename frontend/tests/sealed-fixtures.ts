@@ -1,4 +1,4 @@
-import { encodeText } from '../src/lib/body.ts';
+import { encodeText } from '../src/features/chat/lib/body.ts';
 import type { Hex } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 

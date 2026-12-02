@@ -2,13 +2,13 @@ import { createSignal, createMemo, onMount, h, Show, componentScope } from 'azer
 
 import type { SentFile } from '../../../../backend/src/contract.ts';
 import Icon from '../../shared/icons/icon.component.ts';
-import { openSent } from '../../lib/chat-file.ts';
-import { ChatFileError, reportedFile } from '../../services/chat-files.ts';
-import type { FileFault } from '../../stores/file-loads.store.ts';
+import { openSent } from '../../features/chat/lib/chat-file.ts';
+import { ChatFileError, reportedFile } from '../../features/chat/services/chat-files.ts';
+import type { FileFault } from '../../features/chat/stores/file-loads.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { extensionOf, FILE_FAULTS, middleOf, thumbOf } from '../chat/file-parts.ts';
-import { sizeSaid } from '../chat/gist.ts';
-import LazyMediaPlayer from '../chat/lazy-media-player.component.ts';
+import { extensionOf, FILE_FAULTS, middleOf, thumbOf } from '../../features/chat/components/file-parts.ts';
+import { sizeSaid } from '../../features/chat/components/gist.ts';
+import LazyMediaPlayer from '../../features/chat/components/lazy-media-player.component.ts';
 import Spinner from '../../shared/ui/spinner.component.ts';
 
 /**

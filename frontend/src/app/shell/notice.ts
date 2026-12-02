@@ -5,7 +5,7 @@ import { runtime } from '../../lib/runtime.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { useSettings } from '../../stores/settings.store.ts';
+import { useSettings } from '../../features/account/stores/settings.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 
 export const standing = (notice: SiteNotice | null, seen: string, now: number) =>

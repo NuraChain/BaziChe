@@ -1,19 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { FileDraft } from '../src/data/chat.ts';
+import type { FileDraft } from '../src/features/chat/data/chat.ts';
 import { manualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import { openFile } from '../src/lib/chat-file.ts';
-import { heldFile } from '../src/lib/file-held.ts';
-import { setChatSource, useChat } from '../src/stores/chat.store.ts';
-import { ChatFileError, setChatFiles, type ChatFileFailure } from '../src/services/chat-files.ts';
-import { useGroups } from '../src/stores/groups.store.ts';
+import { openFile } from '../src/features/chat/lib/chat-file.ts';
+import { heldFile } from '../src/features/chat/lib/file-held.ts';
+import { setChatSource, useChat } from '../src/features/chat/stores/chat.store.ts';
+import { ChatFileError, setChatFiles, type ChatFileFailure } from '../src/features/chat/services/chat-files.ts';
+import { useGroups } from '../src/features/groups/stores/groups.store.ts';
 import { useLocale } from '../src/shared/i18n/locale.store.ts';
-import { useNotifications } from '../src/stores/notifications.store.ts';
-import { useSearch } from '../src/stores/search.store.ts';
-import { useSession } from '../src/stores/session.store.ts';
-import { useSettings } from '../src/stores/settings.store.ts';
-import { useSocial } from '../src/stores/social.store.ts';
+import { useNotifications } from '../src/features/notifications/stores/notifications.store.ts';
+import { useSearch } from '../src/features/social/stores/search.store.ts';
+import { useSession } from '../src/features/account/stores/session.store.ts';
+import { useSettings } from '../src/features/account/stores/settings.store.ts';
+import { useSocial } from '../src/features/social/stores/social.store.ts';
 import { ApiError, client, server } from './fake-api.ts';
 import '../src/locales/app-catalogue.ts';
 

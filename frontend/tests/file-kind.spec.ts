@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { judgeFile } from '../src/lib/file-kind.ts';
+import { judgeFile } from '../src/features/chat/lib/file-kind.ts';
 
 /**
  * Which files may go, read from their bytes (MS-D22): documents, text, pictures, sounds and videos;

@@ -2,13 +2,13 @@ import { createSignal, createMemo, createEffect, h, Show, For, componentScope } 
 
 import type { Person } from '../../data/person.ts';
 import Icon from '../../shared/icons/icon.component.ts';
-import { useSocial } from '../../stores/social.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
-import { useAccount } from '../../stores/account.store.ts';
+import { useSocial } from '../../features/social/stores/social.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
+import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import { usePresence } from '../../stores/presence.store.ts';
+import { usePresence } from '../../features/social/stores/presence.store.ts';
 import Avatar from '../../shared/ui/avatar.component.ts';
 import EmptyState from '../../shared/ui/empty-state.component.ts';
 import ErrorState from '../../shared/ui/error-state.component.ts';

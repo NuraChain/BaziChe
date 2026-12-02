@@ -11,7 +11,7 @@ import PersonLooks from '../../components/admin/person-looks.component.ts';
 import Said from '../../components/admin/said.component.ts';
 import type { SuspendAsk } from '../../components/admin/suspend-sheet.component.ts';
 import When from '../../shared/ui/when.component.ts';
-import PersonRecord, { type RecordPart } from '../../components/social/person-record.component.ts';
+import PersonRecord, { type RecordPart } from '../../features/social/components/person-record.component.ts';
 import Avatar from '../../shared/ui/avatar.component.ts';
 import Badge from '../../shared/ui/badge.component.ts';
 import Button from '../../shared/ui/button.component.ts';
@@ -40,7 +40,7 @@ import { shortAddress } from '../../lib/wallet.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { useSession } from '../../stores/session.store.ts';
+import { useSession } from '../../features/account/stores/session.store.ts';
 
 type Seen = AdminPerson['sessions'][number];
 

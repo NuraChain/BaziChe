@@ -16,7 +16,7 @@ vi.mock('../src/game/bed.ts', () => ({
     }
 }));
 
-vi.mock('../src/stores/voice.store.ts', async () =>
+vi.mock('../src/features/calls/stores/voice.store.ts', async () =>
 {
     const { createSignal } = await import('azerothjs');
     const [table, setTable] = createSignal<string | null>(null);
@@ -28,7 +28,7 @@ vi.mock('../src/stores/voice.store.ts', async () =>
 import type { GameId } from '../src/data/games.ts';
 import { BEDS } from '../src/game/bed-files.ts';
 import { useBed } from '../src/stores/bed.store.ts';
-import { useSettings } from '../src/stores/settings.store.ts';
+import { useSettings } from '../src/features/account/stores/settings.store.ts';
 
 const flush = async () =>
 {

@@ -5,7 +5,7 @@ import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import type { Eip1193Provider } from '../src/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
-import { useSession } from '../src/stores/session.store.ts';
+import { useSession } from '../src/features/account/stores/session.store.ts';
 import { useVault } from '../src/stores/vault.store.ts';
 import { useWallet } from '../src/stores/wallet.store.ts';
 import type { Account } from '../../backend/src/contract.ts';

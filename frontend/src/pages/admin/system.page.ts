@@ -7,7 +7,7 @@ import AdminSystemPool from '../../components/admin/admin-system-pool.component.
 import AdminSystemSettings from '../../components/admin/admin-system-settings.component.ts';
 import { useAdminSystem } from '../../stores/admin-system.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { useSession } from '../../stores/session.store.ts';
+import { useSession } from '../../features/account/stores/session.store.ts';
 
 export default function SystemPage()
 {

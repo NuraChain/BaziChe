@@ -17,7 +17,7 @@ import VaultMove, { type Deposits } from '../../components/vault/vault-move.comp
 import { GAMES } from '../../data/games.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useAccount } from '../../stores/account.store.ts';
+import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useDonations } from '../../features/donate/stores/donations.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';

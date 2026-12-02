@@ -7,7 +7,7 @@ import '../src/locales/app-catalogue.ts';
 import '../src/locales/donate-catalogue.ts';
 import { SETTLE_MS, useDonations } from '../src/features/donate/stores/donations.store.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
-import { useSession } from '../src/stores/session.store.ts';
+import { useSession } from '../src/features/account/stores/session.store.ts';
 import { useToasts } from '../src/stores/toasts.store.ts';
 import { useWallet } from '../src/stores/wallet.store.ts';
 import type { Account } from '../../backend/src/contract.ts';

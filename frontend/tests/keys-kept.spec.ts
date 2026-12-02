@@ -4,8 +4,8 @@ import { manualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import { KEYS_OF, keysOwner } from '../src/lib/key-owner.ts';
 import { useRealtime } from '../src/shared/api/realtime.store.ts';
-import { useSession } from '../src/stores/session.store.ts';
-import { useSettings } from '../src/stores/settings.store.ts';
+import { useSession } from '../src/features/account/stores/session.store.ts';
+import { useSettings } from '../src/features/account/stores/settings.store.ts';
 import { answeredUnauthorized, server } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';
 

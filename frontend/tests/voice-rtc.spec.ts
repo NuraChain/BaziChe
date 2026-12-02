@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
-import type { Codec, Heard, RelayKit } from '../src/services/voice.relay.ts';
-import { LIMIT, WATCH_MS, createVoiceCall, patienceFor, type PeerLink, type VoiceJoin, type VoiceSignal } from '../src/services/voice.rtc.ts';
+import type { Codec, Heard, RelayKit } from '../src/features/calls/services/voice.relay.ts';
+import { LIMIT, WATCH_MS, createVoiceCall, patienceFor, type PeerLink, type VoiceJoin, type VoiceSignal } from '../src/features/calls/services/voice.rtc.ts';
 
 interface Line
 {

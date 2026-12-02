@@ -1,35 +1,19 @@
 import type { PageRoute } from '@azerothjs/kit';
 
 import { chunk } from '../lib/chunks.ts';
-import { enter, firstSection, requireAbility, requireAnonymous, requireSession, requireStaff, signedOutPerson } from '../lib/guards.ts';
+import { firstSection, requireAbility, requireSession, requireStaff } from '../features/account/lib/guards.ts';
 import { defineMeta } from '../lib/route-meta.ts';
 import { supportAppRoutes } from '../features/support/routes.ts';
+import { accountAppRoutes, accountRoutes } from '../features/account/routes.ts';
+import { socialAppRoutes, socialRoutes } from '../features/social/routes.ts';
+import { chatAppRoutes } from '../features/chat/routes.ts';
+import { channelsAppRoutes } from '../features/channels/routes.ts';
+import { groupsAppRoutes } from '../features/groups/routes.ts';
+import { notificationsAppRoutes } from '../features/notifications/routes.ts';
 
 export const routes: PageRoute[] = [
-    {
-        path: '/',
-        lazy: chunk(() => import('../pages/onboarding.page.ts')),
-        render: 'client',
-        guard: enter
-    },
-    {
-        path: '/onboarding',
-        lazy: chunk(() => import('../pages/onboarding.page.ts')),
-        render: 'client',
-        guard: requireAnonymous
-    },
-    {
-        path: '/sign-in',
-        lazy: chunk(() => import('../pages/sign-in.page.ts')),
-        render: 'client',
-        guard: requireAnonymous
-    },
-    {
-        path: '/people/:handle',
-        lazy: chunk(() => import('../pages/public-person.page.ts')),
-        render: 'client',
-        guard: signedOutPerson
-    },
+    ...accountRoutes,
+    ...socialRoutes,
     {
         path: '/admin',
         lazy: chunk(() => import('../components/admin/admin-shell.component.ts')),
@@ -70,27 +54,20 @@ export const routes: PageRoute[] = [
             { path: 'games/:slug/create', lazy: chunk(() => import('../pages/app/create-game.page.ts')), meta: defineMeta({ title: 'create.title', tab: 'games', parent: '/app/games/:slug' }) },
             { path: 'play/:id/invite/:token', lazy: chunk(() => import('../pages/app/play.page.ts')), meta: defineMeta({ tab: 'games', parent: '/app/games', immersive: true }) },
             { path: 'play/:id', lazy: chunk(() => import('../pages/app/play.page.ts')), meta: defineMeta({ tab: 'games', parent: '/app/games', immersive: true }) },
-            { path: 'friends', lazy: chunk(() => import('../pages/app/friends.page.ts')), meta: defineMeta({ title: 'app.nav.friends', tab: 'friends' }) },
-            { path: 'people/:handle', lazy: chunk(() => import('../pages/app/person.page.ts')), meta: defineMeta({ tab: 'friends', parent: '/app/friends' }) },
-            { path: 'chats', lazy: chunk(() => import('../pages/app/chats.page.ts')), meta: defineMeta({ title: 'app.nav.chats', tab: 'chats', messenger: true }) },
-            { path: 'chats/:id', lazy: chunk(() => import('../pages/app/chat.page.ts')), meta: defineMeta({ tab: 'chats', parent: '/app/chats', immersive: true, messenger: true }) },
-            { path: 'channels/:slug', lazy: chunk(() => import('../pages/app/channel.page.ts')), meta: defineMeta({ tab: 'chats', parent: '/app/chats' }) },
-            { path: 'groups/:id', lazy: chunk(() => import('../pages/app/group.page.ts')), meta: defineMeta({ tab: 'friends', parent: '/app/friends' }) },
-            { path: 'g/:token', lazy: chunk(() => import('../pages/app/group-link.page.ts')), meta: defineMeta({ title: 'groups.linkPageHead', tab: 'friends', parent: '/app/friends' }) },
+            ...socialAppRoutes,
+            ...chatAppRoutes,
+            ...channelsAppRoutes,
+            ...groupsAppRoutes,
             { path: 'leaderboard', lazy: chunk(() => import('../pages/app/leaderboard.page.ts')), meta: defineMeta({ title: 'app.nav.leaderboard', tab: 'leaderboard' }) },
-            { path: 'discover', lazy: chunk(() => import('../pages/app/discover.page.ts')), meta: defineMeta({ title: 'app.nav.discover', tab: 'discover' }) },
             { path: 'shop', lazy: chunk(() => import('../pages/app/shop.page.ts')), meta: defineMeta({ title: 'shop.title', tab: 'shop' }) },
             { path: 'shop/collection', lazy: chunk(() => import('../pages/app/collection.page.ts')), meta: defineMeta({ title: 'shop.collection.title', tab: 'shop', parent: '/app/shop' }) },
             { path: 'shop/lab', lazy: chunk(() => import('../pages/app/lab.page.ts')), meta: defineMeta({ title: 'shop.lab.title', tab: 'shop', parent: '/app/shop' }) },
-            { path: 'search', lazy: chunk(() => import('../pages/app/search.page.ts')), meta: defineMeta({ title: 'app.nav.search', tab: 'search' }) },
-            { path: 'notifications', lazy: chunk(() => import('../pages/app/notifications.page.ts')), meta: defineMeta({ title: 'app.nav.notifications', tab: 'notifications', parent: '/app' }) },
-            { path: 'me', lazy: chunk(() => import('../pages/app/me.page.ts')), meta: defineMeta({ title: 'app.nav.profile', tab: 'me' }) },
+            ...notificationsAppRoutes,
+            ...accountAppRoutes,
             { path: 'me/nfts', lazy: chunk(() => import('../pages/app/nfts.page.ts')), meta: defineMeta({ title: 'nfts.title', tab: 'me', parent: '/app/me' }) },
             { path: 'me/wallet', lazy: chunk(() => import('../pages/app/wallet.page.ts')), meta: defineMeta({ title: 'vault.title', tab: 'me', parent: '/app/me' }) },
             { path: 'me/wallet/check/:id', lazy: chunk(() => import('../pages/app/check.page.ts')), meta: defineMeta({ title: 'fair.title', tab: 'me', parent: '/app/me/wallet' }) },
             ...supportAppRoutes,
-            { path: 'me/settings', lazy: chunk(() => import('../pages/app/settings.page.ts')), meta: defineMeta({ title: 'app.nav.settings', tab: 'settings', parent: '/app/me' }) },
-            { path: 'me/devices', lazy: chunk(() => import('../pages/app/devices.page.ts')), meta: defineMeta({ title: 'devices.title', tab: 'settings', parent: '/app/me/settings' }) },
             { path: '*rest', lazy: chunk(() => import('./pages/missing.page.ts')), meta: defineMeta({ title: 'page.missing.title' }) }
         ]
     }

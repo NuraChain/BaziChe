@@ -5,7 +5,7 @@ import { nuraOf } from '../../lib/nura.ts';
 import { shortAddress } from '../../lib/wallet.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useMarkets } from '../../stores/markets.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import { useRealtime } from '../../shared/api/realtime.store.ts';
 import FeatureOff from '../app/feature-off.component.ts';
 import Button from '../../shared/ui/button.component.ts';

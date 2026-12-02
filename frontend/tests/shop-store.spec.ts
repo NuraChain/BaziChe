@@ -7,7 +7,7 @@ import type { Eip1193Provider } from '../src/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import '../src/locales/shop-catalogue.ts';
 import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
-import { useSession } from '../src/stores/session.store.ts';
+import { useSession } from '../src/features/account/stores/session.store.ts';
 import { SETTLE_MS, useShop } from '../src/stores/shop.store.ts';
 import { useToasts } from '../src/stores/toasts.store.ts';
 import { useWallet } from '../src/stores/wallet.store.ts';

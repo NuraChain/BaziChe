@@ -36,8 +36,8 @@ import { runtime } from '../../lib/runtime.ts';
 import { useBoard, type EventBatch } from '../../stores/match.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { useSettings } from '../../stores/settings.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { useSettings } from '../../features/account/stores/settings.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import type { MatchView } from '../../shared/api/api.ts';
 import type { Staked } from './boards.ts';
 

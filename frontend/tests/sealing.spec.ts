@@ -3,12 +3,12 @@ import { describe, it, expect, beforeEach, afterAll, afterEach } from 'vitest';
 import { recipientList } from '../../backend/src/contract.ts';
 import { setKeyStore } from '../src/lib/device-keys.ts';
 import { currentEpoch, forgetSigners } from '../src/lib/sealing.ts';
-import { forgetArchive } from '../src/services/chat.source.ts';
-import { createApiSource, type ChatScope } from '../src/services/chat.source.ts';
+import { forgetArchive } from '../src/features/chat/services/chat.source.ts';
+import { createApiSource, type ChatScope } from '../src/features/chat/services/chat.source.ts';
 import { manualClock } from '../src/lib/clock.ts';
 import { resetRuntime, runtime, setRuntime } from '../src/lib/runtime.ts';
 import type { ChatMessage } from '../src/shared/api/api.ts';
-import type { Message } from '../src/data/chat.ts';
+import type { Message } from '../src/features/chat/data/chat.ts';
 import { server, fixtureDevice } from './fake-api.ts';
 import { heldKeyStore, makeDevice, TEST_ACCOUNTS, type TestDevice } from './keys.ts';
 

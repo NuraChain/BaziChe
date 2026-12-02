@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { Gate } from '../src/services/voice.gate.ts';
+import { Gate } from '../src/features/calls/services/voice.gate.ts';
 
 const RATE = 48_000;
 

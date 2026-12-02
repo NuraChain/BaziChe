@@ -17,17 +17,17 @@ import type { Person } from '../../data/person.ts';
 import Icon from '../../shared/icons/icon.component.ts';
 import type { IconName } from '../../shared/icons/registry.ts';
 import { findGame } from '../../lib/find-game.ts';
-import { aboutPerson } from '../../lib/person-menu.ts';
+import { aboutPerson } from '../../features/social/lib/person-menu.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useConnection } from '../../shared/api/connection.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { useNotifications } from '../../stores/notifications.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
-import { usePresence } from '../../stores/presence.store.ts';
+import { useNotifications } from '../../features/notifications/stores/notifications.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
+import { usePresence } from '../../features/social/stores/presence.store.ts';
 import { useRecord } from '../../stores/record.store.ts';
-import { useSocial } from '../../stores/social.store.ts';
+import { useSocial } from '../../features/social/stores/social.store.ts';
 
 const RESULT_ICON: Record<MatchHistoryEntry['result'], IconName> = {
     won: 'trophy',

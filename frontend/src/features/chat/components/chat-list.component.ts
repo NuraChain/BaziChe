@@ -1,0 +1,345 @@
+import { createMemo, createSignal, onMount, createEffect, h, Show, Switch, For, Match, componentScope } from 'azerothjs';
+
+import type { GameId } from '../../../data/games.ts';
+
+import type { MenuPoint } from './actions.ts';
+import LazyCallHistory from '../../calls/components/lazy-call-history.component.ts';
+import ChannelList from '../../channels/components/channel-list.component.ts';
+import ChatActions from './chat-actions.component.ts';
+import ChatListItem from './chat-list-item.component.ts';
+import { gameNameOf, groupNameOf, titleOf } from './chat-title.ts';
+import ConversationMenu from './conversation-menu.component.ts';
+import EmptyState from '../../../shared/ui/empty-state.component.ts';
+import IconButton from '../../../shared/ui/icon-button.component.ts';
+import LoadMore from '../../../shared/ui/load-more.component.ts';
+import SearchInput from '../../../shared/ui/search-input.component.ts';
+import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Tabs from '../../../shared/ui/tabs.component.ts';
+import { flip, motion, type MotionKit } from '../../../lib/motion.ts';
+import { runtime } from '../../../lib/runtime.ts';
+import { FIRST_TAB, SEARCH_FIELD, keyboardTo } from '../../../lib/way-back.ts';
+import { fold } from '../../../services/search.service.ts';
+import { useDevice } from '../../../stores/device.store.ts';
+import { usePeople } from '../../social/stores/people.store.ts';
+import { useChat } from '../stores/chat.store.ts';
+import { useCatalogue } from '../../../stores/catalogue.store.ts';
+import { useLocale } from '../../../shared/i18n/locale.store.ts';
+import { useOverlay } from '../../../stores/overlay.store.ts';
+import { useChannels } from '../../channels/stores/channels.store.ts';
+import { useGroups } from '../../groups/stores/groups.store.ts';
+
+const kept = { tab: 'all', scroll: 0 };
+
+const MINUTE_MS = 60_000;
+
+export default function ChatList(props: { active?: string; pane?: boolean; folded?: boolean; class?: string } = {})
+{
+    return componentScope(() =>
+    {
+        const locale = useLocale();
+        const catalogue = useCatalogue();
+        const chat = useChat();
+        const overlay = useOverlay();
+        const groups = useGroups();
+        const channels = useChannels();
+        const people = usePeople();
+        const device = useDevice();
+
+        const gameName = (game: GameId) => locale.t(catalogue.byId(game).nameKey);
+        const pane = createMemo(() => props.pane === true);
+        const folded = createMemo(() => props.folded === true);
+        const searching = createMemo(() => !folded());
+        const [tab, setTab] = createSignal(props.pane === true ? kept.tab : 'all');
+        const [query, setQuery] = createSignal('');
+        const [menu, setMenu] = createSignal(null as { id: string; at: MenuPoint } | null);
+        /** What a row's time is measured against: a line of today says its time until midnight, then its weekday. */
+        const [now, setNow] = createSignal(runtime().clock.now());
+        let scroller: HTMLElement | null = null;
+
+        let rows: HTMLElement | null = null;
+
+        let kit: MotionKit | null = null;
+
+        const tops = new Map<string, number>();
+
+        const hold = () =>
+        {
+            kept.scroll = scroller?.scrollTop ?? kept.scroll;
+        };
+        onMount(() => {
+            void motion().then((loaded) => kit = loaded).catch(() => undefined);
+
+            const untick = runtime().clock.every(MINUTE_MS, () => setNow.set(runtime().clock.now()));
+
+            if (scroller === null)
+            {
+                return untick;
+            }
+            scroller.scrollTop = kept.scroll;
+            scroller.addEventListener('scroll', hold, { passive: true });
+            return () =>
+            {
+                untick();
+                scroller?.removeEventListener('scroll', hold);
+            };
+        });
+        const choose = (id: string) =>
+        {
+            setTab.set(id);
+            if (pane())
+            {
+                kept.tab = id;
+            }
+        };
+        const all = createMemo(() => chat.conversations());
+        const loading = createMemo(() => chat.listLoading() && all().length === 0);
+        const failed = createMemo(() => chat.listError() !== null);
+        const lost = createMemo(() => failed() && all().length === 0);
+        const mine = createMemo(() => chat.me());
+        const needle = createMemo(() => folded() ? '' : fold(query()));
+        const filtered = createMemo(() => (() =>
+        {
+            const byTab = all().filter((conversation) => { const tabNow = tab(); return folded() || tabNow === 'all'
+                || (tabNow === 'direct' && conversation.kind === 'direct')
+                || (tabNow === 'groups' && conversation.kind === 'group')
+                || (tabNow === 'games' && conversation.kind === 'game'); });
+            const matched = needle() === ''
+                ? byTab
+                : byTab.filter((conversation) =>
+                {
+                    const last = chat.lastOf(conversation.id);
+                    return fold(locale.text(titleOf(conversation, mine(), people.byHandle, { group: groupNameOf(conversation, groups.byId), game: gameNameOf(conversation, gameName) }))).includes(needle())
+                        || (last !== undefined && fold(locale.text(last.text)).includes(needle()));
+                });
+            return [...matched].sort((a, b) =>
+            {
+                const pinA = chat.pinned(a.id);
+                const pinB = chat.pinned(b.id);
+                if (pinA !== pinB)
+                {
+                    return pinA ? -1 : 1;
+                }
+                return (chat.lastOf(b.id)?.at ?? 0) - (chat.lastOf(a.id)?.at ?? 0);
+            });
+        })());
+        const none = createMemo(() => filtered().length === 0);
+        const older = createMemo(() => chat.hasMoreConversations() && query() === '' && !folded());
+        const quietly = createMemo(() => none() && !folded());
+        const nothingYet = createMemo(() => quietly() && all().length === 0);
+        const nothingFound = createMemo(() => quietly() && all().length > 0 && needle() !== '');
+        const nothingHere = createMemo(() => quietly() && all().length > 0 && needle() === '');
+        let head: HTMLElement | null = null;
+
+        const clearSearch = () =>
+        {
+            keyboardTo(head, SEARCH_FIELD);
+            setQuery.set('');
+        };
+
+        const showEveryChat = () =>
+        {
+            keyboardTo(head, FIRST_TAB);
+            choose('all');
+        };
+        const failedQuietly = createMemo(() => lost() && !folded());
+        const failedFolded = createMemo(() => lost() && folded());
+        createEffect(() => {
+            const order = filtered().map((conversation) => conversation.id).join('|');
+
+            if (order !== '')
+            {
+                requestAnimationFrame(() => (rows === null ? undefined : flip(rows, tops, kit, device.reducedMotion())));
+            }
+        });
+        const items = createMemo(() => [
+            { id: 'all', label: locale.t('chats.tab.all'), count: chat.totalUnread() },
+            { id: 'direct', label: locale.t('chats.tab.direct') },
+            { id: 'groups', label: locale.t('chats.tab.groups') },
+            { id: 'games', label: locale.t('chats.tab.games') },
+            { id: 'channels', label: locale.t('chats.tab.channels'), count: channels.unread() },
+            { id: 'calls', label: locale.t('chats.tab.calls') }
+        ]);
+        /** The Channels tab draws the channels instead of the rooms, and Calls the calls; a folded list keeps the rooms. */
+        const channelled = createMemo(() => tab() === 'channels' && !folded());
+        const called = createMemo(() => tab() === 'calls' && !folded());
+        const roomed = createMemo(() => !channelled() && !called());
+
+        return h('div', { class: () => [ 'flex min-h-0 flex-col', props.class ?? '' ].filter(Boolean).join(' ') },
+            Show({
+                get when() { return searching(); },
+                children: () => h('div',
+                    { ref: (element: HTMLDivElement) => head = element, class: () => pane() ? 'shrink-0 px-3' : '' },
+                    SearchInput({
+                        get value() { return query(); },
+                        onInput: (value) => setQuery.set(value),
+                        get placeholder() { return locale.t('chats.search'); },
+                        get label() { return locale.t('chats.search'); },
+                        class: 'mb-3'
+                    }),
+                    Tabs({
+                        get items() { return items(); },
+                        get value() { return tab(); },
+                        get label() { return locale.t('app.nav.chats'); },
+                        class: 'mb-2',
+                        get onChange() { return choose; }
+                    })
+                )
+            }),
+            Show({
+                get when() { return channelled(); },
+                children: () => h('div', { class: () => pane() ? 'min-h-0 flex-1 overflow-y-auto' : '' },
+                    ChannelList({ get pane() { return pane(); } })
+                )
+            }),
+            Show({
+                get when() { return called(); },
+                children: () => h('div', { class: () => pane() ? 'min-h-0 flex-1 overflow-y-auto' : '' },
+                    LazyCallHistory({ get pane() { return pane(); } })
+                )
+            }),
+            h('div',
+                {
+                    ref: (element: HTMLDivElement) => scroller = pane() ? element : null,
+                    class: () => [ pane() ? 'min-h-0 flex-1 overflow-y-auto px-2 pb-3' : '', roomed() ? '' : 'hidden' ].filter(Boolean).join(' ')
+                },
+                Switch({
+                    fallback: () => [
+                        h('ul',
+                            {
+                                ref: (element: HTMLUListElement) => rows = element,
+                                class: () => folded()
+                                    ? 'flex flex-col items-center gap-1'
+                                    : pane()
+                                        ? 'flex flex-col gap-0.5'
+                                        : 'flex flex-col divide-y divide-line rounded-panel border border-line bg-field px-1.5',
+                                'aria-label': () => locale.t('app.nav.chats')
+                            },
+                            For({
+                                get each() { return filtered(); },
+                                key: (conversation) => conversation.id,
+                                children: (conversation) => h('li', { 'data-flip': () => conversation().id },
+                                    ChatListItem({
+                                        get conversation() { return conversation(); },
+                                        get me() { return mine(); },
+                                        get now() { return now(); },
+                                        get active() { return conversation().id === props.active; },
+                                        get folded() { return folded(); },
+                                        onHold: () => overlay.open(
+                                            ChatActions,
+                                            { conversationId: conversation().id },
+                                            { label: locale.t('chats.actions') }
+                                        ),
+                                        onMenu: (at: MenuPoint) => setMenu.set({ id: conversation().id, at }),
+                                        get menued() { return menu()?.id === conversation().id; }
+                                    })
+                                )
+                            })
+                        ),
+                        Show({
+                            get when() { return older(); },
+                            children: () => LoadMore({
+                                get label() { return locale.t('chats.older'); },
+                                get loading() { return chat.listLoading(); },
+                                class: 'pt-3',
+                                onMore: () => chat.moreConversations()
+                            })
+                        })
+                    ],
+                    children: () => [
+                        Match({
+                            get when() { return loading(); },
+                            children: () => h('ul',
+                                {
+                                    class: 'flex flex-col gap-0.5',
+                                    'aria-busy': 'true',
+                                    'data-reading': true,
+                                    'aria-label': () => locale.t('common.loading')
+                                },
+                                For({
+                                    get each() { return [0, 1, 2, 3, 4]; },
+                                    key: (row) => row,
+                                    children: (row) => h('li', { class: 'flex items-center gap-3 rounded-tile px-3 py-3' },
+                                        Skeleton({ class: 'h-11 w-11 shrink-0 rounded-full' }),
+                                        Show({
+                                            get when() { return searching(); },
+                                            children: () => h('span', { class: 'flex min-w-0 flex-1 flex-col gap-2' },
+                                                Skeleton({ class: 'h-3.5 w-32' }),
+                                                Skeleton({
+                                                    get class() { return row() % 2 === 0 ? 'h-3 w-56' : 'h-3 w-40'; }
+                                                })
+                                            )
+                                        })
+                                    )
+                                })
+                            )
+                        }),
+                        Match({
+                            get when() { return failedFolded(); },
+                            children: () => h('div', { class: 'flex justify-center py-3' },
+                                IconButton({
+                                    icon: 'refresh',
+                                    get label() { return locale.t('chats.loadFailed'); },
+                                    variant: 'ghost',
+                                    tipSide: 'end',
+                                    onClick: () => void chat.refresh()
+                                })
+                            )
+                        }),
+                        Match({
+                            get when() { return failedQuietly(); },
+                            children: () => EmptyState({
+                                icon: 'refresh',
+                                get title() { return locale.t('chats.loadFailed'); },
+                                get lead() { return locale.t('chats.loadFailedLead'); },
+                                get action() { return locale.t('common.retry'); },
+                                onAction: () => void chat.refresh(),
+                                class: 'py-10'
+                            })
+                        }),
+                        Match({
+                            get when() { return nothingYet(); },
+                            children: () => EmptyState({
+                                icon: 'chats',
+                                get title() { return locale.t('chats.empty'); },
+                                get lead() { return locale.t('chats.emptyLead'); },
+                                get action() { return locale.t('app.nav.friends'); },
+                                to: '/app/friends',
+                                class: 'py-10'
+                            })
+                        }),
+                        Match({
+                            get when() { return nothingFound(); },
+                            children: () => EmptyState({
+                                icon: 'search',
+                                get title() { return locale.t('search.empty', { query: query().trim() }); },
+                                get action() { return locale.t('search.clearQuery'); },
+                                wayBack: true,
+                                get onAction() { return clearSearch; },
+                                class: 'py-10'
+                            })
+                        }),
+                        Match({
+                            get when() { return nothingHere(); },
+                            children: () => EmptyState({
+                                icon: 'chats',
+                                get title() { return locale.t('chats.emptyFiltered'); },
+                                get action() { return locale.t('chats.showAll'); },
+                                wayBack: true,
+                                get onAction() { return showEveryChat; },
+                                class: 'py-10'
+                            })
+                        })
+                    ]
+                })
+            ),
+            Show({
+                get when() { return menu(); },
+                children: (open) => ConversationMenu({
+                    get conversationId() { return open().id; },
+                    get at() { return open().at; },
+                    onClose: () => setMenu.set(null)
+                })
+            })
+        );
+    });
+}

@@ -5,7 +5,7 @@ import { runtime } from '../lib/runtime.ts';
 import { whyRefused } from '../lib/open-table.ts';
 import { REFUSAL_OF, readyToSend, type SendRefusal } from '../lib/wallet-call.ts';
 import type { MessageKey } from '../locales/en.ts';
-import { useAccount } from './account.store.ts';
+import { useAccount } from '../features/account/stores/account.store.ts';
 import { useRealtime } from '../shared/api/realtime.store.ts';
 import { useWallet } from './wallet.store.ts';
 

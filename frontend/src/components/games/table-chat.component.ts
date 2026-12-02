@@ -2,34 +2,34 @@ import { untrack, createMemo, createSignal, createEffect, onMount, h, Show, For,
 
 import Rail from '../../shared/ui/rail.component.ts';
 import { attachStick, centreOn } from '../../lib/stick.ts';
-import { threadRows } from '../../lib/thread.ts';
+import { threadRows } from '../../features/chat/lib/thread.ts';
 import { sendBlockOf } from '../../lib/seal-state.ts';
 import { haptic } from '../../lib/haptics.ts';
-import { aboutPerson } from '../../lib/person-menu.ts';
-import { sealSentenceOf } from '../chat/chat-title.ts';
-import SealNotice from '../chat/seal-notice.component.ts';
-import QuietNote from '../chat/quiet-note.component.ts';
-import DayDivider from '../chat/day-divider.component.ts';
-import MessageBubble from '../chat/message-bubble.component.ts';
-import MessageMenu from '../chat/message-menu.component.ts';
-import { deleteAsked, type LineHandlers, type MenuPoint } from '../chat/actions.ts';
-import Composer from '../chat/composer.component.ts';
+import { aboutPerson } from '../../features/social/lib/person-menu.ts';
+import { sealSentenceOf } from '../../features/chat/components/chat-title.ts';
+import SealNotice from '../../features/chat/components/seal-notice.component.ts';
+import QuietNote from '../../features/chat/components/quiet-note.component.ts';
+import DayDivider from '../../features/chat/components/day-divider.component.ts';
+import MessageBubble from '../../features/chat/components/message-bubble.component.ts';
+import MessageMenu from '../../features/chat/components/message-menu.component.ts';
+import { deleteAsked, type LineHandlers, type MenuPoint } from '../../features/chat/components/actions.ts';
+import Composer from '../../features/chat/components/composer.component.ts';
 import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
 import ChessMoves from './chess-moves.component.ts';
-import type { Message } from '../../data/chat.ts';
-import { gistOf } from '../chat/gist.ts';
+import type { Message } from '../../features/chat/data/chat.ts';
+import { gistOf } from '../../features/chat/components/gist.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { ludoOf } from '../../data/match.ts';
-import { usePeople } from '../../stores/people.store.ts';
-import { useChat } from '../../stores/chat.store.ts';
-import { useDevices } from '../../stores/devices.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
+import { useChat } from '../../features/chat/stores/chat.store.ts';
+import { useDevices } from '../../features/account/stores/devices.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useBoard } from '../../stores/match.store.ts';
 import { useSeal } from '../../stores/seal.store.ts';
-import { useSocial } from '../../stores/social.store.ts';
+import { useSocial } from '../../features/social/stores/social.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import { LOUDEST, useVoice } from '../../stores/voice.store.ts';
+import { LOUDEST, useVoice } from '../../features/calls/stores/voice.store.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import Avatar from '../../shared/ui/avatar.component.ts';
 import Badge from '../../shared/ui/badge.component.ts';
@@ -311,7 +311,7 @@ export default function TableChat(props: {
 
         const actions = (message: Message, pick?: boolean) =>
         {
-            void import('../chat/message-actions.component.ts').then((module) => overlay.open(
+            void import('../../features/chat/components/message-actions.component.ts').then((module) => overlay.open(
                 module.default,
                 { message, me: lobby.me(), pick: pick === true, onReact: (emoji: string) => react(message, emoji), ...handlersOf(message) },
                 { label: locale.t('chat.messageActions') }

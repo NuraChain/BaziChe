@@ -4,7 +4,7 @@ import ConnectionBanner from './connection-banner.component.ts';
 import LookingStrip from './looking-strip.component.ts';
 import NoticeStrip from './notice-strip.component.ts';
 import NotifyAskStrip from './notify-ask-strip.component.ts';
-import { callBar } from '../../stores/call-bar.ts';
+import { callBar } from '../../features/calls/stores/call-bar.ts';
 
 export default function Strips()
 {

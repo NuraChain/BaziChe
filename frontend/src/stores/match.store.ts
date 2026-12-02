@@ -19,7 +19,7 @@ export const NO_EVENTS: EventBatch = { seq: 0, id: '', events: [], live: false, 
 export const OPENING_MS = 10_000;
 import { ludoOf } from '../data/match.ts';
 import { runOf } from '../game/stage/feed.ts';
-import { useAccount } from './account.store.ts';
+import { useAccount } from '../features/account/stores/account.store.ts';
 import { refusalOf } from '../lib/refusal.ts';
 import { runtime } from '../lib/runtime.ts';
 import { useLocale } from '../shared/i18n/locale.store.ts';

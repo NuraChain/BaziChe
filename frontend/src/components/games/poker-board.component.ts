@@ -32,12 +32,12 @@ import { createStage } from '../../game/stage/stage.ts';
 import { lazyVfx } from '../../game/vfx/lazy.ts';
 import { useBoard, type EventBatch } from '../../stores/match.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
-import { useSettings } from '../../stores/settings.store.ts';
+import { useSettings } from '../../features/account/stores/settings.store.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { turnChime } from './table-cues.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import type { MatchView } from '../../shared/api/api.ts';
 import type { Staked } from './boards.ts';
 

@@ -4,7 +4,7 @@ import { client, type ChainProfile } from '../shared/api/api.ts';
 import { runtime } from '../lib/runtime.ts';
 import type { WalletFailure } from '../lib/wallet.ts';
 import type { MessageKey } from '../locales/en.ts';
-import { useAccount } from './account.store.ts';
+import { useAccount } from '../features/account/stores/account.store.ts';
 import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useWallet } from './wallet.store.ts';
 

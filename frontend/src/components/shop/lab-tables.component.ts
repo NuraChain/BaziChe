@@ -5,7 +5,7 @@ import type { Collection } from '../../game/looks/table.ts';
 import { createVoices, type SoundHandle } from '../../game/sound.ts';
 import type { Voiced } from '../../game/sound-files.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { useSettings } from '../../stores/settings.store.ts';
+import { useSettings } from '../../features/account/stores/settings.store.ts';
 import Button from '../../shared/ui/button.component.ts';
 import SectionHeading from '../../shared/ui/section-heading.component.ts';
 import LabBackgammon from './lab-backgammon.component.ts';

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { forgetPrimedVoice, primeVoice, setPrimedVoice, takePrimedVoice } from '../src/lib/primed-voice.ts';
+import { forgetPrimedVoice, primeVoice, setPrimedVoice, takePrimedVoice } from '../src/features/calls/lib/primed-voice.ts';
 import { isWebKit } from '../src/lib/webkit.ts';
-import { useSettings } from '../src/stores/settings.store.ts';
+import { useSettings } from '../src/features/account/stores/settings.store.ts';
 
 /**
  * The microphone a call will use, asked for inside the press that places, answers or joins it: WebKit

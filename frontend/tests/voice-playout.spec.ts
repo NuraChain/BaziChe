@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { Playout } from '../src/services/voice.playout.ts';
+import { Playout } from '../src/features/calls/services/voice.playout.ts';
 
 const RATE = 48_000;
 

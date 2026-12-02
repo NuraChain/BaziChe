@@ -3,14 +3,14 @@ import { onCleanup, untrack, createSignal, createEffect, createMemo, h, Show, co
 
 import type { TableSeat } from '../../shared/api/api.ts';
 import Icon from '../../shared/icons/icon.component.ts';
-import { aboutPerson } from '../../lib/person-menu.ts';
+import { aboutPerson } from '../../features/social/lib/person-menu.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { useAccount } from '../../stores/account.store.ts';
+import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePresence } from '../../stores/presence.store.ts';
-import { useVoice } from '../../stores/voice.store.ts';
+import { usePresence } from '../../features/social/stores/presence.store.ts';
+import { useVoice } from '../../features/calls/stores/voice.store.ts';
 import Avatar from '../../shared/ui/avatar.component.ts';
 import IconButton from '../../shared/ui/icon-button.component.ts';
 

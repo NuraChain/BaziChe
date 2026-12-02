@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
-import { createResampler } from '../src/services/voice.resample.ts';
-import { framed } from '../src/services/voice.relay.ts';
+import { createResampler } from '../src/features/calls/services/voice.resample.ts';
+import { framed } from '../src/features/calls/services/voice.relay.ts';
 
 const tone = (hz: number, rate: number, length: number, level = 0.5) =>
     Float32Array.from({ length }, (_, at) => level * Math.sin(2 * Math.PI * hz * at / rate));

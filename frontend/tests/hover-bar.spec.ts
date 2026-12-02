@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { fitBar, roomBeside } from '../src/lib/hover-bar.ts';
+import { fitBar, roomBeside } from '../src/features/chat/lib/hover-bar.ts';
 
 const row = { x: 0, y: 100, width: 800, height: 60 };
 

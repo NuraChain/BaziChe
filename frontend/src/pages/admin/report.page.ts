@@ -18,7 +18,7 @@ import Skeleton from '../../shared/ui/skeleton.component.ts';
 import type { GameId } from '../../data/games.ts';
 import Icon from '../../shared/icons/icon.component.ts';
 import { attempt } from '../../lib/attempt.ts';
-import { decodeDisclosed, decodeFile, decodeVoice } from '../../lib/body.ts';
+import { decodeDisclosed, decodeFile, decodeVoice } from '../../features/chat/lib/body.ts';
 import { createGuesses, type Guess } from '../../lib/guess.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { CATEGORY_WORDS, handleParts, ROLE_IN, STATUS_WORDS, whyStaffRefused } from '../../lib/staff-words.ts';
@@ -27,7 +27,7 @@ import type { MessageKey } from '../../locales/en.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useReports } from '../../stores/reports.store.ts';
-import { useSession } from '../../stores/session.store.ts';
+import { useSession } from '../../features/account/stores/session.store.ts';
 
 const RESULT_WORDS: Readonly<Record<string, MessageKey>> = {
     won: 'history.result.won',

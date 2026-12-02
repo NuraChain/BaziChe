@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { decodeDisclosed, decodeEdit, decodeReaction, decodeText, encodeEdit, encodeReaction, encodeText, isEmoji } from '../src/lib/body.ts';
-import { parseInline, parseMarkdown, plainOf, safeHref } from '../src/lib/markdown.ts';
+import { decodeDisclosed, decodeEdit, decodeReaction, decodeText, encodeEdit, encodeReaction, encodeText, isEmoji } from '../src/features/chat/lib/body.ts';
+import { parseInline, parseMarkdown, plainOf, safeHref } from '../src/features/chat/lib/markdown.ts';
 
 describe('inline formatting, the way Discord reads it', () =>
 {

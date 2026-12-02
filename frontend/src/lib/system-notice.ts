@@ -1,4 +1,4 @@
-import { WORKER, currentSubscription } from './push.ts';
+import { WORKER, currentSubscription } from '../features/notifications/lib/push.ts';
 
 export interface SystemNotice
 {

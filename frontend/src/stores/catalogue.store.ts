@@ -8,7 +8,7 @@ import { runtime } from '../lib/runtime.ts';
 import { seatsByDefault } from '../../../backend/src/contract.ts';
 import { teamsOf } from '../../../backend/src/contract.ts';
 import { useRealtime } from '../shared/api/realtime.store.ts';
-import { useSettings } from './settings.store.ts';
+import { useSettings } from '../features/account/stores/settings.store.ts';
 
 /**
  * How busy each game is, COUNTED.

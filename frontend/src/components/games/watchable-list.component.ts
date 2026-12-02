@@ -6,7 +6,7 @@ import AvatarGroup from '../../shared/ui/avatar-group.component.ts';
 import { playerName } from '../../lib/player-name.ts';
 import { client } from '../../shared/api/api.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
 import type { GameId } from '../../data/games.ts';
 
 /**

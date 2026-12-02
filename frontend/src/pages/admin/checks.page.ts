@@ -22,7 +22,7 @@ import { whyStaffRefused } from '../../lib/staff-words.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import { useSession } from '../../stores/session.store.ts';
+import { useSession } from '../../features/account/stores/session.store.ts';
 
 interface Tail
 {

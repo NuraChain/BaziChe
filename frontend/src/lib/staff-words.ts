@@ -8,7 +8,7 @@ import type { StaffLog } from '../../../backend/src/contract.ts';
 import { GAMES } from '../data/games.ts';
 import type { MessageKey } from '../locales/en.ts';
 import type { LocaleApi } from '../shared/i18n/locale.store.ts';
-import { handleParts } from './handle-parts.ts';
+import { handleParts } from '../features/social/lib/handle-parts.ts';
 import { nuraOf } from './nura.ts';
 import { collectionName, itemName } from './shop.ts';
 import { shortAddress } from './wallet.ts';

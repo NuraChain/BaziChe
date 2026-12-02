@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { searchedWords, searchLines } from '../src/components/chat/search-lines.ts';
-import type { Message } from '../src/data/chat.ts';
+import { searchedWords, searchLines } from '../src/features/chat/components/search-lines.ts';
+import type { Message } from '../src/features/chat/data/chat.ts';
 
 const line = (id: string, text: string, at: number, extra: Partial<Message> = {}) =>
     ({ id, conversationId: 'room', from: 'sara.k', kind: 'text', text, at, ref: null, ...extra }) as Message;

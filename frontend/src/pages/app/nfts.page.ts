@@ -10,7 +10,7 @@ import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { NURA_CHAIN } from '../../data/chain.ts';
 import Icon from '../../shared/icons/icon.component.ts';
 import { shortAddress } from '../../lib/wallet.ts';
-import { useAccount } from '../../stores/account.store.ts';
+import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 const PAGE = 24;

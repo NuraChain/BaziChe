@@ -11,14 +11,14 @@ import { TEAMS_HINT, formatsOf, isValidTable, type Blinds, type TableConfig, typ
 import Icon from '../../shared/icons/icon.component.ts';
 import { faceOf, paceOf } from '../../lib/clocks.ts';
 import { amountOf, nuraOf } from '../../lib/nura.ts';
-import { useSocial } from '../../stores/social.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
-import { useAccount } from '../../stores/account.store.ts';
+import { useSocial } from '../../features/social/stores/social.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
+import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import { usePresence } from '../../stores/presence.store.ts';
+import { usePresence } from '../../features/social/stores/presence.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
 import FeatureOff from '../app/feature-off.component.ts';
 import Avatar from '../../shared/ui/avatar.component.ts';

@@ -6,9 +6,9 @@ import IconButton from '../../shared/ui/icon-button.component.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import { useSettings } from '../../stores/settings.store.ts';
-import { useVoice } from '../../stores/voice.store.ts';
-import { manageVoice } from '../../lib/voice-manager.ts';
+import { useSettings } from '../../features/account/stores/settings.store.ts';
+import { useVoice } from '../../features/calls/stores/voice.store.ts';
+import { manageVoice } from '../../features/calls/lib/voice-manager.ts';
 import { openRules } from '../../lib/rules-sheet.ts';
 import type { GameId } from '../../data/games.ts';
 

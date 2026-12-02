@@ -8,7 +8,7 @@ import { shortAddress } from '../../../lib/wallet.ts';
 import { useDonations } from '../stores/donations.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../stores/overlay.store.ts';
-import { usePeople } from '../../../stores/people.store.ts';
+import { usePeople } from '../../social/stores/people.store.ts';
 import Avatar from '../../../shared/ui/avatar.component.ts';
 import Button from '../../../shared/ui/button.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';

@@ -4,13 +4,13 @@ import { onCleanup, untrack, type Child, createMemo, createSignal, createEffect,
 import type { MatchPlayer } from '../../data/match.ts';
 import Avatar from '../../shared/ui/avatar.component.ts';
 import Icon from '../../shared/icons/icon.component.ts';
-import { aboutPerson } from '../../lib/person-menu.ts';
+import { aboutPerson } from '../../features/social/lib/person-menu.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { useAccount } from '../../stores/account.store.ts';
+import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../stores/people.store.ts';
-import { useVoice } from '../../stores/voice.store.ts';
+import { usePeople } from '../../features/social/stores/people.store.ts';
+import { useVoice } from '../../features/calls/stores/voice.store.ts';
 import type { PlateTone } from './plate-tag.ts';
 
 export interface PlateTeam

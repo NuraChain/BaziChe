@@ -2,7 +2,7 @@ import { createSignal, createMemo, createEffect, onMount, h, Show, For, componen
 
 import { useDonations, type Side } from '../stores/donations.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { usePeople } from '../../../stores/people.store.ts';
+import { usePeople } from '../../social/stores/people.store.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';
 import ErrorState from '../../../shared/ui/error-state.component.ts';
 import LoadMore from '../../../shared/ui/load-more.component.ts';

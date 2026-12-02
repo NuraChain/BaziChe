@@ -9,7 +9,7 @@ import { newestFirst, readSettings, sameSettings, totalsOf, typedSettings } from
 import '../src/locales/admin-catalogue.ts';
 import { useAdminSystem } from '../src/stores/admin-system.store.ts';
 import { useLocale } from '../src/shared/i18n/locale.store.ts';
-import { useSession } from '../src/stores/session.store.ts';
+import { useSession } from '../src/features/account/stores/session.store.ts';
 import { ApiError, server, systemPlayer } from './fake-api.ts';
 
 vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));

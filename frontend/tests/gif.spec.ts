@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { bareGif } from '../src/lib/gif.ts';
+import { bareGif } from '../src/features/chat/lib/gif.ts';
 
 /** A GIF goes as a photo as it is, but with nothing in it beside its frames, how they are timed and how they loop. */
 

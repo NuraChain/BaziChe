@@ -1,9 +1,9 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Message } from '../src/data/chat.ts';
+import type { Message } from '../src/features/chat/data/chat.ts';
 import { setKeyStore } from '../src/lib/device-keys.ts';
 import { forgetSigners, signersFor } from '../src/lib/sealing.ts';
-import { createApiSource, forgetArchive, type ChatScope } from '../src/services/chat.source.ts';
+import { createApiSource, forgetArchive, type ChatScope } from '../src/features/chat/services/chat.source.ts';
 import { ApiError, client, fixtureDevice, server } from './fake-api.ts';
 import { heldKeyStore, makeDevice, TEST_ACCOUNTS, type TestDevice } from './keys.ts';
 

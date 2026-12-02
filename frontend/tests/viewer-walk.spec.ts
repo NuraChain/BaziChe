@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { Message } from '../src/data/chat.ts';
-import { threadWalk } from '../src/lib/media-viewer.ts';
-import { useChat } from '../src/stores/chat.store.ts';
+import type { Message } from '../src/features/chat/data/chat.ts';
+import { threadWalk } from '../src/features/chat/lib/media-viewer.ts';
+import { useChat } from '../src/features/chat/stores/chat.store.ts';
 
 vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));
 

@@ -3,11 +3,11 @@ import { createSignal, createMemo, onMount, createEffect, h, Show, For, componen
 import { useDevice } from '../../../stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../stores/overlay.store.ts';
-import { CELL, FRAME_ROUND, MARGIN } from '../../../game/layout.ts';
-import { FINISHED } from '../../../game/board/path.ts';
-import { placeOf } from '../../../game/ludo-felt.ts';
-import type { BoardGoal, BoardHandle, BoardOptions, BoardToken } from '../../../game/bridge.ts';
-import { sceneFor } from '../../../game/scenes.ts';
+import { CELL, FRAME_ROUND, MARGIN } from '../../../engine/core/layout.ts';
+import { FINISHED } from '../../../engine/core/path.ts';
+import { placeOf } from '../../../engine/ludo/ludo-felt.ts';
+import type { BoardGoal, BoardHandle, BoardOptions, BoardToken } from '../../../engine/core/bridge.ts';
+import { sceneFor } from '../../../engine/core/scenes.ts';
 
 export default function BoardCanvas(props: {
     game: string;

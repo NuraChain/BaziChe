@@ -1,6 +1,6 @@
 import { createMemo, createSignal, h, Show, componentScope } from 'azerothjs';
 
-import { frameOf } from '../../game/looks/frames.ts';
+import { frameOf } from './frames.ts';
 import { AVATAR_DOT, AVATAR_SIZE, type AvatarSize } from './variants.ts';
 
 export type Presence = 'online' | 'away' | 'offline' | null;

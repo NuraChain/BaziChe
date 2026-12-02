@@ -1,15 +1,15 @@
 import { untrack, createMemo, onMount, createEffect, h, componentScope } from 'azerothjs';
 
 import { cellAt, type Cell } from '../../../../../backend/src/contract.ts';
-import { pathBetween } from '../../../game/board/path.ts';
-import { CELL, DIE_SIZE, DROP, MARGIN, NEST, NEST_SPREAD, NEST_WELLS, YARD_AT, YARD_SIZE } from '../../../game/layout.ts';
-import { dieDress } from '../../../game/looks/dice.ts';
-import { momentOf, STAGES, trailOf, type TableMoment } from '../../../game/looks/moments.ts';
-import type { Collection } from '../../../game/looks/table.ts';
-import type { Rect } from '../../../game/motion.ts';
-import { createDie, type Die } from '../../../game/stage/die.ts';
-import type { Point } from '../../../game/vfx/engine.ts';
-import { lazyVfx } from '../../../game/vfx/lazy.ts';
+import { pathBetween } from '../../../engine/core/path.ts';
+import { CELL, DIE_SIZE, DROP, MARGIN, NEST, NEST_SPREAD, NEST_WELLS, YARD_AT, YARD_SIZE } from '../../../engine/core/layout.ts';
+import { dieDress } from '../../../engine/looks/dice.ts';
+import { momentOf, STAGES, trailOf, type TableMoment } from '../../../engine/looks/moments.ts';
+import type { Collection } from '../../../engine/looks/table.ts';
+import type { Rect } from '../../../engine/core/motion.ts';
+import { createDie, type Die } from '../../../engine/core/stage/die.ts';
+import type { Point } from '../../../engine/core/vfx/engine.ts';
+import { lazyVfx } from '../../../engine/core/vfx/lazy.ts';
 import { runtime } from '../../../lib/runtime.ts';
 import { useDevice } from '../../../stores/device.store.ts';
 import LabPawn from './lab-pawn.component.ts';

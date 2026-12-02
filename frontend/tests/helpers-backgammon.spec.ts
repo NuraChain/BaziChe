@@ -1,10 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 
-import { coachOf, hits, outcomeOf, reachOf, type Moment, type Outcome } from '../src/game/helpers/backgammon.ts';
+import { coachOf, hits, outcomeOf, reachOf, type Moment, type Outcome } from '../src/engine/backgammon/helpers/backgammon.ts';
 import { BACKGAMMON_START as START, type Hop, type Side } from '../../backend/src/contract.ts';
 import type * as contract from '../../backend/src/contract.ts';
 import { forcedDie, stage } from '../../backend/src/contract.ts';
-import type { Tip } from '../src/game/helpers/tip.ts';
+import type { Tip } from '../src/engine/core/tip.ts';
 import { en } from '../src/locales/en/index.ts';
 import { fa } from '../src/locales/fa/index.ts';
 

@@ -1,8 +1,8 @@
-import type { BoardToken } from '../../../game/bridge.ts';
-import { FINISHED } from '../../../game/board/path.ts';
-import { keyOf, placeOf } from '../../../game/ludo-felt.ts';
-import type { LudoBoard } from '../../../data/match.ts';
-import { pieceFor } from '../../../game/helpers/ludo.ts';
+import type { BoardToken } from '../../../engine/core/bridge.ts';
+import { FINISHED } from '../../../engine/core/path.ts';
+import { keyOf, placeOf } from '../../../engine/ludo/ludo-felt.ts';
+import type { LudoBoard } from '../../../engine/core/match.ts';
+import { pieceFor } from '../../../engine/ludo/helpers/ludo.ts';
 
 export const INITIAL: Record<string, string> = {
     red: 'R',

@@ -4,7 +4,7 @@ import {
     BOARD_GAP, BOARD_OUT, CARD_FLY, CARD_GAP, CARD_OUT, CHIP_FLY, COLLECT, COLLECT_GAP, COLLECT_MOST, DEAL_LEAD, DEAL_MOST, DISC_GAP, GATHER, GATHER_GAP, KNOCK, MUCK,
     MUCK_GAP, POT_FLY, POT_GAP, POT_LEAST, POT_SPAN, RACK, RUN_OUT, RUN_OUT_LEAST, SHOW_LEAST, TURN, WIN_AFTER, collectGap, dealGap, dealLength, heldBefore, slides, spanOf,
     streetLength, tabling
-} from '../src/game/poker-beats.ts';
+} from '../src/engine/poker/poker-beats.ts';
 import { PAUSES } from '../../backend/src/contract.ts';
 
 describe('how long a poker table takes to show what it is told', () =>

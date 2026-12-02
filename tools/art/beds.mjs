@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SOURCE = join(HERE, 'bed-src');
-const OUT = join(HERE, '..', '..', 'frontend', 'src', 'game', 'sound', 'beds');
+const OUT = join(HERE, '..', '..', 'frontend', 'src', 'engine', 'core', 'sound', 'beds');
 const FFMPEG = process.env.FFMPEG ?? 'ffmpeg';
 const FFPROBE = process.env.FFPROBE ?? 'ffprobe';
 

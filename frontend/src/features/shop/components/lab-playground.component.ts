@@ -1,9 +1,9 @@
 import { untrack, createSignal, createMemo, onMount, createEffect, h, componentScope } from 'azerothjs';
 
-import { momentOf, retune, STAGES, type TableMoment } from '../../../game/looks/moments.ts';
-import type { Collection } from '../../../game/looks/table.ts';
-import type { Voiced } from '../../../game/sound-files.ts';
-import { lazyVfx } from '../../../game/vfx/lazy.ts';
+import { momentOf, retune, STAGES, type TableMoment } from '../../../engine/looks/moments.ts';
+import type { Collection } from '../../../engine/looks/table.ts';
+import type { Voiced } from '../../../engine/core/sound-files.ts';
+import { lazyVfx } from '../../../engine/core/vfx/lazy.ts';
 import { useDevice } from '../../../stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import Button from '../../../shared/ui/button.component.ts';

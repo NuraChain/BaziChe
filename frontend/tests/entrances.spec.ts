@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { GAME_SLOTS, SHOP_SLOTS, tableSlotsOf } from '../../backend/src/contract.ts';
-import { CELEBRATIONS, cheerAt } from '../src/game/looks/celebrations.ts';
-import { ENTER_MOST, enterAt, entranceOf, SET_KINDS } from '../src/game/looks/entrances.ts';
-import { LIGHTS } from '../src/game/looks/lights.ts';
+import { CELEBRATIONS, cheerAt } from '../src/engine/looks/celebrations.ts';
+import { ENTER_MOST, enterAt, entranceOf, SET_KINDS } from '../src/engine/looks/entrances.ts';
+import { LIGHTS } from '../src/engine/looks/lights.ts';
 
 describe('an entrance at a game’s start', () =>
 {

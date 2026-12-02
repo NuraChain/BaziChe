@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BAR_LEFT, BAR_WIDTH, HEIGHT, MIDDLE, POINT_WIDTH, TRAY_LEFT, WIDTH, columnOf, inputSpotAt } from '../src/game/backgammon-layout.ts';
+import { BAR_LEFT, BAR_WIDTH, HEIGHT, MIDDLE, POINT_WIDTH, TRAY_LEFT, WIDTH, columnOf, inputSpotAt } from '../src/engine/backgammon/backgammon-layout.ts';
 
 describe('backgammon touch columns', () =>
 {

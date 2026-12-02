@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { CUES } from '../../frontend/src/game/sound-files.ts';
+import { CUES } from '../../frontend/src/engine/core/sound-files.ts';
 import { bell, filter, mix, noise, reverb, seeded, shape, silence, step, strike, swell, tone } from './voices/dsp.mjs';
 import { clickLevel, encoded, seedOf, shaped, writePack } from './voices/pack.mjs';
 
@@ -17,7 +17,7 @@ import { clickLevel, encoded, seedOf, shaped, writePack } from './voices/pack.mj
  * The ring and the ringback keep a telephone's double ring, two of 0.4 seconds 0.2 apart, so either
  * reads as ringing wherever it is heard, the ring on a marimba and the ringback as the line's own
  * tone. The engine lays each at the start of a loop three seconds long (`RINGS` in
- * `frontend/src/game/sound.ts`), so neither may run longer.
+ * `frontend/src/engine/core/sound.ts`), so neither may run longer.
  */
 const MADE = {
     'ring': { below: 0, most: 2.6, kbps: 96, make: ring },
@@ -100,7 +100,7 @@ function ended(random)
 }
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SOUND = join(HERE, '..', '..', 'frontend', 'src', 'game', 'sound');
+const SOUND = join(HERE, '..', '..', 'frontend', 'src', 'engine', 'core', 'sound');
 const FFMPEG = process.env.FFMPEG ?? 'ffmpeg';
 
 const scratch = mkdtempSync(join(tmpdir(), 'nura-calls-'));

@@ -2,16 +2,16 @@ import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import type { Haptic } from '../src/lib/haptics.ts';
-import { BAR_GAP, BAR_LEFT, BAR_WIDTH, BOTTOM, HEIGHT, MIDDLE, POINT_WIDTH, RADIUS, TOP, WIDTH, columnOf } from '../src/game/backgammon-layout.ts';
-import { seedOf, spentBy, type Felt, type Told } from '../src/game/backgammon-felt.ts';
-import { BACK_MOST, CUBE_MS, DROP_MOST, FLAG_MS, GAME_LEAST, GAME_MS, HISTORY, KNOCK_MS, LAST_MS, PASS_LEAST, PASS_MS, PICK_MS, ROLL_CAP, THROW_MS, WALK_MOST, createBackgammonTable, type BackgammonTable, type Facts } from '../src/game/board/backgammon-table.ts';
-import { TIMING } from '../src/game/motion.ts';
-import { createDirector, type Director } from '../src/game/stage/director.ts';
-import type { Act } from '../src/game/stage/feed.ts';
-import { LAYER } from '../src/game/stage/layers.ts';
-import type { Sight } from '../src/game/stage/presenter.ts';
-import { createStage, type Stage } from '../src/game/stage/stage.ts';
-import type { Cue, SoundHandle, endCue } from '../src/game/sound.ts';
+import { BAR_GAP, BAR_LEFT, BAR_WIDTH, BOTTOM, HEIGHT, MIDDLE, POINT_WIDTH, RADIUS, TOP, WIDTH, columnOf } from '../src/engine/backgammon/backgammon-layout.ts';
+import { seedOf, spentBy, type Felt, type Told } from '../src/engine/backgammon/backgammon-felt.ts';
+import { BACK_MOST, CUBE_MS, DROP_MOST, FLAG_MS, GAME_LEAST, GAME_MS, HISTORY, KNOCK_MS, LAST_MS, PASS_LEAST, PASS_MS, PICK_MS, ROLL_CAP, THROW_MS, WALK_MOST, createBackgammonTable, type BackgammonTable, type Facts } from '../src/engine/backgammon/backgammon-table.ts';
+import { TIMING } from '../src/engine/core/motion.ts';
+import { createDirector, type Director } from '../src/engine/core/stage/director.ts';
+import type { Act } from '../src/engine/core/stage/feed.ts';
+import { LAYER } from '../src/engine/core/stage/layers.ts';
+import type { Sight } from '../src/engine/core/stage/presenter.ts';
+import { createStage, type Stage } from '../src/engine/core/stage/stage.ts';
+import type { Cue, SoundHandle, endCue } from '../src/engine/core/sound.ts';
 import { BACKGAMMON_START as START } from '../../backend/src/contract.ts';
 import { PAUSES } from '../../backend/src/contract.ts';
 

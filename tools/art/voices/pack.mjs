@@ -7,7 +7,7 @@ import { db, fade, filter, normalize, peakOf, phoneLevel, RATE, trim, wav } from
 /*
  * What a take drawn by code goes through before a pack holds it, the looks' voices and a call's
  * sounds alike: levelled against the chess click, encoded, and written as a pack the engine unpacks
- * (`unpack` in `frontend/src/game/sound-files.ts`).
+ * (`unpack` in `frontend/src/engine/core/sound-files.ts`).
  */
 
 const CEILING = -1;

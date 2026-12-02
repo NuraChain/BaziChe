@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { handRows } from '../src/game/hokm-hand.ts';
+import { handRows } from '../src/engine/hokm/hokm-hand.ts';
 
 const full = Array.from({ length: 17 }, (_, n) => n);
 

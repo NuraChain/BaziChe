@@ -1,6 +1,6 @@
 import { createMemo, createEffect, onMount, h, componentScope } from 'azerothjs';
 
-import { createDie, type Die } from '../../../game/stage/die.ts';
+import { createDie, type Die } from '../../../engine/core/stage/die.ts';
 
 const TILT = 19;
 

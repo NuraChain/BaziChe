@@ -1,10 +1,10 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 
 import { manualClock } from '../src/lib/clock.ts';
-import { FAST, HASTE, type Scene } from '../src/game/stage/director.ts';
-import type { Batch } from '../src/game/stage/feed.ts';
-import { BOX_SLACK, createPresenter, SETTLE, type Sight, type Table } from '../src/game/stage/presenter.ts';
-import { createStage } from '../src/game/stage/stage.ts';
+import { FAST, HASTE, type Scene } from '../src/engine/core/stage/director.ts';
+import type { Batch } from '../src/engine/core/stage/feed.ts';
+import { BOX_SLACK, createPresenter, SETTLE, type Sight, type Table } from '../src/engine/core/stage/presenter.ts';
+import { createStage } from '../src/engine/core/stage/stage.ts';
 import { watchedBoxes } from './fake-boxes.ts';
 
 interface Move

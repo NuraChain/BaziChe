@@ -1,6 +1,6 @@
-import type { Rect } from '../../../game/motion.ts';
-import type { Collection } from '../../../game/looks/table.ts';
-import type { Voiced } from '../../../game/sound-files.ts';
+import type { Rect } from '../../../engine/core/motion.ts';
+import type { Collection } from '../../../engine/looks/table.ts';
+import type { Voiced } from '../../../engine/core/sound-files.ts';
 
 /** What every stage of the fitting room is handed: the collection it is drawn in, its name, and how to say one of the collection's voices. */
 export interface StageProps

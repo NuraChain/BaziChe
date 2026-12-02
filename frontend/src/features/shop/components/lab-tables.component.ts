@@ -1,9 +1,9 @@
 import { untrack, createSignal, createMemo, onMount, createEffect, h, Show, componentScope } from 'azerothjs';
 
 import { GAMES, type GameId } from '../../../data/games.ts';
-import type { Collection } from '../../../game/looks/table.ts';
-import { createVoices, type SoundHandle } from '../../../game/sound.ts';
-import type { Voiced } from '../../../game/sound-files.ts';
+import type { Collection } from '../../../engine/looks/table.ts';
+import { createVoices, type SoundHandle } from '../../../engine/core/sound.ts';
+import type { Voiced } from '../../../engine/core/sound-files.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 import Button from '../../../shared/ui/button.component.ts';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { RAIL, aroundStadium } from '../src/game/poker-seats.ts';
+import { RAIL, aroundStadium } from '../src/engine/poker/poker-seats.ts';
 
 const SHAPES = [0.5, 0.54, 0.8, 1, 1.25, 1.6, 2, 2.3];
 

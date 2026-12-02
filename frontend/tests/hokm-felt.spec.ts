@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { EMPTY, before, feltOf, sameAs, step, unplay, type Board, type Felt, type Told } from '../src/game/hokm-felt.ts';
+import { EMPTY, before, feltOf, sameAs, step, unplay, type Board, type Felt, type Told } from '../src/engine/hokm/hokm-felt.ts';
 import { hokmEngine } from '../../backend/src/contract.ts';
 import { hokmApply as apply, hokmCreate as create, hokmLegalMoves as legalMoves } from '../../backend/src/contract.ts';
 import type { HokmState } from '../../backend/src/contract.ts';

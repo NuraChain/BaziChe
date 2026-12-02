@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AURAS } from '../src/game/looks/aura.ts';
-import { FRAMES } from '../src/game/looks/frames.ts';
-import { AMBIENTS, coverOf, driftOver } from '../src/game/looks/themes.ts';
-import type { Point, Stream, Tune } from '../src/game/vfx/engine.ts';
+import { AURAS } from '../src/engine/looks/aura.ts';
+import { FRAMES } from '../src/shared/ui/frames.ts';
+import { AMBIENTS, coverOf, driftOver } from '../src/engine/looks/themes.ts';
+import type { Point, Stream, Tune } from '../src/engine/core/vfx/engine.ts';
 
 interface Running
 {
@@ -16,7 +16,7 @@ interface Running
 
 const engine = vi.hoisted(() => ({ streams: [] as Running[], disposed: 0 }));
 
-vi.mock('../src/game/vfx/engine.ts', () => ({
+vi.mock('../src/engine/core/vfx/engine.ts', () => ({
     createVfx: (host: HTMLElement) => ({
         stream(kind: Stream, at: () => Point | null, tune: Tune)
         {

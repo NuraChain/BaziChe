@@ -1,19 +1,19 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { SIZE, SQUARE, spotOf } from '../src/game/chess-layout.ts';
-import { feltOf, type Told } from '../src/game/chess-felt.ts';
-import { END_LEAST, GLIDE_MOST, PROMOTE_MS, ROOK_MS, TIP_MS, createChessTable, type ChessOptions, type ChessTable, type Lay } from '../src/game/board/chess-table.ts';
-import { CELEBRATIONS } from '../src/game/looks/celebrations.ts';
-import { ENTER_MOST } from '../src/game/looks/entrances.ts';
-import { CASTLES, CHECKS, FINALES, LANDING, type Sets } from '../src/game/looks/chess.ts';
-import { CAPTURES, CRITICALS, burstOf, lightOf } from '../src/game/looks/table.ts';
-import { createDirector, type Director } from '../src/game/stage/director.ts';
-import type { Act } from '../src/game/stage/feed.ts';
-import { LAYER } from '../src/game/stage/layers.ts';
-import type { Sight } from '../src/game/stage/presenter.ts';
-import { createStage, type Stage } from '../src/game/stage/stage.ts';
-import type { Cue, SoundHandle } from '../src/game/sound.ts';
+import { SIZE, SQUARE, spotOf } from '../src/engine/chess/chess-layout.ts';
+import { feltOf, type Told } from '../src/engine/chess/chess-felt.ts';
+import { END_LEAST, GLIDE_MOST, PROMOTE_MS, ROOK_MS, TIP_MS, createChessTable, type ChessOptions, type ChessTable, type Lay } from '../src/engine/chess/chess-table.ts';
+import { CELEBRATIONS } from '../src/engine/looks/celebrations.ts';
+import { ENTER_MOST } from '../src/engine/looks/entrances.ts';
+import { CASTLES, CHECKS, FINALES, LANDING, type Sets } from '../src/engine/chess/looks/chess.ts';
+import { CAPTURES, CRITICALS, burstOf, lightOf } from '../src/engine/looks/table.ts';
+import { createDirector, type Director } from '../src/engine/core/stage/director.ts';
+import type { Act } from '../src/engine/core/stage/feed.ts';
+import { LAYER } from '../src/engine/core/stage/layers.ts';
+import type { Sight } from '../src/engine/core/stage/presenter.ts';
+import { createStage, type Stage } from '../src/engine/core/stage/stage.ts';
+import type { Cue, SoundHandle } from '../src/engine/core/sound.ts';
 import { parseFen, squareNamed } from '../../backend/src/contract.ts';
 import { PAUSES } from '../../backend/src/contract.ts';
 
@@ -28,7 +28,7 @@ interface Burst
 
 const engine = vi.hoisted(() => ({ made: 0, layers: [] as (number | undefined)[], quiet: [] as (() => boolean)[], bursts: [] as Omit<Burst, 'when'>[], disposed: 0, now: (): number => 0 }));
 
-vi.mock('../src/game/vfx/engine.ts', () => ({
+vi.mock('../src/engine/core/vfx/engine.ts', () => ({
     createVfx: (_host: HTMLElement, options: { layer?: number; quiet?: () => boolean }) =>
     {
         engine.made += 1;

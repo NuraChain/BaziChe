@@ -1,7 +1,7 @@
 import { untrack, createSignal, onMount, createEffect, createMemo, Show, h, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
-import { createSound, type SoundHandle } from '../../../game/sound.ts';
+import { createSound, type SoundHandle } from '../../../engine/core/sound.ts';
 import { haptic } from '../../../lib/haptics.ts';
 import { runtime } from '../../../lib/runtime.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

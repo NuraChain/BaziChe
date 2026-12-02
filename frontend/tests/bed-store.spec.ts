@@ -8,7 +8,7 @@ const fake = vi.hoisted(() => ({
 
 const call = vi.hoisted(() => ({ set: (_table: string | null) => undefined as unknown }));
 
-vi.mock('../src/game/bed.ts', () => ({
+vi.mock('../src/engine/core/bed.ts', () => ({
     createBed: (told: (state: string) => void) =>
     {
         fake.told = told;
@@ -26,7 +26,7 @@ vi.mock('../src/features/calls/stores/voice.store.ts', async () =>
 });
 
 import type { GameId } from '../src/data/games.ts';
-import { BEDS } from '../src/game/bed-files.ts';
+import { BEDS } from '../src/engine/core/bed-files.ts';
 import { useBed } from '../src/features/games/stores/bed.store.ts';
 import { useSettings } from '../src/features/account/stores/settings.store.ts';
 

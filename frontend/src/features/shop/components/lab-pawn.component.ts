@@ -1,7 +1,7 @@
 import { h, componentScope } from 'azerothjs';
 
-import { PAWN_BOX, SHADOW_BOX } from '../../../game/layout.ts';
-import type { Point } from '../../../game/vfx/engine.ts';
+import { PAWN_BOX, SHADOW_BOX } from '../../../engine/core/layout.ts';
+import type { Point } from '../../../engine/core/vfx/engine.ts';
 
 /** A Ludo pawn standing on its foot at `at`, a percentage of the corner, drawn in the board's own sprite box and shadow. */
 export default function LabPawn(props: { at: Point; sprite: string; name?: string; onNode?: (node: HTMLElement) => void })

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
-import { coachOf, SHORT_MS } from '../src/game/helpers/chess.ts';
-import { seeded } from '../src/game/stage/curves.ts';
+import { coachOf, SHORT_MS } from '../src/engine/chess/helpers/chess.ts';
+import { seeded } from '../src/engine/core/stage/curves.ts';
 import { kindOf, parseFen } from '../../backend/src/contract.ts';
 import { inCheck, chessLegalMoves as legalMoves } from '../../backend/src/contract.ts';
 import type { ChessState } from '../../backend/src/contract.ts';

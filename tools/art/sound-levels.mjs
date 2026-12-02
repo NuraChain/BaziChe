@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const PACKS = join(HERE, '..', '..', 'frontend', 'src', 'game', 'sound');
+const PACKS = join(HERE, '..', '..', 'frontend', 'src', 'engine', 'core', 'sound');
 const FFMPEG = process.env.FFMPEG ?? 'ffmpeg';
 const RATE = 48000;
 const BANDS = [[40, 80], [80, 160], [160, 320], [320, 640], [640, 1280], [1280, 2560], [2560, 5120], [5120, 10240]];

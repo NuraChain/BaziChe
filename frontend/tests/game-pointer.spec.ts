@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { crossedSlop, insideRect, primaryPress } from '../src/game/pointer.ts';
+import { crossedSlop, insideRect, primaryPress } from '../src/engine/core/pointer.ts';
 
 const contact = (props: PointerEventInit) => new PointerEvent('pointerdown', { isPrimary: true, pointerType: 'touch', ...props });
 

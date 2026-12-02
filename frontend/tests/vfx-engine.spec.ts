@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createVfx, type VfxOptions } from '../src/game/vfx/engine.ts';
-import { PRESETS, STREAMS, type Preset } from '../src/game/vfx/presets.ts';
-import { drawParticle } from '../src/game/vfx/shapes.ts';
+import { createVfx, type VfxOptions } from '../src/engine/core/vfx/engine.ts';
+import { PRESETS, STREAMS, type Preset } from '../src/engine/core/vfx/presets.ts';
+import { drawParticle } from '../src/engine/core/vfx/shapes.ts';
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 

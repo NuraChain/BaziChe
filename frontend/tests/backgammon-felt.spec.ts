@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 
-import { beatsOf, feltOf, pipsOf, sameAs, seedOf, shownOf, spentBy, step, type Beat, type Shown, type Told } from '../src/game/backgammon-felt.ts';
-import { BAR, OFF, countsOf } from '../src/game/backgammon-men.ts';
-import { seeded } from '../src/game/stage/curves.ts';
+import { beatsOf, feltOf, pipsOf, sameAs, seedOf, shownOf, spentBy, step, type Beat, type Shown, type Told } from '../src/engine/backgammon/backgammon-felt.ts';
+import { BAR, OFF, countsOf } from '../src/engine/backgammon/backgammon-men.ts';
+import { seeded } from '../src/engine/core/stage/curves.ts';
 import { BACKGAMMON_START as START } from '../../backend/src/contract.ts';
 import { backgammonApply as apply, backgammonCreate as create, backgammonLegalMoves as legalMoves, type Die } from '../../backend/src/contract.ts';
 import type { BackgammonAction, BackgammonEvent, BackgammonState } from '../../backend/src/contract.ts';

@@ -19,7 +19,7 @@ import ChessMoves from './chess-moves.component.ts';
 import type { Message } from '../../chat/data/chat.ts';
 import { gistOf } from '../../chat/components/gist.ts';
 import { useOverlay } from '../../../stores/overlay.store.ts';
-import { ludoOf } from '../../../data/match.ts';
+import { ludoOf } from '../../../engine/core/match.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
 import { useDevices } from '../../account/stores/devices.store.ts';

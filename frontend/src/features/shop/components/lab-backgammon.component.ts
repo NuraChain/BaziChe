@@ -18,14 +18,14 @@ import {
     WIDTH,
     columnOf,
     stackAt
-} from '../../../game/backgammon-layout.ts';
-import { dieDress } from '../../../game/looks/dice.ts';
-import { momentOf, STAGES, type TableMoment } from '../../../game/looks/moments.ts';
-import type { Collection } from '../../../game/looks/table.ts';
-import type { Rect } from '../../../game/motion.ts';
-import { createDie, type Die } from '../../../game/stage/die.ts';
-import { LAYER, layered } from '../../../game/stage/layers.ts';
-import { lazyVfx } from '../../../game/vfx/lazy.ts';
+} from '../../../engine/backgammon/backgammon-layout.ts';
+import { dieDress } from '../../../engine/looks/dice.ts';
+import { momentOf, STAGES, type TableMoment } from '../../../engine/looks/moments.ts';
+import type { Collection } from '../../../engine/looks/table.ts';
+import type { Rect } from '../../../engine/core/motion.ts';
+import { createDie, type Die } from '../../../engine/core/stage/die.ts';
+import { LAYER, layered } from '../../../engine/core/stage/layers.ts';
+import { lazyVfx } from '../../../engine/core/vfx/lazy.ts';
 import { runtime } from '../../../lib/runtime.ts';
 import { useDevice } from '../../../stores/device.store.ts';
 import LabStage from './lab-stage.component.ts';

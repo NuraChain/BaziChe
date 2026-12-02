@@ -2,8 +2,8 @@ import { createEffect, createRoot, createSignal, createStore, untrack } from 'az
 
 import { CALL_ROOM } from '../../../../../backend/src/contract.ts';
 import type { GameId } from '../../../data/games.ts';
-import { BEDS } from '../../../game/bed-files.ts';
-import { createBed, type BedState, type BedWant } from '../../../game/bed.ts';
+import { BEDS } from '../../../engine/core/bed-files.ts';
+import { createBed, type BedState, type BedWant } from '../../../engine/core/bed.ts';
 import { useSettings, type BedChoice } from '../../account/stores/settings.store.ts';
 import { useVoice } from '../../calls/stores/voice.store.ts';
 

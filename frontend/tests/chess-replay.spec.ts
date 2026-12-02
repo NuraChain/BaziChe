@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { replayOf } from '../src/game/chess-replay.ts';
+import { replayOf } from '../src/engine/chess/chess-replay.ts';
 import { CHESS_START as START, fenOf, squareNamed } from '../../backend/src/contract.ts';
 
 const sq = (name: string) => squareNamed(name)!;

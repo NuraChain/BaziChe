@@ -6,7 +6,7 @@ const engine = vi.hoisted(() => ({
     disposed: 0
 }));
 
-vi.mock('../src/game/sound.ts', () => ({
+vi.mock('../src/engine/core/sound.ts', () => ({
     createSound: () =>
     {
         engine.handles += 1;
@@ -21,7 +21,7 @@ vi.mock('../src/game/sound.ts', () => ({
 
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import { CROSS, DUCK, FADE_IN, FADE_OUT, createBed, type Bed, type BedState } from '../src/game/bed.ts';
+import { CROSS, DUCK, FADE_IN, FADE_OUT, createBed, type Bed, type BedState } from '../src/engine/core/bed.ts';
 
 interface Step
 {

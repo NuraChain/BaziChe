@@ -11,7 +11,7 @@
  * an ink that, with its body, stands out from both colours of the board's squares.
  */
 
-import { PALETTES } from '../../frontend/src/game/looks/palette.ts';
+import { PALETTES } from '../../frontend/src/engine/looks/palette.ts';
 import { FOOTPRINT, KINDS, shapeOf } from './chess-set.mjs';
 import { LEGENDARY } from './legendary/index.mjs';
 import { motif, octagram, polygon, r2, sparkle, starOf } from './look-parts.mjs';

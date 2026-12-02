@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { burstOver, SPENT_CHECK_MS } from '../src/game/looks/equip.ts';
-import { PALETTES } from '../src/game/looks/palette.ts';
-import { burstOf, lightOf, type Collection } from '../src/game/looks/table.ts';
+import { burstOver, SPENT_CHECK_MS } from '../src/engine/looks/equip.ts';
+import { PALETTES } from '../src/engine/looks/palette.ts';
+import { burstOf, lightOf, type Collection } from '../src/engine/looks/table.ts';
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
-import type { SoundHandle } from '../src/game/sound.ts';
-import type { Effect, Point, Tune, Vfx } from '../src/game/vfx/engine.ts';
+import type { SoundHandle } from '../src/engine/core/sound.ts';
+import type { Effect, Point, Tune, Vfx } from '../src/engine/core/vfx/engine.ts';
 
 const engine = vi.hoisted(() => ({
     offline: false,
@@ -18,7 +18,7 @@ const engine = vi.hoisted(() => ({
 
 // The loader is faked rather than the engine: under vitest two fetches of a mocked module in one
 // turn hand the second the real module, and two presses in one turn are two fetches.
-vi.mock('../src/game/vfx/lazy.ts', () => ({
+vi.mock('../src/engine/core/vfx/lazy.ts', () => ({
     lazyVfx: (host: HTMLElement) =>
     {
         engine.made.push(host);

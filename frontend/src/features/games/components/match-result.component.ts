@@ -8,7 +8,7 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import type { GameId } from '../../../data/games.ts';
-import { playersOf, scoreOf, type MatchPlayer } from '../../../data/match.ts';
+import { playersOf, scoreOf, type MatchPlayer } from '../../../engine/core/match.ts';
 import type { MatchView, TableMoney } from '../../../shared/api/api.ts';
 import type { Staked } from './boards.ts';
 import { potOf, shareOf } from '../../../../../backend/src/contract.ts';

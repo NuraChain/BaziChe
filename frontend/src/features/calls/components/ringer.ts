@@ -1,7 +1,7 @@
 import { createEffect, createRoot } from 'azerothjs';
 
 import type { CallView } from '../../../shared/api/api.ts';
-import type { Ring, Ringer } from '../../../game/sound.ts';
+import type { Ring, Ringer } from '../../../engine/core/sound.ts';
 import { runtime } from '../../../lib/runtime.ts';
 import { useCalls } from '../stores/calls.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
@@ -87,7 +87,7 @@ export function startRinger()
 
         making = true;
 
-        void import('../../../game/sound.ts')
+        void import('../../../engine/core/sound.ts')
             .then((sound) =>
             {
                 making = false;

@@ -1,7 +1,7 @@
 import { h, For, componentScope } from 'azerothjs';
 import type { Child } from 'azerothjs';
 
-import type { TableMoment } from '../../../game/looks/moments.ts';
+import type { TableMoment } from '../../../engine/looks/moments.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import Button from '../../../shared/ui/button.component.ts';
 

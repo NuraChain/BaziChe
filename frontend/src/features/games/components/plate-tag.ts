@@ -1,5 +1,5 @@
 import { nextMissForfeits } from '../../../../../backend/src/contract.ts';
-import type { MatchPlayer } from '../../../data/match.ts';
+import type { MatchPlayer } from '../../../engine/core/match.ts';
 import type { useLocale } from '../../../shared/i18n/locale.store.ts';
 
 export type PlateTone = 'neutral' | 'live' | 'gold' | 'danger' | 'madder';

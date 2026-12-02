@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { move } from '../src/game/vfx/motion.ts';
-import { make, TRAIL_EVERY, type Particle, type Point } from '../src/game/vfx/presets.ts';
+import { move } from '../src/engine/core/vfx/motion.ts';
+import { make, TRAIL_EVERY, type Particle, type Point } from '../src/engine/core/vfx/presets.ts';
 
 /** Lives `particle` for `ms` in frames of `frame` ms, as the engine does: its age counted, then the move. */
 function live(particle: Particle, ms: number, frame: number, pointer: Point | null = null)

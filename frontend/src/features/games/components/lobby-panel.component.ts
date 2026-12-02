@@ -4,7 +4,7 @@ import { sideOf } from '../../../../../backend/src/contract.ts';
 import { feeFor, potOf, shareOf } from '../../../../../backend/src/contract.ts';
 import type { TableSummary } from '../../../shared/api/api.ts';
 import { client } from '../../../shared/api/api.ts';
-import { HEIGHT, WIDTH } from '../../../game/backgammon-layout.ts';
+import { HEIGHT, WIDTH } from '../../../engine/backgammon/backgammon-layout.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { attempt } from '../../../lib/attempt.ts';
 import { explorerTx, nuraOf } from '../../wallet/lib/nura.ts';

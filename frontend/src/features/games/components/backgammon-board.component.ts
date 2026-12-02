@@ -6,7 +6,7 @@ import CoachLine from './coach-line.component.ts';
 import TablePlate from './table-plate.component.ts';
 import { missesOf, plateTag, withMisses } from './plate-tag.ts';
 import Button from '../../../shared/ui/button.component.ts';
-import { backgammonOf } from '../../../data/match.ts';
+import { backgammonOf } from '../../../engine/core/match.ts';
 import { useBoard, type EventBatch } from '../stores/match.store.ts';
 import { useDevice } from '../../../stores/device.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
@@ -17,15 +17,15 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { diceOf, stage } from '../../../../../backend/src/contract.ts';
 import { BAR, OFF, type Hop } from '../../../../../backend/src/contract.ts';
-import { coachOf, hits, outcomeOf, reachOf } from '../../../game/helpers/backgammon.ts';
-import { createBackgammonTable, HOP_MS, type BackgammonTable, type Facts, type Invite } from '../../../game/board/backgammon-table.ts';
-import { feltOf, seedOf, type Felt, type Told } from '../../../game/backgammon-felt.ts';
-import { heardAt, wornOf } from '../../../game/looks/table.ts';
-import { createSound, type SoundHandle } from '../../../game/sound.ts';
-import { primaryPress, crossedSlop } from '../../../game/pointer.ts';
-import type { Ctx } from '../../../game/stage/director.ts';
-import { createPresenter, type Presenter, type Sight } from '../../../game/stage/presenter.ts';
-import { createStage } from '../../../game/stage/stage.ts';
+import { coachOf, hits, outcomeOf, reachOf } from '../../../engine/backgammon/helpers/backgammon.ts';
+import { createBackgammonTable, HOP_MS, type BackgammonTable, type Facts, type Invite } from '../../../engine/backgammon/backgammon-table.ts';
+import { feltOf, seedOf, type Felt, type Told } from '../../../engine/backgammon/backgammon-felt.ts';
+import { heardAt, wornOf } from '../../../engine/looks/table.ts';
+import { createSound, type SoundHandle } from '../../../engine/core/sound.ts';
+import { primaryPress, crossedSlop } from '../../../engine/core/pointer.ts';
+import type { Ctx } from '../../../engine/core/stage/director.ts';
+import { createPresenter, type Presenter, type Sight } from '../../../engine/core/stage/presenter.ts';
+import { createStage } from '../../../engine/core/stage/stage.ts';
 import {
     BAR_LEFT,
     BAR_WIDTH,
@@ -42,7 +42,7 @@ import {
     patchOf,
     inputSpotAt,
     type Patch
-} from '../../../game/backgammon-layout.ts';
+} from '../../../engine/backgammon/backgammon-layout.ts';
 import type { MatchView } from '../../../shared/api/api.ts';
 import type { Staked } from './boards.ts';
 

@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { BLOCK, CELL, GOAL_REACH, GRID, HOME_SCALE, HOME_SLOTS, MARGIN, NEST, NEST_RADIUS, RIM, STACKS, aimNear, centreOf, tokenRadius } from '../src/game/layout.ts';
-import { FINISHED, YARD, pathBetween } from '../src/game/board/path.ts';
-import { createRinger, createSound, createVoices, endCue, offsetOf, onBed, resetSound } from '../src/game/sound.ts';
-import { CUES, PACKS, SAMPLED, TABLE_PACKS, unpack, VOICE_PACKS, type Pack } from '../src/game/sound-files.ts';
+import { BLOCK, CELL, GOAL_REACH, GRID, HOME_SCALE, HOME_SLOTS, MARGIN, NEST, NEST_RADIUS, RIM, STACKS, aimNear, centreOf, tokenRadius } from '../src/engine/core/layout.ts';
+import { FINISHED, YARD, pathBetween } from '../src/engine/core/path.ts';
+import { createRinger, createSound, createVoices, endCue, offsetOf, onBed, resetSound } from '../src/engine/core/sound.ts';
+import { CUES, PACKS, SAMPLED, TABLE_PACKS, unpack, VOICE_PACKS, type Pack } from '../src/engine/core/sound-files.ts';
 import { ENTRY, RING_CELLS, cellAt } from '../../backend/src/contract.ts';
-import { chairsOf, ludoOf, type LudoSeat } from '../src/data/match.ts';
+import { chairsOf, ludoOf, type LudoSeat } from '../src/engine/core/match.ts';
 import { seatsFor } from '../src/features/games/components/seats.ts';
 import { aroundTable } from '../src/features/games/components/table-seats.ts';
 import type { MatchView } from '../src/shared/api/api.ts';

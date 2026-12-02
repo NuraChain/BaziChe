@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { LEGENDARY_COLLECTIONS, SHOP_COLLECTIONS } from '../../backend/src/contract.ts';
-import { AURAS, REVEALS } from '../src/game/looks/aura.ts';
-import { BORNE, ENTRIES } from '../src/game/looks/backgammon.ts';
-import { CASTLES, CHECKS, FINALES } from '../src/game/looks/chess.ts';
-import { playAt } from '../src/game/looks/cards.ts';
-import { LIGHTS } from '../src/game/looks/lights.ts';
-import { TRAILS } from '../src/game/looks/ludo.ts';
-import { CAPTURES, CRITICALS, burstOf, lightOf } from '../src/game/looks/table.ts';
+import { AURAS, REVEALS } from '../src/engine/looks/aura.ts';
+import { BORNE, ENTRIES } from '../src/engine/backgammon/looks/backgammon.ts';
+import { CASTLES, CHECKS, FINALES } from '../src/engine/chess/looks/chess.ts';
+import { playAt } from '../src/engine/looks/cards.ts';
+import { LIGHTS } from '../src/engine/looks/lights.ts';
+import { TRAILS } from '../src/engine/ludo/looks/ludo.ts';
+import { CAPTURES, CRITICALS, burstOf, lightOf } from '../src/engine/looks/table.ts';
 
 describe('a legendary collection\'s motion', () =>
 {

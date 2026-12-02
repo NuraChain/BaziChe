@@ -1,4 +1,4 @@
-import type { SoundHandle } from '../../../game/sound.ts';
+import type { SoundHandle } from '../../../engine/core/sound.ts';
 import { haptic } from '../../../lib/haptics.ts';
 
 /**

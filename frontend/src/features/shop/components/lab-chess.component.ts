@@ -1,10 +1,10 @@
 import { createMemo, onMount, h, For, componentScope } from 'azerothjs';
 
-import { dressOf } from '../../../game/looks/chess.ts';
-import { momentOf, STAGES, type TableMoment } from '../../../game/looks/moments.ts';
-import type { Rect } from '../../../game/motion.ts';
-import { LAYER } from '../../../game/stage/layers.ts';
-import { lazyVfx } from '../../../game/vfx/lazy.ts';
+import { dressOf } from '../../../engine/chess/looks/chess.ts';
+import { momentOf, STAGES, type TableMoment } from '../../../engine/looks/moments.ts';
+import type { Rect } from '../../../engine/core/motion.ts';
+import { LAYER } from '../../../engine/core/stage/layers.ts';
+import { lazyVfx } from '../../../engine/core/vfx/lazy.ts';
 import { runtime } from '../../../lib/runtime.ts';
 import { useDevice } from '../../../stores/device.store.ts';
 import LabStage from './lab-stage.component.ts';

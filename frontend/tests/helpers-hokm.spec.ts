@@ -3,8 +3,8 @@ import { describe, it, expect } from 'vitest';
 import { cardOf, RANKS, suitOf, type Rank, type Suit } from '../../backend/src/contract.ts';
 import { hokmApply as apply, autoplay, hokmCreate as create, hokmLegalMoves as legalMoves } from '../../backend/src/contract.ts';
 import type { HokmEvent, HokmState } from '../../backend/src/contract.ts';
-import { coachOf, outcomeOf } from '../src/game/helpers/hokm.ts';
-import type { HokmBoard } from '../src/data/match.ts';
+import { coachOf, outcomeOf } from '../src/engine/hokm/helpers/hokm.ts';
+import type { HokmBoard } from '../src/engine/core/match.ts';
 
 const SUIT_OF: Record<string, Suit> = { C: 'clubs', D: 'diamonds', H: 'hearts', S: 'spades' };
 

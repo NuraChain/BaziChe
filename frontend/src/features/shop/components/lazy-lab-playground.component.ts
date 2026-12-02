@@ -1,7 +1,7 @@
 import { Dynamic, type MountNode, createSignal, onMount, Show, componentScope } from 'azerothjs';
 
-import type { Collection } from '../../../game/looks/table.ts';
-import type { Voiced } from '../../../game/sound-files.ts';
+import type { Collection } from '../../../engine/looks/table.ts';
+import type { Voiced } from '../../../engine/core/sound-files.ts';
 import { asDynamic } from '../../../lib/dynamic.ts';
 
 type Playground = (props: { collection: Collection; say: (voiced: Voiced) => void }) => MountNode;

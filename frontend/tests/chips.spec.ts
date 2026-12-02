@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { discsFor, pour, type Pour } from '../src/game/stage/chips.ts';
-import { createStage } from '../src/game/stage/stage.ts';
+import { discsFor, pour, type Pour } from '../src/engine/core/stage/chips.ts';
+import { createStage } from '../src/engine/core/stage/stage.ts';
 import { manualClock } from '../src/lib/clock.ts';
 
 describe('how many discs stand for an amount of chips', () =>

@@ -5,8 +5,8 @@ import { pokerEngine } from '../../backend/src/contract.ts';
 import { toCall } from '../../backend/src/contract.ts';
 import { evaluate } from '../../backend/src/contract.ts';
 import type { PokerAction, PokerState } from '../../backend/src/contract.ts';
-import { coachOf, handOf, namedHand, pressed, priceOf } from '../src/game/helpers/poker.ts';
-import type { PokerBoard } from '../src/data/match.ts';
+import { coachOf, handOf, namedHand, pressed, priceOf } from '../src/engine/poker/helpers/poker.ts';
+import type { PokerBoard } from '../src/engine/core/match.ts';
 
 const SUIT_OF: Record<string, Suit> = { C: 'clubs', D: 'diamonds', H: 'hearts', S: 'spades' };
 

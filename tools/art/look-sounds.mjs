@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { SHOP_COLLECTIONS } from '../../backend/src/api/shop/shop.catalogue.ts';
-import { MOMENTS } from '../../frontend/src/game/sound-files.ts';
+import { MOMENTS } from '../../frontend/src/engine/core/sound-files.ts';
 import { seeded } from './voices/dsp.mjs';
 import { VOICES } from './voices/index.mjs';
 import { clickLevel, encoded, seedOf, shaped, writePack } from './voices/pack.mjs';
@@ -31,7 +31,7 @@ const MADE = {
 };
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SOUND = join(HERE, '..', '..', 'frontend', 'src', 'game', 'sound');
+const SOUND = join(HERE, '..', '..', 'frontend', 'src', 'engine', 'core', 'sound');
 const OUT = join(SOUND, 'looks');
 const FFMPEG = process.env.FFMPEG ?? 'ffmpeg';
 

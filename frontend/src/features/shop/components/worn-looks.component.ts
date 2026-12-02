@@ -1,6 +1,6 @@
 import { createMemo, Show, h, For, componentScope } from 'azerothjs';
 
-import type { MatchPlayer } from '../../../data/match.ts';
+import type { MatchPlayer } from '../../../engine/core/match.ts';
 import { openLook } from '../lib/look-sheet.ts';
 import { itemName } from '../lib/shop.ts';
 import { lookOf } from '../../../../../backend/src/contract.ts';

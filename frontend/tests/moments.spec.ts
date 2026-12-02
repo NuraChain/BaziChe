@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { BORNE, ENTRIES, PAIR } from '../src/game/looks/backgammon.ts';
-import { playAt } from '../src/game/looks/cards.ts';
-import { cheerAt } from '../src/game/looks/celebrations.ts';
-import { CASTLES, CHECKS, FINALES, LANDING, MATE_SQUARES } from '../src/game/looks/chess.ts';
-import { enterAt } from '../src/game/looks/entrances.ts';
-import { ARRIVAL_CELLS, TRAILS, TRAIL_CELLS, TRAIL_DENSITY } from '../src/game/looks/ludo.ts';
-import { momentOf, retune, STAGES, trailOf, type TableMoment } from '../src/game/looks/moments.ts';
-import { PALETTES } from '../src/game/looks/palette.ts';
-import { burstOf, CAPTURES, CRITICALS, lightOf, type Collection } from '../src/game/looks/table.ts';
-import { MOMENTS } from '../src/game/sound-files.ts';
+import { BORNE, ENTRIES, PAIR } from '../src/engine/backgammon/looks/backgammon.ts';
+import { playAt } from '../src/engine/looks/cards.ts';
+import { cheerAt } from '../src/engine/looks/celebrations.ts';
+import { CASTLES, CHECKS, FINALES, LANDING, MATE_SQUARES } from '../src/engine/chess/looks/chess.ts';
+import { enterAt } from '../src/engine/looks/entrances.ts';
+import { ARRIVAL_CELLS, TRAILS, TRAIL_CELLS, TRAIL_DENSITY } from '../src/engine/ludo/looks/ludo.ts';
+import { momentOf, retune, STAGES, trailOf, type TableMoment } from '../src/engine/looks/moments.ts';
+import { PALETTES } from '../src/engine/looks/palette.ts';
+import { burstOf, CAPTURES, CRITICALS, lightOf, type Collection } from '../src/engine/looks/table.ts';
+import { MOMENTS } from '../src/engine/core/sound-files.ts';
 
 const COLLECTIONS = Object.keys(PALETTES) as Collection[];
 

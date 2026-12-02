@@ -2,17 +2,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PAUSES } from '../../backend/src/contract.ts';
 import { SHOP_COLLECTIONS } from '../../backend/src/contract.ts';
-import { BORNE, ENTRIES } from '../src/game/looks/backgammon.ts';
-import { cheerAt } from '../src/game/looks/celebrations.ts';
-import { ENTER_MOST, enterAt } from '../src/game/looks/entrances.ts';
-import { CASTLES, CHECKS, FINALES, LANDING } from '../src/game/looks/chess.ts';
-import { playAt } from '../src/game/looks/cards.ts';
-import { LIGHTS } from '../src/game/looks/lights.ts';
-import { CAPTURES, CRITICALS, burstOf } from '../src/game/looks/table.ts';
-import { createVfx, PAGE_CEILING, qualityOf, type Quality, type Vfx, type VfxOptions } from '../src/game/vfx/engine.ts';
-import { FAMILIES, FAMILY_STREAMS, type Family, type FamilyStream } from '../src/game/vfx/families.ts';
-import { make, radial, rolling, seeded, TRAIL_EVERY, type Shape } from '../src/game/vfx/presets.ts';
-import { drawParticle } from '../src/game/vfx/shapes.ts';
+import { BORNE, ENTRIES } from '../src/engine/backgammon/looks/backgammon.ts';
+import { cheerAt } from '../src/engine/looks/celebrations.ts';
+import { ENTER_MOST, enterAt } from '../src/engine/looks/entrances.ts';
+import { CASTLES, CHECKS, FINALES, LANDING } from '../src/engine/chess/looks/chess.ts';
+import { playAt } from '../src/engine/looks/cards.ts';
+import { LIGHTS } from '../src/engine/looks/lights.ts';
+import { CAPTURES, CRITICALS, burstOf } from '../src/engine/looks/table.ts';
+import { createVfx, PAGE_CEILING, qualityOf, type Quality, type Vfx, type VfxOptions } from '../src/engine/core/vfx/engine.ts';
+import { FAMILIES, FAMILY_STREAMS, type Family, type FamilyStream } from '../src/engine/core/vfx/families.ts';
+import { make, radial, rolling, seeded, TRAIL_EVERY, type Shape } from '../src/engine/core/vfx/presets.ts';
+import { drawParticle } from '../src/engine/core/vfx/shapes.ts';
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 

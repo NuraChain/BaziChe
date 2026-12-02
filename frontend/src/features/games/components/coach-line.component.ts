@@ -1,7 +1,7 @@
 import { createSignal, createMemo, Show, h, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
-import type { Tip } from '../../../game/helpers/tip.ts';
+import type { Tip } from '../../../engine/core/tip.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 

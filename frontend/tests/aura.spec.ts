@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AURAS, glowAround, REVEALS, revealAround, struckAt } from '../src/game/looks/aura.ts';
-import { FRAMES } from '../src/game/looks/frames.ts';
-import { FAMILIES } from '../src/game/vfx/families.ts';
-import { PRESETS } from '../src/game/vfx/presets.ts';
-import type { Point, Step, Stream, Tune } from '../src/game/vfx/engine.ts';
+import { AURAS, glowAround, REVEALS, revealAround, struckAt } from '../src/engine/looks/aura.ts';
+import { FRAMES } from '../src/shared/ui/frames.ts';
+import { FAMILIES } from '../src/engine/core/vfx/families.ts';
+import { PRESETS } from '../src/engine/core/vfx/presets.ts';
+import type { Point, Step, Stream, Tune } from '../src/engine/core/vfx/engine.ts';
 
 interface Running
 {
@@ -17,7 +17,7 @@ interface Running
 
 const engine = vi.hoisted(() => ({ made: 0, streams: [] as Running[], disposed: 0, leans: [] as (Point | null)[], signatures: [] as { host: HTMLElement; steps: readonly Step[]; at: Point; tune: Tune }[] }));
 
-vi.mock('../src/game/vfx/engine.ts', () => ({
+vi.mock('../src/engine/core/vfx/engine.ts', () => ({
     createVfx: (host: HTMLElement) =>
     {
         engine.made += 1;

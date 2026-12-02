@@ -1,6 +1,6 @@
 import { Dynamic, type MountNode, createSignal, onMount, Show, componentScope } from 'azerothjs';
 
-import type { Collection } from '../../../game/looks/table.ts';
+import type { Collection } from '../../../engine/looks/table.ts';
 import { asDynamic } from '../../../lib/dynamic.ts';
 
 type Tables = (props: { collection: Collection }) => MountNode;

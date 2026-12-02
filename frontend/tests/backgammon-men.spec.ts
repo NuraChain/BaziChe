@@ -17,8 +17,8 @@ import {
     topAt,
     undone,
     type Counts
-} from '../src/game/backgammon-men.ts';
-import { BAR_LEFT, BAR_WIDTH, BOTTOM, CUBE, MIDDLE, POINT_WIDTH, RADIUS, TOP, TRAY, TRAY_LEFT, columnOf, stackAt } from '../src/game/backgammon-layout.ts';
+} from '../src/engine/backgammon/backgammon-men.ts';
+import { BAR_LEFT, BAR_WIDTH, BOTTOM, CUBE, MIDDLE, POINT_WIDTH, RADIUS, TOP, TRAY, TRAY_LEFT, columnOf, stackAt } from '../src/engine/backgammon/backgammon-layout.ts';
 
 const START = [0, 0, 0, 0, 0, 0, 5, 0, 3, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0];
 

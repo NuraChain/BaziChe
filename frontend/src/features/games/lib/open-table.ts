@@ -1,5 +1,5 @@
 import { ApiError, type MatchView } from '../../../shared/api/api.ts';
-import { inPlay } from '../../../data/match.ts';
+import { inPlay } from '../../../engine/core/match.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../../stores/toasts.store.ts';

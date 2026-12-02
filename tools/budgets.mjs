@@ -30,8 +30,8 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { BUNDLES, LOOKS, SHOP_COLLECTIONS } from '../backend/src/api/shop/shop.catalogue.ts';
-import { SEAT_RAMPS } from '../frontend/src/game/looks/palette.ts';
-import { MOMENTS } from '../frontend/src/game/sound-files.ts';
+import { SEAT_RAMPS } from '../frontend/src/engine/looks/palette.ts';
+import { MOMENTS } from '../frontend/src/engine/core/sound-files.ts';
 import { KINDS } from './art/chess-set.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,7 +62,7 @@ const PACK_BUDGETS = { common: 64 * KB, cards: 64 * KB, calls: 48 * KB };
 
 const PACK_BUDGET = 96 * KB;
 
-const PACK_SOURCES = join(ROOT, 'frontend', 'src', 'game', 'sound');
+const PACK_SOURCES = join(ROOT, 'frontend', 'src', 'engine', 'core', 'sound');
 
 /** Each collection's voices, a pack for each place they are heard (`MOMENTS`): a table fetches one for every collection worn at it. */
 const VOICE_BUDGET = 64 * KB;
@@ -248,7 +248,7 @@ for (const name of all)
 // The scenes come from the registry rather than from a filename, so a second game's renderer is
 // measured by the same rule. Each one is a dynamic import inside `mount`: it has to land in a chunk of
 // its own, never in the first load's initial set and never folded into a route or a component.
-const SCENES = join(ROOT, 'frontend', 'src', 'game', 'scenes.ts');
+const SCENES = join(ROOT, 'frontend', 'src', 'engine', 'core', 'scenes.ts');
 
 let boardChunk = null;
 
@@ -260,21 +260,21 @@ if (existsSync(SCENES))
 
     if (games.length === 0)
     {
-        problems.push('game/scenes.ts registers no scene, so the board checks measured nothing');
+        problems.push('engine/core/scenes.ts registers no scene, so the board checks measured nothing');
     }
 
     if (modules.length !== games.length)
     {
-        problems.push(`game/scenes.ts registers ${ games.length } scenes but ${ modules.length } dynamic imports — every scene must load its own`);
+        problems.push(`engine/core/scenes.ts registers ${ games.length } scenes but ${ modules.length } dynamic imports — every scene must load its own`);
     }
 
     for (const specifier of modules)
     {
-        const file = join(ROOT, 'frontend', 'src', 'game', specifier.replace(/^\.\//, ''));
+        const file = join(ROOT, 'frontend', 'src', 'engine', 'core', specifier.replace(/^\.\//, ''));
 
         if (!existsSync(file))
         {
-            problems.push(`game/scenes.ts imports ${ specifier }, which is not on disk`);
+            problems.push(`engine/core/scenes.ts imports ${ specifier }, which is not on disk`);
             continue;
         }
 
@@ -308,8 +308,8 @@ if (existsSync(SCENES))
 // rule. Which chunk holds a module is read from the build's own list, never guessed from a name:
 // the bundler cuts the stage kit into several chunks and folds a module with one user into it.
 const BOARDS = join(ROOT, 'frontend', 'src', 'features', 'games', 'components', 'boards.ts');
-const STAGE = 'src/game/stage/stage.ts';
-const VFX = 'src/game/vfx/engine.ts';
+const STAGE = 'src/engine/core/stage/stage.ts';
+const VFX = 'src/engine/core/vfx/engine.ts';
 
 const tableBytes = [];
 
@@ -570,12 +570,12 @@ const voiceSources = readdirSync(VOICE_SOURCES).filter((name) => name.endsWith('
 
 for (const voice of voiceNames.filter((name) => !voiceSources.includes(name)))
 {
-    problems.push(`the ${ voice } voices are missing from frontend/src/game/sound/looks; npm run tools:voices draws them`);
+    problems.push(`the ${ voice } voices are missing from frontend/src/engine/core/sound/looks; npm run tools:voices draws them`);
 }
 
 for (const stray of voiceSources.filter((name) => !voiceNames.includes(name)))
 {
-    problems.push(`frontend/src/game/sound/looks holds ${ stray }.cues, which are no collection's voices`);
+    problems.push(`frontend/src/engine/core/sound/looks holds ${ stray }.cues, which are no collection's voices`);
 }
 
 for (const voice of voiceNames)
@@ -609,7 +609,7 @@ for (const pack of packNames)
 
 if (sounds.some((name) => !voiceFiles.includes(name) && !packNames.some((pack) => builtOf(pack).includes(name))))
 {
-    problems.push('a sound pack reached dist/assets that frontend/src/game/sound does not hold');
+    problems.push('a sound pack reached dist/assets that frontend/src/engine/core/sound does not hold');
 }
 
 const bedNames = readdirSync(BED_SOURCES).filter((name) => name.endsWith('.bed')).map((name) => name.slice(0, -'.bed'.length));
@@ -633,7 +633,7 @@ for (const bed of bedNames)
 
 if (beds.some((name) => !bedNames.some((bed) => new RegExp(`^${ bed }-[\\w-]+\\.bed$`).test(name))))
 {
-    problems.push('a bed reached dist/assets that frontend/src/game/sound/beds does not hold');
+    problems.push('a bed reached dist/assets that frontend/src/engine/core/sound/beds does not hold');
 }
 
 const lookIds = [...LOOKS, ...BUNDLES].map((item) => item.id);

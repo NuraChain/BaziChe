@@ -7,9 +7,9 @@ import TurnClock from './turn-clock.component.ts';
 import IconButton from '../../../shared/ui/icon-button.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { Colour } from '../../../../../backend/src/contract.ts';
-import type { Tip } from '../../../game/helpers/tip.ts';
+import type { Tip } from '../../../engine/core/tip.ts';
 import type { PlateTone } from './plate-tag.ts';
-import type { MatchPlayer } from '../../../data/match.ts';
+import type { MatchPlayer } from '../../../engine/core/match.ts';
 
 export interface TrayGroup
 {

@@ -2,24 +2,24 @@ import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import type { Haptic } from '../src/lib/haptics.ts';
-import type { LudoBoard, MatchPlayer } from '../src/data/match.ts';
-import { CELEBRATIONS } from '../src/game/looks/celebrations.ts';
-import { ENTER_MOST } from '../src/game/looks/entrances.ts';
-import { TRAILS } from '../src/game/looks/ludo.ts';
-import { PALETTES } from '../src/game/looks/palette.ts';
-import { CAPTURES, CRITICALS, lightOf, wornOf } from '../src/game/looks/table.ts';
-import { DIE_REST_MS, ENTER_MS, GONE_MS, HAND, HOME_MS, KNOCK_MS, LIFTED, PASS_LEAST, PASS_MS, PICKUP_MS, SLIDE_MS, STEP_LEAST, STEP_MS, WIN_LEAST, WIN_MS, createLudoBoard, dieRest } from '../src/game/board/ludo-board.ts';
-import type { BoardHandle, Facts } from '../src/game/bridge.ts';
-import { BLOCK, CELL, DIE_SIZE, HOME_SCALE, MARGIN, YARD_AT, YARD_SIZE, centreOf } from '../src/game/layout.ts';
-import { HISTORY, feltOf, homeAt, nestAt, type Felt, type Told } from '../src/game/ludo-felt.ts';
-import { hashOf } from '../src/game/stage/curves.ts';
-import { planThrow } from '../src/game/stage/dice.ts';
-import { createDirector, type Director } from '../src/game/stage/director.ts';
-import { LAYER } from '../src/game/stage/layers.ts';
-import type { Act, Batch } from '../src/game/stage/feed.ts';
-import { LIVE_OVER, createPresenter, type Sight } from '../src/game/stage/presenter.ts';
-import { createStage, type Stage } from '../src/game/stage/stage.ts';
-import type { Cue, SoundHandle } from '../src/game/sound.ts';
+import type { LudoBoard, MatchPlayer } from '../src/engine/core/match.ts';
+import { CELEBRATIONS } from '../src/engine/looks/celebrations.ts';
+import { ENTER_MOST } from '../src/engine/looks/entrances.ts';
+import { TRAILS } from '../src/engine/ludo/looks/ludo.ts';
+import { PALETTES } from '../src/engine/looks/palette.ts';
+import { CAPTURES, CRITICALS, lightOf, wornOf } from '../src/engine/looks/table.ts';
+import { DIE_REST_MS, ENTER_MS, GONE_MS, HAND, HOME_MS, KNOCK_MS, LIFTED, PASS_LEAST, PASS_MS, PICKUP_MS, SLIDE_MS, STEP_LEAST, STEP_MS, WIN_LEAST, WIN_MS, createLudoBoard, dieRest } from '../src/engine/ludo/ludo-board.ts';
+import type { BoardHandle, Facts } from '../src/engine/core/bridge.ts';
+import { BLOCK, CELL, DIE_SIZE, HOME_SCALE, MARGIN, YARD_AT, YARD_SIZE, centreOf } from '../src/engine/core/layout.ts';
+import { HISTORY, feltOf, homeAt, nestAt, type Felt, type Told } from '../src/engine/ludo/ludo-felt.ts';
+import { hashOf } from '../src/engine/core/stage/curves.ts';
+import { planThrow } from '../src/engine/core/stage/dice.ts';
+import { createDirector, type Director } from '../src/engine/core/stage/director.ts';
+import { LAYER } from '../src/engine/core/stage/layers.ts';
+import type { Act, Batch } from '../src/engine/core/stage/feed.ts';
+import { LIVE_OVER, createPresenter, type Sight } from '../src/engine/core/stage/presenter.ts';
+import { createStage, type Stage } from '../src/engine/core/stage/stage.ts';
+import type { Cue, SoundHandle } from '../src/engine/core/sound.ts';
 import { ludoEngine } from '../../backend/src/contract.ts';
 import { ludoApply as apply } from '../../backend/src/contract.ts';
 import { FINISHED, RING_STEPS, YARD, cellAt, coloursFor, ringIndex, type LudoColour } from '../../backend/src/contract.ts';
@@ -53,7 +53,7 @@ interface Streamed
 
 const engine = vi.hoisted(() => ({ made: 0, layers: [] as (number | undefined)[], bursts: [] as Burst[], streams: [] as Streamed[], disposed: 0 }));
 
-vi.mock('../src/game/vfx/engine.ts', () => ({
+vi.mock('../src/engine/core/vfx/engine.ts', () => ({
     createVfx: (_host: HTMLElement, options: { layer?: number }) =>
     {
         engine.made += 1;

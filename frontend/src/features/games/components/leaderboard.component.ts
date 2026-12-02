@@ -9,7 +9,7 @@ import Segmented from '../../../shared/ui/segmented.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.component.ts';
 import type { Standing } from '../../../shared/api/api.ts';
 import { client } from '../../../shared/api/api.ts';
-import { plateOf } from '../../../game/looks/plates.ts';
+import { plateOf } from '../../../engine/looks/plates.ts';
 import { useAddress } from '../../../lib/page-param.ts';
 import { runtime } from '../../../lib/runtime.ts';
 import { aboutPerson } from '../../social/lib/person-menu.ts';

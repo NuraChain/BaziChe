@@ -2,10 +2,10 @@ import AiBadge from '../../games/components/ai-badge.component.ts';
 import { Link, onCleanup, untrack, type Child, createMemo, createSignal, createEffect, h, Show, For, componentScope } from 'azerothjs';
 
 import type { Progress } from '../../../shared/api/api.ts';
-import { glowAround, revealAround, struckAt } from '../../../game/looks/aura.ts';
-import { frameOf, lookIn, setOf } from '../../../game/looks/frames.ts';
-import { coverOf, driftOver } from '../../../game/looks/themes.ts';
-import { createVoices, type SoundHandle } from '../../../game/sound.ts';
+import { glowAround, revealAround, struckAt } from '../../../engine/looks/aura.ts';
+import { frameOf, lookIn, setOf } from '../../../shared/ui/frames.ts';
+import { coverOf, driftOver } from '../../../engine/looks/themes.ts';
+import { createVoices, type SoundHandle } from '../../../engine/core/sound.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { copyText } from '../../../lib/clipboard.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

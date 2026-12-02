@@ -8,7 +8,7 @@ import { INITIAL } from './seats.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { nextMissForfeits } from '../../../../../backend/src/contract.ts';
-import type { LudoSeat, MatchPlayer } from '../../../data/match.ts';
+import type { LudoSeat, MatchPlayer } from '../../../engine/core/match.ts';
 
 const PIPS = [0, 1, 2, 3];
 

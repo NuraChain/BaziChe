@@ -1,23 +1,23 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 
-import type { MatchPlayer } from '../src/data/match.ts';
+import type { MatchPlayer } from '../src/engine/core/match.ts';
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
-import { BAR_LEFT, BAR_WIDTH, BOTTOM, DICE_X, HEIGHT, MIDDLE, POINT_WIDTH, RADIUS, TOP, WIDTH, columnOf } from '../src/game/backgammon-layout.ts';
-import { seedOf, spentBy, type Felt, type Told } from '../src/game/backgammon-felt.ts';
-import { OFF, slotAt } from '../src/game/backgammon-men.ts';
-import { KNOCK_MS, PICK_MS, THROW_MS, WALK_MOST, createBackgammonTable, type BackgammonTable } from '../src/game/board/backgammon-table.ts';
-import { BORNE, ENTRIES } from '../src/game/looks/backgammon.ts';
-import { CELEBRATIONS } from '../src/game/looks/celebrations.ts';
-import { ENTER_MOST } from '../src/game/looks/entrances.ts';
-import { DIE_PROPERTIES, dieDress } from '../src/game/looks/dice.ts';
-import { CAPTURES, CRITICALS, burstOf, lightOf } from '../src/game/looks/table.ts';
-import { restOf } from '../src/game/stage/dice.ts';
-import { createDirector, type Director } from '../src/game/stage/director.ts';
-import type { Act } from '../src/game/stage/feed.ts';
-import { LAYER } from '../src/game/stage/layers.ts';
-import type { Sight } from '../src/game/stage/presenter.ts';
-import { createStage, type Stage } from '../src/game/stage/stage.ts';
-import type { Cue, SoundHandle } from '../src/game/sound.ts';
+import { BAR_LEFT, BAR_WIDTH, BOTTOM, DICE_X, HEIGHT, MIDDLE, POINT_WIDTH, RADIUS, TOP, WIDTH, columnOf } from '../src/engine/backgammon/backgammon-layout.ts';
+import { seedOf, spentBy, type Felt, type Told } from '../src/engine/backgammon/backgammon-felt.ts';
+import { OFF, slotAt } from '../src/engine/backgammon/backgammon-men.ts';
+import { KNOCK_MS, PICK_MS, THROW_MS, WALK_MOST, createBackgammonTable, type BackgammonTable } from '../src/engine/backgammon/backgammon-table.ts';
+import { BORNE, ENTRIES } from '../src/engine/backgammon/looks/backgammon.ts';
+import { CELEBRATIONS } from '../src/engine/looks/celebrations.ts';
+import { ENTER_MOST } from '../src/engine/looks/entrances.ts';
+import { DIE_PROPERTIES, dieDress } from '../src/engine/looks/dice.ts';
+import { CAPTURES, CRITICALS, burstOf, lightOf } from '../src/engine/looks/table.ts';
+import { restOf } from '../src/engine/core/stage/dice.ts';
+import { createDirector, type Director } from '../src/engine/core/stage/director.ts';
+import type { Act } from '../src/engine/core/stage/feed.ts';
+import { LAYER } from '../src/engine/core/stage/layers.ts';
+import type { Sight } from '../src/engine/core/stage/presenter.ts';
+import { createStage, type Stage } from '../src/engine/core/stage/stage.ts';
+import type { Cue, SoundHandle } from '../src/engine/core/sound.ts';
 import { BACKGAMMON_START as START } from '../../backend/src/contract.ts';
 
 interface Drawn
@@ -40,7 +40,7 @@ interface Burst
 
 const engine = vi.hoisted(() => ({ made: 0, layers: [] as (number | undefined)[], quiet: [] as (() => boolean)[], bursts: [] as Omit<Burst, 'when'>[], disposed: 0, now: (): number => 0 }));
 
-vi.mock('../src/game/vfx/engine.ts', () => ({
+vi.mock('../src/engine/core/vfx/engine.ts', () => ({
     createVfx: (_host: HTMLElement, options: { layer?: number; quiet?: () => boolean }) =>
     {
         engine.made += 1;

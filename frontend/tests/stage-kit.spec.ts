@@ -1,12 +1,12 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 
 import { manualClock } from '../src/lib/clock.ts';
-import { TIMING } from '../src/game/motion.ts';
-import { FAST, HASTE, LINGER_FLOOR, OVERRUN, OVERRUN_GRACE, createDirector } from '../src/game/stage/director.ts';
-import { actsOf, runOf } from '../src/game/stage/feed.ts';
-import { LAYER, layered } from '../src/game/stage/layers.ts';
-import { arc, walk } from '../src/game/stage/route.ts';
-import { createStage } from '../src/game/stage/stage.ts';
+import { TIMING } from '../src/engine/core/motion.ts';
+import { FAST, HASTE, LINGER_FLOOR, OVERRUN, OVERRUN_GRACE, createDirector } from '../src/engine/core/stage/director.ts';
+import { actsOf, runOf } from '../src/engine/core/stage/feed.ts';
+import { LAYER, layered } from '../src/engine/core/stage/layers.ts';
+import { arc, walk } from '../src/engine/core/stage/route.ts';
+import { createStage } from '../src/engine/core/stage/stage.ts';
 
 const flush = async () =>
 {

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
     EMPTY, STILL, before, dealOrder, dealing, drawnOf, feltOf, flying, inHand, landed, latest, sameAs, sharesOf, staged, step, swept, through, turned, turning, unturned, winnersOf,
     type Board, type Felt, type Told
-} from '../src/game/poker-felt.ts';
+} from '../src/engine/poker/poker-felt.ts';
 import { pokerEngine } from '../../backend/src/contract.ts';
 import { pokerApply as apply, pokerCreate as create, pokerLegalMoves as legalMoves } from '../../backend/src/contract.ts';
 import { STACK, type PokerAction, type PokerState } from '../../backend/src/contract.ts';

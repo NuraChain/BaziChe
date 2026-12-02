@@ -1,7 +1,7 @@
 import AiBadge from '../../games/components/ai-badge.component.ts';
 import { untrack, useNavigate, createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import type { MatchPlayer } from '../../../data/match.ts';
+import type { MatchPlayer } from '../../../engine/core/match.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
 import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';

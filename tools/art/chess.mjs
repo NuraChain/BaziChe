@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { FIELD, FRAME, SIZE } from '../../frontend/src/game/chess-layout.ts';
+import { FIELD, FRAME, SIZE } from '../../frontend/src/engine/chess/chess-layout.ts';
 import { KINDS, pieceSvg } from './chess-set.mjs';
 
 /**

@@ -17,8 +17,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { SHOP_COLLECTIONS } from '../../backend/src/api/shop/shop.catalogue.ts';
-import { MIDDLE, POINT_HEIGHT, POINT_WIDTH, TOP } from '../../frontend/src/game/backgammon-layout.ts';
-import { PALETTES, SEAT_RAMPS } from '../../frontend/src/game/looks/palette.ts';
+import { MIDDLE, POINT_HEIGHT, POINT_WIDTH, TOP } from '../../frontend/src/engine/backgammon/backgammon-layout.ts';
+import { PALETTES, SEAT_RAMPS } from '../../frontend/src/engine/looks/palette.ts';
 import { cardBack, HALO } from './card-back.mjs';
 import { H, W, deck } from './card-parts.mjs';
 import { KINDS, piece } from './chess-looks.mjs';

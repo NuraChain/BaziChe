@@ -2,29 +2,29 @@ import { ErrorBoundary, Link, Outlet, untrack, useHead, useRoute, type MountNode
 
 import { may } from '../../../../backend/src/contract.ts';
 
-import '../../icons/all.ts';
+import '../../shared/icons/all.ts';
 import '../../locales/app-catalogue.ts';
 import '../../locales/admin-catalogue.ts';
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/all.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/all.ts';
 import { groupsFor, sectionsFor, tabsFor, type AdminSection, type SectionGroup } from '../../lib/admin-sections.ts';
 import { ROLE_WORDS } from '../../lib/staff-words.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useReports } from '../../stores/reports.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import OverlayHost from '../app/overlay-host.component.ts';
-import PageFailed from '../app/page-failed.component.ts';
+import OverlayHost from '../../shared/ui/overlay-host.component.ts';
+import PageFailed from '../../shared/ui/page-failed.component.ts';
 import { watchSignedOut } from '../app/sign-out.ts';
-import SkipLink from '../app/skip-link.component.ts';
+import SkipLink from '../../shared/ui/skip-link.component.ts';
 import ToastHost from '../app/toast-host.component.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Badge from '../ui/badge.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Tooltip from '../ui/tooltip.component.ts';
-import ThemePicker from '../layout/theme-picker.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Tooltip from '../../shared/ui/tooltip.component.ts';
+import ThemePicker from '../../shared/ui/theme-picker.component.ts';
 import AdminMore from './admin-more.component.ts';
 import AdminOffline from './admin-offline.component.ts';
 

@@ -1,6 +1,6 @@
 import { createStore, type Getter } from 'azerothjs';
 
-import { client, type Account } from '../api.ts';
+import { client, type Account } from '../shared/api/api.ts';
 
 import type { Person } from '../data/person.ts';
 import { browserAddress, heldBrowserKey } from '../lib/browser-wallet.ts';

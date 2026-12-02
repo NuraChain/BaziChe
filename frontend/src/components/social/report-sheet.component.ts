@@ -7,13 +7,13 @@ import { voiceClock } from '../chat/gist.ts';
 import { useChat } from '../../stores/chat.store.ts';
 import { useGroups } from '../../stores/groups.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { useSocial } from '../../stores/social.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Toggle from '../ui/switch.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Toggle from '../../shared/ui/switch.component.ts';
 
 const CATEGORIES: ReportCategory[] = ['harassment', 'spam', 'cheating', 'inappropriate', 'other'];
 

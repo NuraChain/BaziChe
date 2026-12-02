@@ -1,12 +1,12 @@
 import { createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import type { Game } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Button from '../ui/button.component.ts';
-import Chip from '../ui/chip.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Chip from '../../shared/ui/chip.component.ts';
 import GameArt from './game-art.component.ts';
 import LiveStats from './live-stats.component.ts';
 import SeatCount from './seat-count.component.ts';

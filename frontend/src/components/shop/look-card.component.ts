@@ -1,10 +1,10 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { lookOf } from '../../../../backend/src/contract.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import { itemName } from '../../lib/shop.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useShop } from '../../stores/shop.store.ts';
 
 export default function LookCard(props: { item: string; onOpen: (item: string) => void })

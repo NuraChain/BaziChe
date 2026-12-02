@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import '../src/locales/app-catalogue.ts';
 import { seenOf, stampOf } from '../src/components/chat/chat-time.ts';
-import { useLocale } from '../src/stores/locale.store.ts';
+import { useLocale } from '../src/shared/i18n/locale.store.ts';
 
 const NOON = new Date(2026, 8, 23, 12, 0).getTime();
 

@@ -3,11 +3,11 @@ import { createMemo, h, Show, componentScope } from 'azerothjs';
 import type { AdminPerson } from '../../../../backend/src/contract.ts';
 import { itemName } from '../../lib/shop.ts';
 import { handleParts } from '../../lib/staff-words.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 import Said from './said.component.ts';
-import When from '../ui/when.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 export type AdminLook = AdminPerson['looks'][number];
 

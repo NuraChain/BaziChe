@@ -1,11 +1,11 @@
 import { createMemo, createSignal, h, For, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { useChat } from '../../stores/chat.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { attempt } from '../../lib/attempt.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
 
 /**
  * How long a message in this room lasts.

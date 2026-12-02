@@ -2,13 +2,13 @@ import { Link, createMemo, h, For, componentScope } from 'azerothjs';
 
 import type { AdminLive } from '../../../../backend/src/contract.ts';
 import { GAMES } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { handleParts, ROLE_WORDS } from '../../lib/staff-words.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Badge from '../ui/badge.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
 import Said from './said.component.ts';
-import When from '../ui/when.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 export type AdminLiveRow = AdminLive['rows'][number];
 

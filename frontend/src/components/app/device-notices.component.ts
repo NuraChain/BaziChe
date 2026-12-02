@@ -1,13 +1,13 @@
 import { createSignal, onMount, Show, h, componentScope } from 'azerothjs';
 
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import { currentSubscription, keepReach, leaveReach, pushSupported } from '../../lib/push.ts';
 import { allowNotices, noticesAllowed, noticesBlocked, noticesSupported } from '../../lib/system-notice.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Button from '../ui/button.component.ts';
-import Panel from '../ui/panel.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
 
 type Standing = 'unsupported' | 'denied' | 'off' | 'on';
 

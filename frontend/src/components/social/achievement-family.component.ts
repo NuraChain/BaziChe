@@ -1,10 +1,10 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/registry.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import type { AchievementFamily as Family } from '../../api.ts';
-import { MEDAL } from '../ui/variants.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import type { AchievementFamily as Family } from '../../shared/api/api.ts';
+import { MEDAL } from '../../shared/ui/variants.ts';
 
 export default function AchievementFamily(props: { family: Family; onOpen: (family: Family) => void })
 {

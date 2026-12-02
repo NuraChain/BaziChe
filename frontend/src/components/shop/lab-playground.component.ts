@@ -5,11 +5,11 @@ import type { Collection } from '../../game/looks/table.ts';
 import type { Voiced } from '../../game/sound-files.ts';
 import { lazyVfx } from '../../game/vfx/lazy.ts';
 import { useDevice } from '../../stores/device.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Button from '../ui/button.component.ts';
-import Select from '../ui/select.component.ts';
-import Slider from '../ui/slider.component.ts';
-import Toggle from '../ui/switch.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Select from '../../shared/ui/select.component.ts';
+import Slider from '../../shared/ui/slider.component.ts';
+import Toggle from '../../shared/ui/switch.component.ts';
 
 /** Every moment the tables play, once each, in the order their tables offer them. */
 const MOMENTS = [...new Set(Object.values(STAGES).flat())];

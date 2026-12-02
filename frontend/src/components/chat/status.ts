@@ -1,4 +1,4 @@
-import type { IconName } from '../../icons/registry.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import type { MessageKey } from '../../locales/en.ts';
 
 /** What became of a line of the reader's, as its mark says it. */

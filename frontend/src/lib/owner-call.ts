@@ -1,4 +1,4 @@
-import type { WalletCall } from '../api.ts';
+import type { WalletCall } from '../shared/api/api.ts';
 import type { MessageKey } from '../locales/en.ts';
 import type { VaultApi } from '../stores/vault.store.ts';
 import { whyStaffRefused } from './staff-words.ts';

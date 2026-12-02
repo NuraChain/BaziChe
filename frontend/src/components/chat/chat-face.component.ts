@@ -1,12 +1,12 @@
 import { createMemo, Show, h, componentScope } from 'azerothjs';
 
 import type { Conversation } from '../../data/chat.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { useGroups } from '../../stores/groups.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import AvatarGroup from '../ui/avatar-group.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import AvatarGroup from '../../shared/ui/avatar-group.component.ts';
 import GroupCrest from '../social/group-crest.component.ts';
 import { othersOf } from './chat-title.ts';
 

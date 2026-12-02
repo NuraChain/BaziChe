@@ -1,7 +1,7 @@
 import { Link, type Child, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function AdminHead(props: {
     title: string;

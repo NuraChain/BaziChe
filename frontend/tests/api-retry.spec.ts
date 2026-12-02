@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { sent } from '../src/lib/read-again.ts';
+import { sent } from '../src/shared/api/read-again.ts';
 
 const lost = () => new TypeError('The network connection was lost.');
 

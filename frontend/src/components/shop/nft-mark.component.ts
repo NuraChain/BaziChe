@@ -1,9 +1,9 @@
 import { createMemo, Switch, Match, h, componentScope } from 'azerothjs';
 
 import { NURA_CHAIN } from '../../data/chain.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { explorerTx } from '../../lib/nura.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 /**
  * That a look or a legendary achievement is held on NuraChain as a soulbound token: "On NuraChain",

@@ -6,8 +6,8 @@ import AdminHead from '../../components/admin/admin-head.component.ts';
 import AdminMinters from '../../components/admin/admin-minters.component.ts';
 import AdminMarketsMoney from '../../components/admin/admin-markets-money.component.ts';
 import AdminShopMoney from '../../components/admin/admin-shop-money.component.ts';
-import Icon from '../../icons/icon.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function MoneyPage()
 {

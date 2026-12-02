@@ -1,11 +1,11 @@
 import { h, componentScope } from 'azerothjs';
 
-import type { Attestation } from '../../api.ts';
-import Icon from '../../icons/icon.component.ts';
-import Tooltip from '../ui/tooltip.component.ts';
-import type { IconName } from '../../icons/registry.ts';
+import type { Attestation } from '../../shared/api/api.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import Tooltip from '../../shared/ui/tooltip.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 const ICON: Record<Attestation, IconName> = {
     wallet: 'verified',

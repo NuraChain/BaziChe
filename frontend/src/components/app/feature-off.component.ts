@@ -1,9 +1,9 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { may } from '../../../../backend/src/contract.ts';
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/registry.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 
 export type Feature = 'shop' | 'paid' | 'donations' | 'markets';

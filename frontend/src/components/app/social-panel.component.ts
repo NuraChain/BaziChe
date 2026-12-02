@@ -1,21 +1,21 @@
 import { useNavigate, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import type { Notification } from '../../api.ts';
+import type { Notification } from '../../shared/api/api.ts';
 import type { Person } from '../../data/person.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { sayOf, targetOf } from '../../lib/notifications.ts';
 import { aboutPerson } from '../../lib/person-menu.ts';
-import { useConnection } from '../../stores/connection.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useConnection } from '../../shared/api/connection.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useNotifications } from '../../stores/notifications.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 import { useSocial } from '../../stores/social.store.ts';
 import NotificationLead from '../social/notification-lead.component.ts';
-import Avatar from '../ui/avatar.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import SectionHeading from '../ui/section-heading.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 
 export default function SocialPanel()
 {

@@ -1,6 +1,6 @@
 import { h, componentScope } from 'azerothjs';
 
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 /** One move as a score sheet in figurine notation writes it, and as a screen reader says it whole ("7. Nd5#"). */
 export default function ChessSan(props: { lead?: string; head: string; promo?: string; tail: string; n: number; white: boolean; san: string })

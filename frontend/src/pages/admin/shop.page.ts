@@ -2,7 +2,7 @@ import { createResource, useHead, createMemo, h, Show, For, componentScope } fro
 
 import { SHOP_COLLECTIONS, bundleOf, lookOf, type ShopCollection } from '../../../../backend/src/contract.ts';
 import type { AdminShop } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
 import ReasonSheet from '../../components/admin/reason-sheet.component.ts';
@@ -11,10 +11,10 @@ import ShopItemSheet, { type ShopAsk, type ShopChange } from '../../components/a
 import type { AdminShopItem } from '../../components/admin/shop-item-row.component.ts';
 import ShopOrders from '../../components/admin/shop-orders.component.ts';
 import ShopReprice from '../../components/admin/shop-reprice.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
-import Select from '../../components/ui/select.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import Select from '../../shared/ui/select.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { createGuesses, type Guess } from '../../lib/guess.ts';
 import { nuraOf } from '../../lib/nura.ts';
@@ -25,7 +25,7 @@ import { whyStaffRefused } from '../../lib/staff-words.ts';
 import { FIRST_CHIP, keyboardTo } from '../../lib/way-back.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import '../../locales/shop-catalogue.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 
 const VIEWS = ['looks', 'orders'] as const;

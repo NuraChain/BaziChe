@@ -1,10 +1,10 @@
 import { createSignal, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { useDevice } from '../../stores/device.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Spinner from '../ui/spinner.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 import { voiceClock } from './gist.ts';
 import MediaRange from './media-range.component.ts';
 

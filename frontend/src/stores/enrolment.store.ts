@@ -2,7 +2,7 @@ import { createStore } from 'azerothjs';
 
 import { useDevice } from './device.store.ts';
 import { useDevices } from './devices.store.ts';
-import { useLocale } from './locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useSeal } from './seal.store.ts';
 import { useToasts } from './toasts.store.ts';
 import { useWallet } from './wallet.store.ts';

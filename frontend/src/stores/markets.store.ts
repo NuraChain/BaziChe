@@ -1,6 +1,6 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
-import { client, type MarketPositionView, type MarketsState, type MarketView } from '../api.ts';
+import { client, type MarketPositionView, type MarketsState, type MarketView } from '../shared/api/api.ts';
 import { attempt } from '../lib/attempt.ts';
 import { createGuesses } from '../lib/guess.ts';
 import { heldOf, whyMarket } from '../lib/market.ts';
@@ -9,7 +9,7 @@ import { runtime } from '../lib/runtime.ts';
 import { REFUSAL_OF, readyToSend, type SendRefusal } from '../lib/wallet-call.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { useAccount } from './account.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 import { useWallet } from './wallet.store.ts';
 
 /** How often something on its way is asked about while no ring has come. */

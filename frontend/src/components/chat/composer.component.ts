@@ -1,14 +1,14 @@
 import { createSignal, createMemo, onMount, createEffect, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useEmojiPop } from '../../stores/emoji-pop.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVoiceRooms } from '../../stores/voice-rooms.store.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import TextArea from '../ui/text-area.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 import type { ChatAction, MenuPoint } from './actions.ts';
 import ContextMenu from './context-menu.component.ts';
 import LazyEmojiPicker from './lazy-emoji-picker.component.ts';

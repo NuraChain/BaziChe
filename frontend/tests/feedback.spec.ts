@@ -4,7 +4,7 @@ import { attempt } from '../src/lib/attempt.ts';
 import { copyText } from '../src/lib/clipboard.ts';
 import { resetRuntime } from '../src/lib/runtime.ts';
 import '../src/locales/app-catalogue.ts';
-import { useLocale } from '../src/stores/locale.store.ts';
+import { useLocale } from '../src/shared/i18n/locale.store.ts';
 import { useToasts } from '../src/stores/toasts.store.ts';
 import { ApiError } from './fake-api.ts';
 

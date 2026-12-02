@@ -7,7 +7,7 @@ import { forgetPrimedVoice } from '../lib/primed-voice.ts';
 import { recordingType, seekable, typeSaid, VOICE_BITRATE, VOICE_LEAST_MS, VOICE_TYPES, waveOf, waveOfLevels } from '../lib/voice-note.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { useChat } from './chat.store.ts';
-import { useLocale } from './locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useSettings, type Settings } from './settings.store.ts';
 import { useToasts } from './toasts.store.ts';
 import { useVoicePlayer } from './voice-player.store.ts';

@@ -2,28 +2,28 @@ import { createResource, createSignal, createMemo, h, Show, For, componentScope 
 
 import { may } from '../../../../backend/src/contract.ts';
 import { MAX_STAKE_NURA, MAX_STAKE_WEI } from '../../../../backend/src/contract.ts';
-import { client, type WalletCall } from '../../api.ts';
+import { client, type WalletCall } from '../../shared/api/api.ts';
 import type { GameId } from '../../data/games.ts';
 import { bpsOf, explorerTx, nuraOf, parseNura, typedNura } from '../../lib/nura.ts';
 import { shortAddress } from '../../lib/wallet.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
-import ConfirmSheet from '../ui/confirm-sheet.component.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Field from '../ui/field.component.ts';
-import Input from '../ui/input.component.ts';
-import Panel from '../ui/panel.component.ts';
-import Select from '../ui/select.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import Select from '../../shared/ui/select.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import AdminEmpty from './admin-empty.component.ts';
-import When from '../ui/when.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 const STATE_WORDS = {
     locking: 'admin.vault.state.locking',

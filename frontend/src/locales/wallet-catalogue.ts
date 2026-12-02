@@ -1,4 +1,4 @@
-import { registerCatalogue } from '../stores/locale.store.ts';
+import { registerCatalogue } from '../shared/i18n/locale.store.ts';
 import { wallet as walletEn } from './en/wallet.ts';
 import { wallet as walletFa } from './fa/wallet.ts';
 

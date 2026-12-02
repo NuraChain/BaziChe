@@ -1,5 +1,5 @@
 import type { MessageKey } from '../locales/en.ts';
-import { useLocale } from '../stores/locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useToasts } from '../stores/toasts.store.ts';
 
 export async function copyText(value: string, done: MessageKey, options: { secret?: boolean; dedupe?: string } = {})

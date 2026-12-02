@@ -1,4 +1,4 @@
-import type { IconName } from '../icons/registry.ts';
+import type { IconName } from '../shared/icons/registry.ts';
 
 /**
  * The browser's half of "a card is a number".

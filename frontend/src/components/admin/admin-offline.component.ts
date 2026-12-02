@@ -1,7 +1,7 @@
 import { createSignal, onMount, Show, h, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 /** The admin opens no socket, so the browser's own word is all there is to go on: the app's connection strip follows its socket. */
 export default function AdminOffline()

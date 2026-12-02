@@ -9,7 +9,7 @@ import { ludoEngine } from '../../backend/src/contract.ts';
 import { pokerEngine } from '../../backend/src/contract.ts';
 import { OPENING, seedOf, stakeDraws, stakeMatchId } from '../../backend/src/contract.ts';
 import { hmacSha256, keccak } from '../../backend/src/contract.ts';
-import type { MatchPlay, MatchProof } from '../src/api.ts';
+import type { MatchPlay, MatchProof } from '../src/shared/api/api.ts';
 
 export const PLAYERS = [
     privateKeyToAccount('0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80'),

@@ -5,7 +5,7 @@ import type { PlateTone } from './plate-tag.ts';
 import TablePlate from './table-plate.component.ts';
 import TurnClock from './turn-clock.component.ts';
 import type { MatchPlayer } from '../../data/match.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function PokerSeat(props: {
     who: string;

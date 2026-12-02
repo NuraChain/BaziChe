@@ -2,22 +2,22 @@ import { Link, createResource, createSignal, createMemo, h, Show, For, component
 
 import { sideOf } from '../../../../backend/src/contract.ts';
 import { feeFor, potOf, shareOf } from '../../../../backend/src/contract.ts';
-import type { TableSummary } from '../../api.ts';
-import { client } from '../../api.ts';
+import type { TableSummary } from '../../shared/api/api.ts';
+import { client } from '../../shared/api/api.ts';
 import { HEIGHT, WIDTH } from '../../game/backgammon-layout.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { explorerTx, nuraOf } from '../../lib/nura.ts';
 import { looking } from '../../lib/looking.ts';
 import { whyRefused } from '../../lib/open-table.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
-import ConfirmSheet from '../ui/confirm-sheet.component.ts';
-import Button from '../ui/button.component.ts';
+import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 import { stakedOf } from './boards.ts';
 import { lobbySeats } from './lobby-seats.ts';
 import MatchResult from './match-result.component.ts';

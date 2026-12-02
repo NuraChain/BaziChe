@@ -1,19 +1,19 @@
 import { Link, untrack, createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import { NURA_CHAIN } from '../../data/chain.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { describedBy, focusFirstInvalid } from '../../lib/form.ts';
 import { amountOf, explorerTx, nuraOf } from '../../lib/nura.ts';
 import { shortAddress } from '../../lib/wallet.ts';
 import { useDonations } from '../../stores/donations.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Input from '../ui/input.component.ts';
-import Spinner from '../ui/spinner.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 import '../../locales/donate-catalogue.ts';
 
 /**

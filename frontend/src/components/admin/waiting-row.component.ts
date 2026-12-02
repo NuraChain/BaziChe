@@ -3,16 +3,16 @@ import { createMemo, h, Show, For, componentScope } from 'azerothjs';
 import { adminOutranks as outranks } from '../../../../backend/src/contract.ts';
 import type { AdminTables } from '../../../../backend/src/contract.ts';
 import { GAMES } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import GameIcon from '../games/game-icon.component.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 import type { PlayReader } from './match-row.component.ts';
-import When from '../ui/when.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 export type AdminTableRow = AdminTables['rows'][number];
 

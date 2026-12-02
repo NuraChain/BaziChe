@@ -2,18 +2,18 @@ import { useNavigate, createSignal, createMemo, h, Show, For, componentScope } f
 
 import type { Game, GameId } from '../../data/games.ts';
 import { formatsOf } from '../../data/tables.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { openTable } from '../../lib/open-table.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { useParty } from '../../stores/party.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import GameIcon from '../games/game-icon.component.ts';
-import Button from '../ui/button.component.ts';
-import Panel from '../ui/panel.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
 import PartyPanel from './party-panel.component.ts';
 
 export default function PlayWithSheet(props: OverlayProps & { personId: string; teamable: boolean })

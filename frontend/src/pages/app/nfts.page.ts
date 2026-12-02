@@ -1,17 +1,17 @@
 import { createResource, useHead, createSignal, createEffect, createMemo, Show, h, For, componentScope } from 'azerothjs';
 
-import { ApiError, client, type NftItem } from '../../api.ts';
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import LoadMore from '../../components/ui/load-more.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import { ApiError, client, type NftItem } from '../../shared/api/api.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { NURA_CHAIN } from '../../data/chain.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { shortAddress } from '../../lib/wallet.ts';
 import { useAccount } from '../../stores/account.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 const PAGE = 24;
 

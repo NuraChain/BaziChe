@@ -1,14 +1,14 @@
 import { createSignal, createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useRecovery } from '../../stores/recovery.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Button from '../ui/button.component.ts';
-import Input from '../ui/input.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Panel from '../ui/panel.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { copyText } from '../../lib/clipboard.ts';
 
 /**

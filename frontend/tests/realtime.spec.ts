@@ -11,7 +11,7 @@ import {
     PROBE_GRACE_MS,
     STEADY_MS,
     useRealtime
-} from '../src/stores/realtime.store.ts';
+} from '../src/shared/api/realtime.store.ts';
 import { socket } from './fake-realtime.ts';
 
 /** Longer than anybody leaves a tab, since a hidden tab now keeps its socket however long. */

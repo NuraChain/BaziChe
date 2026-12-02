@@ -5,11 +5,11 @@ import type { AdminShop } from '../../../../backend/src/contract.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import { itemName } from '../../lib/shop.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
-import type { Tone } from '../ui/variants.ts';
-import When from '../ui/when.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import type { Tone } from '../../shared/ui/variants.ts';
+import When from '../../shared/ui/when.component.ts';
 
 export type AdminShopItem = AdminShop['items'][number];
 

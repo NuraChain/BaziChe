@@ -5,7 +5,7 @@ import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, runtime, setRuntime } from '../src/lib/runtime.ts';
 import type { LineFacts, VoiceCall, VoiceCallDeps, VoiceSignal } from '../src/services/voice.rtc.ts';
 import { keyName } from '../src/lib/talk-key.ts';
-import { SOUND_BACKLOG, useRealtime } from '../src/stores/realtime.store.ts';
+import { SOUND_BACKLOG, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/stores/session.store.ts';
 import { useSettings } from '../src/stores/settings.store.ts';
 import { ANNOUNCE_MS, LINES_MS, LOUDEST, SHAPE_MS, SPEAKING_HOLD_MS, UNREACHED_MS, setRawMicrophone, setVoiceCall, setVoiceMedia, useVoice } from '../src/stores/voice.store.ts';

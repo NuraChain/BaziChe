@@ -1,11 +1,11 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { GroupSummary } from '../../api.ts';
+import type { GroupSummary } from '../../shared/api/api.ts';
 import { mayOn, type GroupAct } from '../../../../backend/src/contract.ts';
 import type { GroupMember } from '../../stores/group-admin.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Badge from '../ui/badge.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 import FriendRow from './friend-row.component.ts';
 
 const GOVERNED: readonly GroupAct[] = ['remove', 'ban', 'mute', 'moderators', 'admins', 'transfer'];

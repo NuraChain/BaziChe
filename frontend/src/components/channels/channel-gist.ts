@@ -1,6 +1,6 @@
-import type { ChannelPost } from '../../api.ts';
+import type { ChannelPost } from '../../shared/api/api.ts';
 import { plainOf } from '../../lib/markdown.ts';
-import type { LocaleApi } from '../../stores/locale.store.ts';
+import type { LocaleApi } from '../../shared/i18n/locale.store.ts';
 
 /** A post as one line says it: its words, its caption, what its file is, or a poll's question. */
 export function postGist(post: ChannelPost, locale: Pick<LocaleApi, 't' | 'text'>)

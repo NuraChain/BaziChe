@@ -2,14 +2,14 @@ import { createMemo, h, For, componentScope } from 'azerothjs';
 
 import type { GameId } from '../../data/games.ts';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useChat } from '../../stores/chat.store.ts';
 import { useGroups } from '../../stores/groups.store.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 import { gameNameOf, groupNameOf, titleOf } from './chat-title.ts';
 import { conversationActions } from './conversation-actions.ts';
 

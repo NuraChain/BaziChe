@@ -1,4 +1,4 @@
-import type { MatchView } from '../api.ts';
+import type { MatchView } from '../shared/api/api.ts';
 import type { GameId } from '../data/games.ts';
 import type { Frame } from './looks/frames.ts';
 import { CUES, PACKS, PLACE_OF, SAMPLED, TABLE_PACKS, unpack, VOICE_PACKS, voicesOf, type Moment, type Pack, type Place, type Sampled, type Voiced } from './sound-files.ts';

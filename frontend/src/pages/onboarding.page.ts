@@ -1,14 +1,14 @@
 import { componentScope, createMemo, createSignal, For, h, onMount, useHead, useNavigate } from 'azerothjs';
 
-import '../icons/all.ts';
-import BrandMark from '../components/layout/brand-mark.component.ts';
-import LanguageSwitch from '../components/layout/language-switch.component.ts';
-import Spinner from '../components/ui/spinner.component.ts';
-import Icon from '../icons/icon.component.ts';
+import '../shared/icons/all.ts';
+import BrandMark from '../shared/ui/brand-mark.component.ts';
+import LanguageSwitch from '../shared/ui/language-switch.component.ts';
+import Spinner from '../shared/ui/spinner.component.ts';
+import Icon from '../shared/icons/icon.component.ts';
 import { shrinkPicture } from '../lib/picture.ts';
 import '../locales/app-catalogue.ts';
 import { useAccount } from '../stores/account.store.ts';
-import { useLocale } from '../stores/locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useWallet } from '../stores/wallet.store.ts';
 
 /** The starter faces in `public/faces`, drawn by `tools/art/faces.mjs`. The first is chosen to begin with. */

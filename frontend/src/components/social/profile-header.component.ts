@@ -1,18 +1,18 @@
 import AiBadge from '../games/ai-badge.component.ts';
 import { Link, onCleanup, untrack, type Child, createMemo, createSignal, createEffect, h, Show, For, componentScope } from 'azerothjs';
 
-import type { Progress } from '../../api.ts';
+import type { Progress } from '../../shared/api/api.ts';
 import { glowAround, revealAround, struckAt } from '../../game/looks/aura.ts';
 import { frameOf, lookIn, setOf } from '../../game/looks/frames.ts';
 import { coverOf, driftOver } from '../../game/looks/themes.ts';
 import { createVoices, type SoundHandle } from '../../game/sound.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { copyText } from '../../lib/clipboard.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
-import Avatar, { type Facade, type Presence } from '../ui/avatar.component.ts';
-import Tooltip from '../ui/tooltip.component.ts';
-import { COPY_CHIP } from '../ui/variants.ts';
+import Avatar, { type Facade, type Presence } from '../../shared/ui/avatar.component.ts';
+import Tooltip from '../../shared/ui/tooltip.component.ts';
+import { COPY_CHIP } from '../../shared/ui/variants.ts';
 
 export interface ProfileStat
 {

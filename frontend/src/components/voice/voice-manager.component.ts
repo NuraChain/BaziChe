@@ -1,15 +1,15 @@
 import { createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import Button from '../ui/button.component.ts';
-import Panel from '../ui/panel.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
 import VoiceInputSettings from './voice-input-settings.component.ts';
 import VoiceOutputSettings from './voice-output-settings.component.ts';
 import VoicePeer from './voice-peer.component.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { joinVoice } from '../../lib/join-voice.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useVoice } from '../../stores/voice.store.ts';
 
 export default function VoiceManager(props: OverlayProps & { table: string })

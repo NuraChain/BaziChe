@@ -1,21 +1,21 @@
 import { createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import type { FileDraft } from '../../data/chat.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { FILE_ALBUM_LEAST, FILE_ALBUM_MOST, FILE_CAPTION_MOST, FILE_MOST } from '../../../../backend/src/contract.ts';
 import { judgeFile, type FileRefusal } from '../../lib/file-kind.ts';
 import { mostOf, overUnread, prepare, showable, tooLarge } from '../../lib/file-prepare.ts';
 import { createLongPress } from '../../lib/press.ts';
 import { boxAt, moved } from '../../lib/reorder.ts';
 import { useChat } from '../../stores/chat.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
-import Spinner from '../ui/spinner.component.ts';
-import Toggle from '../ui/switch.component.ts';
-import TextArea from '../ui/text-area.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
+import Toggle from '../../shared/ui/switch.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 import { thumbOf } from './file-parts.ts';
 import { sizeSaid } from './gist.ts';
 

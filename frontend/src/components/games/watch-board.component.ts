@@ -1,17 +1,17 @@
 import { Dynamic, untrack, createEffect, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Button from '../ui/button.component.ts';
-import EmptyState from '../ui/empty-state.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
-import Icon from '../../icons/icon.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { reloadPage } from '../../lib/chunks.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import type { EventBatch } from '../../stores/match.store.ts';
 import type { Watched } from '../../stores/watch.store.ts';
 import { BOARDS, drawable, type BoardComponent } from './boards.ts';
-import type { MatchView } from '../../api.ts';
+import type { MatchView } from '../../shared/api/api.ts';
 import { asDynamic } from '../../lib/dynamic.ts';
 
 export default function WatchBoard(props: { watch: Watched; events: EventBatch; onDone?: () => void })

@@ -1,6 +1,6 @@
 import { createMemo, createStore, createResource, createSignal, untrack, type Getter } from 'azerothjs';
 
-import { client, type MuteSubject, type Privacy } from '../api.ts';
+import { client, type MuteSubject, type Privacy } from '../shared/api/api.ts';
 import { createGuesses, type Guess } from '../lib/guess.ts';
 import { readingOf, type Reading } from '../lib/reading.ts';
 import { runtime } from '../lib/runtime.ts';
@@ -10,7 +10,7 @@ import type { FriendRequest, Report, ReportCategory } from '../data/chat.ts';
 import type { reasonFor } from '../services/social.service.ts';
 import { useAccount } from './account.store.ts';
 import { usePeople } from './people.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 
 export type Relation = 'me' | 'friend' | 'incoming' | 'outgoing' | 'blocked' | 'none';
 

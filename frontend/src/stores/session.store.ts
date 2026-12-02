@@ -1,6 +1,6 @@
 import { createStore, createSignal, untrack, type Getter } from 'azerothjs';
 
-import { ApiError, client, onUnauthorized, type Account } from '../api.ts';
+import { ApiError, client, onUnauthorized, type Account } from '../shared/api/api.ts';
 import { keyStore } from '../lib/device-keys.ts';
 import { forgetEpochKeys } from '../lib/epoch-keys.ts';
 import { disownKeys, keysOwner, ownKeys } from '../lib/key-owner.ts';
@@ -10,7 +10,7 @@ import { forgetSigners } from '../lib/sealing.ts';
 import { forgetArchive } from '../services/chat.source.ts';
 import { forgetWallets } from '../lib/wallet.ts';
 import { forgetSearchTerms } from '../lib/search-terms.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 import { useSettings } from './settings.store.ts';
 
 export const ASK_AGAIN_MS = 1000;

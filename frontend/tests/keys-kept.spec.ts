@@ -3,13 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { manualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import { KEYS_OF, keysOwner } from '../src/lib/key-owner.ts';
-import { useRealtime } from '../src/stores/realtime.store.ts';
+import { useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/stores/session.store.ts';
 import { useSettings } from '../src/stores/settings.store.ts';
 import { answeredUnauthorized, server } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';
 
-vi.mock('../src/api.ts', async () => await import('./fake-api.ts'));
+vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));
 
 const wiped = vi.hoisted(() => ({ epochKeys: 0, deviceKeys: 0 }));
 

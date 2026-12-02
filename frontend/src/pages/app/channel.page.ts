@@ -1,23 +1,23 @@
 import { untrack, useHead, useParams, onMount, createMemo, createEffect, Switch, h, Show, For, Match, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../../components/ui/confirm-sheet.component.ts';
-import Page from '../../components/app/page.component.ts';
+import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
+import Page from '../../shared/ui/page.component.ts';
 import ChannelComposer from '../../components/channels/channel-composer.component.ts';
 import ChannelFace from '../../components/channels/channel-face.component.ts';
 import ChannelForm from '../../components/channels/channel-form.component.ts';
 import ChannelInvite from '../../components/channels/channel-invite.component.ts';
 import ChannelMembers from '../../components/channels/channel-members.component.ts';
 import ChannelPostView from '../../components/channels/channel-post.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import LoadMore from '../../components/ui/load-more.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
-import Icon from '../../icons/icon.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { useAccount } from '../../stores/account.store.ts';
 import { useChannels } from '../../stores/channels.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useShell } from '../../stores/shell.store.ts';
 

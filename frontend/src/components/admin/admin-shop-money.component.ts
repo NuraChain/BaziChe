@@ -1,24 +1,24 @@
 import { createResource, Link, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { may } from '../../../../backend/src/contract.ts';
-import { client, type WalletCall } from '../../api.ts';
+import { client, type WalletCall } from '../../shared/api/api.ts';
 import { nuraOf, parseNura } from '../../lib/nura.ts';
 import { ownerSends } from '../../lib/owner-call.ts';
 import { shortAddress } from '../../lib/wallet.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
-import ConfirmSheet from '../ui/confirm-sheet.component.ts';
+import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
 import FeatureOff from '../app/feature-off.component.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Field from '../ui/field.component.ts';
-import Input from '../ui/input.component.ts';
-import Panel from '../ui/panel.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 
 export default function AdminShopMoney()
 {

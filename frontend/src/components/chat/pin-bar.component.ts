@@ -1,8 +1,8 @@
 import { createMemo, h, For, Show, componentScope } from 'azerothjs';
 
 import type { Message } from '../../data/chat.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { gistOf } from './gist.ts';
 import { LOCKED } from './locked.ts';
 

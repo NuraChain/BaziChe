@@ -1,10 +1,10 @@
 import { h, componentScope } from 'azerothjs';
 
 import { NURA_CHAIN } from '../../data/chain.ts';
-import Icon from '../../icons/icon.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Button from '../ui/button.component.ts';
-import Panel from '../ui/panel.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
 
 export default function ChainFaceFailed(props: { onRetry: () => void })
 {

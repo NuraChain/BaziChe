@@ -1,15 +1,15 @@
 import { Link, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { TableSummary } from '../../api.ts';
+import type { TableSummary } from '../../shared/api/api.ts';
 import type { GameId } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { faceOf } from '../../lib/clocks.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Badge from '../ui/badge.component.ts';
-import type { Tone } from '../ui/variants.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import type { Tone } from '../../shared/ui/variants.ts';
 import GameIcon from './game-icon.component.ts';
 
 const STATE: Record<'open' | 'ready' | 'playing', { key: MessageKey; tone: Tone }> = {

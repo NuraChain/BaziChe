@@ -2,11 +2,11 @@ import { createSignal, createMemo, onMount, h, Show, For, componentScope } from 
 
 import { runtime } from '../../lib/runtime.ts';
 import { useCallHistory } from '../../stores/call-history.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import EmptyState from '../ui/empty-state.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import LoadMore from '../ui/load-more.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import CallHistoryRow from './call-history-row.component.ts';
 
 const MINUTE_MS = 60_000;

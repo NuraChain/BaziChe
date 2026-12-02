@@ -1,12 +1,12 @@
 import { vi } from 'vitest';
 
 import { createFakeSource } from './fake-realtime.ts';
-import { setRealtimeSource } from '../src/stores/realtime.store.ts';
+import { setRealtimeSource } from '../src/shared/api/realtime.store.ts';
 import { setKeyStore } from '../src/lib/device-keys.ts';
 import { site as faSite } from '../src/locales/fa/site.ts';
-import { registerCatalogue } from '../src/stores/locale.store.ts';
+import { registerCatalogue } from '../src/shared/i18n/locale.store.ts';
 
-vi.mock('../src/api.ts', async () => await import('./fake-api.ts'));
+vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));
 
 setRealtimeSource(createFakeSource());
 

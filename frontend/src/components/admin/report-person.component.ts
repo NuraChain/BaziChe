@@ -1,11 +1,11 @@
 import { Link, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { AdminReport } from '../../../../backend/src/contract.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { ROLE_WORDS } from '../../lib/staff-words.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Badge from '../ui/badge.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
 
 export type ReportFace = AdminReport['about'];
 

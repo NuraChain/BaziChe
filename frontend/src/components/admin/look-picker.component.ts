@@ -3,8 +3,8 @@ import { createMemo, h, Show, componentScope } from 'azerothjs';
 import { LOOKS, SHOP_COLLECTIONS, lookOf } from '../../../../backend/src/contract.ts';
 import { collectionName, kindLabel } from '../../lib/shop.ts';
 import '../../locales/shop-catalogue.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Select from '../ui/select.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Select from '../../shared/ui/select.component.ts';
 
 /** A look of the catalogue chosen by its collection and then its kind, or none where `none` names that choice. */
 export default function LookPicker(props: { label: string; value: string | null; none?: string; disabled?: boolean; invalid?: boolean; describedBy?: string; onChange: (value: string | null) => void })

@@ -1,21 +1,21 @@
 import { untrack, createSignal, createMemo, createEffect, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import { SEARCH_FROM, searchNeedle } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
-import Icon from '../../icons/icon.component.ts';
+import { client } from '../../shared/api/api.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { SEARCH_PAUSE_MS } from '../../services/search.service.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 import { useSocial } from '../../stores/social.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import SearchInput from '../ui/search-input.component.ts';
-import Spinner from '../ui/spinner.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import SearchInput from '../../shared/ui/search-input.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 
 export default function AddFriend(props: OverlayProps)
 {

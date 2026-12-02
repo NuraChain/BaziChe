@@ -2,16 +2,16 @@ import { createResource, untrack, useHead, createMemo, createSignal, onMount, h,
 
 import { ACTION_KINDS, type ActionKind } from '../../../../backend/src/contract.ts';
 import type { StaffLog } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import LogEntry from '../../components/admin/log-entry.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import Field from '../../components/ui/field.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
-import Input from '../../components/ui/input.component.ts';
-import LoadMore from '../../components/ui/load-more.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { runtime } from '../../lib/runtime.ts';
@@ -19,7 +19,7 @@ import { dayGroups, foldHandle, type LogRow } from '../../lib/staff-words.ts';
 import { FIRST_CHIP, keyboardTo } from '../../lib/way-back.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { SEARCH_PAUSE_MS } from '../../services/search.service.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 interface Asked
 {

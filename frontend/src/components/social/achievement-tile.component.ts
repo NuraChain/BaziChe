@@ -1,14 +1,14 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/registry.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import type { AchievementRarity, AchievementTier } from '../../api.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import type { AchievementRarity, AchievementTier } from '../../shared/api/api.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import type { LocalizedText } from '../../lib/text.ts';
 import NftMark from '../shop/nft-mark.component.ts';
-import Badge from '../ui/badge.component.ts';
-import { MEDAL } from '../ui/variants.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import { MEDAL } from '../../shared/ui/variants.ts';
 
 const RARITY: Record<AchievementRarity, { key: MessageKey; tone: 'neutral' | 'accent' | 'gold' }> = {
     normal: { key: 'rarity.normal', tone: 'neutral' },

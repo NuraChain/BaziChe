@@ -1,8 +1,8 @@
 import type { Message } from '../../data/chat.ts';
-import type { IconName } from '../../icons/registry.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import { copyText } from '../../lib/clipboard.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import type { LocaleApi } from '../../stores/locale.store.ts';
+import type { LocaleApi } from '../../shared/i18n/locale.store.ts';
 import { albumSaid } from './gist.ts';
 
 /** One thing a menu or a sheet offers to do with a line or a conversation. */

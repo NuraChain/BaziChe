@@ -1,4 +1,4 @@
-import { registerCatalogue } from '../stores/locale.store.ts';
+import { registerCatalogue } from '../shared/i18n/locale.store.ts';
 import { app as appEn } from './en/app.ts';
 import { play as playEn } from './en/play.ts';
 import { social as socialEn } from './en/social.ts';

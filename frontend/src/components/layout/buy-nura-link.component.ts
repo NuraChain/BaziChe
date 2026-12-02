@@ -1,7 +1,7 @@
 import { h, componentScope } from 'azerothjs';
 
 import { NURA_PURCHASE_URL } from '../../data/chain.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function BuyNuraLink()
 {

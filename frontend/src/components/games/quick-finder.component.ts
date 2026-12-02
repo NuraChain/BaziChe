@@ -1,11 +1,11 @@
 import { useNavigate, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import FeatureOff from '../app/feature-off.component.ts';
-import Button from '../ui/button.component.ts';
-import Toggle from '../ui/switch.component.ts';
-import Chip from '../ui/chip.component.ts';
-import Segmented, { type SegmentItem } from '../ui/segmented.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Toggle from '../../shared/ui/switch.component.ts';
+import Chip from '../../shared/ui/chip.component.ts';
+import Segmented, { type SegmentItem } from '../../shared/ui/segmented.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
 import { STAKE_LADDER } from '../../../../backend/src/contract.ts';
 import type { GameId } from '../../data/games.ts';
 import { formatsOf, type TableMode } from '../../data/tables.ts';
@@ -15,7 +15,7 @@ import { openTable } from '../../lib/open-table.ts';
 import { cubeAsked, fitted, recallAsk, rememberAsk } from '../../lib/quick-asks.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';

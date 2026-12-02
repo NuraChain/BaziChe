@@ -1,6 +1,6 @@
 import { batch, createStore, createResource, createSignal, untrack, type Getter } from 'azerothjs';
 
-import { ApiError, client, type MatchPlay, type MatchView } from '../api.ts';
+import { ApiError, client, type MatchPlay, type MatchView } from '../shared/api/api.ts';
 
 export type MatchEvent = Awaited<ReturnType<typeof client.matches.since>>['events'][number];
 
@@ -22,8 +22,8 @@ import { runOf } from '../game/stage/feed.ts';
 import { useAccount } from './account.store.ts';
 import { refusalOf } from '../lib/refusal.ts';
 import { runtime } from '../lib/runtime.ts';
-import { useLocale } from './locale.store.ts';
-import { useRealtime, type ReplyFrame } from './realtime.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
+import { useRealtime, type ReplyFrame } from '../shared/api/realtime.store.ts';
 import { useToasts } from './toasts.store.ts';
 
 /**

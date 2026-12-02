@@ -5,7 +5,7 @@ import { openLook } from '../../lib/look-sheet.ts';
 import { itemName } from '../../lib/shop.ts';
 import { lookOf } from '../../../../backend/src/contract.ts';
 import '../../locales/shop-catalogue.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export type SeatLook = NonNullable<MatchPlayer['look']>;
 

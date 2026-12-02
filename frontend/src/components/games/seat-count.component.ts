@@ -2,7 +2,7 @@ import { createMemo, Show, h, componentScope } from 'azerothjs';
 
 import type { Game } from '../../data/games.ts';
 import { SEATS } from '../../data/seats.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function SeatCount(props: { game: Game; class?: string })
 {

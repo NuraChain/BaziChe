@@ -1,17 +1,17 @@
 import { useHead, useNavigate, useQuery, type MountNode, createMemo, onMount, createSignal, h, Show, componentScope } from 'azerothjs';
 
-import '../icons/all.ts';
+import '../shared/icons/all.ts';
 import type { SignedOutWhy } from '../components/app/sign-out.ts';
 import BrowserWalletPanel from '../components/app/browser-wallet-panel.component.ts';
 import WalletPanel from '../components/app/wallet-panel.component.ts';
 import SiteFooter from '../components/layout/site-footer.component.ts';
 import SiteHeader from '../components/layout/site-header.component.ts';
-import Icon from '../icons/icon.component.ts';
+import Icon from '../shared/icons/icon.component.ts';
 import '../locales/app-catalogue.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { safeNext } from '../lib/guards.ts';
 import { useAccount } from '../stores/account.store.ts';
-import { useLocale } from '../stores/locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useWallet } from '../stores/wallet.store.ts';
 
 const WHY: Record<SignedOutWhy, MessageKey> = { ended: 'wallet.ended', wallet: 'wallet.left' };

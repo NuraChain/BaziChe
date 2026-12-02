@@ -1,5 +1,5 @@
 import type { GameId } from '../data/games.ts';
-import { useLocale } from '../stores/locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useOverlay } from '../stores/overlay.store.ts';
 import { useToasts } from '../stores/toasts.store.ts';
 import { whyFailed } from './failure.ts';

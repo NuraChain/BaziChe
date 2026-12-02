@@ -1,16 +1,16 @@
 import { createResource, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import type { AdminTables } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import { GAMES } from '../../data/games.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { createGuesses } from '../../lib/guess.ts';
 import { whyStaffRefused } from '../../lib/staff-words.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import LoadMore from '../ui/load-more.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import AdminEmpty from './admin-empty.component.ts';
 import type { PlayReader } from './match-row.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';

@@ -5,17 +5,17 @@ import { GAMES } from '../../data/games.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { SKILL_WORDS, whyStaffRefused } from '../../lib/staff-words.ts';
 import { useAdminSystem } from '../../stores/admin-system.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import LoadMore from '../ui/load-more.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import AdminEmpty from './admin-empty.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';
 import RewardPerson from './reward-person.component.ts';
-import When from '../ui/when.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 /** The pool of system players, newest first, a page at a time: how each plays, where it is now, and retiring one. */
 export default function AdminSystemPool()

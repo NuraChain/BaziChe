@@ -1,14 +1,14 @@
 import { createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/registry.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import type { Readiness } from '../../lib/device-state.ts';
 import type { MemberSealState, SendBlock } from '../../lib/seal-state.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useDevices } from '../../stores/devices.store.ts';
 import { useEnrolment } from '../../stores/enrolment.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Button from '../ui/button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Button from '../../shared/ui/button.component.ts';
 
 type Blocked = Exclude<MemberSealState, 'ready'>;
 

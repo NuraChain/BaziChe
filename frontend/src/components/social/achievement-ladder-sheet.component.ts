@@ -1,15 +1,15 @@
 import { createResource, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import AchievementTile from './achievement-tile.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
-import { MEDAL } from '../ui/variants.ts';
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/registry.ts';
-import { client } from '../../api.ts';
-import type { AchievementFamily } from '../../api.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
+import { MEDAL } from '../../shared/ui/variants.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
+import { client } from '../../shared/api/api.ts';
+import type { AchievementFamily } from '../../shared/api/api.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 
 export default function AchievementLadderSheet(props: OverlayProps & { handle: string; family: AchievementFamily; signedOut?: boolean })

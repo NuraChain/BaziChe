@@ -2,21 +2,21 @@ import { createResource, Link, untrack, useHead, useParams, createMemo, h, Show,
 
 import { adminOutranks as outranks, type ReportOutcome } from '../../../../backend/src/contract.ts';
 import type { AdminReport } from '../../../../backend/src/contract.ts';
-import { ApiError, client } from '../../api.ts';
+import { ApiError, client } from '../../shared/api/api.ts';
 import LogEntry from '../../components/admin/log-entry.component.ts';
 import ReportClose from '../../components/admin/report-close.component.ts';
 import ReportFile from '../../components/admin/report-file.component.ts';
 import ReportPerson from '../../components/admin/report-person.component.ts';
 import ReportVoice from '../../components/admin/report-voice.component.ts';
 import Said from '../../components/admin/said.component.ts';
-import When from '../../components/ui/when.component.ts';
-import Badge from '../../components/ui/badge.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import Panel from '../../components/ui/panel.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import When from '../../shared/ui/when.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import type { GameId } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { decodeDisclosed, decodeFile, decodeVoice } from '../../lib/body.ts';
 import { createGuesses, type Guess } from '../../lib/guess.ts';
@@ -25,7 +25,7 @@ import { CATEGORY_WORDS, handleParts, ROLE_IN, STATUS_WORDS, whyStaffRefused } f
 import { REPORT_TONES } from '../../lib/report-status.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useReports } from '../../stores/reports.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 

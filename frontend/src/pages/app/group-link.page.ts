@@ -1,18 +1,18 @@
 import { createResource, untrack, useHead, useNavigate, useParams, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { GroupLinkFace } from '../../api.ts';
-import Page from '../../components/app/page.component.ts';
+import type { GroupLinkFace } from '../../shared/api/api.ts';
+import Page from '../../shared/ui/page.component.ts';
 import GroupCrest from '../../components/social/group-crest.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import type { GameId } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { whyGroup } from '../../lib/group-refusal.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useGroups } from '../../stores/groups.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 
 /**

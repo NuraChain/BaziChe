@@ -1,5 +1,5 @@
 import { clockOf, type ClockId } from '../../../backend/src/contract.ts';
-import type { useLocale } from '../stores/locale.store.ts';
+import type { useLocale } from '../shared/i18n/locale.store.ts';
 
 export type ClockPace = 'blitz' | 'rapid' | 'classical';
 

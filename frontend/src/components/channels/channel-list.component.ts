@@ -1,13 +1,13 @@
 import { Link, onMount, createMemo, h, Show, Switch, For, Match, componentScope } from 'azerothjs';
 
-import type { ChannelSummary } from '../../api.ts';
+import type { ChannelSummary } from '../../shared/api/api.ts';
 import { useChannels } from '../../stores/channels.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import Button from '../ui/button.component.ts';
-import EmptyState from '../ui/empty-state.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { postGist } from './channel-gist.ts';
 import ChannelFace from './channel-face.component.ts';
 import ChannelForm from './channel-form.component.ts';

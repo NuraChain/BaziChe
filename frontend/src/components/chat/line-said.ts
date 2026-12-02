@@ -2,7 +2,7 @@ import { CALL_ENDINGS, type CallEnding, type CallKind } from '../../../../backen
 import type { MessageLine } from '../../data/chat.ts';
 import { isLineKey, namedParams } from '../../lib/lines.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import type { LocaleApi } from '../../stores/locale.store.ts';
+import type { LocaleApi } from '../../shared/i18n/locale.store.ts';
 import { voiceClock } from './gist.ts';
 
 /** How a call that ended reads from each side of it (MS-D34): whoever rang, and whoever was rung. */

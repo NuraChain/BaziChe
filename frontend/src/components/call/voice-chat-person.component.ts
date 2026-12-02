@@ -1,12 +1,12 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../ui/confirm-sheet.component.ts';
-import Button from '../ui/button.component.ts';
+import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 import VoicePeer from '../voice/voice-peer.component.ts';
 import { groupOutranks as outranks } from '../../../../backend/src/contract.ts';
 import { useAccount } from '../../stores/account.store.ts';
 import { useCalls } from '../../stores/calls.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 

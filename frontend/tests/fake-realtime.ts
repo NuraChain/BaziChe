@@ -1,5 +1,5 @@
 import type { ClientFrame, PresenceEntry, ServerFrame } from '../../backend/src/contract.ts';
-import type { RealtimeHandlers, RealtimeSource } from '../src/services/realtime.source.ts';
+import type { RealtimeHandlers, RealtimeSource } from '../src/shared/api/realtime.source.ts';
 
 /**
  * The socket, in memory, with the network taken out.

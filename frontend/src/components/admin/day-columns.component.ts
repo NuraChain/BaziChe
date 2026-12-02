@@ -1,6 +1,6 @@
 import { createMemo, h, For, componentScope } from 'azerothjs';
 
-import Tooltip from '../ui/tooltip.component.ts';
+import Tooltip from '../../shared/ui/tooltip.component.ts';
 
 export interface DayCount
 {

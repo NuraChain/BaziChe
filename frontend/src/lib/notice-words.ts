@@ -1,8 +1,8 @@
-import type { Notification, NotificationKind } from '../api.ts';
+import type { Notification, NotificationKind } from '../shared/api/api.ts';
 import { GAMES } from '../data/games.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { messageText, type Message } from '../locales/format.ts';
-import { LOCALE_DIR, LOCALE_TAG, messageOf, type Locale } from '../stores/locale.store.ts';
+import { LOCALE_DIR, LOCALE_TAG, messageOf, type Locale } from '../shared/i18n/locale.store.ts';
 
 export const KEPT = 'nura-notices';
 

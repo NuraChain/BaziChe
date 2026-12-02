@@ -1,15 +1,15 @@
 import { createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { joinVoice } from '../../lib/join-voice.ts';
 import { keyName } from '../../lib/talk-key.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
 import { useVoice } from '../../stores/voice.store.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Spinner from '../ui/spinner.component.ts';
-import Tooltip from '../ui/tooltip.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
+import Tooltip from '../../shared/ui/tooltip.component.ts';
 
 export default function VoiceControl(props: { table: string })
 {

@@ -1,10 +1,10 @@
 import { Dynamic, type MountNode, createSignal, onMount, createMemo, Show, h, componentScope } from 'azerothjs';
 
-import type { GroupSummary } from '../../api.ts';
+import type { GroupSummary } from '../../shared/api/api.ts';
 import { chunk } from '../../lib/chunks.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { asDynamic } from '../../lib/dynamic.ts';
 
 /** The panels of a group's page only some of its staff open, each a chunk of its own. */

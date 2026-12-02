@@ -7,7 +7,7 @@ import { forgetArchive } from '../src/services/chat.source.ts';
 import { createApiSource, type ChatScope } from '../src/services/chat.source.ts';
 import { manualClock } from '../src/lib/clock.ts';
 import { resetRuntime, runtime, setRuntime } from '../src/lib/runtime.ts';
-import type { ChatMessage } from '../src/api.ts';
+import type { ChatMessage } from '../src/shared/api/api.ts';
 import type { Message } from '../src/data/chat.ts';
 import { server, fixtureDevice } from './fake-api.ts';
 import { heldKeyStore, makeDevice, TEST_ACCOUNTS, type TestDevice } from './keys.ts';

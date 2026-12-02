@@ -1,6 +1,6 @@
 import { createEffect, createRoot, createStore, untrack } from 'azerothjs';
 
-import type { NotificationKind } from '../api.ts';
+import type { NotificationKind } from '../shared/api/api.ts';
 import type { Notice } from '../../../backend/src/contract.ts';
 import type { GameId } from '../data/games.ts';
 import type { SoundHandle } from '../game/sound.ts';
@@ -11,10 +11,10 @@ import { clearSystem, onWent, tellSystem } from '../lib/system-notice.ts';
 import { useCatalogue } from './catalogue.store.ts';
 import { useChat } from './chat.store.ts';
 import { useLobby } from './lobby.store.ts';
-import { useLocale } from './locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useNotifications } from './notifications.store.ts';
 import { usePeople } from './people.store.ts';
-import { useRealtime, type GameFrame } from './realtime.store.ts';
+import { useRealtime, type GameFrame } from '../shared/api/realtime.store.ts';
 import { useSettings } from './settings.store.ts';
 import { useSocial } from './social.store.ts';
 import { useToasts } from './toasts.store.ts';

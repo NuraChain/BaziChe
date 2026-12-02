@@ -3,15 +3,15 @@ import { createSignal, createMemo, h, For, Show, componentScope } from 'azerothj
 import { POLL_ANSWER_MOST, POLL_ANSWERS_LEAST, POLL_ANSWERS_MOST, POLL_QUESTION_MOST } from '../../../../backend/src/contract.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { useChannels } from '../../stores/channels.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Button from '../ui/button.component.ts';
-import Field from '../ui/field.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Input from '../ui/input.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
-import Toggle from '../ui/switch.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
+import Toggle from '../../shared/ui/switch.component.ts';
 
 /**
  * A poll, asked: the question, 2 to 10 different answers, whether it is anonymous (nobody in the

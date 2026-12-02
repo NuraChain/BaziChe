@@ -2,23 +2,23 @@ import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azer
 
 import { BUNDLES, COLLECTION_BLURBS } from '../../../../backend/src/contract.ts';
 import FeatureOff from '../../components/app/feature-off.component.ts';
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
 import LookCard from '../../components/shop/look-card.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
-import SectionHeading from '../../components/ui/section-heading.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { NURA_PURCHASE_URL } from '../../data/chain.ts';
 import { GAMES } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { openLook } from '../../lib/look-sheet.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { SHOP_FILTERS, collectionName, isShopFilter, kindsFor, looksOf } from '../../lib/shop.ts';
 import '../../locales/shop-catalogue.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useShop } from '../../stores/shop.store.ts';
 
 export default function ShopPage()

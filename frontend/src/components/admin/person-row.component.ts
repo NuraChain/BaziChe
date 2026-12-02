@@ -1,13 +1,13 @@
 import { Link, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { AdminPeople } from '../../../../backend/src/contract.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { ROLE_WORDS } from '../../lib/staff-words.ts';
 import { shortAddress } from '../../lib/wallet.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Badge from '../ui/badge.component.ts';
-import When from '../ui/when.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 export type AdminPersonRow = AdminPeople['rows'][number];
 

@@ -1,6 +1,6 @@
 import { EMPTY, colourOf, kindOf, opponent, pieceOf, type Colour, type Kind, type Piece } from '../../../backend/src/contract.ts';
 import { attacked, kingOf } from '../../../backend/src/contract.ts';
-import type { MatchLog } from '../api.ts';
+import type { MatchLog } from '../shared/api/api.ts';
 import type { ChessBoard } from '../data/match.ts';
 
 /** One piece on the table, keyed for its whole life so a move is that piece travelling. */

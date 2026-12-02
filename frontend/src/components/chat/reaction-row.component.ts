@@ -2,9 +2,9 @@ import { createMemo, h, For, Show, componentScope } from 'azerothjs';
 
 import type { Reaction } from '../../data/chat.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Tooltip from '../ui/tooltip.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Tooltip from '../../shared/ui/tooltip.component.ts';
 
 interface Tally
 {

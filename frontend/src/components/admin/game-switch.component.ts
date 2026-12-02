@@ -3,11 +3,11 @@ import { createMemo, h, Show, componentScope } from 'azerothjs';
 import type { AdminPlay } from '../../../../backend/src/contract.ts';
 import { GAMES } from '../../data/games.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import GameIcon from '../games/game-icon.component.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
-import type { Tone } from '../ui/variants.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import type { Tone } from '../../shared/ui/variants.ts';
 
 export type PlayRow = AdminPlay['games'][number];
 

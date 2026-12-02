@@ -1,12 +1,12 @@
 import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { Message } from '../../data/chat.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useChat } from '../../stores/chat.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useVoicePlayer, type VoiceFault } from '../../stores/voice-player.store.ts';
-import Spinner from '../ui/spinner.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 import { voiceClock } from './gist.ts';
 import VoiceWave from './voice-wave.component.ts';
 

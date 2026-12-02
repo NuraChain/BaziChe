@@ -1,11 +1,11 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { Message } from '../../data/chat.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { plainOf } from '../../lib/markdown.ts';
 import type { Size } from '../../lib/zoom.ts';
 import { useFileLoads } from '../../stores/file-loads.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { FILE_FAULTS, thumbOf } from './file-parts.ts';
 import LazyMediaPlayer from './lazy-media-player.component.ts';
 

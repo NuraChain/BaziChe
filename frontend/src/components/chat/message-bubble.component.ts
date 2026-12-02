@@ -1,10 +1,10 @@
 import { useNavigate, createMemo, onMount, Show, h, For, componentScope } from 'azerothjs';
 
 import type { Message, MessageLock } from '../../data/chat.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { attachHold } from '../../lib/hold.ts';
 import { boxOf } from '../../lib/anchor.ts';
 import { fitBar, roomBeside } from '../../lib/hover-bar.ts';
@@ -16,9 +16,9 @@ import { useDevice } from '../../stores/device.store.ts';
 import { useEmojiPop } from '../../stores/emoji-pop.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 import { gistOf } from './gist.ts';
 import { callMissed, lineSaid } from './line-said.ts';
 import AlbumGrid from './album-grid.component.ts';

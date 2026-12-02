@@ -1,10 +1,10 @@
 import { createResource, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { BODY_LIMIT } from '../../../../backend/src/contract.ts';
-import { ApiError, client } from '../../api.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Button from '../ui/button.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
+import { ApiError, client } from '../../shared/api/api.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
 
 export default function TicketThread(props: { staff: boolean; base: string; id: string })
 {

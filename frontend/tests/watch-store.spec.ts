@@ -4,10 +4,10 @@ import { createEffect, createRoot } from 'azerothjs';
 import { manualClock, type ManualClock } from '../src/lib/clock.ts';
 import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import { OPENING_MS, useBoard, type MatchEvent } from '../src/stores/match.store.ts';
-import { NUDGE_WINDOW_MS, useRealtime } from '../src/stores/realtime.store.ts';
+import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useWatch } from '../src/stores/watch.store.ts';
 import { WATCH_TAIL } from '../../backend/src/contract.ts';
-import type { MatchView, MatchWatch } from '../src/api.ts';
+import type { MatchView, MatchWatch } from '../src/shared/api/api.ts';
 import { ApiError, client } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';
 

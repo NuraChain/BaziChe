@@ -1,4 +1,4 @@
-import type { Device } from '../api.ts';
+import type { Device } from '../shared/api/api.ts';
 
 /**
  * What a device row IS, from the point of view of the person reading the list.

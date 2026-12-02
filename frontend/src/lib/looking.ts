@@ -1,4 +1,4 @@
-import type { TableSummary } from '../api.ts';
+import type { TableSummary } from '../shared/api/api.ts';
 
 export function looking(table: TableSummary)
 {

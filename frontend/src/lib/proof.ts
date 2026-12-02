@@ -5,7 +5,7 @@ import { ludoEngine } from '../../../backend/src/contract.ts';
 import { pokerEngine } from '../../../backend/src/contract.ts';
 import { OPENING, bytesOf, hexOf, seedOf, stakeDraws, stakeMatchId } from '../../../backend/src/contract.ts';
 import type { Engine, ForfeitReason, Moment, TableConfig } from '../../../backend/src/contract.ts';
-import type { MatchPlay, MatchProof } from '../api.ts';
+import type { MatchPlay, MatchProof } from '../shared/api/api.ts';
 import { keccak, mac } from './fair.ts';
 import { addressFrom } from './signer.ts';
 

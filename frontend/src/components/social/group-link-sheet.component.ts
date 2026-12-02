@@ -4,11 +4,11 @@ import { LINK_HOURS, LINK_USES } from '../../../../backend/src/contract.ts';
 import { copyText } from '../../lib/clipboard.ts';
 import { whyGroup } from '../../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupLink } from '../../stores/group-admin.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import Button from '../ui/button.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
-import Toggle from '../ui/switch.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
+import Toggle from '../../shared/ui/switch.component.ts';
 
 /** How long a link works, or none for until it is revoked. */
 type Lasts = (typeof LINK_HOURS)[number] | null;

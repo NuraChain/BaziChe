@@ -1,7 +1,7 @@
 import { keccak_256 } from '@noble/hashes/sha3.js';
 
 import { deviceLine, namesDevice } from '../../../backend/src/contract.ts';
-import type { PeerDevice } from '../api.ts';
+import type { PeerDevice } from '../shared/api/api.ts';
 import { deviceVerifies } from './device-id.ts';
 import { addressFrom } from './signer.ts';
 

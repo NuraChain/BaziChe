@@ -1,12 +1,12 @@
 import { createStore, createResource, createSignal, type Getter } from 'azerothjs';
 
-import { ApiError, client, type Device } from '../api.ts';
+import { ApiError, client, type Device } from '../shared/api/api.ts';
 import { deviceVerifies } from '../lib/device-id.ts';
 import { keyStore, type DeviceKeys } from '../lib/device-keys.ts';
 import { deviceState, readinessOf, type DeviceState, type Readiness } from '../lib/device-state.ts';
 import { readingOf, type Reading } from '../lib/reading.ts';
 import { useAccount } from './account.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 import { useWallet } from './wallet.store.ts';
 
 export type EnrolFailure = 'unsupported' | 'refused' | 'unavailable';

@@ -4,7 +4,7 @@ import TableResult, { RESULT_OUT, RESULT_WAIT } from './table-result.component.t
 import ChessRail, { type TrayGroup } from './chess-rail.component.ts';
 import { missesOf, plateTag, withMisses } from './plate-tag.ts';
 import { turnChime } from './table-cues.ts';
-import Button from '../ui/button.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 import { chessOf } from '../../data/match.ts';
 import { useBoard, type EventBatch } from '../../stores/match.store.ts';
 import { coachOf } from '../../game/helpers/chess.ts';
@@ -14,7 +14,7 @@ import { useSettings } from '../../stores/settings.store.ts';
 import { crossedSlop, primaryPress } from '../../game/pointer.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { chessLegalMoves as legalMoves, type Move } from '../../../../backend/src/contract.ts';
 import { EMPTY, colourOf, kindOf, nameOf as squareName, type Colour, type Kind, type Promotion } from '../../../../backend/src/contract.ts';
@@ -31,7 +31,7 @@ import { heardAt, wornOf } from '../../game/looks/table.ts';
 import type { Ctx } from '../../game/stage/director.ts';
 import { createPresenter, type Presenter, type Sight } from '../../game/stage/presenter.ts';
 import { createStage } from '../../game/stage/stage.ts';
-import type { MatchView } from '../../api.ts';
+import type { MatchView } from '../../shared/api/api.ts';
 import type { Staked } from './boards.ts';
 
 interface Picked

@@ -9,7 +9,7 @@ import { createVoiceCall, type LineFacts, type PeerLink, type VoiceCall, type Vo
 import { takePrimedVoice } from '../lib/primed-voice.ts';
 import { isWebKit } from '../lib/webkit.ts';
 import { useAccount } from './account.store.ts';
-import { useRealtime, type SignalFrame, type SoundFrame, type VoiceFrame } from './realtime.store.ts';
+import { useRealtime, type SignalFrame, type SoundFrame, type VoiceFrame } from '../shared/api/realtime.store.ts';
 import { useSettings, type VoiceNoise, type VoiceQuality } from './settings.store.ts';
 
 export type MicState = 'off' | 'live' | 'denied' | 'absent';

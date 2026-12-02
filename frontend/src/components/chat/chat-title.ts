@@ -1,4 +1,4 @@
-import { ApiError, type GroupSummary } from '../../api.ts';
+import { ApiError, type GroupSummary } from '../../shared/api/api.ts';
 import type { Person } from '../../data/person.ts';
 import type { GameId } from '../../data/games.ts';
 import type { Conversation } from '../../data/chat.ts';

@@ -1,14 +1,14 @@
 import { createSignal, createMemo, onMount, Show, h, componentScope } from 'azerothjs';
 
-import Button from '../ui/button.component.ts';
-import Icon from '../../icons/icon.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 import { openCallView } from '../../lib/call-view.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { useCalls } from '../../stores/calls.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { useRealtime } from '../../stores/realtime.store.ts';
+import { useRealtime } from '../../shared/api/realtime.store.ts';
 import { useVoice } from '../../stores/voice.store.ts';
 import { groupOfCall, heardIn, lastedOf, liveSaid, ticking, voiceChatSaid } from './said.ts';
 

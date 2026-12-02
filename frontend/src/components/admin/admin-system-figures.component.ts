@@ -3,12 +3,12 @@ import { onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 import { GAMES } from '../../data/games.ts';
 import { newestFirst, totalsOf } from '../../lib/system-admin.ts';
 import { useAdminSystem } from '../../stores/admin-system.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Badge from '../ui/badge.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import AdminEmpty from './admin-empty.component.ts';
-import When from '../ui/when.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 /** What system players are doing now, per game, with the strategy that plays each; and what the decision runtime counted since the server started. */
 export default function AdminSystemFigures()

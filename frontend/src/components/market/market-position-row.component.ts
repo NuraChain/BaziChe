@@ -1,16 +1,16 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { MarketPositionView } from '../../api.ts';
+import type { MarketPositionView } from '../../shared/api/api.ts';
 import type { GameId } from '../../data/games.ts';
 import { choiceName } from '../../lib/market.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { useRealtime } from '../../stores/realtime.store.ts';
-import Badge from '../ui/badge.component.ts';
-import type { Tone } from '../ui/variants.ts';
+import { useRealtime } from '../../shared/api/realtime.store.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import type { Tone } from '../../shared/ui/variants.ts';
 
 const STATE_WORD: Record<MarketPositionView['state'], MessageKey> = {
     prepared: 'market.position.prepared',

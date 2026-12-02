@@ -1,22 +1,22 @@
-import LoadMore from '../ui/load-more.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
 import { createResource, createMemo, createSignal, createEffect, h, Show, For, componentScope } from 'azerothjs';
 
-import Panel from '../ui/panel.component.ts';
-import Avatar from '../ui/avatar.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import SectionHeading from '../ui/section-heading.component.ts';
-import Segmented from '../ui/segmented.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
-import type { Standing } from '../../api.ts';
-import { client } from '../../api.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
+import Segmented from '../../shared/ui/segmented.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
+import type { Standing } from '../../shared/api/api.ts';
+import { client } from '../../shared/api/api.ts';
 import { plateOf } from '../../game/looks/plates.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { aboutPerson } from '../../lib/person-menu.ts';
 import { useAccount } from '../../stores/account.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { GameId } from '../../data/games.ts';
-import type { LeaderboardWindow } from '../../api.ts';
+import type { LeaderboardWindow } from '../../shared/api/api.ts';
 
 const WINDOWS: { id: LeaderboardWindow; key: 'board.season' | 'board.today' | 'board.month' | 'board.year' | 'board.all' }[] = [
     { id: 'season', key: 'board.season' },

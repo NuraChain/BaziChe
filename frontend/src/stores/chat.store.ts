@@ -1,6 +1,6 @@
 import { createMemo, createStore, createResource, createSignal, untrack, type Getter } from 'azerothjs';
 
-import { ApiError, client } from '../api.ts';
+import { ApiError, client } from '../shared/api/api.ts';
 import type { Attachment, Conversation, FileDraft, Message, VoiceRecording } from '../data/chat.ts';
 import { sealFile, sniffShown } from '../lib/chat-file.ts';
 import { forgetFile, holdFile } from '../lib/file-held.ts';
@@ -16,7 +16,7 @@ import { THREAD_PAGE, type MediaKind } from '../../../backend/src/contract.ts';
 import { useAccount } from './account.store.ts';
 import { useGroups } from './groups.store.ts';
 import { usePeople } from './people.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 import { useSocial } from './social.store.ts';
 
 /** How long one `typing` notice keeps somebody in the indicator. */

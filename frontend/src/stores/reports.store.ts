@@ -1,6 +1,6 @@
 import { createSignal, createStore, type Getter } from 'azerothjs';
 
-import { client } from '../api.ts';
+import { client } from '../shared/api/api.ts';
 
 export interface ReportsApi
 {

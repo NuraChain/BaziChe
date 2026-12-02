@@ -1,16 +1,16 @@
 import { createSignal, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import type { ChannelSummary } from '../../api.ts';
+import type { ChannelSummary } from '../../shared/api/api.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { useChannels } from '../../stores/channels.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 
 type Role = 'owner' | 'admin' | 'member';
 

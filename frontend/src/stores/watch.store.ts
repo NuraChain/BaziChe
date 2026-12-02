@@ -1,11 +1,11 @@
 import { batch, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
-import { ApiError, client } from '../api.ts';
+import { ApiError, client } from '../shared/api/api.ts';
 import { runOf } from '../game/stage/feed.ts';
 import { runtime } from '../lib/runtime.ts';
 import { NO_EVENTS, OPENING_MS, type EventBatch } from './match.store.ts';
-import { useRealtime } from './realtime.store.ts';
-import type { MatchWatch } from '../api.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
+import type { MatchWatch } from '../shared/api/api.ts';
 
 export type Watched = Omit<MatchWatch, 'events'>;
 

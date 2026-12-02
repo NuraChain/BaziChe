@@ -1,7 +1,7 @@
 import { Dynamic, type MountNode, createSignal, createMemo, onMount, Show, h, componentScope } from 'azerothjs';
 
-import { useLocale } from '../../stores/locale.store.ts';
-import Spinner from '../ui/spinner.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 import { asDynamic } from '../../lib/dynamic.ts';
 
 type Row = (props: { room: string }) => MountNode;

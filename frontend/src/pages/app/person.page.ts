@@ -1,21 +1,21 @@
 import PersonRecord from '../../components/social/person-record.component.ts';
 import { createResource, untrack, useHead, useNavigate, useParams, createEffect, createMemo, onMount, Show, h, componentScope } from 'azerothjs';
 
-import { ApiError, client } from '../../api.ts';
-import Page from '../../components/app/page.component.ts';
+import { ApiError, client } from '../../shared/api/api.ts';
+import Page from '../../shared/ui/page.component.ts';
 import ChainFaceFailed from '../../components/social/chain-face-failed.component.ts';
 import PersonActions from '../../components/social/person-actions.component.ts';
 import ProfileHeader from '../../components/social/profile-header.component.ts';
 import PicturePreview from '../../components/social/picture-preview.component.ts';
-import Badge from '../../components/ui/badge.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
-import Icon from '../../icons/icon.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useChat } from '../../stores/chat.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 import { useRecord } from '../../stores/record.store.ts';
@@ -24,7 +24,7 @@ import { useSocial } from '../../stores/social.store.ts';
 import { playWith } from '../../lib/play-with.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { whyMessage } from '../../lib/message-refusal.ts';
-import Panel from '../../components/ui/panel.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
 
 export default function PersonPage()
 {

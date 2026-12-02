@@ -1,7 +1,7 @@
 import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { checkHandle, normalizeHandle, type HandleRefusal } from '../../../../backend/src/contract.ts';
-import { ApiError } from '../../api.ts';
+import { ApiError } from '../../shared/api/api.ts';
 import { NURA_CHAIN } from '../../data/chain.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { describedBy, focusFirstInvalid, refusedFields } from '../../lib/form.ts';
@@ -9,15 +9,15 @@ import { shrinkPicture } from '../../lib/picture.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useAccount } from '../../stores/account.store.ts';
 import { PUBLISH_COPY, useChain } from '../../stores/chain.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
-import Field from '../ui/field.component.ts';
-import Input from '../ui/input.component.ts';
-import TextArea from '../ui/text-area.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
 
 /** The column bounds, stated in `schemas.ts` and repeated here so the box stops before the server does. */
 const NAME_MAX = 40;

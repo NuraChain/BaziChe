@@ -1,9 +1,9 @@
-import type { CallView } from '../../api.ts';
+import type { CallView } from '../../shared/api/api.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { callRoomOf } from '../../stores/calls.store.ts';
 import { useChat } from '../../stores/chat.store.ts';
 import { useGroups } from '../../stores/groups.store.ts';
-import type { LocaleApi } from '../../stores/locale.store.ts';
+import type { LocaleApi } from '../../shared/i18n/locale.store.ts';
 import type { VoiceApi } from '../../stores/voice.store.ts';
 import { voiceClock } from '../chat/gist.ts';
 

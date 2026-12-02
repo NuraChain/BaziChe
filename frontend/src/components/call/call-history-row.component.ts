@@ -1,17 +1,17 @@
 import { Link, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { placeCall } from '../../lib/place-call.ts';
 import type { CallRecord } from '../../stores/call-history.store.ts';
 import { useGroups } from '../../stores/groups.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useSocial } from '../../stores/social.store.ts';
 import { stampOf } from '../chat/chat-time.ts';
 import { recordMissed, recordSaid } from '../chat/line-said.ts';
 import GroupCrest from '../social/group-crest.component.ts';
-import Avatar from '../ui/avatar.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 
 /**
  * One call in the Calls tab: who it was with or the group whose voice chat it was, which way it went

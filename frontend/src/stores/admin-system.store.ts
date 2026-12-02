@@ -2,7 +2,7 @@ import { createResource, createSignal, createStore, untrack, type Getter } from 
 
 import type { Skill } from '../../../backend/src/contract.ts';
 import type { AdminSystem, AdminSystemPlayer } from '../../../backend/src/contract.ts';
-import { client } from '../api.ts';
+import { client } from '../shared/api/api.ts';
 import { useAccount } from './account.store.ts';
 
 interface Page<Row>

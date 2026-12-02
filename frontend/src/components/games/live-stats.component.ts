@@ -1,9 +1,9 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { GameId } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function LiveStats(props: { game: GameId; compact?: boolean; class?: string })
 {

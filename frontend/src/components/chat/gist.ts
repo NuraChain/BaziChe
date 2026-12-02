@@ -1,7 +1,7 @@
 import type { AlbumMark } from '../../../../backend/src/contract.ts';
 import type { Message } from '../../data/chat.ts';
 import { plainOf } from '../../lib/markdown.ts';
-import type { LocaleApi } from '../../stores/locale.store.ts';
+import type { LocaleApi } from '../../shared/i18n/locale.store.ts';
 
 /** A length or a place as a clock, minutes and then two digits of seconds, in the reader's own digits. */
 export function voiceClock(seconds: number, n: LocaleApi['n'])

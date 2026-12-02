@@ -1,14 +1,14 @@
 import { untrack, createMemo, createEffect, h, Show, For, componentScope } from 'azerothjs';
 
 import ChessSan from './chess-san.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 import { copyText } from '../../lib/clipboard.ts';
 import { pgnOf, type PgnGame } from '../../lib/pgn.ts';
 import { chessOf } from '../../data/match.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useReview } from '../../stores/review.store.ts';
-import type { MatchView } from '../../api.ts';
+import type { MatchView } from '../../shared/api/api.ts';
 
 const PIECE = /^[KQRBN]/;
 

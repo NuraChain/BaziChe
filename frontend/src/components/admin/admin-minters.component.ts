@@ -1,19 +1,19 @@
 import { createResource, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import { lastOf, type MinterCard as MinterContract } from '../../lib/minter-words.ts';
 import { ownerSends } from '../../lib/owner-call.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
 import MinterCard from './minter-card.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';
-import Button from '../ui/button.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Panel from '../ui/panel.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 
 export default function AdminMinters()
 {

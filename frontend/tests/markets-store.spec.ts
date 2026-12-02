@@ -7,7 +7,7 @@ import type { Eip1193Provider } from '../src/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import '../src/locales/market-catalogue.ts';
 import { CLAIM_WAIT_MS, SETTLE_MS, useMarkets } from '../src/stores/markets.store.ts';
-import { NUDGE_WINDOW_MS, useRealtime } from '../src/stores/realtime.store.ts';
+import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/stores/session.store.ts';
 import { useToasts } from '../src/stores/toasts.store.ts';
 import { useWallet } from '../src/stores/wallet.store.ts';
@@ -15,7 +15,7 @@ import type { Account, MarketPositionView, MarketView } from '../../backend/src/
 import { NURA_MARKETS, client, server, settleClaim, settlePosition } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';
 
-vi.mock('../src/api.ts', async () => await import('./fake-api.ts'));
+vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));
 
 const OWNER = '0x71c7656ec7ab88b098defb751b7401b5f6d8976f';
 const OTHER = '0x2b5ad5c4795c026514f8317c7a215e218dccd6cf';

@@ -1,11 +1,11 @@
 import { untrack, createMemo, createEffect, h, componentScope } from 'azerothjs';
 
 import type { GroupSwitch, GroupSwitches } from '../../../../backend/src/contract.ts';
-import type { GroupSummary } from '../../api.ts';
+import type { GroupSummary } from '../../shared/api/api.ts';
 import { whyGroup } from '../../lib/group-refusal.ts';
 import { createGuesses, type Guess } from '../../lib/guess.ts';
 import { useGroups } from '../../stores/groups.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import GroupSwitchList from './group-switches.component.ts';
 

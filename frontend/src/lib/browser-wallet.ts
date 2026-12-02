@@ -4,7 +4,7 @@ import { keccak_256 } from '@noble/hashes/sha3.js';
 import { bytesOf, hexOf } from '../../../backend/src/contract.ts';
 import { fromBase64Url, toBase64Url } from './device-id.ts';
 import { forget, remember } from './storage.ts';
-import { ApiError, client } from '../api.ts';
+import { ApiError, client } from '../shared/api/api.ts';
 import { NURA_CHAIN } from '../data/chain.ts';
 import { chainHex, type Eip1193Provider } from './wallet.ts';
 

@@ -1,15 +1,15 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { copyText } from '../../lib/clipboard.ts';
 import { failureWord, STANDING_SAID, STANDING_TONES, STANDING_WORDS, standingOf, type MinterCard, type MinterChange } from '../../lib/minter-words.ts';
 import { explorerTx } from '../../lib/nura.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Panel from '../ui/panel.component.ts';
-import When from '../ui/when.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 export default function MinterCard(props: {
     card: MinterCard;

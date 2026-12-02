@@ -1,13 +1,13 @@
 import { Link, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { ActionKind } from '../../../../backend/src/contract.ts';
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/all.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/all.ts';
 import { logParts, ROLE_WORDS, type LogRow } from '../../lib/staff-words.ts';
 import '../../locales/shop-catalogue.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import Said from './said.component.ts';
-import When from '../ui/when.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 const MARKS: Record<ActionKind, { icon: IconName; tone: string }> = {
     grant: { icon: 'shield', tone: 'bg-accent/15 text-accent' },

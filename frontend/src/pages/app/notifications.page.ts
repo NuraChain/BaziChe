@@ -1,23 +1,23 @@
-import LoadMore from '../../components/ui/load-more.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
 import { useHead, useNavigate, createMemo, createSignal, onMount, createEffect, Show, h, For, componentScope } from 'azerothjs';
 
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
 import NotificationRow from '../../components/social/notification-row.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
 import { NOTICES, type Notice } from '../../../../backend/src/contract.ts';
-import SectionHeading from '../../components/ui/section-heading.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
-import type { Notification } from '../../api.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
+import type { Notification } from '../../shared/api/api.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { targetOf } from '../../lib/notifications.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { FIRST_CHIP, keyboardTo } from '../../lib/way-back.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useNotifications } from '../../stores/notifications.store.ts';
 
 export default function NotificationsPage()

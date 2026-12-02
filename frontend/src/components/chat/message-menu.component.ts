@@ -3,7 +3,7 @@ import { createMemo, componentScope } from 'azerothjs';
 import type { Message } from '../../data/chat.ts';
 import { QUICK_REACTIONS } from '../../data/emoji.ts';
 import { useEmojiPop } from '../../stores/emoji-pop.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { messageActions, type LineHandlers, type MenuPoint } from './actions.ts';
 import ContextMenu from './context-menu.component.ts';
 

@@ -1,21 +1,21 @@
 import { createResource, useHead, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import type { AdminPlay } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import GameSwitch, { GAME_COLUMNS } from '../../components/admin/game-switch.component.ts';
 import PlayMatches from '../../components/admin/play-matches.component.ts';
 import PlayTables from '../../components/admin/play-tables.component.ts';
 import ReasonSheet from '../../components/admin/reason-sheet.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { GAMES } from '../../data/games.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { createGuesses, type Guess } from '../../lib/guess.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { whyStaffRefused } from '../../lib/staff-words.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 

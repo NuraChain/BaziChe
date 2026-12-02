@@ -2,11 +2,11 @@ import { untrack, createSignal, createMemo, h, Show, componentScope } from 'azer
 
 import { focusFirstInvalid } from '../../lib/form.ts';
 import { haptic } from '../../lib/haptics.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import Button from '../ui/button.component.ts';
-import Field from '../ui/field.component.ts';
-import TextArea from '../ui/text-area.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 
 const REASON_MIN = 3;
 

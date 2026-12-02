@@ -11,7 +11,7 @@
  * old one kept running.
  */
 
-import { client } from '../api.ts';
+import { client } from '../shared/api/api.ts';
 
 export const WORKER = '/push-worker.js';
 

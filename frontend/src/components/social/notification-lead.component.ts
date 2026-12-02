@@ -1,10 +1,10 @@
 import { createMemo, Show, h, componentScope } from 'azerothjs';
 
-import type { Notification } from '../../api.ts';
+import type { Notification } from '../../shared/api/api.ts';
 import type { Person } from '../../data/person.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { NOTIFICATION_ICON } from '../../lib/notifications.ts';
-import Avatar from '../ui/avatar.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
 
 export default function NotificationLead(props: { item: Notification; person: Person | null })
 {

@@ -8,7 +8,7 @@ import { ENTRY, RING_CELLS, cellAt } from '../../backend/src/contract.ts';
 import { chairsOf, ludoOf, type LudoSeat } from '../src/data/match.ts';
 import { seatsFor } from '../src/components/games/seats.ts';
 import { aroundTable } from '../src/components/games/table-seats.ts';
-import type { MatchView } from '../src/api.ts';
+import type { MatchView } from '../src/shared/api/api.ts';
 import { RANKS as CLIENT_RANKS, SUITS as CLIENT_SUITS, SUIT_ICON, arrangeHand, rankOf as clientRank, suitOf as clientSuit } from '../src/data/cards.ts';
 import { RANKS as SERVER_RANKS, SUITS as SERVER_SUITS, rankOf as serverRank, suitOf as serverSuit } from '../../backend/src/contract.ts';
 

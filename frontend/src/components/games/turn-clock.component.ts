@@ -1,10 +1,10 @@
 import { untrack, createSignal, onMount, createEffect, createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { createSound, type SoundHandle } from '../../game/sound.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
 
 const URGENT_AT = 10;

@@ -2,7 +2,7 @@ import { encodeText } from '../src/lib/body.ts';
 import type { Hex } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 
-import type { ChatMessage, ConversationDevices } from '../src/api.ts';
+import type { ChatMessage, ConversationDevices } from '../src/shared/api/api.ts';
 import {
     commitmentOf,
     confirmationOf,

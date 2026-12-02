@@ -2,10 +2,10 @@ import { createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { handleParts } from '../../lib/handle-parts.ts';
 import type { GroupLink } from '../../stores/group-admin.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 
 /**
  * One invite link: its address to copy while it works, a line of facts (its uses, how long it lasts,

@@ -1,17 +1,17 @@
 import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { browserAddress, walletFileName, heldBrowserKey, sealWalletFile } from '../../lib/browser-wallet.ts';
 import { leaveReach } from '../../lib/push.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useAccount } from '../../stores/account.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useWallet } from '../../stores/wallet.store.ts';
-import Button from '../ui/button.component.ts';
-import Field from '../ui/field.component.ts';
-import Input from '../ui/input.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
 import WalletFileImport from './wallet-file-import.component.ts';
 
 /** Long enough that the file is not opened by guessing, short enough to type on a phone. */

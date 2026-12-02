@@ -1,16 +1,16 @@
 import { createMemo, createSignal, h, Show, For, componentScope } from 'azerothjs';
 
-import type { GroupSummary } from '../../api.ts';
+import type { GroupSummary } from '../../shared/api/api.ts';
 import { GROUP_RIGHTS, MUTE_HOURS, mayOn, type GroupRight } from '../../../../backend/src/contract.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { whyGroup } from '../../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupMember } from '../../stores/group-admin.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay, type OverlayProps } from '../../stores/overlay.store.ts';
-import ConfirmSheet from '../ui/confirm-sheet.component.ts';
-import Button from '../ui/button.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
-import Toggle from '../ui/switch.component.ts';
+import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
+import Toggle from '../../shared/ui/switch.component.ts';
 
 /**
  * What can be done about one member of a group, by whoever opened it, and nothing they may not do:

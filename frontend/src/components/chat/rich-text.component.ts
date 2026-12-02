@@ -1,7 +1,7 @@
 import { useNavigate, createSignal, createEffect, h, componentScope } from 'azerothjs';
 
 import { paintMarkdown } from '../../lib/markdown-dom.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function RichText(props: { text: string; mine?: boolean; reserve?: string; trail?: boolean; class?: string })
 {

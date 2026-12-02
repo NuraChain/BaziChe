@@ -16,7 +16,7 @@ import { chessEngine } from '../../backend/src/contract.ts';
 import TablePlate from '../src/components/games/table-plate.component.ts';
 import '../src/locales/app-catalogue.ts';
 import { playerName } from '../src/lib/player-name.ts';
-import { useLocale } from '../src/stores/locale.store.ts';
+import { useLocale } from '../src/shared/i18n/locale.store.ts';
 
 it('labels an AI seat visibly in Persian and leaves a human with the same name unmarked', () =>
 {

@@ -3,7 +3,7 @@ import { onCleanup, untrack, createSignal, createEffect, createMemo, onMount, h,
 import { createSound, type SoundHandle } from '../../game/sound.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
 
 export const TENTHS_UNDER = 20_000;

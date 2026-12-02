@@ -2,17 +2,17 @@ import { createResource, useHead, createMemo, createSignal, h, Show, For, compon
 
 import { CHECK_LISTS, type CheckList } from '../../../../backend/src/contract.ts';
 import type { AdminCheck, AdminChecks } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
 import CheckRow from '../../components/admin/check-row.component.ts';
 import ReasonSheet from '../../components/admin/reason-sheet.component.ts';
-import When from '../../components/ui/when.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
-import LoadMore from '../../components/ui/load-more.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import When from '../../shared/ui/when.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { WATCH_WORDS } from '../../lib/check-words.ts';
 import { createGuesses } from '../../lib/guess.ts';
@@ -20,7 +20,7 @@ import { useAddress } from '../../lib/page-param.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { whyStaffRefused } from '../../lib/staff-words.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 

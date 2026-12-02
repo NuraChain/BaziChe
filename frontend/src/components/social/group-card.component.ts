@@ -1,15 +1,15 @@
 import { Link, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { GroupSummary } from '../../api.ts';
+import type { GroupSummary } from '../../shared/api/api.ts';
 import type { GameId } from '../../data/games.ts';
 import type { Person } from '../../data/person.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
-import AvatarGroup from '../ui/avatar-group.component.ts';
+import AvatarGroup from '../../shared/ui/avatar-group.component.ts';
 import GroupCrest from './group-crest.component.ts';
-import { PANEL_HOVER, PANEL_TONE } from '../ui/variants.ts';
+import { PANEL_HOVER, PANEL_TONE } from '../../shared/ui/variants.ts';
 
 export default function GroupCard(props: { group: GroupSummary; class?: string })
 {

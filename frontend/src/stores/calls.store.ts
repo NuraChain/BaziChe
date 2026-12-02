@@ -1,6 +1,6 @@
 import { createMemo, createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
-import { ApiError, client, type CallView, type CallsState, type VoiceChatState } from '../api.ts';
+import { ApiError, client, type CallView, type CallsState, type VoiceChatState } from '../shared/api/api.ts';
 import { CALL_REFUSALS, type CallRefusal } from '../../../backend/src/contract.ts';
 import { CALL_ROOM } from '../../../backend/src/contract.ts';
 import { groupOutranks as outranks } from '../../../backend/src/contract.ts';
@@ -12,7 +12,7 @@ import { runtime } from '../lib/runtime.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { useAccount } from './account.store.ts';
 import { usePeople } from './people.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 import { useVoice } from './voice.store.ts';
 
 /** How long a call that ended goes on saying how it ended, on a page that was showing it. */

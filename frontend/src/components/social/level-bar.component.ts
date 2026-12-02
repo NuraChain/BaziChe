@@ -1,8 +1,8 @@
 import { createMemo, h, componentScope } from 'azerothjs';
 
-import Panel from '../ui/panel.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import type { Progress } from '../../api.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import type { Progress } from '../../shared/api/api.ts';
 
 /**
  * How much somebody has played, and what that pile is called.

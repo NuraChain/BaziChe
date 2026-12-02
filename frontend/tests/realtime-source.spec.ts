@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 
-import { createSocketSource } from '../src/services/realtime.source.ts';
+import { createSocketSource } from '../src/shared/api/realtime.source.ts';
 
 const OPEN = 1;
 

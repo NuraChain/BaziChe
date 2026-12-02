@@ -10,7 +10,7 @@ import { ChatFileError, setChatFiles, type ChatFileFailure } from '../src/servic
 import { setVoiceFiles } from '../src/services/voice-files.ts';
 import { setChatSource, useChat } from '../src/stores/chat.store.ts';
 import { useGroups } from '../src/stores/groups.store.ts';
-import { useLocale } from '../src/stores/locale.store.ts';
+import { useLocale } from '../src/shared/i18n/locale.store.ts';
 import { useNotifications } from '../src/stores/notifications.store.ts';
 import { useSearch } from '../src/stores/search.store.ts';
 import { useSession } from '../src/stores/session.store.ts';

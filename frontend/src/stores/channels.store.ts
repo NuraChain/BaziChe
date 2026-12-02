@@ -1,13 +1,13 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
-import { ApiError, client, type ChannelPost, type ChannelSummary } from '../api.ts';
+import { ApiError, client, type ChannelPost, type ChannelSummary } from '../shared/api/api.ts';
 import type { FileDraft } from '../data/chat.ts';
 import { sealFile, sniffShown } from '../lib/chat-file.ts';
 import { holdFile } from '../lib/file-held.ts';
 import { readingOf, type Reading } from '../lib/reading.ts';
 import { chatFiles } from '../services/chat-files.ts';
 import { useAccount } from './account.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 
 export interface ChannelDraft
 {

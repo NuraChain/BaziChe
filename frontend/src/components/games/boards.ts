@@ -1,6 +1,6 @@
 import type { MountNode } from 'azerothjs';
 
-import type { MatchView, TableMoney, TableSummary } from '../../api.ts';
+import type { MatchView, TableMoney, TableSummary } from '../../shared/api/api.ts';
 import { chunk } from '../../lib/chunks.ts';
 import type { EventBatch } from '../../stores/match.store.ts';
 

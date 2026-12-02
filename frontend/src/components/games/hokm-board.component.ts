@@ -6,8 +6,8 @@ import TableResult, { RESULT_OUT, RESULT_WAIT } from './table-result.component.t
 import HokmSeat, { SIDE_TONE } from './hokm-seat.component.ts';
 import type { SeatMark } from './hokm-mark.component.ts';
 import { missesOf, plateTag, withMisses } from './plate-tag.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Icon from '../../icons/icon.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { FACE_KEY, SUITS, SUIT_ICON, arrangeHand, rankOf, suitOf, type Suit } from '../../data/cards.ts';
 import { aroundTable, type Chair } from './table-seats.ts';
 import { hokmOf } from '../../data/match.ts';
@@ -35,10 +35,10 @@ import { haptic } from '../../lib/haptics.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { useBoard, type EventBatch } from '../../stores/match.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import type { MatchView } from '../../api.ts';
+import type { MatchView } from '../../shared/api/api.ts';
 import type { Staked } from './boards.ts';
 
 type Side = 'bottom' | 'top' | 'left' | 'right' | 'top-left' | 'top-right';

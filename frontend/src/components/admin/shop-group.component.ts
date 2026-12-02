@@ -2,9 +2,9 @@ import { createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import type { ShopCollection } from '../../../../backend/src/contract.ts';
 import { collectionName } from '../../lib/shop.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 import ShopItemRow, { ITEM_COLUMNS, type AdminShopItem } from './shop-item-row.component.ts';
 
 export default function ShopGroup(props: {

@@ -5,14 +5,14 @@ import { SHOP_ITEM_STATUSES, type ShopItemStatus } from '../../../../backend/src
 import { focusFirstInvalid } from '../../lib/form.ts';
 import { nuraOf, parseNura, typedNura } from '../../lib/nura.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import Button from '../ui/button.component.ts';
-import Field from '../ui/field.component.ts';
-import Input from '../ui/input.component.ts';
-import Segmented from '../ui/segmented.component.ts';
-import Select from '../ui/select.component.ts';
-import TextArea from '../ui/text-area.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import Segmented from '../../shared/ui/segmented.component.ts';
+import Select from '../../shared/ui/select.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 import { STATUS_WORDS, type AdminShopItem } from './shop-item-row.component.ts';
 
 export type ShopChange = { price: string } | { sale: { price: string; hours: SaleHours } } | { sale: false } | { status: ShopItemStatus };

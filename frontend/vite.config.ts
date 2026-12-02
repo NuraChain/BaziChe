@@ -96,7 +96,7 @@ export default defineConfig(({ command, isSsrBuild, mode }) =>
             exclude: ['azerothjs', '@azerothjs/kit', '@azerothjs/devtools']
         },
 
-        // The SSR bundle (src/entry.server.ts) inlines its dependencies so .dist-server is ONE
+        // The SSR bundle (src/app/entry.server.ts) inlines its dependencies so .dist-server is ONE
         // self-contained file the server can run with no client node_modules.
         ssr:
         {
@@ -162,7 +162,7 @@ export default defineConfig(({ command, isSsrBuild, mode }) =>
             // stores, and sharing a process between them fails differently from run to run.
             maxWorkers: '100%',
 
-            // No unit test may reach the network. src/api.ts fetches the route manifest at module
+            // No unit test may reach the network. src/shared/api/api.ts fetches the route manifest at module
             // load, so importing any store from a spec would otherwise open a real socket to a port
             // nothing is listening on - and bury a genuine failure in connection noise.
             setupFiles: ['./tests/setup.ts']

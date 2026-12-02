@@ -1,6 +1,6 @@
 import { createResource, createSignal, createStore, type Getter } from 'azerothjs';
 
-import { client, type RecoveryState } from '../api.ts';
+import { client, type RecoveryState } from '../shared/api/api.ts';
 import { readingOf, type Reading } from '../lib/reading.ts';
 import { forgetArchiveKey, heldEpochKeys, holdsArchiveKey, recallArchiveKey, rememberArchiveKey, rememberEpochKey } from '../lib/epoch-keys.ts';
 import { forget } from '../lib/crypto.ts';

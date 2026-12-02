@@ -7,7 +7,7 @@ import {
     type ShopCollectionView,
     type ShopOrderView,
     type ShopState
-} from '../api.ts';
+} from '../shared/api/api.ts';
 import { bundleOf, bundlePriceFor, type ShopSlot } from '../../../backend/src/contract.ts';
 import { attempt } from '../lib/attempt.ts';
 import { createGuesses } from '../lib/guess.ts';
@@ -17,8 +17,8 @@ import { failureOf, itemName, priceOf, whyShop, type Price } from '../lib/shop.t
 import { REFUSAL_OF, readyToSend, type SendRefusal } from '../lib/wallet-call.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { useAccount } from './account.store.ts';
-import { useLocale } from './locale.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 import { useToasts } from './toasts.store.ts';
 import { useWallet } from './wallet.store.ts';
 

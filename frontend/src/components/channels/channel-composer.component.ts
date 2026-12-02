@@ -4,12 +4,12 @@ import { CHANNEL_TEXT_MOST } from '../../../../backend/src/contract.ts';
 import type { FileDraft } from '../../data/chat.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { useChannels } from '../../stores/channels.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import FileSheet from '../chat/file-sheet.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import TextArea from '../ui/text-area.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 import PollSheet from './poll-sheet.component.ts';
 
 /**

@@ -3,12 +3,12 @@ import { createSignal, onMount, createMemo, h, Show, For, componentScope } from 
 import { EMOJI_GROUPS, searchEmoji, type EmojiGroup } from '../../data/emoji.ts';
 import { dragScroll } from '../../lib/drag-scroll.ts';
 import { isEmoji } from '../../lib/body.ts';
-import type { IconName } from '../../icons/registry.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import SearchInput from '../ui/search-input.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import SearchInput from '../../shared/ui/search-input.component.ts';
 
 const RECENT_MAX = 24;
 

@@ -1,12 +1,12 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { ShopOrderView } from '../../api.ts';
+import type { ShopOrderView } from '../../shared/api/api.ts';
 import { explorerTx, nuraOf } from '../../lib/nura.ts';
 import { itemName, ORDER_TONES } from '../../lib/shop.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useShop } from '../../stores/shop.store.ts';
-import Badge from '../ui/badge.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
 
 export default function OrderRow(props: { order: ShopOrderView })
 {

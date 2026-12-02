@@ -1,6 +1,6 @@
 import { Link, createMemo, createSignal, h, Show, For, componentScope } from 'azerothjs';
 
-import { ApiError } from '../../api.ts';
+import { ApiError } from '../../shared/api/api.ts';
 import { whyRefused } from '../../lib/open-table.ts';
 import type { Game } from '../../data/games.ts';
 import type { Person } from '../../data/person.ts';
@@ -8,7 +8,7 @@ import { cubeLive } from '../../../../backend/src/contract.ts';
 import { teamsOf } from '../../../../backend/src/contract.ts';
 import { MAX_STAKE_WEI, MIN_TABLE_STAKE_WEI, STAKE_STEP_WEI, cutOf, feeFor, potOf, shareOf } from '../../../../backend/src/contract.ts';
 import { TEAMS_HINT, formatsOf, isValidTable, type Blinds, type TableConfig, type TableFormat, type TableMode, type TablePrivacy } from '../../data/tables.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { faceOf, paceOf } from '../../lib/clocks.ts';
 import { amountOf, nuraOf } from '../../lib/nura.ts';
 import { useSocial } from '../../stores/social.store.ts';
@@ -16,19 +16,19 @@ import { usePeople } from '../../stores/people.store.ts';
 import { useAccount } from '../../stores/account.store.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
 import FeatureOff from '../app/feature-off.component.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
-import Chip from '../ui/chip.component.ts';
-import Input from '../ui/input.component.ts';
-import SearchInput from '../ui/search-input.component.ts';
-import Segmented, { type SegmentItem } from '../ui/segmented.component.ts';
-import Toggle from '../ui/switch.component.ts';
-import { PANEL_TONE } from '../ui/variants.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Chip from '../../shared/ui/chip.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import SearchInput from '../../shared/ui/search-input.component.ts';
+import Segmented, { type SegmentItem } from '../../shared/ui/segmented.component.ts';
+import Toggle from '../../shared/ui/switch.component.ts';
+import { PANEL_TONE } from '../../shared/ui/variants.ts';
 
 /** The dollar shortcuts a paid table is offered, once the staff have said what a dollar is in NURA. */
 const USD_SHORTCUTS = [1, 3, 10];

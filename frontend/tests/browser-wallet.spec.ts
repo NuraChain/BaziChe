@@ -16,7 +16,7 @@ import {
     sealWalletFile,
     signWithKey
 } from '../src/lib/browser-wallet.ts';
-import { ApiError } from '../src/api.ts';
+import { ApiError } from '../src/shared/api/api.ts';
 import { NURA_CHAIN } from '../src/data/chain.ts';
 import { chainHex, failureOf, personalSign, sendTransaction, signTypedData } from '../src/lib/wallet.ts';
 import { memoryStorage } from './memory-storage.ts';
@@ -24,7 +24,7 @@ import { memoryStorage } from './memory-storage.ts';
 /** The server's `/wallet` relay; the browser wallet reaches the chain through nothing else. */
 const relay = vi.hoisted(() => ({ prepare: vi.fn(), send: vi.fn(), receipt: vi.fn() }));
 
-vi.mock('../src/api.ts', async () =>
+vi.mock('../src/shared/api/api.ts', async () =>
 {
     const { ApiError } = await import('@azerothjs/http/api/shared');
 

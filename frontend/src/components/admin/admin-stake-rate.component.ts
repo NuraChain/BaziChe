@@ -1,17 +1,17 @@
 import { createResource, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { STAKE_STEP_WEI } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { amountOf, nuraOf } from '../../lib/nura.ts';
 import { whyStaffRefused } from '../../lib/staff-words.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import Button from '../ui/button.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Field from '../ui/field.component.ts';
-import Input from '../ui/input.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';
 
 /** Well past any stake: this only bounds what can be typed, the vault's own ceiling still bounds a table. */

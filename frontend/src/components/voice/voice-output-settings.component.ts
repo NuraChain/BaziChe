@@ -1,9 +1,9 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Segmented from '../ui/segmented.component.ts';
-import Select from '../ui/select.component.ts';
-import Slider from '../ui/slider.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import Segmented from '../../shared/ui/segmented.component.ts';
+import Select from '../../shared/ui/select.component.ts';
+import Slider from '../../shared/ui/slider.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings, type VoiceQuality } from '../../stores/settings.store.ts';
 import { BITRATES, useVoice } from '../../stores/voice.store.ts';
 

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 
 import { sealSentenceOf } from '../src/components/chat/chat-title.ts';
 import { SealFailure } from '../src/services/chat.source.ts';
-import { useLocale } from '../src/stores/locale.store.ts';
+import { useLocale } from '../src/shared/i18n/locale.store.ts';
 import '../src/locales/app-catalogue.ts';
 
 describe('what a line that did not go says', () =>

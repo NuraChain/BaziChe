@@ -1,5 +1,5 @@
-import { ApiError, client } from '../api.ts';
-import type { ChatMessage } from '../api.ts';
+import { ApiError, client } from '../shared/api/api.ts';
+import type { ChatMessage } from '../shared/api/api.ts';
 import type { Attachment, Conversation, Message, MessageKind, Reaction, VoiceNote } from '../data/chat.ts';
 import { decodeEdit, decodeFile, decodeReaction, decodeText, decodeVoice, encodeEdit, encodeFile, encodeReaction, encodeText, encodeVoice } from '../lib/body.ts';
 import { forgetFile } from '../lib/file-held.ts';

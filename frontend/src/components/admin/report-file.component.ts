@@ -1,15 +1,15 @@
 import { createSignal, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
 import type { SentFile } from '../../../../backend/src/contract.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { openSent } from '../../lib/chat-file.ts';
 import { ChatFileError, reportedFile } from '../../services/chat-files.ts';
 import type { FileFault } from '../../stores/file-loads.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { extensionOf, FILE_FAULTS, middleOf, thumbOf } from '../chat/file-parts.ts';
 import { sizeSaid } from '../chat/gist.ts';
 import LazyMediaPlayer from '../chat/lazy-media-player.component.ts';
-import Spinner from '../ui/spinner.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 
 /**
  * A reported photo, video or file, fetched from the file its report keeps and opened under the key

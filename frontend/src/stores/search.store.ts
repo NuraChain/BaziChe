@@ -1,10 +1,10 @@
 import { createResource, createStore, createSignal, untrack, type Getter } from 'azerothjs';
 
 import { GAMES, type Game } from '../data/games.ts';
-import type { GroupSummary } from '../api.ts';
+import type { GroupSummary } from '../shared/api/api.ts';
 import type { Person } from '../data/person.ts';
 import type { Message } from '../data/chat.ts';
-import { client } from '../api.ts';
+import { client } from '../shared/api/api.ts';
 import type { Reading } from '../lib/reading.ts';
 import { runtime } from '../lib/runtime.ts';
 import { RECENTS_MAX, recallSearchTerms, rememberSearchTerms } from '../lib/search-terms.ts';
@@ -13,7 +13,7 @@ import { SEARCH_PAUSE_MS, fold, ranked } from '../services/search.service.ts';
 import { useAccount } from './account.store.ts';
 import { useChat } from './chat.store.ts';
 import { useGroups } from './groups.store.ts';
-import { useLocale } from './locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { usePeople } from './people.store.ts';
 import { useSocial } from './social.store.ts';
 import { SEARCH_FROM } from '../../../backend/src/contract.ts';

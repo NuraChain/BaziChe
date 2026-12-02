@@ -1,10 +1,10 @@
 import { untrack, createSignal, createMemo, createEffect, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../ui/confirm-sheet.component.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
-import Panel from '../ui/panel.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
+import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
 import VoiceInputSettings from '../voice/voice-input-settings.component.ts';
 import VoiceOutputSettings from '../voice/voice-output-settings.component.ts';
 import VoicePeer from '../voice/voice-peer.component.ts';
@@ -13,10 +13,10 @@ import { haptic } from '../../lib/haptics.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { useAccount } from '../../stores/account.store.ts';
 import { useCalls } from '../../stores/calls.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay, type OverlayProps } from '../../stores/overlay.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { useRealtime } from '../../stores/realtime.store.ts';
+import { useRealtime } from '../../shared/api/realtime.store.ts';
 import { useVoice } from '../../stores/voice.store.ts';
 import { groupOfCall, heardIn, lastedOf, liveSaid, ticking, voiceChatSaid } from './said.ts';
 

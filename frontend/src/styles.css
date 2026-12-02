@@ -1,9 +1,0 @@
-@import 'tailwindcss';
-
-@import '@fontsource-variable/inter';
-
-@import '@fontsource-variable/vazirmatn';
-
-@import './styles/tokens.css';
-@import './styles/base.css';
-@import './styles/app.css';

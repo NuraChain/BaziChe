@@ -1,11 +1,11 @@
 import { type Child, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/registry.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import type { Readiness } from '../../lib/device-state.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Panel from '../ui/panel.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Panel from '../../shared/ui/panel.component.ts';
 
 const ICON: Record<Readiness, IconName> = {
     unsupported: 'error-circle',

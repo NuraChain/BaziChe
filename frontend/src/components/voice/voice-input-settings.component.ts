@@ -1,13 +1,13 @@
 import { createMemo, createSignal, onMount, h, Show, componentScope } from 'azerothjs';
 
-import Button from '../ui/button.component.ts';
-import Segmented from '../ui/segmented.component.ts';
-import Select from '../ui/select.component.ts';
-import Slider from '../ui/slider.component.ts';
-import Toggle from '../ui/switch.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Segmented from '../../shared/ui/segmented.component.ts';
+import Select from '../../shared/ui/select.component.ts';
+import Slider from '../../shared/ui/slider.component.ts';
+import Toggle from '../../shared/ui/switch.component.ts';
 import VoiceMeter, { METER_FLOOR } from './voice-meter.component.ts';
 import { RESERVED_KEYS, keyName } from '../../lib/talk-key.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings, type VoiceNoise } from '../../stores/settings.store.ts';
 import { useVoice } from '../../stores/voice.store.ts';
 

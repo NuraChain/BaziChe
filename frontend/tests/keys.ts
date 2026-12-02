@@ -1,6 +1,6 @@
 import { privateKeyToAccount } from 'viem/accounts';
 
-import type { PeerDevice } from '../src/api.ts';
+import type { PeerDevice } from '../src/shared/api/api.ts';
 import { deviceLine } from '../src/lib/attestation.ts';
 import type { DeviceSecrets } from '../src/lib/crypto.ts';
 import { deviceIdFrom, toBase64Url } from '../src/lib/device-id.ts';

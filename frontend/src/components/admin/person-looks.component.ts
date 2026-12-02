@@ -7,11 +7,11 @@ import { itemName } from '../../lib/shop.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import '../../locales/shop-catalogue.ts';
 import { useDevice } from '../../stores/device.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
-import FilterBar from '../ui/filter-bar.component.ts';
-import Pagination from '../ui/pagination.component.ts';
-import Panel from '../ui/panel.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import Pagination from '../../shared/ui/pagination.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
 import PersonLook, { type AdminLook } from './person-look.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';
 

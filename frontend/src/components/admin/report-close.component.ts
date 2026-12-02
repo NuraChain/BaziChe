@@ -2,11 +2,11 @@ import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { ReportOutcome, ReportStatus } from '../../../../backend/src/contract.ts';
 import { focusFirstInvalid } from '../../lib/form.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Button from '../ui/button.component.ts';
-import Field from '../ui/field.component.ts';
-import Panel from '../ui/panel.component.ts';
-import TextArea from '../ui/text-area.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 
 const REASON_MIN = 3;
 

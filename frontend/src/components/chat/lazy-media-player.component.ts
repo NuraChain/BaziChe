@@ -1,6 +1,6 @@
 import { Dynamic, type MountNode, createSignal, createMemo, onMount, Show, h, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { asDynamic } from '../../lib/dynamic.ts';
 
 interface PlayerProps

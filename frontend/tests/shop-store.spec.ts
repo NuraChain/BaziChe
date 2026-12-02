@@ -6,7 +6,7 @@ import { resetRuntime, setRuntime } from '../src/lib/runtime.ts';
 import type { Eip1193Provider } from '../src/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import '../src/locales/shop-catalogue.ts';
-import { NUDGE_WINDOW_MS, useRealtime } from '../src/stores/realtime.store.ts';
+import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/stores/session.store.ts';
 import { SETTLE_MS, useShop } from '../src/stores/shop.store.ts';
 import { useToasts } from '../src/stores/toasts.store.ts';
@@ -15,7 +15,7 @@ import type { Account } from '../../backend/src/contract.ts';
 import { failShopOrder, NURA_SHOP, sellShopOrder, server } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';
 
-vi.mock('../src/api.ts', async () => await import('./fake-api.ts'));
+vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));
 
 const OWNER = '0x71c7656ec7ab88b098defb751b7401b5f6d8976f';
 const OTHER = '0x2b5ad5c4795c026514f8317c7a215e218dccd6cf';

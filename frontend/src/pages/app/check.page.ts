@@ -1,20 +1,20 @@
 import { createResource, untrack, useHead, useParams, createSignal, createEffect, createMemo, Show, h, For, componentScope } from 'azerothjs';
 
-import { ApiError, client } from '../../api.ts';
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import Panel from '../../components/ui/panel.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import { ApiError, client } from '../../shared/api/api.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import type { GameId } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { chunk } from '../../lib/chunks.ts';
 import { explorerTx } from '../../lib/nura.ts';
 import type { Checked } from '../../lib/proof.ts';
 import { shortAddress } from '../../lib/wallet.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 
 const checker = chunk(() => import('../../lib/proof.ts'));

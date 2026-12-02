@@ -1,9 +1,9 @@
 import { createSignal, createStore, type Getter } from 'azerothjs';
 
-import { client, type CallHistory } from '../api.ts';
+import { client, type CallHistory } from '../shared/api/api.ts';
 import type { Reading } from '../lib/reading.ts';
 import { usePeople } from './people.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 
 /** A call the reader took part in that has ended, as the Calls tab lists it. */
 export type CallRecord = CallHistory['calls'][number];

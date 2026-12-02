@@ -2,8 +2,8 @@ import { createSignal, createMemo, onMount, h, Show, componentScope } from 'azer
 
 import TableMenu from './table-menu.component.ts';
 import VoiceControl from './voice-control.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';

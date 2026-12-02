@@ -1,8 +1,8 @@
 import { createMemo, h, For, componentScope } from 'azerothjs';
 
 import { NURA_WALLET_LINKS, NURA_WALLET_RELEASES, NURA_WALLET_SOON } from '../../data/nura-wallet.ts';
-import Icon from '../../icons/icon.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 const LINK = 'flex min-h-11 items-center gap-2 rounded-control border border-line bg-field px-3 py-2 text-ui-sm font-semibold text-text transition-colors duration-150 hover:border-accent/60 hover:text-accent';
 

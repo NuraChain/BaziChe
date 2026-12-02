@@ -3,11 +3,11 @@ import { onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 import { attempt } from '../../lib/attempt.ts';
 import { whyGroup } from '../../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupKept } from '../../stores/group-admin.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Button from '../ui/button.component.ts';
-import EmptyState from '../ui/empty-state.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import FriendRow from './friend-row.component.ts';
 
 /**

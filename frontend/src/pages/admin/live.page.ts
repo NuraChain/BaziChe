@@ -1,17 +1,17 @@
 import { createResource, useHead, createSignal, onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import type { AdminLive } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import LiveRow, { LIVE_COLUMNS, type AdminLiveRow } from '../../components/admin/live-row.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import LoadMore from '../../components/ui/load-more.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { whileSeen } from '../../lib/while-seen.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 interface Tail
 {

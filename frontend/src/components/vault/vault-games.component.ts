@@ -1,14 +1,14 @@
 import { createResource, createSignal, createEffect, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import { client, type VaultGame } from '../../api.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { client, type VaultGame } from '../../shared/api/api.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
-import EmptyState from '../ui/empty-state.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import LoadMore from '../ui/load-more.component.ts';
-import SectionHeading from '../ui/section-heading.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import VaultGameRow from './vault-game-row.component.ts';
 
 export default function VaultGames(props: { owner: string; chainId: number; reclaimAfter: number })

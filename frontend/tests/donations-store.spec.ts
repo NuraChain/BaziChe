@@ -6,7 +6,7 @@ import type { Eip1193Provider } from '../src/lib/wallet.ts';
 import '../src/locales/app-catalogue.ts';
 import '../src/locales/donate-catalogue.ts';
 import { SETTLE_MS, useDonations } from '../src/stores/donations.store.ts';
-import { NUDGE_WINDOW_MS, useRealtime } from '../src/stores/realtime.store.ts';
+import { NUDGE_WINDOW_MS, useRealtime } from '../src/shared/api/realtime.store.ts';
 import { useSession } from '../src/stores/session.store.ts';
 import { useToasts } from '../src/stores/toasts.store.ts';
 import { useWallet } from '../src/stores/wallet.store.ts';
@@ -14,7 +14,7 @@ import type { Account } from '../../backend/src/contract.ts';
 import { NURA_TIPS, server, settleDonation } from './fake-api.ts';
 import { socket } from './fake-realtime.ts';
 
-vi.mock('../src/api.ts', async () => await import('./fake-api.ts'));
+vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));
 
 const OWNER = '0x71c7656ec7ab88b098defb751b7401b5f6d8976f';
 const OTHER = '0x2b5ad5c4795c026514f8317c7a215e218dccd6cf';

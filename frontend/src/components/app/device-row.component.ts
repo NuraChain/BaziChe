@@ -1,12 +1,12 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { Device } from '../../api.ts';
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/registry.ts';
+import type { Device } from '../../shared/api/api.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import type { DeviceState } from '../../lib/device-state.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Button from '../ui/button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Button from '../../shared/ui/button.component.ts';
 import TrustBadge from './trust-badge.component.ts';
 
 const ICON: Record<DeviceState, IconName> = {

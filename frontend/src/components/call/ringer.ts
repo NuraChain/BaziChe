@@ -1,6 +1,6 @@
 import { createEffect, createRoot } from 'azerothjs';
 
-import type { CallView } from '../../api.ts';
+import type { CallView } from '../../shared/api/api.ts';
 import type { Ring, Ringer } from '../../game/sound.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { useCalls } from '../../stores/calls.store.ts';

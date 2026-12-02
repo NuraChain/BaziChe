@@ -1,5 +1,5 @@
 import type { MessageVars } from '../locales/format.ts';
-import type { LocaleApi } from '../stores/locale.store.ts';
+import type { LocaleApi } from '../shared/i18n/locale.store.ts';
 import { nuraOf } from './nura.ts';
 
 /**

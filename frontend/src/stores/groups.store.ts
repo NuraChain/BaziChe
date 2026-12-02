@@ -1,12 +1,12 @@
 import { createStore, createResource, createSignal, untrack, type Getter } from 'azerothjs';
 
 import type { GroupSwitches } from '../../../backend/src/contract.ts';
-import { ApiError, client, type GroupLinkFace, type GroupPrivacy, type GroupSummary } from '../api.ts';
+import { ApiError, client, type GroupLinkFace, type GroupPrivacy, type GroupSummary } from '../shared/api/api.ts';
 import type { Person } from '../data/person.ts';
 import { readingOf, type Reading } from '../lib/reading.ts';
 import { useAccount } from './account.store.ts';
 import { usePeople } from './people.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 
 export interface GroupDraft
 {

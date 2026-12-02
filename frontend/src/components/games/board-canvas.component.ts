@@ -1,7 +1,7 @@
 import { createSignal, createMemo, onMount, createEffect, h, Show, For, componentScope } from 'azerothjs';
 
 import { useDevice } from '../../stores/device.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { CELL, FRAME_ROUND, MARGIN } from '../../game/layout.ts';
 import { FINISHED } from '../../game/board/path.ts';

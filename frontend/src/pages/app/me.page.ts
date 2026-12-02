@@ -1,25 +1,25 @@
 import { createResource, useHead, useNavigate, useQuery, createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Page from '../../components/app/page.component.ts';
+import Page from '../../shared/ui/page.component.ts';
 import PersonRecord, { type RecordPart } from '../../components/social/person-record.component.ts';
 import ChainFaceFailed from '../../components/social/chain-face-failed.component.ts';
 import ProfileHeader from '../../components/social/profile-header.component.ts';
-import Badge from '../../components/ui/badge.component.ts';
-import Tabs from '../../components/ui/tabs.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Tabs from '../../shared/ui/tabs.component.ts';
 import ProfileSheet from '../../components/app/profile-sheet.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import IconButton from '../../components/ui/icon-button.component.ts';
-import { COPY_CHIP } from '../../components/ui/variants.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import { COPY_CHIP } from '../../shared/ui/variants.ts';
 import ShopChip from '../../components/shop/shop-chip.component.ts';
 import VaultChip from '../../components/vault/vault-chip.component.ts';
-import { client } from '../../api.ts';
-import Icon from '../../icons/icon.component.ts';
+import { client } from '../../shared/api/api.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { shortAddress } from '../../lib/wallet.ts';
 import { copyText } from '../../lib/clipboard.ts';
 import { sectionsFor } from '../../lib/admin-sections.ts';
 
 import { useAccount } from '../../stores/account.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useRecord } from '../../stores/record.store.ts';
 import { useSession } from '../../stores/session.store.ts';

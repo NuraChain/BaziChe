@@ -2,18 +2,18 @@ import { createResource, untrack, useHead, createMemo, createSignal, createEffec
 
 import { REPORT_LISTS, type ReportList } from '../../../../backend/src/contract.ts';
 import type { AdminReports } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import ReportRow, { REPORT_COLUMNS, type AdminReportRow } from '../../components/admin/report-row.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
-import LoadMore from '../../components/ui/load-more.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useReports } from '../../stores/reports.store.ts';
 
 interface Tail

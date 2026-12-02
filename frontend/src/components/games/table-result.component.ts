@@ -1,10 +1,10 @@
 import { onCleanup, untrack, createSignal, createMemo, createEffect, Show, h, componentScope } from 'azerothjs';
 
 import MatchResult from './match-result.component.ts';
-import Button from '../ui/button.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 import { runtime } from '../../lib/runtime.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import type { MatchView } from '../../api.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import type { MatchView } from '../../shared/api/api.ts';
 import type { Staked } from './boards.ts';
 
 export const RESULT_OUT = 240;

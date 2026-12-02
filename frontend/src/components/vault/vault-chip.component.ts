@@ -1,10 +1,10 @@
 import { createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { nuraOf } from '../../lib/nura.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useVault } from '../../stores/vault.store.ts';
-import Panel from '../ui/panel.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
 
 export default function VaultChip(props: { class?: string })
 {

@@ -2,8 +2,8 @@ import { createMemo, h, For, componentScope } from 'azerothjs';
 
 import { groupLogParts } from '../../lib/group-words.ts';
 import type { GroupLogRow } from '../../stores/group-admin.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import When from '../ui/when.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import When from '../../shared/ui/when.component.ts';
 
 /** One row of a group's log: what was done as a sentence, each handle set apart, and when, exact under a pointer. */
 export default function GroupLogEntry(props: { row: GroupLogRow })

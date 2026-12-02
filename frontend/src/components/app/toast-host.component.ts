@@ -1,16 +1,16 @@
 import { Portal, untrack, createMemo, onMount, createEffect, h, For, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/registry.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { createDrag } from '../../lib/swipe.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay, type OverlayEntry } from '../../stores/overlay.store.ts';
 import { useToasts, type Toast, type ToastKind } from '../../stores/toasts.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Spinner from '../ui/spinner.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 
 const ICON: Record<ToastKind, IconName> = {
     info: 'info',

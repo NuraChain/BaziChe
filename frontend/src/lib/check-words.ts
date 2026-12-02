@@ -2,9 +2,9 @@ import type { CheckFamily, CheckKind, CheckResolution } from '../../../backend/s
 import type { AdminCheck } from '../../../backend/src/contract.ts';
 import type { SaidPart } from '../components/admin/said.component.ts';
 import { GAMES } from '../data/games.ts';
-import type { IconName } from '../icons/all.ts';
+import type { IconName } from '../shared/icons/all.ts';
 import type { MessageKey } from '../locales/en.ts';
-import type { LocaleApi } from '../stores/locale.store.ts';
+import type { LocaleApi } from '../shared/i18n/locale.store.ts';
 import { nuraOf } from './nura.ts';
 import { handleParts } from './staff-words.ts';
 

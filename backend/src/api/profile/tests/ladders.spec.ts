@@ -154,7 +154,7 @@ describe('the ladders', () =>
 
     it('draw every icon from the registry the client ships', () =>
     {
-        const registry = ['registry.ts', 'all.ts'].map((file) => readFileSync(new URL(`../../../../../frontend/src/icons/${ file }`, import.meta.url), 'utf8')).join('\n');
+        const registry = ['registry.ts', 'all.ts'].map((file) => readFileSync(new URL(`../../../../../frontend/src/shared/icons/${ file }`, import.meta.url), 'utf8')).join('\n');
 
         for (const icon of new Set(RUNGS.map((rung) => rung.icon)))
         {

@@ -3,18 +3,18 @@ import { createSignal, createMemo, createEffect, onMount, Show, h, For, componen
 import { claimsOf, handlesOf } from '../../lib/market.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import { shortAddress } from '../../lib/wallet.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useMarkets } from '../../stores/markets.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { useRealtime } from '../../stores/realtime.store.ts';
+import { useRealtime } from '../../shared/api/realtime.store.ts';
 import FeatureOff from '../app/feature-off.component.ts';
-import Button from '../ui/button.component.ts';
-import EmptyState from '../ui/empty-state.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import LoadMore from '../ui/load-more.component.ts';
-import SectionHeading from '../ui/section-heading.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
-import Spinner from '../ui/spinner.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 import MarketPositionRow from './market-position-row.component.ts';
 import '../../locales/market-catalogue.ts';
 

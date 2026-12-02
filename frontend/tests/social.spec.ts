@@ -9,7 +9,7 @@ import { setChatSource, useChat } from '../src/stores/chat.store.ts';
 import { THREAD_PAGE } from '../../backend/src/contract.ts';
 import { createApiSource, type ChatSource } from '../src/services/chat.source.ts';
 import { ApiError, client, server } from './fake-api.ts';
-import { useLocale } from '../src/stores/locale.store.ts';
+import { useLocale } from '../src/shared/i18n/locale.store.ts';
 import { useGroups } from '../src/stores/groups.store.ts';
 import { useNotifications } from '../src/stores/notifications.store.ts';
 import { useSearch } from '../src/stores/search.store.ts';

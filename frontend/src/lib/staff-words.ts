@@ -1,4 +1,4 @@
-import { ApiError } from '../api.ts';
+import { ApiError } from '../shared/api/api.ts';
 import { isStaffRefusal } from '../../../backend/src/contract.ts';
 import { STAFF_ROLES, type ReportStatus, type StaffRole } from '../../../backend/src/contract.ts';
 import { SHOP_COLLECTIONS } from '../../../backend/src/contract.ts';
@@ -7,7 +7,7 @@ import { normalizeName } from '../../../backend/src/contract.ts';
 import type { StaffLog } from '../../../backend/src/contract.ts';
 import { GAMES } from '../data/games.ts';
 import type { MessageKey } from '../locales/en.ts';
-import type { LocaleApi } from '../stores/locale.store.ts';
+import type { LocaleApi } from '../shared/i18n/locale.store.ts';
 import { handleParts } from './handle-parts.ts';
 import { nuraOf } from './nura.ts';
 import { collectionName, itemName } from './shop.ts';

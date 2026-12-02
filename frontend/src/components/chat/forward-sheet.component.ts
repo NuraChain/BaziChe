@@ -3,21 +3,21 @@ import { createSignal, createMemo, h, Show, For, componentScope } from 'azerothj
 import { mayIn } from '../../../../backend/src/contract.ts';
 import type { Conversation, Message } from '../../data/chat.ts';
 import type { GameId } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useChat } from '../../stores/chat.store.ts';
 import { useGroups } from '../../stores/groups.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import GroupCrest from '../social/group-crest.component.ts';
 import { gistOf } from './gist.ts';
-import Avatar from '../ui/avatar.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import SearchInput from '../ui/search-input.component.ts';
-import Spinner from '../ui/spinner.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import SearchInput from '../../shared/ui/search-input.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 import { gameNameOf, groupNameOf, othersOf, sealSentenceOf, titleOf } from './chat-title.ts';
 
 export default function ForwardSheet(props: OverlayProps & { message: Message })

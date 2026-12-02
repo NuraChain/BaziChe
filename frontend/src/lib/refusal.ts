@@ -1,4 +1,4 @@
-import { ApiError } from '../api.ts';
+import { ApiError } from '../shared/api/api.ts';
 import { isRefusal } from '../../../backend/src/contract.ts';
 
 export const refusalOf = (error: unknown) =>

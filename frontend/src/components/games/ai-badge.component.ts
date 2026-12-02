@@ -1,6 +1,6 @@
 import { Show, h, componentScope } from 'azerothjs';
 
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function AiBadge(props: { ai?: boolean })
 {

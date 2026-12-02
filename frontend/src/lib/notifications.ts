@@ -1,8 +1,8 @@
-import type { Notification, NotificationKind } from '../api.ts';
+import type { Notification, NotificationKind } from '../shared/api/api.ts';
 import { GAMES } from '../data/games.ts';
-import type { IconName } from '../icons/registry.ts';
+import type { IconName } from '../shared/icons/registry.ts';
 import type { MessageKey } from '../locales/en.ts';
-import type { LocaleApi } from '../stores/locale.store.ts';
+import type { LocaleApi } from '../shared/i18n/locale.store.ts';
 import { nuraOf } from './nura.ts';
 
 export const NOTIFICATION_ICON: Record<NotificationKind, IconName> = {

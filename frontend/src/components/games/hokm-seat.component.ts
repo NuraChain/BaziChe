@@ -4,9 +4,9 @@ import HokmMark, { type SeatMark } from './hokm-mark.component.ts';
 import type { PlateTone } from './plate-tag.ts';
 import TablePlate, { type PlateTeam } from './table-plate.component.ts';
 import TurnClock from './turn-clock.component.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import type { MatchPlayer } from '../../data/match.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export const SIDE_TONE = ['text-accent', 'text-gold', 'text-live'];
 

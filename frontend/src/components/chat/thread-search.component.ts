@@ -1,8 +1,8 @@
 import { onMount, h, componentScope } from 'azerothjs';
 
-import IconButton from '../ui/icon-button.component.ts';
-import SearchInput from '../ui/search-input.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import SearchInput from '../../shared/ui/search-input.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 /**
  * The thread's own search: a field, how many lines were found and which is shown, and the way to

@@ -1,4 +1,4 @@
-import { useLocale } from '../stores/locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useToasts } from '../stores/toasts.store.ts';
 import { useVoice } from '../stores/voice.store.ts';
 import { primeVoice } from './primed-voice.ts';

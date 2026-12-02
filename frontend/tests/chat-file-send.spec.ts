@@ -8,7 +8,7 @@ import { heldFile } from '../src/lib/file-held.ts';
 import { setChatSource, useChat } from '../src/stores/chat.store.ts';
 import { ChatFileError, setChatFiles, type ChatFileFailure } from '../src/services/chat-files.ts';
 import { useGroups } from '../src/stores/groups.store.ts';
-import { useLocale } from '../src/stores/locale.store.ts';
+import { useLocale } from '../src/shared/i18n/locale.store.ts';
 import { useNotifications } from '../src/stores/notifications.store.ts';
 import { useSearch } from '../src/stores/search.store.ts';
 import { useSession } from '../src/stores/session.store.ts';

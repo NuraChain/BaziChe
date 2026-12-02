@@ -23,9 +23,9 @@ import {
     type WalletFailure
 } from '../lib/wallet.ts';
 import { namesDevice } from '../../../backend/src/contract.ts';
-import { client, ApiError, type Account } from '../api.ts';
+import { client, ApiError, type Account } from '../shared/api/api.ts';
 import { useDevice } from './device.store.ts';
-import { useLocale } from './locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 
 export type WalletStatus = 'idle' | 'connecting' | 'signing' | 'connected' | 'error';
 

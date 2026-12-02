@@ -5,7 +5,7 @@ import { decodeKey, keepReach, leaveReach } from '../src/lib/push.ts';
 import { ApiError, client, server } from './fake-api.ts';
 import { fakeNotices, type FakeNotices } from './fake-notices.ts';
 
-vi.mock('../src/api.ts', async () => await import('./fake-api.ts'));
+vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));
 
 const KEY = 'BPnJ0YVvZs7GkY7iYy5yTGmVvJ0O2m0cP0kWn0dD3mJ4qv7o3bWvX2Jm1mQe4yZ6m0qfS6rL1tV9Yx2pKc8Dd4s';
 

@@ -1,18 +1,18 @@
 import AiBadge from './ai-badge.component.ts';
 import { onCleanup, untrack, createSignal, createEffect, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { TableSeat } from '../../api.ts';
-import Icon from '../../icons/icon.component.ts';
+import type { TableSeat } from '../../shared/api/api.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { aboutPerson } from '../../lib/person-menu.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { useAccount } from '../../stores/account.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 import { useVoice } from '../../stores/voice.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 
 export const CHAIR_OUT = 180;
 

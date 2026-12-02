@@ -1,21 +1,21 @@
 import { untrack, createMemo, createEffect, onMount, h, For, Show, componentScope } from 'azerothjs';
 
-import type { PartyInvite as Invitation } from '../../api.ts';
+import type { PartyInvite as Invitation } from '../../shared/api/api.ts';
 import type { GameId } from '../../data/games.ts';
 import { countdown } from '../../lib/countdown.ts';
 import { playWith } from '../../lib/play-with.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useLobby } from '../../stores/lobby.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay, type OverlayEntry } from '../../stores/overlay.store.ts';
 import { useParty } from '../../stores/party.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import { INVITE_MS } from '../../../../backend/src/contract.ts';
 import GameIcon from '../games/game-icon.component.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 
 type Drawable = Invitation & { game: GameId };
 

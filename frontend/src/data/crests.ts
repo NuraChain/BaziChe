@@ -1,4 +1,4 @@
-import type { IconName } from '../icons/registry.ts';
+import type { IconName } from '../shared/icons/registry.ts';
 
 /**
  * The crests a group may wear.

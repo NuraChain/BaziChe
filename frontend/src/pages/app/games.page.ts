@@ -1,14 +1,14 @@
 import { useHead, createMemo, h, componentScope } from 'azerothjs';
 
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
-import Button from '../../components/ui/button.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 import GameGrid from '../../components/games/game-grid.component.ts';
-import FilterBar, { type FilterItem } from '../../components/ui/filter-bar.component.ts';
+import FilterBar, { type FilterItem } from '../../shared/ui/filter-bar.component.ts';
 import type { GameCategory } from '../../data/games.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 const CATEGORIES: readonly GameCategory[] = ['cards', 'board'];
 

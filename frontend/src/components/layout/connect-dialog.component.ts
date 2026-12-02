@@ -1,9 +1,9 @@
 import { Portal, createSignal, onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { NURA_CHAIN } from '../../data/chain.ts';
-import '../../icons/all.ts';
-import Icon from '../../icons/icon.component.ts';
-import type { IconName } from '../../icons/registry.ts';
+import '../../shared/icons/all.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import { focusQuietly, tabbables } from '../../lib/focus.ts';
 import { qrOf } from '../../lib/qr.ts';
 import {
@@ -16,16 +16,16 @@ import {
 import type { MessageKey } from '../../locales/en.ts';
 import '../../locales/wallet-catalogue.ts';
 import { useAccount } from '../../stores/account.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useWallet } from '../../stores/wallet.store.ts';
 import BrowserWalletPanel from '../app/browser-wallet-panel.component.ts';
 import NuraWalletLinks from './nura-wallet-links.component.ts';
 import SuspendedNotice from './suspended-notice.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Spinner from '../ui/spinner.component.ts';
-import Panel from '../ui/panel.component.ts';
-import { OVERLAY_HIDDEN, OVERLAY_PANEL, OVERLAY_SCRIM } from '../app/overlay-classes.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import { OVERLAY_HIDDEN, OVERLAY_PANEL, OVERLAY_SCRIM } from '../../shared/ui/overlay-classes.ts';
 
 interface Choice
 {

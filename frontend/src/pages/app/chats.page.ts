@@ -1,14 +1,14 @@
 import { useHead, createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
 import ChatList from '../../components/chat/chat-list.component.ts';
 import ChatPane from '../../components/chat/chat-pane.component.ts';
-import Icon from '../../icons/icon.component.ts';
-import { CHAT_WELL } from '../../components/ui/variants.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import { CHAT_WELL } from '../../shared/ui/variants.ts';
 import { useChat } from '../../stores/chat.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 
 export default function ChatsPage()

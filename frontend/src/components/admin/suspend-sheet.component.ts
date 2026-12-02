@@ -4,13 +4,13 @@ import { SUSPEND_CATEGORIES, type SuspendCategory, type SuspendDays } from '../.
 import { focusFirstInvalid } from '../../lib/form.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { CATEGORY_WORDS, TERM_WORDS } from '../../lib/staff-words.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import Button from '../ui/button.component.ts';
-import Field from '../ui/field.component.ts';
-import Segmented from '../ui/segmented.component.ts';
-import Select from '../ui/select.component.ts';
-import TextArea from '../ui/text-area.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Segmented from '../../shared/ui/segmented.component.ts';
+import Select from '../../shared/ui/select.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 
 export interface SuspendAsk
 {

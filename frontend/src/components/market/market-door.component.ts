@@ -1,11 +1,11 @@
 import { onCleanup, untrack, createMemo, createEffect, onMount, Show, h, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { openMarket } from '../../lib/market-sheet.ts';
 import { nuraOf } from '../../lib/nura.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useMarkets } from '../../stores/markets.store.ts';
-import { useRealtime } from '../../stores/realtime.store.ts';
+import { useRealtime } from '../../shared/api/realtime.store.ts';
 import '../../locales/market-catalogue.ts';
 
 /**

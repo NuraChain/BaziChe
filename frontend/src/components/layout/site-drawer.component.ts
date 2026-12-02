@@ -1,17 +1,17 @@
 import { Link, createEffect, onMount, h, For, componentScope } from 'azerothjs';
 
-import BrandLogo from './brand-logo.component.ts';
-import BrandMark from './brand-mark.component.ts';
-import ThemePicker from './theme-picker.component.ts';
+import BrandLogo from '../../shared/ui/brand-logo.component.ts';
+import BrandMark from '../../shared/ui/brand-mark.component.ts';
+import ThemePicker from '../../shared/ui/theme-picker.component.ts';
 import GameIcon from '../games/game-icon.component.ts';
 import SeatCount from '../games/seat-count.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Icon from '../../icons/icon.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { GAMES } from '../../data/games.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { createDrag } from '../../lib/swipe.ts';
-import { LOCALES, LOCALE_LABEL, useLocale } from '../../stores/locale.store.ts';
+import { LOCALES, LOCALE_LABEL, useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function SiteDrawer(props: {
     open: boolean;

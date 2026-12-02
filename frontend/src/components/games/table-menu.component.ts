@@ -1,10 +1,10 @@
 import { createMemo, h, For, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import Icon from '../../shared/icons/icon.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../stores/settings.store.ts';
-import type { IconName } from '../../icons/registry.ts';
+import type { IconName } from '../../shared/icons/registry.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { copyText } from '../../lib/clipboard.ts';
 

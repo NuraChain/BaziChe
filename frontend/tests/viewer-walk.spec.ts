@@ -4,7 +4,7 @@ import type { Message } from '../src/data/chat.ts';
 import { threadWalk } from '../src/lib/media-viewer.ts';
 import { useChat } from '../src/stores/chat.store.ts';
 
-vi.mock('../src/api.ts', async () => await import('./fake-api.ts'));
+vi.mock('../src/shared/api/api.ts', async () => await import('./fake-api.ts'));
 
 /** What the viewer walks from a thread: the thread's photos and videos, and past them the room's older ones, as the gallery lists them. */
 

@@ -1,16 +1,16 @@
 import { createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import type { ChannelPost } from '../../api.ts';
+import type { ChannelPost } from '../../shared/api/api.ts';
 import type { Message } from '../../data/chat.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { useChannels } from '../../stores/channels.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 import FileNote from '../chat/file-note.component.ts';
 import RichText from '../chat/rich-text.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 
 /**
  * One post in a channel: who posted it and when, its words, its photo, video or file (drawn by the

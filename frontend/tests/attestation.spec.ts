@@ -3,7 +3,7 @@ import { privateKeyToAccount } from 'viem/accounts';
 
 import { deviceIdFrom, toBase64Url } from '../src/lib/device-id.ts';
 import { addressFromPersonalSign, deviceLine, verifyPeerDevice } from '../src/lib/attestation.ts';
-import type { PeerDevice } from '../src/api.ts';
+import type { PeerDevice } from '../src/shared/api/api.ts';
 
 /**
  * The browser checking a peer's device for itself.

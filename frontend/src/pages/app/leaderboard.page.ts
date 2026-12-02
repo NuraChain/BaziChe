@@ -1,14 +1,14 @@
 import { useHead, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import Rail from '../../components/ui/rail.component.ts';
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
+import Rail from '../../shared/ui/rail.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
 import GameIcon from '../../components/games/game-icon.component.ts';
 import Leaderboard from '../../components/games/leaderboard.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function LeaderboardPage()
 {

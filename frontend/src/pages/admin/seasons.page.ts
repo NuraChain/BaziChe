@@ -2,25 +2,25 @@ import { Link, createResource, useHead, createSignal, createMemo, h, Show, For, 
 
 import { SEASON_NAME_MOST } from '../../../../backend/src/contract.ts';
 import type { SeasonView } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
-import When from '../../components/ui/when.component.ts';
-import ConfirmSheet from '../../components/ui/confirm-sheet.component.ts';
-import Badge from '../../components/ui/badge.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import Field from '../../components/ui/field.component.ts';
-import Input from '../../components/ui/input.component.ts';
-import Panel from '../../components/ui/panel.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
-import TextArea from '../../components/ui/text-area.component.ts';
-import { ROW_LINK } from '../../components/ui/variants.ts';
+import When from '../../shared/ui/when.component.ts';
+import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
+import { ROW_LINK } from '../../shared/ui/variants.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { focusFirstInvalid } from '../../lib/form.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { whyStaffRefused } from '../../lib/staff-words.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 
 const REASON_MIN = 3;

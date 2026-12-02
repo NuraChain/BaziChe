@@ -1,12 +1,12 @@
 import { untrack, useHead, useNavigate, useParams, createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
 import CreateGameForm from '../../components/games/create-game-form.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function CreateGamePage()
 {

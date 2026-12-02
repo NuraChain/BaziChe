@@ -1,12 +1,12 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
-import { ApiError, client, type VaultState, type WalletCall } from '../api.ts';
+import { ApiError, client, type VaultState, type WalletCall } from '../shared/api/api.ts';
 import { runtime } from '../lib/runtime.ts';
 import { whyRefused } from '../lib/open-table.ts';
 import { REFUSAL_OF, readyToSend, type SendRefusal } from '../lib/wallet-call.ts';
 import type { MessageKey } from '../locales/en.ts';
 import { useAccount } from './account.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 import { useWallet } from './wallet.store.ts';
 
 export type VaultOutcome = SendRefusal | 'reverted' | 'pending';

@@ -1,6 +1,6 @@
 import type { MinterState } from '../../../backend/src/contract.ts';
 import type { AdminMinters } from '../../../backend/src/contract.ts';
-import type { Tone } from '../components/ui/variants.ts';
+import type { Tone } from '../shared/ui/variants.ts';
 import type { MessageKey } from '../locales/en.ts';
 
 export type Board = Extract<AdminMinters, { configured: true }>;

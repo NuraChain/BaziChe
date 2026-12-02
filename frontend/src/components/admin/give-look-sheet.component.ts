@@ -4,12 +4,12 @@ import { LOOKS, SHOP_COLLECTIONS, lookOf } from '../../../../backend/src/contrac
 import { focusFirstInvalid } from '../../lib/form.ts';
 import { collectionName, itemName, kindLabel } from '../../lib/shop.ts';
 import '../../locales/shop-catalogue.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
-import Button from '../ui/button.component.ts';
-import Field from '../ui/field.component.ts';
-import Select from '../ui/select.component.ts';
-import TextArea from '../ui/text-area.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Select from '../../shared/ui/select.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 
 export interface GiveAsk
 {

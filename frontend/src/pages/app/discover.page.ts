@@ -1,18 +1,18 @@
 import { useHead, useNavigate, onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
 import GameGrid from '../../components/games/game-grid.component.ts';
 import GroupCard from '../../components/social/group-card.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
 import UserCard from '../../components/social/user-card.component.ts';
-import SectionHeading from '../../components/ui/section-heading.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useGroups } from '../../stores/groups.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 import { useSocial } from '../../stores/social.store.ts';
 import { attempt } from '../../lib/attempt.ts';

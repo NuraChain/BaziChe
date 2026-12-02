@@ -1,19 +1,19 @@
 import { createResource, untrack, useHead, useNavigate, useParams, type MountNode, onMount, createMemo, createSignal, h, Show, componentScope } from 'azerothjs';
 
-import '../icons/all.ts';
-import { ApiError, client } from '../api.ts';
-import OverlayHost from '../components/app/overlay-host.component.ts';
+import '../shared/icons/all.ts';
+import { ApiError, client } from '../shared/api/api.ts';
+import OverlayHost from '../shared/ui/overlay-host.component.ts';
 import SiteFooter from '../components/layout/site-footer.component.ts';
 import SiteHeader from '../components/layout/site-header.component.ts';
 import PersonRecord from '../components/social/person-record.component.ts';
 import ProfileHeader from '../components/social/profile-header.component.ts';
-import Button from '../components/ui/button.component.ts';
-import EmptyState from '../components/ui/empty-state.component.ts';
-import ErrorState from '../components/ui/error-state.component.ts';
-import Panel from '../components/ui/panel.component.ts';
-import Skeleton from '../components/ui/skeleton.component.ts';
+import Button from '../shared/ui/button.component.ts';
+import EmptyState from '../shared/ui/empty-state.component.ts';
+import ErrorState from '../shared/ui/error-state.component.ts';
+import Panel from '../shared/ui/panel.component.ts';
+import Skeleton from '../shared/ui/skeleton.component.ts';
 import '../locales/app-catalogue.ts';
-import { useLocale } from '../stores/locale.store.ts';
+import { useLocale } from '../shared/i18n/locale.store.ts';
 import { useRecord } from '../stores/record.store.ts';
 import { useWallet } from '../stores/wallet.store.ts';
 

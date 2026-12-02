@@ -2,18 +2,18 @@ import { createResource, useHead, createSignal, createMemo, h, Show, For, compon
 
 import { GRANTED_ROLES, STAFF_ROLES, adminOutranks as outranks, type GrantedRole } from '../../../../backend/src/contract.ts';
 import type { StaffList } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import StaffRow, { type StaffMember } from '../../components/admin/staff-row.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import Field from '../../components/ui/field.component.ts';
-import Input from '../../components/ui/input.component.ts';
-import Panel from '../../components/ui/panel.component.ts';
-import Segmented from '../../components/ui/segmented.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
-import TextArea from '../../components/ui/text-area.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import Panel from '../../shared/ui/panel.component.ts';
+import Segmented from '../../shared/ui/segmented.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { focusFirstInvalid } from '../../lib/form.ts';
 import { createGuesses, type Guess } from '../../lib/guess.ts';
@@ -22,7 +22,7 @@ import { foldHandle, ROLE_WORDS, whyStaffRefused } from '../../lib/staff-words.t
 import { isAddress, shortAddress } from '../../lib/wallet.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useDevice } from '../../stores/device.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { useSession } from '../../stores/session.store.ts';
 

@@ -1,7 +1,7 @@
 import { createMemo, h, componentScope } from 'azerothjs';
 
-import { useLocale } from '../../stores/locale.store.ts';
-import Icon from '../../icons/icon.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 
 /** Where nothing can be written: a table whose host keeps it quiet, or a group the reader may only read. */
 export default function QuietNote(props: { class?: string; title?: string; lead?: string } = {})

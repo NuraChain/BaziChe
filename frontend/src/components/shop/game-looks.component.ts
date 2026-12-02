@@ -4,9 +4,9 @@ import { GAMES, type GameId } from '../../data/games.ts';
 import { openLook } from '../../lib/look-sheet.ts';
 import { looksForGame } from '../../lib/shop.ts';
 import '../../locales/shop-catalogue.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useShop } from '../../stores/shop.store.ts';
-import SectionHeading from '../ui/section-heading.component.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
 import LookCard from './look-card.component.ts';
 
 export default function GameLooks(props: { game: GameId })

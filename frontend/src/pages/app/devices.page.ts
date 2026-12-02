@@ -2,18 +2,18 @@ import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azer
 
 import DeviceRow from '../../components/app/device-row.component.ts';
 import KeyNotice from '../../components/app/key-notice.component.ts';
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
 import RecoveryPanel from '../../components/app/recovery-panel.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import SectionHeading from '../../components/ui/section-heading.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useDevices } from '../../stores/devices.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useRecovery } from '../../stores/recovery.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
 

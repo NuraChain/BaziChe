@@ -5,12 +5,12 @@ import type { AdminMatches } from '../../../../backend/src/contract.ts';
 import { GAMES } from '../../data/games.ts';
 import { nuraOf } from '../../lib/nura.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import GameIcon from '../games/game-icon.component.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Badge from '../ui/badge.component.ts';
-import Button from '../ui/button.component.ts';
-import When from '../ui/when.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Badge from '../../shared/ui/badge.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import When from '../../shared/ui/when.component.ts';
 
 export type AdminMatchRow = AdminMatches['rows'][number];
 

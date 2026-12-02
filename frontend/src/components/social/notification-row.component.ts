@@ -1,14 +1,14 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { Notification } from '../../api.ts';
+import type { Notification } from '../../shared/api/api.ts';
 import { sayOf } from '../../lib/notifications.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSocial } from '../../stores/social.store.ts';
 import NotificationLead from './notification-lead.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
 
 export default function NotificationRow(props: {
     item: Notification;

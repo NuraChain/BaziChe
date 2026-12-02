@@ -1,12 +1,12 @@
 import { untrack, createSignal, createMemo, createEffect, onMount, h, For, Show, componentScope } from 'azerothjs';
 
 import type { Message } from '../../data/chat.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { AT_REST, doubled, fitted, held, panBy, zoomAt, type Frame, type Point, type Size } from '../../lib/zoom.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useFileLoads } from '../../stores/file-loads.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import RichText from './rich-text.component.ts';

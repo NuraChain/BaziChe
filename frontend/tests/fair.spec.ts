@@ -4,7 +4,7 @@ import type { Hex } from 'viem';
 import { STAKE_FIELDS, commitOf, stakeDigest as serverDigest } from '../../backend/src/contract.ts';
 import { OPENING, bytesOf, hexOf, seedOf, stakeDraws } from '../../backend/src/contract.ts';
 import { hmacSha256, keccak as serverKeccak } from '../../backend/src/contract.ts';
-import type { MatchProof } from '../src/api.ts';
+import type { MatchProof } from '../src/shared/api/api.ts';
 import { keccak, mac } from '../src/lib/fair.ts';
 import { check, stakeDigest } from '../src/lib/proof.ts';
 import { PLAYERS, STRANGER, VAULT, proofOf, signed, type Played } from './proofs.ts';

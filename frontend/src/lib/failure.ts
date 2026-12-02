@@ -1,4 +1,4 @@
-import { ApiError } from '../api.ts';
+import { ApiError } from '../shared/api/api.ts';
 import type { MessageKey } from '../locales/en.ts';
 
 /**

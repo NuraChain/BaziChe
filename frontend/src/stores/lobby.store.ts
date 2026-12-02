@@ -1,6 +1,6 @@
 import { createStore, createResource, createSignal, untrack, type Getter } from 'azerothjs';
 
-import { ApiError, client, type TableSummary } from '../api.ts';
+import { ApiError, client, type TableSummary } from '../shared/api/api.ts';
 import type { GameId } from '../data/games.ts';
 import type { TableConfig } from '../data/tables.ts';
 import type { QuickAsk } from '../lib/quick-asks.ts';
@@ -8,7 +8,7 @@ import { createGuesses } from '../lib/guess.ts';
 import { runtime } from '../lib/runtime.ts';
 import { useAccount } from './account.store.ts';
 import { useCatalogue } from './catalogue.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 import { teamsOf } from '../../../backend/src/contract.ts';
 import { scopeFor } from '../../../backend/src/contract.ts';
 

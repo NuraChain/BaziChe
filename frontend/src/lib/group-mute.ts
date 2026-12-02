@@ -1,4 +1,4 @@
-import type { LocaleApi } from '../stores/locale.store.ts';
+import type { LocaleApi } from '../shared/i18n/locale.store.ts';
 import { runtime } from './runtime.ts';
 
 /** By its time alone when it ends today, and with its date on any other day: "until 14:45" for tomorrow reads as today. */

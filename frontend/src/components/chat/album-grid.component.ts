@@ -1,9 +1,9 @@
 import { createMemo, h, For, Show, componentScope } from 'azerothjs';
 
 import type { Message } from '../../data/chat.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { useFileLoads, type FileFault } from '../../stores/file-loads.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { albumRows } from './album-rows.ts';
 import { FILE_FAULTS } from './file-parts.ts';
 import { sizeSaid } from './gist.ts';

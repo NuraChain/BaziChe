@@ -1,12 +1,12 @@
 import { Dynamic, type MountNode, createSignal, h, Show, componentScope } from 'azerothjs';
 
-import BrandLogo from './brand-logo.component.ts';
+import BrandLogo from '../../shared/ui/brand-logo.component.ts';
 import BuyNuraLink from './buy-nura-link.component.ts';
-import BrandMark from './brand-mark.component.ts';
-import LanguageSwitch from './language-switch.component.ts';
-import Button from '../ui/button.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import BrandMark from '../../shared/ui/brand-mark.component.ts';
+import LanguageSwitch from '../../shared/ui/language-switch.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { asDynamic } from '../../lib/dynamic.ts';
 
 interface DrawerProps

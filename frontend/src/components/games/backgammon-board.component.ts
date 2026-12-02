@@ -5,7 +5,7 @@ import TurnClock from './turn-clock.component.ts';
 import CoachLine from './coach-line.component.ts';
 import TablePlate from './table-plate.component.ts';
 import { missesOf, plateTag, withMisses } from './plate-tag.ts';
-import Button from '../ui/button.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 import { backgammonOf } from '../../data/match.ts';
 import { useBoard, type EventBatch } from '../../stores/match.store.ts';
 import { useDevice } from '../../stores/device.store.ts';
@@ -13,7 +13,7 @@ import { useSettings } from '../../stores/settings.store.ts';
 import { haptic } from '../../lib/haptics.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { turnChime } from './table-cues.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { diceOf, stage } from '../../../../backend/src/contract.ts';
 import { BAR, OFF, type Hop } from '../../../../backend/src/contract.ts';
@@ -43,7 +43,7 @@ import {
     inputSpotAt,
     type Patch
 } from '../../game/backgammon-layout.ts';
-import type { MatchView } from '../../api.ts';
+import type { MatchView } from '../../shared/api/api.ts';
 import type { Staked } from './boards.ts';
 
 type Tone = 'light' | 'dark';

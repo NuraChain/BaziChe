@@ -2,7 +2,7 @@ import { onCleanup, Portal, untrack, createSignal, createMemo, createEffect, Sho
 
 import { boxOf, place, viewportOf, type Placed } from '../../lib/anchor.ts';
 import { useEmojiPop } from '../../stores/emoji-pop.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import LazyEmojiPicker from './lazy-emoji-picker.component.ts';
 
 export default function EmojiPopover()

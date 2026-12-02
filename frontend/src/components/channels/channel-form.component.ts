@@ -1,20 +1,20 @@
 import { useNavigate, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { ChannelSummary } from '../../api.ts';
+import type { ChannelSummary } from '../../shared/api/api.ts';
 import { CHANNEL_BIO_MOST, CHANNEL_NAME_LEAST, CHANNEL_NAME_MOST } from '../../../../backend/src/contract.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { shrinkPicture } from '../../lib/picture.ts';
 import { useAccount } from '../../stores/account.store.ts';
 import { useChannels } from '../../stores/channels.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Button from '../ui/button.component.ts';
-import Field from '../ui/field.component.ts';
-import Input from '../ui/input.component.ts';
-import Segmented from '../ui/segmented.component.ts';
-import SheetHeader from '../ui/sheet-header.component.ts';
-import TextArea from '../ui/text-area.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import Segmented from '../../shared/ui/segmented.component.ts';
+import SheetHeader from '../../shared/ui/sheet-header.component.ts';
+import TextArea from '../../shared/ui/text-area.component.ts';
 import ChannelFace from './channel-face.component.ts';
 
 /**

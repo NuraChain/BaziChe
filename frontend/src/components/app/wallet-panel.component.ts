@@ -1,17 +1,17 @@
 import { createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import type { Account } from '../../api.ts';
+import type { Account } from '../../shared/api/api.ts';
 import { NURA_CHAIN, chainIsConfigured } from '../../data/chain.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useWallet } from '../../stores/wallet.store.ts';
 import NuraWalletLinks from '../layout/nura-wallet-links.component.ts';
 import SuspendedNotice from '../layout/suspended-notice.component.ts';
-import Button from '../ui/button.component.ts';
-import Spinner from '../ui/spinner.component.ts';
-import Tooltip from '../ui/tooltip.component.ts';
-import { PANEL_TONE } from '../ui/variants.ts';
+import Button from '../../shared/ui/button.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
+import Tooltip from '../../shared/ui/tooltip.component.ts';
+import { PANEL_TONE } from '../../shared/ui/variants.ts';
 
 export default function WalletPanel(props: { onConnected: (account: Account) => void; onChoose: () => void })
 {

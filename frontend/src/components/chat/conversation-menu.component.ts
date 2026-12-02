@@ -1,6 +1,6 @@
 import { createMemo, componentScope } from 'azerothjs';
 
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { MenuPoint } from './actions.ts';
 import ContextMenu from './context-menu.component.ts';
 import { conversationActions } from './conversation-actions.ts';

@@ -1,7 +1,7 @@
 import { createResource, createSignal, createStore, type Getter } from 'azerothjs';
 
-import { client } from '../api.ts';
-import type { MatchHistoryEntry, PersonRecord } from '../api.ts';
+import { client } from '../shared/api/api.ts';
+import type { MatchHistoryEntry, PersonRecord } from '../shared/api/api.ts';
 import type { Reading } from '../lib/reading.ts';
 
 /**

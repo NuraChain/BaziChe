@@ -1,11 +1,11 @@
 import { createMemo, createSignal, h, Show, For, componentScope } from 'azerothjs';
 
 import { FIRST_MEMBERS_MOST, SWITCH_DEFAULTS, mayIn, type GroupSwitches } from '../../../../backend/src/contract.ts';
-import type { GroupPrivacy, GroupSummary } from '../../api.ts';
+import type { GroupPrivacy, GroupSummary } from '../../shared/api/api.ts';
 import { CRESTS, crestOf } from '../../data/crests.ts';
 import { GAMES, type GameId } from '../../data/games.ts';
 import type { Person } from '../../data/person.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { describedBy, focusFirstInvalid, refusedFields } from '../../lib/form.ts';
 import { shrinkPicture } from '../../lib/picture.ts';
@@ -14,20 +14,20 @@ import { namesOf, narrowed, SEARCH_FROM } from '../../services/search.service.ts
 import { useAccount } from '../../stores/account.store.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
 import { useGroups } from '../../stores/groups.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 import { useSocial } from '../../stores/social.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import Field from '../ui/field.component.ts';
-import Input from '../ui/input.component.ts';
-import SearchInput from '../ui/search-input.component.ts';
-import Segmented, { type SegmentItem } from '../ui/segmented.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import Field from '../../shared/ui/field.component.ts';
+import Input from '../../shared/ui/input.component.ts';
+import SearchInput from '../../shared/ui/search-input.component.ts';
+import Segmented, { type SegmentItem } from '../../shared/ui/segmented.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import GroupCrest from './group-crest.component.ts';
 import GroupSwitchList from './group-switches.component.ts';
 

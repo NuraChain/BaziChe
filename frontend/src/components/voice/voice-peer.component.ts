@@ -1,10 +1,10 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Avatar from '../ui/avatar.component.ts';
-import IconButton from '../ui/icon-button.component.ts';
-import Slider from '../ui/slider.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import IconButton from '../../shared/ui/icon-button.component.ts';
+import Slider from '../../shared/ui/slider.component.ts';
 import { aboutPerson } from '../../lib/person-menu.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
 import { LOUDEST, useVoice } from '../../stores/voice.store.ts';
 

@@ -2,14 +2,14 @@ import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { Person } from '../../data/person.ts';
 import { plateOf } from '../../game/looks/plates.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { aboutPerson } from '../../lib/person-menu.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 import { useSocial } from '../../stores/social.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import Button from '../ui/button.component.ts';
-import { PANEL_TONE } from '../ui/variants.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import { PANEL_TONE } from '../../shared/ui/variants.ts';
 
 export default function UserCard(props: { person: Person; onAdd: (id: string) => void })
 {

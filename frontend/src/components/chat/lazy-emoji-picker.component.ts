@@ -1,6 +1,6 @@
 import { Dynamic, type MountNode, createSignal, onMount, Show, h, componentScope } from 'azerothjs';
 
-import Spinner from '../ui/spinner.component.ts';
+import Spinner from '../../shared/ui/spinner.component.ts';
 import { asDynamic } from '../../lib/dynamic.ts';
 
 type Picker = (props: { onPick: (emoji: string) => void; focus?: boolean; class?: string }) => MountNode;

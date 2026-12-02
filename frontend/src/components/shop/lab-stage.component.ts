@@ -2,8 +2,8 @@ import { h, For, componentScope } from 'azerothjs';
 import type { Child } from 'azerothjs';
 
 import type { TableMoment } from '../../game/looks/moments.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import Button from '../ui/button.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import Button from '../../shared/ui/button.component.ts';
 
 /**
  * One table of the fitting room: its name, its scene, and a press for every moment that table plays a

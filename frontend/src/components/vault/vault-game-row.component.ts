@@ -1,15 +1,15 @@
 import { Link, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import type { VaultGame } from '../../api.ts';
+import type { VaultGame } from '../../shared/api/api.ts';
 import type { GameId } from '../../data/games.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { explorerTx, nuraOf } from '../../lib/nura.ts';
 import { runtime } from '../../lib/runtime.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import GameIcon from '../games/game-icon.component.ts';
-import Button from '../ui/button.component.ts';
+import Button from '../../shared/ui/button.component.ts';
 
 const WORD: Record<VaultGame['state'], MessageKey> = {
     locking: 'vault.games.locking',

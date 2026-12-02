@@ -2,22 +2,22 @@ import { createResource, untrack, useHead, createMemo, createSignal, onMount, h,
 
 import { PEOPLE_LISTS, type PeopleList } from '../../../../backend/src/contract.ts';
 import type { AdminPeople } from '../../../../backend/src/contract.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import AdminEmpty from '../../components/admin/admin-empty.component.ts';
 import PersonRow, { PEOPLE_COLUMNS, type AdminPersonRow } from '../../components/admin/person-row.component.ts';
 import AdminHead from '../../components/admin/admin-head.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
-import LoadMore from '../../components/ui/load-more.component.ts';
-import SearchInput from '../../components/ui/search-input.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import SearchInput from '../../shared/ui/search-input.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { SEARCH_FIELD, keyboardTo } from '../../lib/way-back.ts';
 import type { MessageKey } from '../../locales/en.ts';
 import { SEARCH_PAUSE_MS } from '../../services/search.service.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 interface Asked
 {

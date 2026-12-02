@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 
-import { LOCALE_DIR, useLocale } from '../src/stores/locale.store.ts';
+import { LOCALE_DIR, useLocale } from '../src/shared/i18n/locale.store.ts';
 
 beforeEach(() =>
 {

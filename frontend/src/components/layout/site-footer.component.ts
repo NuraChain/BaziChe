@@ -3,9 +3,9 @@ import { createMemo, h, For, componentScope } from 'azerothjs';
 import { NURA_CHAIN, NURA_PURCHASE_URL } from '../../data/chain.ts';
 import { GAMES } from '../../data/games.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import { useLocale } from '../../stores/locale.store.ts';
-import BrandLogo from './brand-logo.component.ts';
-import BrandMark from './brand-mark.component.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
+import BrandLogo from '../../shared/ui/brand-logo.component.ts';
+import BrandMark from '../../shared/ui/brand-mark.component.ts';
 
 const REPO = 'https://github.com/NuraChain/BaziChe';
 

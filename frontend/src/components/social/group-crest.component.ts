@@ -1,7 +1,7 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { crestOf } from '../../data/crests.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 
 const BOX: Record<'sm' | 'md' | 'lg', string> = {
     sm: 'h-10 w-10 rounded-control',

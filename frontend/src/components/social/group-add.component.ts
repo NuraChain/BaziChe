@@ -1,19 +1,19 @@
 import { createResource, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import type { GroupSummary } from '../../api.ts';
+import type { GroupSummary } from '../../shared/api/api.ts';
 import type { Person } from '../../data/person.ts';
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 import { readingOf } from '../../lib/reading.ts';
 import { useGroups } from '../../stores/groups.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../stores/overlay.store.ts';
 import { usePresence } from '../../stores/presence.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import Avatar from '../ui/avatar.component.ts';
-import EmptyState from '../ui/empty-state.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import SearchInput from '../ui/search-input.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import Avatar from '../../shared/ui/avatar.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import SearchInput from '../../shared/ui/search-input.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { namesOf, narrowed, SEARCH_FROM } from '../../services/search.service.ts';
 

@@ -1,22 +1,22 @@
 import { useHead, createMemo, createSignal, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, type ShopCollection } from '../../../../backend/src/contract.ts';
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
 import LazyLabTables from '../../components/shop/lazy-lab-tables.component.ts';
 import LookCard from '../../components/shop/look-card.component.ts';
 import FriendRow from '../../components/social/friend-row.component.ts';
 import ProfileHeader from '../../components/social/profile-header.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
-import SectionHeading from '../../components/ui/section-heading.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import SectionHeading from '../../shared/ui/section-heading.component.ts';
 import { GAMES } from '../../data/games.ts';
 import { openLook } from '../../lib/look-sheet.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { SHOP_FILTERS, collectionName, isShopFilter, kindsFor } from '../../lib/shop.ts';
 import '../../locales/shop-catalogue.ts';
 import { useAccount } from '../../stores/account.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useShop } from '../../stores/shop.store.ts';
 
 const isCollection = (word: string): word is ShopCollection => (SHOP_COLLECTIONS as readonly string[]).includes(word);

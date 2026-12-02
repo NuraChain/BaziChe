@@ -1,4 +1,4 @@
-import type { MatchView } from '../api.ts';
+import type { MatchView } from '../shared/api/api.ts';
 
 /**
  * The client's view of a match, now that the wire has two halves.

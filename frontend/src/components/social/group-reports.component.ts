@@ -1,21 +1,21 @@
 import { createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import { mayIn, type GroupAct } from '../../../../backend/src/contract.ts';
-import type { GroupReport, GroupSummary } from '../../api.ts';
+import type { GroupReport, GroupSummary } from '../../shared/api/api.ts';
 import { attempt } from '../../lib/attempt.ts';
 import { whyFailed } from '../../lib/failure.ts';
 import { whyGroup } from '../../lib/group-refusal.ts';
 import { useAddress } from '../../lib/page-param.ts';
 import { useGroupAdmin, type GroupReportList } from '../../stores/group-admin.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../stores/overlay.store.ts';
 import { useToasts } from '../../stores/toasts.store.ts';
-import ConfirmSheet from '../ui/confirm-sheet.component.ts';
-import EmptyState from '../ui/empty-state.component.ts';
-import ErrorState from '../ui/error-state.component.ts';
-import FilterBar from '../ui/filter-bar.component.ts';
-import LoadMore from '../ui/load-more.component.ts';
-import Skeleton from '../ui/skeleton.component.ts';
+import ConfirmSheet from '../../shared/ui/confirm-sheet.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import LoadMore from '../../shared/ui/load-more.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import GroupMemberSheet from './group-member-sheet.component.ts';
 import GroupReportRow from './group-report-row.component.ts';
 

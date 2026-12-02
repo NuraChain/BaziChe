@@ -1,14 +1,14 @@
 import { createResource, createSignal, createStore, untrack, type Getter } from 'azerothjs';
 
 import { GROUP_RIGHTS, type GroupRight, type GroupRole } from '../../../backend/src/contract.ts';
-import { client, type GroupLinks, type GroupLog, type GroupMembers, type GroupReport, type GroupRequests } from '../api.ts';
+import { client, type GroupLinks, type GroupLog, type GroupMembers, type GroupReport, type GroupRequests } from '../shared/api/api.ts';
 import { createGuesses } from '../lib/guess.ts';
 import { readingOf, type Reading } from '../lib/reading.ts';
 import { runtime } from '../lib/runtime.ts';
 import { useAccount } from './account.store.ts';
 import { useGroups } from './groups.store.ts';
 import { usePeople } from './people.store.ts';
-import { useRealtime } from './realtime.store.ts';
+import { useRealtime } from '../shared/api/realtime.store.ts';
 
 export type GroupMember = GroupMembers['members'][number];
 

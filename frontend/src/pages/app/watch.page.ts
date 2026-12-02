@@ -1,27 +1,27 @@
 import { createResource, untrack, useHead, useNavigate, useQuery, createMemo, createEffect, createSignal, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import Page from '../../components/app/page.component.ts';
-import PageHeader from '../../components/ui/page-header.component.ts';
+import Page from '../../shared/ui/page.component.ts';
+import PageHeader from '../../shared/ui/page-header.component.ts';
 import GameIcon from '../../components/games/game-icon.component.ts';
-import AvatarGroup from '../../components/ui/avatar-group.component.ts';
-import Button from '../../components/ui/button.component.ts';
-import EmptyState from '../../components/ui/empty-state.component.ts';
-import ErrorState from '../../components/ui/error-state.component.ts';
-import FilterBar from '../../components/ui/filter-bar.component.ts';
-import Pagination from '../../components/ui/pagination.component.ts';
-import Skeleton from '../../components/ui/skeleton.component.ts';
+import AvatarGroup from '../../shared/ui/avatar-group.component.ts';
+import Button from '../../shared/ui/button.component.ts';
+import EmptyState from '../../shared/ui/empty-state.component.ts';
+import ErrorState from '../../shared/ui/error-state.component.ts';
+import FilterBar from '../../shared/ui/filter-bar.component.ts';
+import Pagination from '../../shared/ui/pagination.component.ts';
+import Skeleton from '../../shared/ui/skeleton.component.ts';
 import { GAMES, type GameId } from '../../data/games.ts';
 import { playerName } from '../../lib/player-name.ts';
-import { client } from '../../api.ts';
+import { client } from '../../shared/api/api.ts';
 import { pagingFor, visible } from '../../lib/pagination.ts';
 import { usePageParams } from '../../lib/page-param.ts';
 import { runtime } from '../../lib/runtime.ts';
 import { FIRST_CHIP, keyboardTo } from '../../lib/way-back.ts';
 import { useDevice } from '../../stores/device.store.ts';
 import { useCatalogue } from '../../stores/catalogue.store.ts';
-import { useLocale } from '../../stores/locale.store.ts';
+import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../stores/people.store.ts';
-import { useRealtime } from '../../stores/realtime.store.ts';
+import { useRealtime } from '../../shared/api/realtime.store.ts';
 
 const MINUTE_MS = 60_000;
 

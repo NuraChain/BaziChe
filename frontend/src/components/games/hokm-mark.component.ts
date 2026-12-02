@@ -1,6 +1,6 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../icons/icon.component.ts';
+import Icon from '../../shared/icons/icon.component.ts';
 
 export type SeatMark = 'hakem' | 'dealer' | null;
 

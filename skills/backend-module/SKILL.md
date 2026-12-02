@@ -34,7 +34,11 @@ is `api/chat/`.
 - Nobody outside a module imports its `internal/` (one spec does: `api/tables/tests/party-policy.spec.ts`).
 - Under `core/`, only `core/compose.ts`, the pieces in `core/compose/`, and `core/db/entities.ts` import modules.
 - `backend/src/contract.ts` is the ONE backend file the frontend imports (368 imports). Everything in it, and in
-  every `*.contract.ts`, must be a type or a pure value: no database, network or Node.
+  every `*.contract.ts`, must be a type or a pure value: no database, network or Node. Vite's development
+  server loads every file the contract reaches as it is, so one value import of `@azerothjs/http` (or its `/api`
+  entry) breaks every page with "AsyncLocalStorage is not a constructor"; `@azerothjs/http/api/shared` is the
+  browser's half. A `node:` import breaks it the same way (hashing the browser shares is in `core/lib/hash.ts`).
+  `backend/src/tests/contract-pure.spec.ts` follows the imports and fails on either.
 
 ## A new route
 

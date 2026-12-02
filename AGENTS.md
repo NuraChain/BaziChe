@@ -53,6 +53,7 @@ rewrites the backend ones when the backend changes.
 | `backend-realtime` | `skills/backend-realtime/SKILL.md` | Use when adding or changing a WebSocket frame, a frame handler, the hub, presence, calls or voice over the socket, or a live notice sent after a write: how frames are parsed, limited, handled and sent. |
 | `backend-runtime` | `skills/backend-runtime/SKILL.md` | Use when changing how the backend is built, started or stopped, the HTTP pipeline in start/http.ts, or anything the reverse proxy is relied on for: the build, main.ts and the start/ stages, and the proxy contract. |
 | `backend-testing` | `skills/backend-testing/SKILL.md` | Use when writing, moving or running backend specs, or when one fails: the vitest modes, where specs live, the Postgres specs that only run when asked, the specs that read source as text, and which slow ones time out under load. |
+| `frontend-design` | `skills/frontend-design/SKILL.md` | Use when laying out or spacing anything in frontend/src, a page, a component, a sheet or a row: the 4px grid, which spacing step each job takes for gap, padding and margin, control heights and touch targets, radii and how they nest, the type sizes, and the checks a layout passes before it is done. |
 | `frontend-structure` | `skills/frontend-structure/SKILL.md` | Use when adding, moving or deciding where a file goes in frontend/src, adding a route or a feature, or importing across folders: the app, features, shared and engine layers, what may import what, how a feature's routes reach the router, and the chunks the build keeps apart. |
 | `frontend-ui` | `skills/frontend-ui/SKILL.md` | Use when adding or changing anything the user sees in frontend/src: a page, a component, a class, a colour, a size, a motion or a layout. Styling is done with Tailwind classes in the .ts component, never in a .css file, and a piece more than one feature could use lives in shared/ui. |
 
@@ -61,7 +62,7 @@ rewrites the backend ones when the backend changes.
 AzerothJS components written as plain TypeScript (`componentScope` and `h()`, no templates and no compiler),
 styled with Tailwind CSS v4, grouped by feature the way `backend/src/api` is grouped by module. Before
 adding or moving a file, or importing across folders, load `frontend-structure`; before changing anything
-the user sees, load `frontend-ui`.
+the user sees, load `frontend-ui`, and for its spacing, sizes, radii and type, `frontend-design`.
 
 ### Layout of `frontend/src`
 

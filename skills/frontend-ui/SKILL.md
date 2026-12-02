@@ -8,6 +8,8 @@ description: Use when adding or changing anything the user sees in frontend/src:
 The app is `frontend/`: AzerothJS components written as plain TypeScript, styled with Tailwind CSS v4
 (`@tailwindcss/vite`). Every look is a class on the element in the component's `.ts` file. A new `.css`
 file, or a new rule in one, is the last resort, and there are only three places for that (below).
+Which values to write (the spacing steps, padding, margins, heights, radii and type sizes) is
+`frontend-design`.
 
 ## What a component is
 

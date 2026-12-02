@@ -1,6 +1,8 @@
-import { createHash, createHmac, randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 
-import { keccak256 } from 'viem';
+import { hmacSha256, isAddress, keccak, normalizeAddress } from './hash.ts';
+
+export { hmacSha256, isAddress, keccak, normalizeAddress };
 
 /**
  * Server-side primitives. Small on purpose - everything here is either a one-liner over
@@ -17,16 +19,6 @@ import { keccak256 } from 'viem';
 export function mintToken()
 {
     return randomBytes(32).toString('base64url');
-}
-
-export function hmacSha256(key: Uint8Array, message: Uint8Array)
-{
-    return new Uint8Array(createHmac('sha256', key).update(message).digest());
-}
-
-export function keccak(data: Uint8Array)
-{
-    return keccak256(data, 'bytes');
 }
 
 /** A nonce: 128 bits, hex, unpredictable. Same reasoning as above. */
@@ -46,24 +38,4 @@ export function mintNonce()
 export function hashToken(token: string)
 {
     return createHash('sha256').update(token).digest('hex');
-}
-
-/**
- * An address in the one form this server stores and compares.
- *
- * Every address is lowercased at the boundary. EIP-55 checksum casing is a DISPLAY concern and a
- * transport accident - providers disagree about which they hand back - so comparing raw strings
- * is how one person ends up with two accounts. The `citext` columns and their CHECK constraints
- * enforce the same rule one layer down.
- */
-export function normalizeAddress(address: string)
-{
-    return address.trim().toLowerCase();
-}
-
-const ADDRESS = /^0x[0-9a-f]{40}$/;
-
-export function isAddress(address: string)
-{
-    return ADDRESS.test(normalizeAddress(address));
 }

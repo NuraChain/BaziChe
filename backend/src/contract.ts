@@ -206,8 +206,8 @@ export { commitOf, STAKE_FIELDS, stakeDigest, stakeDomain } from './core/chain/s
 // core/db/wallet-fixtures
 export { WALLET_FIXTURES } from './dev/wallet-fixtures.ts';
 
-// core/lib/crypto
-export { hmacSha256, keccak } from './core/lib/crypto.ts';
+// core/lib/hash
+export { hmacSha256, keccak } from './core/lib/hash.ts';
 
 // core/lib/naming
 export { normalizeName } from './core/lib/naming.ts';

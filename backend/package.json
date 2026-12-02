@@ -24,6 +24,7 @@
     "@azerothjs/logger": "2.1.0",
     "@azerothjs/schema": "2.1.0",
     "@azerothjs/ws": "2.1.0",
+    "@noble/hashes": "^2.4.0",
     "azerothjs": "2.1.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",

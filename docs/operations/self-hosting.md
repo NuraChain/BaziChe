@@ -26,12 +26,9 @@ another one using its database says so in its log.
 1. As an ordinary account, not root (`sudo adduser nura`, say), clone the repository and run
    `npm ci` at its root. The server runs as whoever owns the clone.
 
-2. Write the root `.env`. `npm run setup` writes one for this machine: it asks which database to use
-   (Enter takes `baziche` on the local Postgres, as the user `postgres`), asks for that user's
-   password when Postgres wants one, creates the database when it does not exist, and writes every
-   name `.env.example` has, with a session secret made there, `HOST=127.0.0.1`, and the example's
-   values for the rest. Copying `.env.example` by hand works too. Either way, every name must stay
-   written, and three are yours to check:
+2. Write the root `.env`: copy `.env.example` and fill it in, and make the database once
+   (`psql -U postgres -c "create database baziche"`). Every name must stay written, and three are
+   yours to check:
 
    - `DATABASE_URL`: the database, empty the first time;
    - `SESSION_SECRET`: a long random string, such as the output of `openssl rand -hex 32`;
@@ -213,8 +210,8 @@ preview is written against it when it is built.
 
 ## Updating
 
-`git pull`, `npm ci`, `npm run build`, `npm run setup` (it adds any name the update put in
-`.env.example`, a feature's empty, and changes nothing else), `pg_dump` the database, then restart
+`git pull`, `npm ci`, `npm run build`, add to `.env` any name the update put in `.env.example`
+(a feature's empty keeps it off), `pg_dump` the database, then restart
 the server: it applies the update's migrations before it serves anything. [rollout.md](rollout.md) has the same steps as
 commands, with how to see what an update changes first and how to go back.
 

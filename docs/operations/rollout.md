@@ -30,7 +30,7 @@ git diff --stat HEAD origin/main -- backend/src/entities   # whether the databas
 git pull
 npm ci
 npm run build
-npm run setup                                  # adds any name the update put in .env.example
+# add to .env any name the update put in .env.example (a feature's empty keeps it off)
 # restart the service with whatever supervises it: it migrates the database before it serves
 curl -s http://127.0.0.1:4900/api/healthz      # {"status":"ok","database":true}
 ```

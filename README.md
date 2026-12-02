@@ -177,7 +177,7 @@ the conventions it follows.
 ## Configuration
 
 One `.env` at the root holds everything, and every name in [`.env.example`](.env.example) must be
-written; `npm run setup` writes one for your machine. Development or production follows from the
+written; copy it to `.env` and fill it in. Development or production follows from the
 command, never from the file.
 
 <details>

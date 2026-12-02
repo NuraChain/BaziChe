@@ -22,8 +22,8 @@ description: Use when adding or changing an environment variable, a log line, an
    `secret`, `token`, `DATABASE_URL`).
 2. Add it to the root `.env.example`, with a comment that says what it is for. A secret is written empty there
    (`backend/src/tests/key-material.spec.ts`).
-3. `tools/setup.ts` (`npm run setup`, which also runs before `dev` and `start`) adds to an existing `.env` every
-   name `.env.example` has and it lacks; a feature's is added empty, so it stays off.
+3. Add it to your own `.env` too: the server refuses to start while a name `.env.example` has is missing; a
+   feature's written empty stays off.
 
 ## Logging (`backend/src/core/logger.ts`)
 

@@ -11,15 +11,12 @@
         "backend"
     ],
     "scripts": {
-        "setup": "node tools/setup.ts",
-        "predev": "node tools/setup.ts --before dev",
         "dev": "azeroth dev",
         "build": "npm run build --workspace backend && npm run build --workspace frontend && node tools/prerender-locales.mjs && node tools/precompress.mjs && node tools/budgets.mjs && node tools/built.mjs",
         "check:full": "tsc --noEmit -p backend/tsconfig.test.json",
         "test": "azeroth test",
         "test:changed": "npm run test:changed --workspaces --if-present",
         "test:shuffle": "npm run test:shuffle --workspaces --if-present",
-        "prestart": "node tools/setup.ts --before start",
         "start": "npm start --workspace backend",
         "backend:test": "npm test --workspace backend",
         "backend:test:ws": "npm run test:ws --workspace backend",

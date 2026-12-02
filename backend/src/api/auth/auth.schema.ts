@@ -1,4 +1,4 @@
-import { object, number, boolean, enumOf, literal } from '@azerothjs/schema';
+import { object, number, boolean, enumOf } from '@azerothjs/schema';
 import { STAFF_ROLES } from '../admin/admin.contract.ts';
 import { string } from '../../core/lib/wire.ts';
 
@@ -30,14 +30,7 @@ export const account = object({
     deco: string().optional(),
     nameplate: string().optional(),
     theme: string().optional(),
-    effect: string().optional(),
-
-
-    /**
-     * True while this SESSION signed in with a guest key the browser holds. Everything on chain is
-     * off for it, and the settings offer the key's export instead of the vault.
-     */
-    guest: literal(true).optional()
+    effect: string().optional()
 });
 
 /** The current session, or nothing. A signed-out browser is not an error. */
@@ -70,12 +63,6 @@ export const walletSignIn = object({
     nonce: string(),
     signature: string(),
     providerRdns: string().optional(),
-
-    /**
-     * Signed by a guest key this browser made, not a wallet. Self-declared, and it only ever takes
-     * away: a guest session has nothing on chain, so claiming it falsely costs the claimer alone.
-     */
-    guest: boolean().optional(),
 
     device: object({
         id: string({ max: 22 }),

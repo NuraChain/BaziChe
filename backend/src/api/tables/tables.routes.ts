@@ -1,6 +1,6 @@
 import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
-import { offChain, type SessionGuard } from '../../core/http/auth.ts';
+import type { SessionGuard } from '../../core/http/auth.ts';
 import { ack } from '../../core/lib/wire.ts';
 import type { MatchPort } from '../matches/matches.contract.ts';
 import { watchableTables } from '../matches/matches.contract.ts';
@@ -23,9 +23,6 @@ import {
 } from './tables.schema.ts';
 import type { PartyPort, TablePort } from './tables.types.ts';
 
-/** Whether a table's stake, as it arrives, asks for any NURA at all. */
-const staked = (stake: string | undefined) => stake !== undefined && /[1-9]/.test(stake);
-
 /** Tables: where people sit down to play, quick tables, and parties that go to one together: the routes. */
 export function tablesRoutes(ports: { match: MatchPort; party: PartyPort; table: TablePort }, session: SessionGuard)
 {
@@ -46,30 +43,11 @@ export function tablesRoutes(ports: { match: MatchPort; party: PartyPort; table:
                 tables: await ports.table.mine(context.principal.userId)
             })),
 
-            // A stake is NURA in the vault, signed for with the wallet, so a guest plays for nothing.
-            create: routes.post('/', { input: tableCreateInput, output: tableSummary }, (context) =>
-            {
-                if (staked(context.input.stake))
-                {
-                    offChain(context.principal);
-                }
-                return ports.table.create(context.principal.userId, context.input);
-            }),
+            create: routes.post('/', { input: tableCreateInput, output: tableSummary }, (context) => ports.table.create(context.principal.userId, context.input)),
 
-            quick: routes.post('/quick', { input: tableQuickInput, output: tableSummary }, (context) =>
-            {
-                if (staked(context.input.stake))
-                {
-                    offChain(context.principal);
-                }
-                return ports.table.quick(context.principal.userId, context.input);
-            }),
+            quick: routes.post('/quick', { input: tableQuickInput, output: tableSummary }, (context) => ports.table.quick(context.principal.userId, context.input)),
 
-            quickStake: routes.post('/quick/stake', { input: quickStakeInput, output: stakeTerms }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.table.quickStake(context.principal.userId, context.input.game, context.input.stake);
-            }),
+            quickStake: routes.post('/quick/stake', { input: quickStakeInput, output: stakeTerms }, (context) => ports.table.quickStake(context.principal.userId, context.input.game, context.input.stake)),
 
             linked: routes.get('/:id/invite/:token', { output: tableSummary }, async (context) =>
             {
@@ -132,11 +110,7 @@ export function tablesRoutes(ports: { match: MatchPort; party: PartyPort; table:
             ready: routes.post('/:id/ready', { input: readyInput, output: tableSummary },
                 (context) => ports.table.setReady(context.principal.userId, context.params.id, context.input.ready, context.input.signature)),
 
-            stake: routes.post('/:id/stake', { output: stakeTerms }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.table.stake(context.principal.userId, context.params.id);
-            }),
+            stake: routes.post('/:id/stake', { output: stakeTerms }, (context) => ports.table.stake(context.principal.userId, context.params.id)),
 
             /**
              * Tables with a game running on them, declared BEFORE `/:id` so the literal is not

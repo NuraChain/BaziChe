@@ -1,6 +1,6 @@
 import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
-import { offChain, type SessionGuard } from '../../core/http/auth.ts';
+import type { SessionGuard } from '../../core/http/auth.ts';
 import { langQuery } from '../../core/lib/wire.ts';
 import type { MatchPort } from '../matches/matches.contract.ts';
 import type { IdentityPort } from '../auth/auth.contract.ts';
@@ -102,11 +102,6 @@ export function profileRoutes(ports: { chain: ChainPort; identity: IdentityPort;
         chain: feature('/chain', [session], (routes) => ({
             profile: routes.get('/profile', { output: chainProfileState, query: langQuery }, async (context) =>
             {
-                if (context.principal.guest === true)
-                {
-                    return { configured: false, registry: '', chainId: '', record: '' };
-                }
-
                 const profile = await ports.chain.profile(context.principal.userId, context.query.lang ?? '');
                 return {
                     configured: ports.chain.configured,
@@ -127,31 +122,17 @@ export function profileRoutes(ports: { chain: ChainPort; identity: IdentityPort;
                 return { configured: ports.chain.configured, ...(face === null ? {} : { profile: face }) };
             }),
 
-            publish: routes.post('/profile/publish', { output: chainPublish }, async (context) =>
-            {
-                offChain(context.principal);
-                return { calls: await ports.chain.publish(context.principal.userId) };
-            }),
+            publish: routes.post('/profile/publish', { output: chainPublish }, async (context) => ({ calls: await ports.chain.publish(context.principal.userId) })),
 
-            sponsor: routes.post('/profile/sponsor', { output: profileSponsorAsk }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.chain.sponsor(context.principal.userId);
-            }),
+            sponsor: routes.post('/profile/sponsor', { output: profileSponsorAsk }, (context) => ports.chain.sponsor(context.principal.userId)),
 
-            sponsored: routes.post('/profile/sponsor/send', { input: profileSponsorInput, output: profileSponsored }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.chain.sponsored(context.principal.userId, context.input);
-            }),
+            sponsored: routes.post('/profile/sponsor/send', { input: profileSponsorInput, output: profileSponsored }, (context) => ports.chain.sponsored(context.principal.userId, context.input)),
 
-            nfts: routes.get('/nfts', { output: nftPage, query: nftQuery }, (context) => context.principal.guest === true
-                ? { configured: false, total: 0, items: [] }
-                : ports.chain.nfts(
-                    context.principal.userId,
-                    Math.max(0, Number.parseInt(context.query.offset ?? '0', 10) || 0),
-                    Math.min(48, Math.max(0, Number.parseInt(context.query.limit ?? '24', 10) || 0))
-                ))
+            nfts: routes.get('/nfts', { output: nftPage, query: nftQuery }, (context) => ports.chain.nfts(
+                context.principal.userId,
+                Math.max(0, Number.parseInt(context.query.offset ?? '0', 10) || 0),
+                Math.min(48, Math.max(0, Number.parseInt(context.query.limit ?? '24', 10) || 0))
+            ))
         }))
     };
 }

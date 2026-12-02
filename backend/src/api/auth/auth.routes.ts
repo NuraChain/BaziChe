@@ -4,12 +4,6 @@ import { avatarInput, avatarResult, handleInput, handleResult, profileInput } fr
 import { account, challenge, challengeInput, sessionState, signOutResult, walletSignIn } from './auth.schema.ts';
 import type { IdentityPort } from './auth.types.ts';
 
-/** The account as its own session sees it: a guest session says so, and nothing else does. */
-function asSignedIn<T extends object>(found: T, guest: boolean): T & { guest?: true }
-{
-    return guest ? { ...found, guest: true } : found;
-}
-
 export function authRoutes(ports: { identity: IdentityPort }, session: SessionGuard)
 {
     return {
@@ -39,7 +33,7 @@ export function authRoutes(ports: { identity: IdentityPort }, session: SessionGu
                 {
                     return {};
                 }
-                const account = asSignedIn(found, principal.guest === true);
+                const account = found;
 
                 // The cookie is sent again, a whole lifetime from now, as the session row slides:
                 // a cookie that ran out on day thirty would sign a daily player out all the same.
@@ -73,11 +67,10 @@ export function authRoutes(ports: { identity: IdentityPort }, session: SessionGu
                         signature: context.input.signature,
                         providerRdns: context.input.providerRdns,
                         userAgent: context.request.headers.get('user-agent') ?? '',
-                        guest: context.input.guest,
                         device: context.input.device
                     });
 
-                    return reply(200, { account: asSignedIn(established.account, context.input.guest === true) }, {
+                    return reply(200, { account: established.account }, {
                         'set-cookie': sessionCookie(established.token, ports.identity.secureCookies)
                     });
                 }
@@ -130,7 +123,7 @@ export function authRoutes(ports: { identity: IdentityPort }, session: SessionGu
             profile: routes.with(session).post(
                 '/profile',
                 { input: profileInput, output: account },
-                async (context) => asSignedIn(await ports.identity.setProfile(context.principal.userId, context.input), context.principal.guest === true)
+                (context) => ports.identity.setProfile(context.principal.userId, context.input)
             ),
 
             avatar: routes.with(session).post(

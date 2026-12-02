@@ -1,5 +1,5 @@
 import { feature } from '@azerothjs/http/api';
-import { offChain, type SessionGuard } from '../../core/http/auth.ts';
+import type { SessionGuard } from '../../core/http/auth.ts';
 import {
     shopBalance,
     shopChooseInput,
@@ -18,15 +18,7 @@ export function shopRoutes(ports: { shop: ShopPort }, session: SessionGuard)
 {
     return {
         shop: feature('/shop', [session], (routes) => ({
-            // A guest browses the shop as it does a closed one: the looks and their prices, nothing to pay with.
-            state: routes.get('/', { output: shopState }, async (context) =>
-            {
-                const state = await ports.shop.state(context.principal.userId);
-
-                return context.principal.guest === true && state.open
-                    ? { open: false as const, items: state.items, featured: state.featured, may: state.may, ...(state.free === true ? { free: true as const } : {}) }
-                    : state;
-            }),
+            state: routes.get('/', { output: shopState }, (context) => ports.shop.state(context.principal.userId)),
 
             balance: routes.get('/balance', { output: shopBalance }, (context) => ports.shop.balance(context.principal.userId)),
 
@@ -40,11 +32,7 @@ export function shopRoutes(ports: { shop: ShopPort }, session: SessionGuard)
              * for the answer: the look arrives when `ArcadeShop` says the order was paid. The one
              * wallet whose own looks are free is given the look in the answer, and pays nothing.
              */
-            order: routes.post('/orders', { input: shopOrderInput, output: shopPurchase }, (context) =>
-            {
-                offChain(context.principal);
-                return ports.shop.purchase(context.principal.userId, context.input.item, context.input.for);
-            }),
+            order: routes.post('/orders', { input: shopOrderInput, output: shopPurchase }, (context) => ports.shop.purchase(context.principal.userId, context.input.item, context.input.for)),
 
             orders: routes.get('/orders', { query: shopOrdersQuery, output: shopOrders },
                 (context) => ports.shop.orders(context.principal.userId, context.query.cursor ?? null)),

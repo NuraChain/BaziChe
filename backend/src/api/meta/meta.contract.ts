@@ -6,4 +6,3 @@
  */
 export { serverInfo } from './meta.schema.ts';
 export { type MetaPort, type Pulse, type ServerInfo } from './meta.types.ts';
-export { metaRoutes } from './meta.routes.ts';

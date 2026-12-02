@@ -29,4 +29,3 @@ export {
     type WatchableTables
 } from './matches.types.ts';
 export { isRefusal, REFUSALS, type RefusalWord } from './matches.refusals.ts';
-export { matchesRoutes } from './matches.routes.ts';

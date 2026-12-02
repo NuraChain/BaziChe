@@ -90,4 +90,3 @@ export {
 } from './shop.policy.ts';
 export { isShopRefusal, SHOP_REFUSALS, type ShopRefusal } from './shop.refusals.ts';
 export { isRepricePercent, movedBy, type Priced, REPRICE_LEAST, REPRICE_MOST, repriced } from './shop.reprice.ts';
-export { shopRoutes } from './shop.routes.ts';

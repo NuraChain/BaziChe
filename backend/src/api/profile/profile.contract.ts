@@ -103,4 +103,3 @@ export {
     type HandleRefusal,
     normalizeHandle
 } from './profile.handle.ts';
-export { profileRoutes } from './profile.routes.ts';

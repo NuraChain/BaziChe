@@ -19,7 +19,7 @@ is `api/chat/`.
 | `<m>.routes.ts` | `<m>Routes(ports, session)`. Imports schemas, types, `core/http/*`, `core/lib/wire.ts` and other modules' `*.contract.ts` only. Never a service or an entity. |
 | `<m>.service.ts` | `create<M>Service(db, ...)`: the TypeORM work. Throws `HttpError`. |
 | `<m>.port.ts` | `create<M>Port(deps: <M>PortDeps)`: adapts services to the port; checks abilities. |
-| `<m>.contract.ts` | The pure public surface: schemas, types, port type, rules, refusals, routes. Nothing that reaches the database. |
+| `<m>.contract.ts` | The pure public surface: schemas, types, port type, rules, refusals. Never the routes (they import `@azerothjs/http`). Nothing that reaches the database. |
 | `<m>.realtime.ts` | `<m>Frames()`: socket frame handlers (only calls, chat, matches). See `backend-realtime`. |
 | `entities/<kebab>.entity.ts` | TypeORM classes; snake_case tables and columns; `!` fields. See `backend-database`. |
 | `internal/` | Private helpers for the module's own port and service. |
@@ -48,7 +48,8 @@ is `api/chat/`.
 ## A new module
 
 1. The files above.
-2. `backend/src/api.ts`: an entry in `type Ports`, and `...xRoutes(ports, session)` in `buildApi` (the spread
+2. `backend/src/api.ts`: an entry in `type Ports`, `xRoutes` imported from `./api/x/x.routes.ts`, and
+   `...xRoutes(ports, session)` in `buildApi` (the spread
    order is the manifest's order).
 3. `backend/src/core/compose.ts`: import `createXPort` from `../api/x/index.ts` and add `x: createXPort({...})` to
    the object `buildPorts` returns. What it is handed comes from the pieces in `core/compose/`: the domain

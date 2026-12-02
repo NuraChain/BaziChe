@@ -83,5 +83,4 @@ export {
     SWITCH_DEFAULTS,
     SWITCHES
 } from './groups.roles.ts';
-export { groupsRoutes } from './groups.routes.ts';
 export { candidatesFor, checkSlug, SLUG_MAX, slugFromName, type SlugRefusal } from './groups.slug.ts';

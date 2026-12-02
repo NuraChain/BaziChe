@@ -50,4 +50,3 @@ export {
     TICKET_LIFE_MS
 } from './markets.policy.ts';
 export { isMarketRefusal, MARKET_REFUSALS, type MarketRefusal } from './markets.refusals.ts';
-export { marketsRoutes } from './markets.routes.ts';

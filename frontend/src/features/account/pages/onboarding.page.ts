@@ -1,7 +1,6 @@
 import { componentScope, createMemo, createSignal, For, h, onMount, useHead, useNavigate } from 'azerothjs';
 
 import '../../../shared/icons/all.ts';
-import BrandMark from '../../../shared/ui/brand-mark.component.ts';
 import LanguageSwitch from '../../../shared/ui/language-switch.component.ts';
 import Spinner from '../../../shared/ui/spinner.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
@@ -209,9 +208,17 @@ export default function OnboardingPage()
                 },
                 h('h1', { class: 'sr-only' }, () => locale.t('onboarding.title')),
 
-                h('p', { class: 'm-0 flex items-center gap-3.5' },
-                    art('chip', 'size-[3.05rem]'),
-                    BrandMark({ class: 'text-[1.75rem] text-night-ink [&_.text-accent]:text-night-ink' })),
+                // The emblem over the wordmark, one drawing. It lives in `public/images`, not `public/onboarding`,
+                // because `tools/art/onboarding.mjs` empties that folder each time it cuts the screen's art.
+                h('img', {
+                    class: 'h-auto w-40 max-w-[45cqw]',
+                    src: '/images/onboarding.svg',
+                    alt: () => locale.t('brand.name'),
+                    width: 290,
+                    height: 195,
+                    decoding: 'async',
+                    draggable: 'false'
+                }),
 
                 // The large avatar, with the wallpaper's sweep passing behind it. The sweep is a phone's
                 // width and is drawn running off both its edges, so where the column is narrower than the

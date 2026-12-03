@@ -195,7 +195,7 @@ export default function OnboardingPage()
 
         return Screen({
             get title() { return locale.t('onboarding.title'); },
-            corner: LanguageSwitch({ iconOnly: true, look: 'daisy' }),
+            corner: LanguageSwitch({ iconOnly: true }),
             children: [
                 // The emblem over the wordmark, one drawing in the brand's own colours.
                 Img({ src: '/images/onboarding.svg', get alt() { return locale.t('brand.name'); }, width: 290, height: 233, size: 'md' }),

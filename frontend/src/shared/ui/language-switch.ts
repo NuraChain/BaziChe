@@ -1,11 +1,11 @@
 import { componentScope } from 'azerothjs';
 
-import Select, { type SelectLook } from './select.ts';
+import Select from './select.ts';
 import { LOCALES, LOCALE_LABEL, useLocale, type Locale } from '../i18n/locale.store.ts';
 
 const OPTIONS = LOCALES.map((name) => ({ value: name, label: LOCALE_LABEL[name], lang: name, image: `/flags/${ name }.svg` }));
 
-export default function LanguageSwitch(props: { class?: string; look?: SelectLook; iconOnly?: boolean })
+export default function LanguageSwitch(props: { class?: string; iconOnly?: boolean })
 {
     return componentScope(() =>
     {
@@ -21,7 +21,6 @@ export default function LanguageSwitch(props: { class?: string; look?: SelectLoo
 
         return Select({
             get class() { return props.class; },
-            get look() { return props.look; },
             get icon() { return props.iconOnly === true ? 'language' as const : undefined; },
             get label() { return locale.t('locale.label'); },
             hideLabel: true,

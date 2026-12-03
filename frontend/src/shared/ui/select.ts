@@ -14,52 +14,16 @@ export interface SelectOption
 
 let serial = 0;
 
-/**
- * How the select is drawn. `plain` follows the app's theme; `night` sits on the dark night screens
- * (the `night` colours in tokens.css), where the theme's surfaces would look out of place. `daisy` is
- * drawn with daisyUI's `night` theme, for the pages built on it; its list opens in a portal, outside the
- * page, so it names that theme itself.
- */
-export type SelectLook = 'plain' | 'night' | 'daisy';
-
-const LOOK: Record<SelectLook, { trigger: string; idle: string; open: string; chevron: string; chevronOpen: string; list: string; option: string; tick: string; theme?: string }> = {
-    plain: {
-        trigger: 'rounded-control bg-sunk text-text',
-        idle: 'border-line hover:border-line-strong',
-        open: 'border-accent',
-        chevron: 'text-muted',
-        chevronOpen: 'text-accent',
-        list: 'rounded-panel border-line-strong bg-lifted',
-        option: 'rounded-control text-text data-[active=true]:bg-raised',
-        tick: 'text-accent'
-    },
-    night: {
-        trigger: [
-            'rounded-[1rem] text-night-ink',
-            'bg-[linear-gradient(90deg,#2a4070_0%,#1c2c4b_30%,#1a2842_50%,#243e70_80%,#17284b_100%)]',
-            'shadow-[inset_0_1px_0_rgb(255_255_255/8%)]',
-            'hover:brightness-125 hover:shadow-[inset_0_1px_0_rgb(255_255_255/12%),0_0_0_3px_rgb(59_130_246/18%)]',
-            'active:scale-[0.97] active:brightness-110'
-        ].join(' '),
-        idle: 'border-white/10 hover:border-night-bright/50',
-        open: 'border-night-bright',
-        chevron: 'text-night-soft',
-        chevronOpen: 'text-night-bright',
-        list: 'rounded-[1rem] border-white/12 bg-[#0d1830]',
-        option: 'rounded-[0.7rem] text-night-ink data-[active=true]:bg-white/8',
-        tick: 'text-night-bright'
-    },
-    daisy: {
-        theme: 'night',
-        trigger: 'rounded-field bg-base-100 text-base-content hover:bg-base-content/10 hover:text-white',
-        idle: 'border-base-content/20 hover:border-base-content/40',
-        open: 'border-primary',
-        chevron: 'text-base-content/60',
-        chevronOpen: 'text-primary',
-        list: 'rounded-box border-base-content/10 bg-base-200 text-base-content shadow-xl',
-        option: 'rounded-field text-base-content data-[active=true]:bg-base-content/10',
-        tick: 'text-primary'
-    }
+/** How each part of the select is drawn, in the app's colours. */
+const LOOK = {
+    trigger: 'rounded-control bg-sunk text-text',
+    idle: 'border-line hover:border-line-strong',
+    open: 'border-accent',
+    chevron: 'text-muted',
+    chevronOpen: 'text-accent',
+    list: 'rounded-panel border-line-strong bg-lifted',
+    option: 'rounded-control text-text data-[active=true]:bg-raised',
+    tick: 'text-accent'
 };
 
 export default function Select(props: {
@@ -77,7 +41,6 @@ export default function Select(props: {
     invalid?: boolean;
     describedBy?: string;
     class?: string;
-    look?: SelectLook;
     onChange: (value: string) => void;
 })
 {
@@ -92,7 +55,7 @@ export default function Select(props: {
         let list: HTMLElement | null = null;
         let stop: (() => void) | null = null;
         const chosen = createMemo(() => props.options.find((one) => one.value === props.value) ?? props.options[0]);
-        const look = () => LOOK[props.look ?? 'plain'];
+        const look = () => LOOK;
         const rows = createMemo(() => props.options.map((one, index) => ({ ...one, index })));
         const reveal = () =>
         {
@@ -334,7 +297,7 @@ export default function Select(props: {
             Show({
                 get when() { return open(); },
                 children: () => Portal({
-                    children: () => h('div', { class: 'anchor-root fixed inset-0 z-(--z-anchor) pointer-events-none', 'data-theme': () => look().theme },
+                    children: () => h('div', { class: 'anchor-root fixed inset-0 z-(--z-anchor) pointer-events-none' },
                         h('ul',
                             {
                                 role: 'listbox',

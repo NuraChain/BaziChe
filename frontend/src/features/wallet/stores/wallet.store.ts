@@ -633,7 +633,7 @@ export const useWallet = createStore(() =>
          *
          * `start()` opened an `eip6963:announceProvider` listener, stored its releaser in `discovery`,
          * and then returned one of three teardowns - none of which released it. Only `stop()` did, and
-         * nothing in the product calls `stop()`; the shell and the sign-in page both take the teardown
+         * nothing in the product calls `stop()`; the shell and the onboarding both take the teardown
          * `start()` returns. So each mount added a listener AND overwrote the handle to the previous
          * one, putting it beyond reach. Navigating inside the app is safe - the shell is a layout route
          * and mounts once - but a sign-out and back in leaks one every time.

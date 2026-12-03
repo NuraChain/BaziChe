@@ -19,7 +19,7 @@ import { chainHex, type Eip1193Provider } from './wallet.ts';
  * server's `/wallet` relay.
  *
  * The key lives in this browser only. Losing it loses the account, which is why settings offer it
- * as a file to keep (`sealWalletFile`) and the sign-in page takes that file back (`openWalletFile`).
+ * as a file to keep (`sealWalletFile`) and the onboarding's wallet dialog takes that file back (`openWalletFile`).
  */
 
 /** What the browser wallet announces itself as, and what the server is told signed in. */

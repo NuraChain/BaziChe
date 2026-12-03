@@ -66,7 +66,7 @@ describe('a click on a notice', () =>
 
     it('opens the thing itself when no tab is inside the app, whatever else of ours is open', async () =>
     {
-        const outside = [tabAt('/'), tabAt('/sign-in'), tabAt('/apps'), tabAt('/application/play')];
+        const outside = [tabAt('/'), tabAt('/onboarding'), tabAt('/apps'), tabAt('/application/play')];
         const worker = fakeWorker(SOURCE, outside);
 
         await worker.click(clicked('/app/play/t-9'));
@@ -95,7 +95,7 @@ describe('a click on a notice', () =>
 
     it('leads to the list when the notice says nowhere, or anywhere outside the app', async () =>
     {
-        for (const target of [undefined, 7, ['/app/games'], '', '/', '/app', '/sign-in', '//elsewhere.example/app/', 'https://elsewhere.example/app/games'])
+        for (const target of [undefined, 7, ['/app/games'], '', '/', '/app', '/onboarding', '//elsewhere.example/app/', 'https://elsewhere.example/app/games'])
         {
             const tab = tabAt('/app');
             const worker = fakeWorker(SOURCE, [tab]);

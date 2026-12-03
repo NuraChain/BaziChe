@@ -38,7 +38,7 @@ export async function requireSession(context: GuardContext): Promise<GuardVerdic
     const person = PERSON.exec(context.pathname);
 
     return person === null
-        ? redirect({ pathname: '/sign-in', query: { next: context.pathname } })
+        ? redirect({ pathname: '/onboarding', query: { next: context.pathname } })
         : redirect(`/people/${ person[1] }`);
 }
 

@@ -2,10 +2,10 @@ import { leaveReach } from '../../notifications/lib/push.ts';
 import { useSession } from '../stores/session.store.ts';
 import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
-/** Why the app sent the reader to sign in, said on that page (`pages/sign-in.page`); a sign-out of their own says nothing. */
+/** Why the app sent the reader back to the onboarding, said on that page (`pages/onboarding.page`); a sign-out of their own says nothing. */
 export type SignedOutWhy = 'ended' | 'wallet';
 
-const signInFor = (next: string | null, why?: SignedOutWhy) =>
+const onboardingFor = (next: string | null, why?: SignedOutWhy) =>
 {
     const query = new URLSearchParams();
 
@@ -21,7 +21,7 @@ const signInFor = (next: string | null, why?: SignedOutWhy) =>
 
     const said = query.toString();
 
-    return said === '' ? '/sign-in' : `/sign-in?${ said }`;
+    return said === '' ? '/onboarding' : `/onboarding?${ said }`;
 };
 
 const here = () => `${ window.location.pathname }${ window.location.search }`;
@@ -31,7 +31,7 @@ export async function signOut(next: string | null = null, why?: SignedOutWhy)
     useWallet().disconnect();
     await leaveReach();
     await useSession().signOut();
-    window.location.replace(signInFor(next, why));
+    window.location.replace(onboardingFor(next, why));
     return true;
 }
 
@@ -49,7 +49,7 @@ export function watchSignedOut()
         leaving = true;
         useWallet().disconnect();
         await leaveReach();
-        window.location.replace(signInFor(here(), 'ended'));
+        window.location.replace(onboardingFor(here(), 'ended'));
     };
 
     const left = (address: string) =>

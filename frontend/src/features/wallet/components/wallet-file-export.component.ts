@@ -107,7 +107,7 @@ export default function WalletFileExport()
 
             const signedIn = await wallet.connectInBrowser(secret);
 
-            window.location.replace(signedIn === null ? '/sign-in' : '/app');
+            window.location.replace(signedIn === null ? '/onboarding' : '/app');
         };
 
         return h('div', { class: 'flex flex-col gap-5', 'data-wallet-export': true },

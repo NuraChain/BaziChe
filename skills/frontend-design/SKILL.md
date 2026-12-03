@@ -54,7 +54,7 @@ grouping readable without any lines.
   `1.5rem` from `sm` and `2rem` from `lg`, and pads the column with it (plus `pb-8`). Inside a page,
   don't add an outer `px-*`. To let a rail run to the screen's edge use `bleed` (pulls out by the
   page padding) with `bleed-pad` (pads it back in), from `shared/styles/base.css`.
-- **A full screen outside the shell** (onboarding, sign-in) handles the notch and the home bar
+- **A full screen outside the shell** (the onboarding) handles the notch and the home bar
   itself: `safe-t` / `safe-b`, or `pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]` when it needs
   room on top of the inset.
 - Empty and error states: `px-6 py-10`, centred (`EmptyState`).

@@ -4,7 +4,7 @@ import { chunk } from '../../shared/lib/chunks.ts';
 import { defineMeta } from '../../shared/lib/route-meta.ts';
 import { enter, requireAnonymous } from './lib/guards.ts';
 
-/** Where a reader without a session lands: the onboarding, and the sign-in. */
+/** Where a reader without a session lands: the onboarding, which is also the way back into an account. */
 export const accountRoutes: PageRoute[] = [
     {
         path: '/',
@@ -15,12 +15,6 @@ export const accountRoutes: PageRoute[] = [
     {
         path: '/onboarding',
         lazy: chunk(() => import('./pages/onboarding.page.ts')),
-        render: 'client',
-        guard: requireAnonymous
-    },
-    {
-        path: '/sign-in',
-        lazy: chunk(() => import('./pages/sign-in.page.ts')),
         render: 'client',
         guard: requireAnonymous
     }

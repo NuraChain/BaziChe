@@ -55,7 +55,6 @@ export default function Select(props: {
         let list: HTMLElement | null = null;
         let stop: (() => void) | null = null;
         const chosen = createMemo(() => props.options.find((one) => one.value === props.value) ?? props.options[0]);
-        const look = () => LOOK;
         const rows = createMemo(() => props.options.map((one, index) => ({ ...one, index })));
         const reveal = () =>
         {
@@ -237,10 +236,10 @@ export default function Select(props: {
                     class: () => [
                         'flex h-11 min-w-0 cursor-pointer items-center gap-2 border text-start text-ui-md transition-[color,background-color,border-color,box-shadow,filter,scale] duration-150 disabled:cursor-not-allowed disabled:opacity-50',
                         props.icon === undefined ? 'w-full px-3' : 'w-11 justify-center px-0',
-                        look().trigger,
+                        LOOK.trigger,
                         open()
-                            ? look().open
-                            : props.invalid === true ? 'border-danger' : look().idle
+                            ? LOOK.open
+                            : props.invalid === true ? 'border-danger' : LOOK.idle
                     ].join(' '),
                     'aria-expanded': () => open(),
                     'aria-controls': () => open() ? `${ id }-list` : undefined,
@@ -284,8 +283,8 @@ export default function Select(props: {
                         get class()
                         {
                             return open()
-                                ? `shrink-0 rotate-180 transition-transform duration-150 ${ look().chevronOpen }`
-                                : `shrink-0 transition-transform duration-150 ${ look().chevron }`;
+                                ? `shrink-0 rotate-180 transition-transform duration-150 ${ LOOK.chevronOpen }`
+                                : `shrink-0 transition-transform duration-150 ${ LOOK.chevron }`;
                         }
                     })
                 })
@@ -302,7 +301,7 @@ export default function Select(props: {
                             {
                                 role: 'listbox',
                                 tabindex: '-1',
-                                class: () => `${ look().list } absolute left-(--x) top-(--y) min-inline-(--w) max-inline-[calc(100vw-1rem)] max-block-[min(18rem,50dvh)] overflow-y-auto overscroll-contain border p-1 [box-shadow:var(--shadow-2)] pointer-events-auto opacity-0 [outline:none] data-[placed=true]:opacity-100 data-[placed=true]:[animation:tooltip-in_120ms_var(--ease-ui)_both] motion-reduce:data-[placed=true]:animate-none`,
+                                class: () => `${ LOOK.list } absolute left-(--x) top-(--y) min-inline-(--w) max-inline-[calc(100vw-1rem)] max-block-[min(18rem,50dvh)] overflow-y-auto overscroll-contain border p-1 [box-shadow:var(--shadow-2)] pointer-events-auto opacity-0 [outline:none] data-[placed=true]:opacity-100 data-[placed=true]:[animation:tooltip-in_120ms_var(--ease-ui)_both] motion-reduce:data-[placed=true]:animate-none`,
                                 ref: (element: HTMLUListElement) => list = element,
                                 id: () => `${ id }-list`,
                                 'data-placed': () => at().placed ? 'true' : 'false',
@@ -321,7 +320,7 @@ export default function Select(props: {
                                 children: (one) => h('li',
                                     {
                                         role: 'option',
-                                        class: () => `${ look().option } flex min-block-10 cursor-pointer items-center gap-2 px-3 text-[length:var(--text-ui-md)] aria-selected:font-semibold coarse:min-block-11`,
+                                        class: () => `${ LOOK.option } flex min-block-10 cursor-pointer items-center gap-2 px-3 text-[length:var(--text-ui-md)] aria-selected:font-semibold coarse:min-block-11`,
                                         id: () => `${ id }-option-${ one().index }`,
                                         'data-index': () => one().index,
                                         'data-active': () => one().index === active() ? 'true' : undefined,
@@ -349,7 +348,7 @@ export default function Select(props: {
                                         children: () => Icon({
                                             name: 'selected',
                                             get size() { return 16; },
-                                            get class() { return `shrink-0 ${ look().tick }`; }
+                                            get class() { return `shrink-0 ${ LOOK.tick }`; }
                                         })
                                     })
                                 )

@@ -107,49 +107,50 @@ export default function Tabs(props: {
             For({
                 get each() { return props.items; },
                 key: (item) => item.id,
-                children: (item) => h('button',
-                    {
-                        type: 'button',
-                        role: 'tab',
-                        'data-tab': () => item().id,
-                        'aria-label': () => boxed && item().icon !== undefined ? item().label : undefined,
-                        title: () => boxed && item().icon !== undefined ? item().label : undefined,
-                        class: () => boxed
-                            ? [
-                                'flex h-11 min-w-0 grow cursor-pointer items-center justify-center gap-2 rounded-[calc(var(--radius-control)-2px)] text-ui-base font-semibold',
-                                'transition-colors duration-150',
-                                props.value === item().id ? 'bg-raised text-text shadow-1' : 'text-muted hover:bg-raised/50 hover:text-text'
-                            ].join(' ')
-                            : [
-                            'relative flex h-11 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap px-3 text-ui-base font-semibold',
-                            'transition-colors duration-150',
-                            props.value === item().id ? 'text-text' : 'text-muted hover:text-text'
-                        ].join(' '),
-                        'aria-selected': () => props.value === item().id,
-                        tabindex: () => props.value === item().id ? 0 : -1,
-                        onClick: () => props.onChange(item().id),
-                        onKeydown: (event: KeyboardEvent) =>
+                children: (item) =>
+                {
+                    // A box tab with an icon shows only the icon; its name is still what it is called.
+                    const iconOnly = () => boxed ? item().icon : undefined;
+
+                    return h('button',
                         {
-                            if (event.key === 'ArrowRight' || event.key === 'ArrowLeft')
-                            {
-                                event.preventDefault();
-                                const forward = (event.key === 'ArrowRight') === (locale.dir() === 'ltr');
-                                move(item().id, forward ? 1 : -1);
-                            }
-                        }
-                    },
-                    () => boxed && item().icon !== undefined ? Icon({ name: item().icon!, size: 20 }) : item().label,
-                    TabCount({ get count() { return item().count; } }),
-                    boxed ? null : h('span',
-                        {
-                            'aria-hidden': 'true',
+                            type: 'button',
+                            role: 'tab',
+                            'data-tab': () => item().id,
+                            'aria-label': () => iconOnly() === undefined ? undefined : item().label,
+                            title: () => iconOnly() === undefined ? undefined : item().label,
                             class: () => [
-                                'absolute inset-x-2 bottom-0 h-0.5 rounded-full transition-all duration-200',
-                                props.value === item().id ? 'bg-accent' : 'bg-transparent'
-                            ].join(' ')
-                        }
-                    )
-                )
+                                'flex h-11 cursor-pointer items-center text-ui-base font-semibold transition-colors duration-150',
+                                boxed
+                                    ? `min-w-0 grow justify-center gap-2 rounded-[calc(var(--radius-control)-2px)] ${ props.value === item().id ? 'bg-raised text-text shadow-1' : 'text-muted hover:bg-raised/50 hover:text-text' }`
+                                    : `relative shrink-0 gap-1.5 whitespace-nowrap px-3 ${ props.value === item().id ? 'text-text' : 'text-muted hover:text-text' }`
+                            ].join(' '),
+                            'aria-selected': () => props.value === item().id,
+                            tabindex: () => props.value === item().id ? 0 : -1,
+                            onClick: () => props.onChange(item().id),
+                            onKeydown: (event: KeyboardEvent) =>
+                            {
+                                if (event.key === 'ArrowRight' || event.key === 'ArrowLeft')
+                                {
+                                    event.preventDefault();
+                                    const forward = (event.key === 'ArrowRight') === (locale.dir() === 'ltr');
+                                    move(item().id, forward ? 1 : -1);
+                                }
+                            }
+                        },
+                        () => { const icon = iconOnly(); return icon === undefined ? item().label : Icon({ name: icon, size: 20 }); },
+                        TabCount({ get count() { return item().count; } }),
+                        boxed ? null : h('span',
+                            {
+                                'aria-hidden': 'true',
+                                class: () => [
+                                    'absolute inset-x-2 bottom-0 h-0.5 rounded-full transition-all duration-200',
+                                    props.value === item().id ? 'bg-accent' : 'bg-transparent'
+                                ].join(' ')
+                            }
+                        )
+                    );
+                }
             })
         );
     });

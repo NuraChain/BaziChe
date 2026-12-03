@@ -13,7 +13,6 @@ import {
     WAIT_LEAST,
     WAIT_MOST,
     isSkill,
-    noAiFigures,
     systemConfigOf,
     systemConfigText,
     type AiFigures,
@@ -172,7 +171,7 @@ export const settingsOf = (said: { wait: number; skill: string; most: number }) 
  * one (`system`). Each change is its staff action in the transaction that makes it, with the
  * setting's row locked.
  */
-export function createSystemAdmin(db: DataSource, aiFigures: () => AiFigures = noAiFigures, strategies: Readonly<Record<string, Strategy>> = {})
+export function createSystemAdmin(db: DataSource, aiFigures: () => AiFigures, strategies: Readonly<Record<string, Strategy>>)
 {
     const configNow = async (from: EntityManager) => systemConfigOf((await from.getRepository(Setting).findOneBy({ key: CONFIG_KEY }))?.value ?? null);
 
@@ -222,8 +221,6 @@ export function createSystemAdmin(db: DataSource, aiFigures: () => AiFigures = n
         rowsOf<PlayerRow>(await from.query(PLAYERS_SQL, [after?.micros ?? null, after?.id ?? null, handle, limit]));
 
     return {
-        config: () => configNow(db.manager),
-
         view: () => view(db.manager),
 
         /** The pool, newest first, a page at a time. */
@@ -297,5 +294,3 @@ export function createSystemAdmin(db: DataSource, aiFigures: () => AiFigures = n
         }
     };
 }
-
-export type SystemAdmin = ReturnType<typeof createSystemAdmin>;

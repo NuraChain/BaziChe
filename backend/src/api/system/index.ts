@@ -14,7 +14,6 @@ export {
     strategiesOf,
     type Strategy,
     SYSTEM_PLAYERS_PAGE,
-    type SystemAdmin,
     systemViewOf,
     unknownGames
 } from './system.admin.ts';

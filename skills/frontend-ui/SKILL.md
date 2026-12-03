@@ -48,6 +48,43 @@ export default function SeatNote(props: { text: string; warn?: boolean; class?: 
 - The house style holds here too: 4 spaces, single quotes, Allman braces, `.ts` on relative imports.
 - Run `npm run check --workspace frontend` (tsc) after a change; there is no other compile step.
 
+## The UI layer: only `shared/ui` builds HTML
+
+`shared/ui` is the one layer that makes elements. A feature's components and pages compose its pieces
+(`Screen`, `Card`, `Stack`, `TextField`, `Action`, `Alert`, `Img`, `PicturePicker`, `PictureChoices`,
+`Button`, `Panel`, ...) and never write an element, `h()` or a class of their own. When a page needs
+something `shared/ui` doesn't have, add the piece there, knowing nothing of the feature, and use it.
+
+The app moves over a file at a time. A file that has moved is listed in `COMPOSED` in
+`frontend/tests/ui-layer.spec.ts`, which fails if it imports `h`, calls `h()`, imports `tags.ts` or
+writes `class:`; `features/account/pages/onboarding.page.ts` is the first. A file not yet moved may still
+use `h()`; move it when you are changing it anyway, and add it to the list.
+
+### Inside `shared/ui`: `tags.ts`
+
+A UI piece builds its elements with the tags, not `h()`. Each one is `h()` with its name filled in, and
+its first argument is the element's class or its props, never a child. Nothing outside `shared/ui` may
+import them (`ui-layer.spec.ts`).
+
+```ts
+import { cx, div, h2, span } from './tags.ts';
+
+div('flex gap-2', title, body)                       // h('div', { class: 'flex gap-2' }, title, body)
+div(['rounded-tile px-3', warn && 'text-danger'])     // falsy parts dropped, joined once
+div(['p-2', () => open() && 'ring'], body)            // a part that reads a signal stays live
+button({ type: 'button', class: 'btn', onClick }, 'Go')  // props, as h() takes them
+span(null, () => props.text)                          // no class: null first, then children
+const marquee = tag('marquee')                        // a tag the file does not name
+```
+
+- A class list in an array replaces `[...].join(' ')` and `.filter(Boolean).join(' ')`, in the head or in
+  `class:`. `cx(...)` is the same join for a place that wants the string.
+- A class that reads a signal is a function, in the head as anywhere: `div(() => (open() ? 'a' : 'b'))`.
+  `div(open() ? 'a' : 'b')` is written once and never again; `tests/tags.spec.ts` refuses it.
+- A piece's props follow the house rule: a reactive one is a getter at the call
+  (`get value() { return name(); }`), read inside a `() =>`; a size or a look is a key of a fixed map
+  (`size: 'md'`, `look: 'primary'`), never a class handed in.
+
 ## Styling: Tailwind first
 
 1. **A class on the element.** Spacing, layout, colour, type, borders, shadows, states, motion: all of it
@@ -95,7 +132,7 @@ Which folder any file goes in, and what may import what, is `frontend-structure`
 
 | Folder | Holds |
 |---|---|
-| `shared/ui/` | The building blocks: no store, no API, no feature words. `Button`, `Panel`, `Tabs`, `Segmented`, `Field`, `Input`, `Tooltip`, `ConfirmSheet`, `PageHeader`, `When`, ... and `variants.ts`, the shared class maps. |
+| `shared/ui/` | The building blocks: no store, no API, no feature words. `Button`, `Panel`, `Tabs`, `Segmented`, `Field`, `Input`, `Tooltip`, `ConfirmSheet`, `PageHeader`, `When`, ... `variants.ts`, the shared class maps, and `tags.ts`, the elements (`div`, `span`, ...) and `cx`. |
 | `features/<name>/components/` | Pieces of one feature (`chat`, `games`, `shop`, ...). They may use `shared/ui/`; `shared/ui/` never imports them. |
 | `features/<name>/pages/` | One file per route. Composes components; holds as little markup of its own as it can. |
 | `shared/icons/` | `Icon` and the registry. |

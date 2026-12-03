@@ -95,5 +95,8 @@ the user sees, load `frontend-ui`, and for its spacing, sizes, radii and type, `
 - Style with Tailwind classes in the component. No new `.css` file and no new rule in `shared/styles/app.css`;
   a theme token goes in `shared/styles/tokens.css`, a shared utility in `shared/styles/base.css`.
 - A component more than one feature can use lives in `frontend/src/shared/ui/`.
+- Only `shared/ui` builds HTML (its elements come from `shared/ui/tags.ts`, which nothing else imports). A
+  feature's components and pages compose `shared/ui`'s pieces, with no element, `h()` or class of their own;
+  the files that have moved are listed in `frontend/tests/ui-layer.spec.ts`, starting with the onboarding page.
 - The server's address is decided only in `shared/api/`, so the app can also run as its own SPA and in a
   Tauri shell.

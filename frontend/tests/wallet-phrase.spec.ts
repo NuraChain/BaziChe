@@ -1,40 +1,39 @@
 import { describe, expect, it } from 'vitest';
 
-import { browserAddress } from '../src/features/wallet/lib/browser-wallet.ts';
-import { phraseKey, phraseWords } from '../src/features/wallet/lib/wallet-phrase.ts';
+import { browserAddress, privateKeyOf } from '../src/features/wallet/lib/browser-wallet.ts';
+import { phraseKey } from '../src/features/wallet/lib/wallet-phrase.ts';
 
 /** The phrase every Ethereum test chain hands out, with the first account wallets derive from it. */
 const JUNK = 'test test test test test test test test test test test junk';
+const words = (phrase: string) => phrase.split(' ');
 
 describe('a 12-word wallet phrase', () =>
 {
     it('opens the account wallet apps derive from it first', async () =>
     {
-        const secret = await phraseKey(phraseWords(JUNK));
+        const secret = await phraseKey(words(JUNK));
 
         expect(secret).toBe('0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80');
         expect(browserAddress(secret!)).toBe('0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266');
     });
 
-    it('takes the words however they were typed or pasted', async () =>
+    it('takes the words in any case, with spaces round them', async () =>
     {
-        expect(phraseWords('  Test\ttest\n')).toEqual(['test', 'test']);
-        expect(await phraseKey(JUNK.toUpperCase().split(' '))).toBe(await phraseKey(JUNK.split(' ')));
+        expect(await phraseKey(words(JUNK.toUpperCase()).map((word) => ` ${ word }\t`))).toBe(await phraseKey(words(JUNK)));
     });
 
     it('is refused when a word is not on the list, the checksum is wrong, or a word is missing', async () =>
     {
-        expect(await phraseKey(phraseWords(JUNK.replace('junk', 'junks')))).toBeNull();
-        expect(await phraseKey(phraseWords(JUNK.replace('junk', 'test')))).toBeNull();
-        expect(await phraseKey(phraseWords(JUNK).slice(1))).toBeNull();
+        expect(await phraseKey(words(JUNK.replace('junk', 'junks')))).toBeNull();
+        expect(await phraseKey(words(JUNK.replace('junk', 'test')))).toBeNull();
+        expect(await phraseKey(words(JUNK).slice(1))).toBeNull();
     });
 });
 
 describe('a private key typed in', () =>
 {
-    it('is taken with or without 0x, in either case, and refused when it is not a key', async () =>
+    it('is taken with or without 0x, in either case, and refused when it is not a key', () =>
     {
-        const { privateKeyOf } = await import('../src/features/wallet/lib/browser-wallet.ts');
         const key = 'ac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80';
 
         expect(privateKeyOf(key)).toBe(`0x${ key }`);

@@ -1,19 +1,9 @@
 import { sha256 } from '@noble/hashes/sha2.js';
 
+import { hexOf } from '../../../../../backend/src/contract.ts';
+
 /** How many words the phrase a wallet app shows has: 128 bits of entropy and 4 of checksum. */
 export const PHRASE_WORDS = 12;
-
-/** One word as it is compared: what a person typed, without its case or the spaces round it. */
-const wordOf = (typed: string) => typed.trim().toLowerCase();
-
-/**
- * Splits whatever was typed or pasted into one box into its words, so a whole phrase pasted into
- * the first box fills all twelve.
- */
-export function phraseWords(typed: string)
-{
-    return typed.split(/\s+/u).map(wordOf).filter((word) => word !== '');
-}
 
 /**
  * The browser key a 12-word BIP-39 phrase stands for, or null when the words are not one.
@@ -33,8 +23,10 @@ export async function phraseKey(words: readonly string[]): Promise<string | null
         return null;
     }
 
+    // Each word as it is compared: what a person typed, without its case or the spaces round it.
+    const clean = words.map((typed) => typed.trim().toLowerCase());
     const { english, mnemonicToAccount } = await import('viem/accounts');
-    const indexes = words.map((word) => english.indexOf(wordOf(word)));
+    const indexes = clean.map((word) => english.indexOf(word));
 
     if (indexes.some((index) => index < 0))
     {
@@ -51,7 +43,7 @@ export async function phraseKey(words: readonly string[]): Promise<string | null
         return null;
     }
 
-    const secret = mnemonicToAccount(words.map(wordOf).join(' ')).getHdKey().privateKey;
+    const secret = mnemonicToAccount(clean.join(' ')).getHdKey().privateKey;
 
-    return secret === null ? null : `0x${ Array.from(secret, (byte) => byte.toString(16).padStart(2, '0')).join('') }`;
+    return secret === null ? null : hexOf(secret);
 }

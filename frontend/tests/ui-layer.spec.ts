@@ -9,7 +9,8 @@ import { describe, expect, it } from 'vitest';
  * nothing outside `shared/ui` imports them, or the rule would be broken in a new spelling.
  */
 const COMPOSED = [
-    'features/account/pages/onboarding.page.ts'
+    'features/account/pages/onboarding.page.ts',
+    'features/account/components/connect-dialog.component.ts'
 ];
 
 const SOURCES = import.meta.glob('../src/**/*.ts', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;

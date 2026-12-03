@@ -13,9 +13,10 @@ const GAP = {
 
 /**
  * Pieces one under the other, the full width they are given, a step of the grid apart: a label over
- * its field, a row of buttons stacked on a phone.
+ * its field, a row of buttons stacked on a phone. `columns: 2` lays them two to a row instead, each
+ * half the width: short choices of one kind, like the platforms an app is on.
  */
-export default function Stack(props: { gap: keyof typeof GAP; children: Child })
+export default function Stack(props: { gap: keyof typeof GAP; columns?: 2; children: Child })
 {
-    return componentScope(() => div(['flex w-full flex-col', GAP[props.gap]], props.children));
+    return componentScope(() => div([props.columns === 2 ? 'grid w-full grid-cols-2' : 'flex w-full flex-col', GAP[props.gap]], props.children));
 }

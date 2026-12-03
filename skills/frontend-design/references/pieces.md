@@ -31,7 +31,7 @@ Don't put a screen piece in an app page, or an app piece on a `Screen`: the two 
 | `Chip` | A filter or a small choice that toggles | `selected` (accent), `tone` (a soft colour when not selected), `icon`, `onClick` (only then it is pressable and grows to 44px under a finger) |
 | `FilterBar` | A row of chips choosing one filter | `items`, `value`, `label`, `onChange` |
 | `Segmented` | Two to four views of the same thing, side by side | `items`, `value`, `label`, `block` |
-| `Tabs` | The sections of a page, with an underline | `items`, `value`, `label` |
+| `Tabs` | The sections of a page, with an underline; or, `look: 'box'`, side by side in a sunken well | `items` (each may carry an `icon`, shown alone in the box look), `value`, `label`, `look: 'line' | 'box'` [line] |
 | `TabCount` | The count beside a tab's name | `count` |
 | `LoadMore` | The button under a list that fetches the next page | `label`, `loading`, `icon` |
 | `Pagination` | Numbered pages, or a "more" button | `total`, `size`, `page`, `mode`, `label`, `moreLabel` |
@@ -51,7 +51,7 @@ Segmented or Tabs: `Segmented` switches how one list is shown or filtered and si
 | `Switch` | On or off, applied at once | `checked`, `label`, `description` |
 | `Slider` | A number on a range | `min`, `max`, `step`, `unit`, `ticks`, `valueText` |
 | `ThemePicker` | Dark, light or the system's | `compact`, `block` |
-| `LanguageSwitch` | The interface language | `iconOnly`, `look` |
+| `LanguageSwitch` | The interface language | `iconOnly` |
 
 A switch acts at once; a choice that waits for Save is a `Segmented`, a `Select` or radio rows.
 
@@ -99,6 +99,7 @@ Opened with `useOverlay().open(Component, props, { kind })` from `shared/stores/
 | `Card` | A card on the field surface: one centred column, its pieces `gap-6` apart; a form when given `onSubmit` | `onSubmit` |
 | `Stack` | Pieces one under the other | `gap: 1.5 \| 2 \| 3 \| 4 \| 6` |
 | `Action` | The screen's button | `look: 'primary' \| 'ghost'`, `size: 'md' \| 'lg'` [md], `block`, `submit`, `busy`, `aura` (the silver rim, for the one action the screen leads to), `icon`, `pick` (opens the file chooser) |
+| `PhraseField` | A recovery phrase, one numbered box a word; a pasted phrase fills the boxes | `id`, `legend`, `wordLabel`, `words`, `onChange`, `error`, `onEnter` |
 | `TextField` | A labelled line of text in a large field | `label`, `hint`, `quietLabel`, `icon`, `error`, `type: 'text' \| 'password'`, `maxlength`, `autocomplete`, `onEnter` |
 | `Alert` | A message where the reader is looking | `look: 'line'` (red text under a field), `'box'` (a failure of the whole screen), `'note'` (news that is not a failure); `show`, `center` |
 | `Modal` | A modal over a dimmed page, the browser's own `<dialog>` | `title`, `closeLabel`, `onClose`, `locked` |

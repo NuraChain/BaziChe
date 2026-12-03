@@ -1,0 +1,1317 @@
+{
+  "pack": "Baziche Rummy",
+  "version": "1.0.0",
+  "publicBase": "/board/rummy/",
+  "card": {
+    "width": 204,
+    "height": 288,
+    "transparentCorners": true,
+    "mirroredIndices": true
+  },
+  "atlas": {
+    "width": 2652,
+    "height": 1440,
+    "columns": 13,
+    "rows": 5,
+    "cellWidth": 204,
+    "cellHeight": 288,
+    "origin": "top-left",
+    "order": "row-major",
+    "gutter": 0,
+    "emptyCells": 11
+  },
+  "suits": {
+    "spades": {
+      "labelFa": "پیک",
+      "color": "black"
+    },
+    "hearts": {
+      "labelFa": "دل",
+      "color": "red"
+    },
+    "diamonds": {
+      "labelFa": "خشت",
+      "color": "red"
+    },
+    "clubs": {
+      "labelFa": "گشنیز",
+      "color": "black"
+    }
+  },
+  "faces": [
+    {
+      "id": "spades-a",
+      "labelFa": "آس پیک",
+      "suit": "spades",
+      "rank": "A",
+      "color": "black",
+      "kind": "ace",
+      "optional": false,
+      "column": 0,
+      "row": 0,
+      "rect": [
+        0,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-2",
+      "labelFa": "۲ پیک",
+      "suit": "spades",
+      "rank": "2",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 1,
+      "row": 0,
+      "rect": [
+        204,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-3",
+      "labelFa": "۳ پیک",
+      "suit": "spades",
+      "rank": "3",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 2,
+      "row": 0,
+      "rect": [
+        408,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-4",
+      "labelFa": "۴ پیک",
+      "suit": "spades",
+      "rank": "4",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 3,
+      "row": 0,
+      "rect": [
+        612,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-5",
+      "labelFa": "۵ پیک",
+      "suit": "spades",
+      "rank": "5",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 4,
+      "row": 0,
+      "rect": [
+        816,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-6",
+      "labelFa": "۶ پیک",
+      "suit": "spades",
+      "rank": "6",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 5,
+      "row": 0,
+      "rect": [
+        1020,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-7",
+      "labelFa": "۷ پیک",
+      "suit": "spades",
+      "rank": "7",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 6,
+      "row": 0,
+      "rect": [
+        1224,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-8",
+      "labelFa": "۸ پیک",
+      "suit": "spades",
+      "rank": "8",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 7,
+      "row": 0,
+      "rect": [
+        1428,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-9",
+      "labelFa": "۹ پیک",
+      "suit": "spades",
+      "rank": "9",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 8,
+      "row": 0,
+      "rect": [
+        1632,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-10",
+      "labelFa": "۱۰ پیک",
+      "suit": "spades",
+      "rank": "10",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 9,
+      "row": 0,
+      "rect": [
+        1836,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-j",
+      "labelFa": "سرباز پیک",
+      "suit": "spades",
+      "rank": "J",
+      "color": "black",
+      "kind": "court",
+      "optional": false,
+      "column": 10,
+      "row": 0,
+      "rect": [
+        2040,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-q",
+      "labelFa": "بی‌بی پیک",
+      "suit": "spades",
+      "rank": "Q",
+      "color": "black",
+      "kind": "court",
+      "optional": false,
+      "column": 11,
+      "row": 0,
+      "rect": [
+        2244,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "spades-k",
+      "labelFa": "شاه پیک",
+      "suit": "spades",
+      "rank": "K",
+      "color": "black",
+      "kind": "court",
+      "optional": false,
+      "column": 12,
+      "row": 0,
+      "rect": [
+        2448,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-a",
+      "labelFa": "آس دل",
+      "suit": "hearts",
+      "rank": "A",
+      "color": "red",
+      "kind": "ace",
+      "optional": false,
+      "column": 0,
+      "row": 1,
+      "rect": [
+        0,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-2",
+      "labelFa": "۲ دل",
+      "suit": "hearts",
+      "rank": "2",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 1,
+      "row": 1,
+      "rect": [
+        204,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-3",
+      "labelFa": "۳ دل",
+      "suit": "hearts",
+      "rank": "3",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 2,
+      "row": 1,
+      "rect": [
+        408,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-4",
+      "labelFa": "۴ دل",
+      "suit": "hearts",
+      "rank": "4",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 3,
+      "row": 1,
+      "rect": [
+        612,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-5",
+      "labelFa": "۵ دل",
+      "suit": "hearts",
+      "rank": "5",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 4,
+      "row": 1,
+      "rect": [
+        816,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-6",
+      "labelFa": "۶ دل",
+      "suit": "hearts",
+      "rank": "6",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 5,
+      "row": 1,
+      "rect": [
+        1020,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-7",
+      "labelFa": "۷ دل",
+      "suit": "hearts",
+      "rank": "7",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 6,
+      "row": 1,
+      "rect": [
+        1224,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-8",
+      "labelFa": "۸ دل",
+      "suit": "hearts",
+      "rank": "8",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 7,
+      "row": 1,
+      "rect": [
+        1428,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-9",
+      "labelFa": "۹ دل",
+      "suit": "hearts",
+      "rank": "9",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 8,
+      "row": 1,
+      "rect": [
+        1632,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-10",
+      "labelFa": "۱۰ دل",
+      "suit": "hearts",
+      "rank": "10",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 9,
+      "row": 1,
+      "rect": [
+        1836,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-j",
+      "labelFa": "سرباز دل",
+      "suit": "hearts",
+      "rank": "J",
+      "color": "red",
+      "kind": "court",
+      "optional": false,
+      "column": 10,
+      "row": 1,
+      "rect": [
+        2040,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-q",
+      "labelFa": "بی‌بی دل",
+      "suit": "hearts",
+      "rank": "Q",
+      "color": "red",
+      "kind": "court",
+      "optional": false,
+      "column": 11,
+      "row": 1,
+      "rect": [
+        2244,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "hearts-k",
+      "labelFa": "شاه دل",
+      "suit": "hearts",
+      "rank": "K",
+      "color": "red",
+      "kind": "court",
+      "optional": false,
+      "column": 12,
+      "row": 1,
+      "rect": [
+        2448,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-a",
+      "labelFa": "آس خشت",
+      "suit": "diamonds",
+      "rank": "A",
+      "color": "red",
+      "kind": "ace",
+      "optional": false,
+      "column": 0,
+      "row": 2,
+      "rect": [
+        0,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-2",
+      "labelFa": "۲ خشت",
+      "suit": "diamonds",
+      "rank": "2",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 1,
+      "row": 2,
+      "rect": [
+        204,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-3",
+      "labelFa": "۳ خشت",
+      "suit": "diamonds",
+      "rank": "3",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 2,
+      "row": 2,
+      "rect": [
+        408,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-4",
+      "labelFa": "۴ خشت",
+      "suit": "diamonds",
+      "rank": "4",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 3,
+      "row": 2,
+      "rect": [
+        612,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-5",
+      "labelFa": "۵ خشت",
+      "suit": "diamonds",
+      "rank": "5",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 4,
+      "row": 2,
+      "rect": [
+        816,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-6",
+      "labelFa": "۶ خشت",
+      "suit": "diamonds",
+      "rank": "6",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 5,
+      "row": 2,
+      "rect": [
+        1020,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-7",
+      "labelFa": "۷ خشت",
+      "suit": "diamonds",
+      "rank": "7",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 6,
+      "row": 2,
+      "rect": [
+        1224,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-8",
+      "labelFa": "۸ خشت",
+      "suit": "diamonds",
+      "rank": "8",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 7,
+      "row": 2,
+      "rect": [
+        1428,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-9",
+      "labelFa": "۹ خشت",
+      "suit": "diamonds",
+      "rank": "9",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 8,
+      "row": 2,
+      "rect": [
+        1632,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-10",
+      "labelFa": "۱۰ خشت",
+      "suit": "diamonds",
+      "rank": "10",
+      "color": "red",
+      "kind": "number",
+      "optional": false,
+      "column": 9,
+      "row": 2,
+      "rect": [
+        1836,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-j",
+      "labelFa": "سرباز خشت",
+      "suit": "diamonds",
+      "rank": "J",
+      "color": "red",
+      "kind": "court",
+      "optional": false,
+      "column": 10,
+      "row": 2,
+      "rect": [
+        2040,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-q",
+      "labelFa": "بی‌بی خشت",
+      "suit": "diamonds",
+      "rank": "Q",
+      "color": "red",
+      "kind": "court",
+      "optional": false,
+      "column": 11,
+      "row": 2,
+      "rect": [
+        2244,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "diamonds-k",
+      "labelFa": "شاه خشت",
+      "suit": "diamonds",
+      "rank": "K",
+      "color": "red",
+      "kind": "court",
+      "optional": false,
+      "column": 12,
+      "row": 2,
+      "rect": [
+        2448,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-a",
+      "labelFa": "آس گشنیز",
+      "suit": "clubs",
+      "rank": "A",
+      "color": "black",
+      "kind": "ace",
+      "optional": false,
+      "column": 0,
+      "row": 3,
+      "rect": [
+        0,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-2",
+      "labelFa": "۲ گشنیز",
+      "suit": "clubs",
+      "rank": "2",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 1,
+      "row": 3,
+      "rect": [
+        204,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-3",
+      "labelFa": "۳ گشنیز",
+      "suit": "clubs",
+      "rank": "3",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 2,
+      "row": 3,
+      "rect": [
+        408,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-4",
+      "labelFa": "۴ گشنیز",
+      "suit": "clubs",
+      "rank": "4",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 3,
+      "row": 3,
+      "rect": [
+        612,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-5",
+      "labelFa": "۵ گشنیز",
+      "suit": "clubs",
+      "rank": "5",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 4,
+      "row": 3,
+      "rect": [
+        816,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-6",
+      "labelFa": "۶ گشنیز",
+      "suit": "clubs",
+      "rank": "6",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 5,
+      "row": 3,
+      "rect": [
+        1020,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-7",
+      "labelFa": "۷ گشنیز",
+      "suit": "clubs",
+      "rank": "7",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 6,
+      "row": 3,
+      "rect": [
+        1224,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-8",
+      "labelFa": "۸ گشنیز",
+      "suit": "clubs",
+      "rank": "8",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 7,
+      "row": 3,
+      "rect": [
+        1428,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-9",
+      "labelFa": "۹ گشنیز",
+      "suit": "clubs",
+      "rank": "9",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 8,
+      "row": 3,
+      "rect": [
+        1632,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-10",
+      "labelFa": "۱۰ گشنیز",
+      "suit": "clubs",
+      "rank": "10",
+      "color": "black",
+      "kind": "number",
+      "optional": false,
+      "column": 9,
+      "row": 3,
+      "rect": [
+        1836,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-j",
+      "labelFa": "سرباز گشنیز",
+      "suit": "clubs",
+      "rank": "J",
+      "color": "black",
+      "kind": "court",
+      "optional": false,
+      "column": 10,
+      "row": 3,
+      "rect": [
+        2040,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-q",
+      "labelFa": "بی‌بی گشنیز",
+      "suit": "clubs",
+      "rank": "Q",
+      "color": "black",
+      "kind": "court",
+      "optional": false,
+      "column": 11,
+      "row": 3,
+      "rect": [
+        2244,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "clubs-k",
+      "labelFa": "شاه گشنیز",
+      "suit": "clubs",
+      "rank": "K",
+      "color": "black",
+      "kind": "court",
+      "optional": false,
+      "column": 12,
+      "row": 3,
+      "rect": [
+        2448,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "joker-red",
+      "labelFa": "جوکر قرمز",
+      "suit": null,
+      "rank": null,
+      "color": "red",
+      "kind": "joker",
+      "optional": true,
+      "column": 0,
+      "row": 4,
+      "rect": [
+        0,
+        1152,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "joker-black",
+      "labelFa": "جوکر سیاه",
+      "suit": null,
+      "rank": null,
+      "color": "black",
+      "kind": "joker",
+      "optional": true,
+      "column": 1,
+      "row": 4,
+      "rect": [
+        204,
+        1152,
+        204,
+        288
+      ]
+    }
+  ],
+  "themes": {
+    "cypress": {
+      "labelFa": "سرو",
+      "edition": "free",
+      "cards": {
+        "spades-a": "/board/rummy/cypress/cards/spades-a.svg",
+        "spades-2": "/board/rummy/cypress/cards/spades-2.svg",
+        "spades-3": "/board/rummy/cypress/cards/spades-3.svg",
+        "spades-4": "/board/rummy/cypress/cards/spades-4.svg",
+        "spades-5": "/board/rummy/cypress/cards/spades-5.svg",
+        "spades-6": "/board/rummy/cypress/cards/spades-6.svg",
+        "spades-7": "/board/rummy/cypress/cards/spades-7.svg",
+        "spades-8": "/board/rummy/cypress/cards/spades-8.svg",
+        "spades-9": "/board/rummy/cypress/cards/spades-9.svg",
+        "spades-10": "/board/rummy/cypress/cards/spades-10.svg",
+        "spades-j": "/board/rummy/cypress/cards/spades-j.svg",
+        "spades-q": "/board/rummy/cypress/cards/spades-q.svg",
+        "spades-k": "/board/rummy/cypress/cards/spades-k.svg",
+        "hearts-a": "/board/rummy/cypress/cards/hearts-a.svg",
+        "hearts-2": "/board/rummy/cypress/cards/hearts-2.svg",
+        "hearts-3": "/board/rummy/cypress/cards/hearts-3.svg",
+        "hearts-4": "/board/rummy/cypress/cards/hearts-4.svg",
+        "hearts-5": "/board/rummy/cypress/cards/hearts-5.svg",
+        "hearts-6": "/board/rummy/cypress/cards/hearts-6.svg",
+        "hearts-7": "/board/rummy/cypress/cards/hearts-7.svg",
+        "hearts-8": "/board/rummy/cypress/cards/hearts-8.svg",
+        "hearts-9": "/board/rummy/cypress/cards/hearts-9.svg",
+        "hearts-10": "/board/rummy/cypress/cards/hearts-10.svg",
+        "hearts-j": "/board/rummy/cypress/cards/hearts-j.svg",
+        "hearts-q": "/board/rummy/cypress/cards/hearts-q.svg",
+        "hearts-k": "/board/rummy/cypress/cards/hearts-k.svg",
+        "diamonds-a": "/board/rummy/cypress/cards/diamonds-a.svg",
+        "diamonds-2": "/board/rummy/cypress/cards/diamonds-2.svg",
+        "diamonds-3": "/board/rummy/cypress/cards/diamonds-3.svg",
+        "diamonds-4": "/board/rummy/cypress/cards/diamonds-4.svg",
+        "diamonds-5": "/board/rummy/cypress/cards/diamonds-5.svg",
+        "diamonds-6": "/board/rummy/cypress/cards/diamonds-6.svg",
+        "diamonds-7": "/board/rummy/cypress/cards/diamonds-7.svg",
+        "diamonds-8": "/board/rummy/cypress/cards/diamonds-8.svg",
+        "diamonds-9": "/board/rummy/cypress/cards/diamonds-9.svg",
+        "diamonds-10": "/board/rummy/cypress/cards/diamonds-10.svg",
+        "diamonds-j": "/board/rummy/cypress/cards/diamonds-j.svg",
+        "diamonds-q": "/board/rummy/cypress/cards/diamonds-q.svg",
+        "diamonds-k": "/board/rummy/cypress/cards/diamonds-k.svg",
+        "clubs-a": "/board/rummy/cypress/cards/clubs-a.svg",
+        "clubs-2": "/board/rummy/cypress/cards/clubs-2.svg",
+        "clubs-3": "/board/rummy/cypress/cards/clubs-3.svg",
+        "clubs-4": "/board/rummy/cypress/cards/clubs-4.svg",
+        "clubs-5": "/board/rummy/cypress/cards/clubs-5.svg",
+        "clubs-6": "/board/rummy/cypress/cards/clubs-6.svg",
+        "clubs-7": "/board/rummy/cypress/cards/clubs-7.svg",
+        "clubs-8": "/board/rummy/cypress/cards/clubs-8.svg",
+        "clubs-9": "/board/rummy/cypress/cards/clubs-9.svg",
+        "clubs-10": "/board/rummy/cypress/cards/clubs-10.svg",
+        "clubs-j": "/board/rummy/cypress/cards/clubs-j.svg",
+        "clubs-q": "/board/rummy/cypress/cards/clubs-q.svg",
+        "clubs-k": "/board/rummy/cypress/cards/clubs-k.svg",
+        "joker-red": "/board/rummy/cypress/cards/joker-red.svg",
+        "joker-black": "/board/rummy/cypress/cards/joker-black.svg"
+      },
+      "back": "/board/rummy/cypress/card-back.svg",
+      "atlasSvg": "/board/rummy/cypress/deck.svg",
+      "atlasPng": "/board/rummy/cypress/deck.png",
+      "table": {
+        "wide": {
+          "src": "/board/rummy/cypress/table-wide.webp",
+          "width": 1600,
+          "height": 1000
+        },
+        "tall": {
+          "src": "/board/rummy/cypress/table-tall.webp",
+          "width": 1000,
+          "height": 1200
+        }
+      },
+      "start": {
+        "wide": {
+          "src": "/board/rummy/cypress/start-wide.webp",
+          "width": 1600,
+          "height": 1000
+        },
+        "phone": {
+          "src": "/board/rummy/cypress/start-phone.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        "fan": {
+          "src": "/board/rummy/cypress/start-fan.webp",
+          "width": 1220,
+          "height": 899
+        }
+      }
+    },
+    "toranj": {
+      "labelFa": "ترنج",
+      "edition": "premium",
+      "cards": {
+        "spades-a": "/board/rummy/toranj/cards/spades-a.svg",
+        "spades-2": "/board/rummy/toranj/cards/spades-2.svg",
+        "spades-3": "/board/rummy/toranj/cards/spades-3.svg",
+        "spades-4": "/board/rummy/toranj/cards/spades-4.svg",
+        "spades-5": "/board/rummy/toranj/cards/spades-5.svg",
+        "spades-6": "/board/rummy/toranj/cards/spades-6.svg",
+        "spades-7": "/board/rummy/toranj/cards/spades-7.svg",
+        "spades-8": "/board/rummy/toranj/cards/spades-8.svg",
+        "spades-9": "/board/rummy/toranj/cards/spades-9.svg",
+        "spades-10": "/board/rummy/toranj/cards/spades-10.svg",
+        "spades-j": "/board/rummy/toranj/cards/spades-j.svg",
+        "spades-q": "/board/rummy/toranj/cards/spades-q.svg",
+        "spades-k": "/board/rummy/toranj/cards/spades-k.svg",
+        "hearts-a": "/board/rummy/toranj/cards/hearts-a.svg",
+        "hearts-2": "/board/rummy/toranj/cards/hearts-2.svg",
+        "hearts-3": "/board/rummy/toranj/cards/hearts-3.svg",
+        "hearts-4": "/board/rummy/toranj/cards/hearts-4.svg",
+        "hearts-5": "/board/rummy/toranj/cards/hearts-5.svg",
+        "hearts-6": "/board/rummy/toranj/cards/hearts-6.svg",
+        "hearts-7": "/board/rummy/toranj/cards/hearts-7.svg",
+        "hearts-8": "/board/rummy/toranj/cards/hearts-8.svg",
+        "hearts-9": "/board/rummy/toranj/cards/hearts-9.svg",
+        "hearts-10": "/board/rummy/toranj/cards/hearts-10.svg",
+        "hearts-j": "/board/rummy/toranj/cards/hearts-j.svg",
+        "hearts-q": "/board/rummy/toranj/cards/hearts-q.svg",
+        "hearts-k": "/board/rummy/toranj/cards/hearts-k.svg",
+        "diamonds-a": "/board/rummy/toranj/cards/diamonds-a.svg",
+        "diamonds-2": "/board/rummy/toranj/cards/diamonds-2.svg",
+        "diamonds-3": "/board/rummy/toranj/cards/diamonds-3.svg",
+        "diamonds-4": "/board/rummy/toranj/cards/diamonds-4.svg",
+        "diamonds-5": "/board/rummy/toranj/cards/diamonds-5.svg",
+        "diamonds-6": "/board/rummy/toranj/cards/diamonds-6.svg",
+        "diamonds-7": "/board/rummy/toranj/cards/diamonds-7.svg",
+        "diamonds-8": "/board/rummy/toranj/cards/diamonds-8.svg",
+        "diamonds-9": "/board/rummy/toranj/cards/diamonds-9.svg",
+        "diamonds-10": "/board/rummy/toranj/cards/diamonds-10.svg",
+        "diamonds-j": "/board/rummy/toranj/cards/diamonds-j.svg",
+        "diamonds-q": "/board/rummy/toranj/cards/diamonds-q.svg",
+        "diamonds-k": "/board/rummy/toranj/cards/diamonds-k.svg",
+        "clubs-a": "/board/rummy/toranj/cards/clubs-a.svg",
+        "clubs-2": "/board/rummy/toranj/cards/clubs-2.svg",
+        "clubs-3": "/board/rummy/toranj/cards/clubs-3.svg",
+        "clubs-4": "/board/rummy/toranj/cards/clubs-4.svg",
+        "clubs-5": "/board/rummy/toranj/cards/clubs-5.svg",
+        "clubs-6": "/board/rummy/toranj/cards/clubs-6.svg",
+        "clubs-7": "/board/rummy/toranj/cards/clubs-7.svg",
+        "clubs-8": "/board/rummy/toranj/cards/clubs-8.svg",
+        "clubs-9": "/board/rummy/toranj/cards/clubs-9.svg",
+        "clubs-10": "/board/rummy/toranj/cards/clubs-10.svg",
+        "clubs-j": "/board/rummy/toranj/cards/clubs-j.svg",
+        "clubs-q": "/board/rummy/toranj/cards/clubs-q.svg",
+        "clubs-k": "/board/rummy/toranj/cards/clubs-k.svg",
+        "joker-red": "/board/rummy/toranj/cards/joker-red.svg",
+        "joker-black": "/board/rummy/toranj/cards/joker-black.svg"
+      },
+      "back": "/board/rummy/toranj/card-back.svg",
+      "atlasSvg": "/board/rummy/toranj/deck.svg",
+      "atlasPng": "/board/rummy/toranj/deck.png",
+      "table": {
+        "wide": {
+          "src": "/board/rummy/toranj/table-wide.webp",
+          "width": 1600,
+          "height": 1000
+        },
+        "tall": {
+          "src": "/board/rummy/toranj/table-tall.webp",
+          "width": 1000,
+          "height": 1200
+        }
+      },
+      "start": {
+        "wide": {
+          "src": "/board/rummy/toranj/start-wide.webp",
+          "width": 1600,
+          "height": 1000
+        },
+        "phone": {
+          "src": "/board/rummy/toranj/start-phone.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        "fan": {
+          "src": "/board/rummy/toranj/start-fan.webp",
+          "width": 1220,
+          "height": 899
+        }
+      }
+    }
+  },
+  "start": {
+    "emblem": "/board/rummy/start/emblem.svg",
+    "wordmark": "/board/rummy/start/wordmark.svg",
+    "iconSvg": "/board/rummy/start/game-icon.svg",
+    "iconPng": "/board/rummy/start/game-icon-512.png",
+    "coverSafeAreas": {
+      "unit": "fractional [left,top,width,height] from top-left",
+      "wide": [
+        0.08,
+        0.62,
+        0.27,
+        0.2
+      ],
+      "phone": [
+        0.16,
+        0.78,
+        0.68,
+        0.12
+      ]
+    }
+  },
+  "ui": {
+    "card-meld-ready": "/board/rummy/ui/card-meld-ready.svg",
+    "card-selected": "/board/rummy/ui/card-selected.svg",
+    "discard-slot": "/board/rummy/ui/discard-slot.svg",
+    "meld-run": "/board/rummy/ui/meld-run.svg",
+    "meld-set": "/board/rummy/ui/meld-set.svg",
+    "meld-zone": "/board/rummy/ui/meld-zone.svg",
+    "seat-active": "/board/rummy/ui/seat-active.svg",
+    "seat-idle": "/board/rummy/ui/seat-idle.svg",
+    "stock-slot": "/board/rummy/ui/stock-slot.svg",
+    "suit-clubs": "/board/rummy/ui/suit-clubs.svg",
+    "suit-diamonds": "/board/rummy/ui/suit-diamonds.svg",
+    "suit-hearts": "/board/rummy/ui/suit-hearts.svg",
+    "suit-spades": "/board/rummy/ui/suit-spades.svg"
+  },
+  "effects": {
+    "draw": {
+      "src": "/board/rummy/fx/draw.png",
+      "still": "/board/rummy/fx/draw-still.png",
+      "stillFrame": 5,
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "fps": 30,
+      "durationMs": 400,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "origin": "top-left",
+      "order": "row-major",
+      "blend": "source-over"
+    },
+    "discard": {
+      "src": "/board/rummy/fx/discard.png",
+      "still": "/board/rummy/fx/discard-still.png",
+      "stillFrame": 5,
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "fps": 30,
+      "durationMs": 400,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "origin": "top-left",
+      "order": "row-major",
+      "blend": "source-over"
+    },
+    "meld-run": {
+      "src": "/board/rummy/fx/meld-run.png",
+      "still": "/board/rummy/fx/meld-run-still.png",
+      "stillFrame": 7,
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 24,
+      "durationMs": 667,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "origin": "top-left",
+      "order": "row-major",
+      "blend": "source-over"
+    },
+    "meld-set": {
+      "src": "/board/rummy/fx/meld-set.png",
+      "still": "/board/rummy/fx/meld-set-still.png",
+      "stillFrame": 7,
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 24,
+      "durationMs": 667,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "origin": "top-left",
+      "order": "row-major",
+      "blend": "source-over"
+    },
+    "turn": {
+      "src": "/board/rummy/fx/turn.png",
+      "still": "/board/rummy/fx/turn-still.png",
+      "stillFrame": 3,
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "fps": 16,
+      "durationMs": 1000,
+      "loop": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "origin": "top-left",
+      "order": "row-major",
+      "blend": "source-over"
+    },
+    "round-win": {
+      "src": "/board/rummy/fx/round-win.png",
+      "still": "/board/rummy/fx/round-win-still.png",
+      "stillFrame": 8,
+      "frames": 18,
+      "columns": 6,
+      "rows": 3,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 24,
+      "durationMs": 750,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "origin": "top-left",
+      "order": "row-major",
+      "blend": "source-over"
+    }
+  },
+  "meldExamples": {
+    "run": [
+      "hearts-7",
+      "hearts-8",
+      "hearts-9"
+    ],
+    "set": [
+      "spades-8",
+      "hearts-8",
+      "clubs-8"
+    ]
+  }
+}

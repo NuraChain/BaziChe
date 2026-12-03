@@ -62,7 +62,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.import': 'वॉलेट फ़ाइल इम्पोर्ट करें',
     'browserWallet.importLead': 'अपनी निर्यात की हुई खाता फ़ाइल चुनें, फिर उसका पासवर्ड लिखें।',
     'browserWallet.importReplaces': 'यह इस ब्राउज़र के वॉलेट की जगह ले लेगा। उसे रखना है तो पहले एक्सपोर्ट कर लें।',
-    'browserWallet.file': 'वॉलेट फ़ाइल',
+    'browserWallet.file': 'खाते की फ़ाइल (.zip)',
     'browserWallet.fileChoose': 'फ़ाइल चुनें',
     'browserWallet.fileOf': 'वॉलेट {address}',
     'browserWallet.password': 'पासवर्ड',

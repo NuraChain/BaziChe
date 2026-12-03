@@ -62,7 +62,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.import': 'Импортировать файл кошелька',
     'browserWallet.importLead': 'Выберите экспортированный файл аккаунта и введите его пароль.',
     'browserWallet.importReplaces': 'Это заменит кошелёк в этом браузере. Если хотите его сохранить, сначала экспортируйте.',
-    'browserWallet.file': 'Файл кошелька',
+    'browserWallet.file': 'Файл аккаунта (.zip)',
     'browserWallet.fileChoose': 'Выбрать файл',
     'browserWallet.fileOf': 'Кошелёк {address}',
     'browserWallet.password': 'Пароль',

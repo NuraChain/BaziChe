@@ -62,7 +62,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.import': 'Importar um arquivo de carteira',
     'browserWallet.importLead': 'Escolha o arquivo de conta que você exportou e digite a senha dele.',
     'browserWallet.importReplaces': 'Isso substitui a carteira deste navegador. Exporte-a antes se quiser mantê-la.',
-    'browserWallet.file': 'Arquivo da carteira',
+    'browserWallet.file': 'Arquivo da conta (.zip)',
     'browserWallet.fileChoose': 'Escolher arquivo',
     'browserWallet.fileOf': 'Carteira {address}',
     'browserWallet.password': 'Senha',

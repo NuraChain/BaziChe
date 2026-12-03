@@ -4,6 +4,7 @@ import { keccak_256 } from '@noble/hashes/sha3.js';
 import { bytesOf, hexOf } from '../../../../../backend/src/contract.ts';
 import { fromBase64Url, toBase64Url } from '../../../shared/crypto/device-id.ts';
 import { forget, remember } from '../../../shared/lib/storage.ts';
+import { isZip, unzip, zipOne } from '../../../shared/lib/zip.ts';
 import { ApiError, client } from '../../../shared/api/api.ts';
 import { NURA_CHAIN } from '../data/chain.ts';
 import { chainHex, type Eip1193Provider } from './wallet.ts';
@@ -448,8 +449,37 @@ export async function openWalletFile(text: string, password: string)
     return secret;
 }
 
-/** A file name a person can find again: the product, the word wallet, and the address's end. */
+/** What the account file's archive calls the wallet file inside it. */
+const ARCHIVED = 'baziche-wallet.json';
+
+/** A file name a person can find again: the product, the word account, and the address's end. */
 export function walletFileName(secret: string)
 {
-    return `baziche-wallet-${ browserAddress(secret).slice(-6) }.json`;
+    return `baziche-account-${ browserAddress(secret).slice(-6) }.zip`;
+}
+
+/**
+ * The account file a person downloads: a ZIP holding the sealed wallet file, so it travels as one
+ * archive, the way a person expects a backup to.
+ */
+export async function sealAccountFile(secret: string, password: string)
+{
+    return zipOne(ARCHIVED, new TextEncoder().encode(await sealWalletFile(secret, password)));
+}
+
+/**
+ * The sealed wallet file's text from what a person chose: the one JSON file in an account file's
+ * archive, or a wallet file exported before the archive, as it is. Empty for anything else, which
+ * `walletFileAddress` then refuses.
+ */
+export async function walletFileText(chosen: Uint8Array)
+{
+    if (!isZip(chosen))
+    {
+        return new TextDecoder().decode(chosen);
+    }
+
+    const inside = (await unzip(chosen))?.filter((file) => file.name.toLowerCase().endsWith('.json')) ?? [];
+
+    return inside.length === 1 ? new TextDecoder().decode(inside[0]!.data) : '';
 }

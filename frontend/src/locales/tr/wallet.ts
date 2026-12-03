@@ -62,7 +62,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.import': 'Cüzdan dosyası içe aktar',
     'browserWallet.importLead': 'Dışa aktardığın hesap dosyasını seç, ardından parolasını yaz.',
     'browserWallet.importReplaces': 'Bu, bu tarayıcıdaki cüzdanın yerini alır. Saklamak istiyorsan önce onu dışa aktar.',
-    'browserWallet.file': 'Cüzdan dosyası',
+    'browserWallet.file': 'Hesap dosyası (.zip)',
     'browserWallet.fileChoose': 'Dosya seç',
     'browserWallet.fileOf': 'Cüzdan {address}',
     'browserWallet.password': 'Parola',

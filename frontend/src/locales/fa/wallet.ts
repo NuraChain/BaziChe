@@ -62,7 +62,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.import': 'وارد کردن فایل کیف پول',
     'browserWallet.importLead': 'فایل حسابی را که خروجی گرفته‌اید انتخاب کنید و رمزش را بنویسید.',
     'browserWallet.importReplaces': 'این کار کیف پول فعلی این مرورگر را جایگزین می‌کند. اگر می‌خواهید نگهش دارید، اول از آن خروجی بگیرید.',
-    'browserWallet.file': 'فایل کیف پول',
+    'browserWallet.file': 'فایل حساب (.zip)',
     'browserWallet.fileChoose': 'انتخاب فایل',
     'browserWallet.fileOf': 'کیف پول {address}',
     'browserWallet.password': 'رمز',

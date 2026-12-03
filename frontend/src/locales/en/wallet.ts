@@ -59,7 +59,7 @@ export const wallet = {
     'browserWallet.import': 'Import a wallet file',
     'browserWallet.importLead': 'Choose the account file you exported, then type its password.',
     'browserWallet.importReplaces': 'This replaces the wallet in this browser. Export that one first if you want to keep it.',
-    'browserWallet.file': 'Wallet file',
+    'browserWallet.file': 'Account file (.zip)',
     'browserWallet.fileChoose': 'Choose file',
     'browserWallet.fileOf': 'Wallet {address}',
     'browserWallet.password': 'Password',

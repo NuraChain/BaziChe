@@ -13,13 +13,17 @@ import {
     heldBrowserKey,
     isBrowserWallet,
     openWalletFile,
+    sealAccountFile,
     sealWalletFile,
+    walletFileName,
+    walletFileText,
     signWithKey
 } from '../src/features/wallet/lib/browser-wallet.ts';
 import { ApiError } from '../src/shared/api/api.ts';
 import { NURA_CHAIN } from '../src/features/wallet/data/chain.ts';
 import { chainHex, failureOf, personalSign, sendTransaction, signTypedData } from '../src/features/wallet/lib/wallet.ts';
 import { memoryStorage } from './memory-storage.ts';
+import { isZip, unzip, zipOne } from '../src/shared/lib/zip.ts';
 
 /** The server's `/wallet` relay; the browser wallet reaches the chain through nothing else. */
 const relay = vi.hoisted(() => ({ prepare: vi.fn(), send: vi.fn(), receipt: vi.fn() }));
@@ -172,6 +176,27 @@ describe('the browser wallet', () =>
 
 describe('the wallet file', () =>
 {
+    it('travels as a zip account file named for its address, and opens from it with its password', async () =>
+    {
+        const archive = await sealAccountFile(SECRET, 'correct horse');
+        const inside = await unzip(archive);
+        const text = await walletFileText(archive);
+
+        expect(isZip(archive)).toBe(true);
+        expect(inside?.map((file) => file.name)).toEqual(['baziche-wallet.json']);
+        expect(walletFileName(SECRET)).toBe(`baziche-account-${ browserAddress(SECRET).slice(-6) }.zip`);
+        expect(walletFileAddress(text)).toBe(browserAddress(SECRET));
+        await expect(openWalletFile(text, 'correct horse')).resolves.toBe(SECRET);
+    }, 30_000);
+
+    it('still reads a wallet file exported before the archive, and nothing from an archive without one', async () =>
+    {
+        const file = await sealWalletFile(SECRET, 'correct horse');
+
+        expect(await walletFileText(new TextEncoder().encode(file))).toBe(file);
+        expect(await walletFileText(zipOne('photo.png', new Uint8Array([1, 2, 3])))).toBe('');
+    }, 30_000);
+
     it('opens with its password and gives back the same key', async () =>
     {
         const file = await sealWalletFile(SECRET, 'correct horse');

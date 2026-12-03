@@ -1,7 +1,7 @@
 import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
-import { browserAddress, walletFileName, heldBrowserKey, sealWalletFile } from '../lib/browser-wallet.ts';
+import { browserAddress, walletFileName, heldBrowserKey, sealAccountFile } from '../lib/browser-wallet.ts';
 import { leaveReach } from '../../notifications/lib/push.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
@@ -75,7 +75,7 @@ export default function WalletFileExport()
 
             try
             {
-                const file = new Blob([await sealWalletFile(held()!, password())], { type: 'application/json' });
+                const file = new Blob([await sealAccountFile(held()!, password()) as Uint8Array<ArrayBuffer>], { type: 'application/zip' });
                 const link = document.createElement('a');
 
                 link.href = URL.createObjectURL(file);

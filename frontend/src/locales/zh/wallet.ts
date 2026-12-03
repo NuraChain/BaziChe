@@ -62,7 +62,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.import': '导入钱包文件',
     'browserWallet.importLead': '选择你导出的账户文件，然后输入它的密码。',
     'browserWallet.importReplaces': '这将替换此浏览器中的钱包。如需保留，请先导出。',
-    'browserWallet.file': '钱包文件',
+    'browserWallet.file': '账户文件（.zip）',
     'browserWallet.fileChoose': '选择文件',
     'browserWallet.fileOf': '钱包 {address}',
     'browserWallet.password': '密码',

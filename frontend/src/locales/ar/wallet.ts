@@ -62,7 +62,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.import': 'استيراد ملف محفظة',
     'browserWallet.importLead': 'اختر ملف الحساب الذي صدّرته، ثم اكتب كلمة مروره.',
     'browserWallet.importReplaces': 'سيحلّ هذا محل المحفظة الموجودة في هذا المتصفح. صدّرها أولًا إن أردت الاحتفاظ بها.',
-    'browserWallet.file': 'ملف المحفظة',
+    'browserWallet.file': 'ملف الحساب (.zip)',
     'browserWallet.fileChoose': 'اختر ملفًا',
     'browserWallet.fileOf': 'المحفظة {address}',
     'browserWallet.password': 'كلمة المرور',

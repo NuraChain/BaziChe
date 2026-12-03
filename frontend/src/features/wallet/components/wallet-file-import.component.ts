@@ -1,6 +1,6 @@
 import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import { WalletFileError, walletFileAddress, openWalletFile } from '../lib/browser-wallet.ts';
+import { WalletFileError, walletFileAddress, walletFileText, openWalletFile } from '../lib/browser-wallet.ts';
 import { shortAddress } from '../lib/wallet.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
@@ -8,11 +8,11 @@ import Button from '../../../shared/ui/button.ts';
 import Field from '../../../shared/ui/field.ts';
 import Input from '../../../shared/ui/input.ts';
 
-/** A wallet file is a few hundred bytes; anything far bigger is not one, and is not read. */
+/** An account file is a few hundred bytes, zipped or not; anything far bigger is not one, and is not read. */
 const FILE_MOST = 16 * 1024;
 
 /**
- * Takes a wallet file back: the file `sealWalletFile` wrote, and the password that locks it.
+ * Takes an account file back: the archive `sealAccountFile` wrote (or a wallet file from before it), and the password that locks it.
  *
  * The file is read and its address shown before the password is asked for, so somebody holding
  * three files can see which one they chose. The key it opens goes to `onOpened` and nowhere else;
@@ -46,7 +46,7 @@ export default function WalletFileImport(props: { idPrefix: string; onOpened: (s
                 return;
             }
 
-            const read = file.size > FILE_MOST ? '' : await file.text().catch(() => '');
+            const read = file.size > FILE_MOST ? '' : await file.arrayBuffer().then((data) => walletFileText(new Uint8Array(data))).catch(() => '');
             const found = walletFileAddress(read);
 
             if (found === null)
@@ -101,7 +101,7 @@ export default function WalletFileImport(props: { idPrefix: string; onOpened: (s
                     h('input',
                         {
                             type: 'file',
-                            accept: 'application/json,.json',
+                            accept: '.zip,application/zip,application/x-zip-compressed',
                             class: 'sr-only',
                             tabindex: '-1',
                             id: () => `${ props.idPrefix }-file`,

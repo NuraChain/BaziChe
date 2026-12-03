@@ -3,7 +3,6 @@ import type { me as reference } from '../en/me.ts';
 
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': 'ویرایش پروفایل',
-    'me.chain.absent': 'هنوز توی پروفایل نورا نیست',
     'me.share': 'اشتراک‌گذاری پروفایل',
     'me.looks': 'کلکسیون تو',
     'me.looksLead': 'استایل‌های پروفایلت و میزهات',
@@ -71,7 +70,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'profile.title': 'پروفایلت',
     'profile.lead': 'این چیزیه که آدما سر میز می‌بینن. هر وقت خواستی عوضش کن.',
-    'profile.leadChain': 'این چیزیه که آدما سر میز می‌بینن. اسم، عکس و بیوت توی پروفایل نورات روی بلاکچین هم ثبت می‌شه؛ نام کاربریت همین‌جا می‌مونه.',
     'profile.name': 'اسم نمایشی',
     'profile.nameHint': 'اولین چیزیه که آدما می‌خونن. لازم نیست منحصربه‌فرد باشه.',
     'profile.handle': 'نام کاربری',
@@ -86,7 +84,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.saved': 'پروفایلت به‌روز شد.',
     'profile.handleCopy': 'کپی نام کاربری',
     'profile.handleCopied': 'نام کاربری کپی شد',
-    'profile.chainFailed': 'نتونستیم پروفایل نورا رو روی {chain} بخونیم، واسه همین ممکنه اسم، بیو و عکس نیان.',
     'profile.joined': 'عضو از {date}',
     'profile.pictureTitle': 'عکس پروفایل',
     'profile.pictureView': 'دیدن عکس',
@@ -98,10 +95,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureChoose': 'انتخاب عکس',
     'profile.pictureRemove': 'حذف عکس',
     'profile.pictureFailed': 'این عکس خونده نشد. یه عکس PNG، JPEG یا WebP امتحان کن.',
-    'profile.publishing': 'توی کیف پولت تأیید کن و صبر کن تا {chain} ثبتش کنه.',
-    'profile.savedChain': 'ذخیره شد و توی پروفایل نورات روی {chain} هم ثبت شد.',
-    'profile.savedHere': 'روی این سرور ذخیره شد. این‌جا رجیستری پروفایل نورا راه نیفتاده، پس چیزی به بلاکچین نرفت.',
-    'profile.savedNotChain': 'روی این سرور ذخیره شد، ولی روی بلاکچین نه. {reason}',
 
     'me.shared': 'لینک پروفایل کپی شد',
     'me.admin': 'مدیریت',
@@ -222,18 +215,5 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.attested.wallet': 'کیف پول',
     'devices.attested.walletHint': 'با امضای کیف پول همین حساب ثابت شده.',
     'devices.attested.contract': 'کیف پول قراردادی',
-    'devices.attested.contractHint': 'روی بلاکچین، با قرارداد کیف پول همین حساب ثابت شده.',
-
-    'chain.published': 'منتشر شد. حالا رجیستری همون چیزی رو می‌گه که این صفحه می‌گه.',
-    'chain.rejected': 'چیزی فرستاده نشد. توی کیف پولت ردش کردی.',
-    'chain.reverted': 'بلاکچین قبولش نکرد، پس چیزی عوض نشد.',
-    'chain.pending': 'فرستاده شد، ولی هنوز ثبت نشده. همین که ثبت بشه این‌جا میاد.',
-    'chain.unavailable': 'به رجیستری نرسیدیم، پس چیزی فرستاده نشد.',
-    'chain.wrongChain': 'کیف پولت روی یه شبکه‌ی دیگه‌ست. ببرش روی {chain} و دوباره امتحان کن.',
-    'chain.locked': 'کیف پولت قفله. قفلش رو باز کن و دوباره امتحان کن.',
-    'chain.asking': 'کیف پولت همین الان داره یه چیزی ازت می‌پرسه. بازش کن و جواب بده.',
-    'chain.noWallet': 'کیف پولت به این سایت وصل نیست. بازش کن، این سایت رو وصل کن و دوباره امتحان کن.',
-    'chain.wrongAccount': 'کیف پولت روی یه حساب دیگه‌ست، نه همونی که باهاش وارد شدی. برو روی همون حساب و دوباره امتحان کن.',
-    'chain.walletFailed': 'کیف پولت نتونست بفرستتش، بیشتر وقتا چون موجودیت واسه کارمزد کافی نیست. کیف پولت رو چک کن و دوباره امتحان کن.',
-    'chain.sponsorLimit': 'کیف پولت برای کارمزد گس نورای کافی نداره و سرور امروز به اندازه‌ی سهمش هزینه‌ی ذخیره رو داده. یه کم نورا به کیف پولت اضافه کن، یا فردا دوباره ذخیره کن.'
+    'devices.attested.contractHint': 'روی بلاکچین، با قرارداد کیف پول همین حساب ثابت شده.'
 };

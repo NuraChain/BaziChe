@@ -3,7 +3,6 @@ import type { me as reference } from '../en/me.ts';
 
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': 'تعديل الملف الشخصي',
-    'me.chain.absent': 'ليس على Nura Profile بعد',
     'me.share': 'شارك الملف الشخصي',
     'me.looks': 'مجموعتك',
     'me.looksLead': 'مظاهر لملفك الشخصي وطاولاتك',
@@ -71,7 +70,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'profile.title': 'ملفك الشخصي',
     'profile.lead': 'هذا ما يراه الناس على الطاولة. غيّره متى شئت.',
-    'profile.leadChain': 'هذا ما يراه الناس على الطاولة. اسمك وصورتك ونبذتك تُكتب أيضًا في Nura Profile على السلسلة؛ أما اسم المستخدم فيبقى هنا.',
     'profile.name': 'الاسم المعروض',
     'profile.nameHint': 'أول ما يقرؤه الناس. لا يلزم أن يكون فريدًا.',
     'profile.handle': 'اسم المستخدم',
@@ -86,7 +84,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.saved': 'حُدّث الملف الشخصي.',
     'profile.handleCopy': 'انسخ اسم المستخدم',
     'profile.handleCopied': 'نُسخ اسم المستخدم',
-    'profile.chainFailed': 'تعذّرت قراءة Nura Profile على {chain}، فقد يغيب الاسم والنبذة والصورة.',
     'profile.joined': 'انضم في {date}',
     'profile.pictureTitle': 'صورة الملف الشخصي',
     'profile.pictureView': 'اعرض الصورة',
@@ -98,10 +95,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureChoose': 'اختر صورة',
     'profile.pictureRemove': 'أزل الصورة',
     'profile.pictureFailed': 'تعذّرت قراءة تلك الصورة. جرّب صورة PNG أو JPEG أو WebP.',
-    'profile.publishing': 'أكّد في محفظتك، ثم انتظر حتى تكتبه {chain}.',
-    'profile.savedChain': 'حُفظ، وكُتب في Nura Profile على {chain}.',
-    'profile.savedHere': 'حُفظ على هذا الخادم. لا يوجد سجل Nura Profile مُعدّ هنا، فلم يذهب شيء إلى السلسلة.',
-    'profile.savedNotChain': 'حُفظ على هذا الخادم، لكن ليس على السلسلة. {reason}',
 
     'me.shared': 'نُسخ رابط الملف الشخصي',
     'me.admin': 'الإدارة',
@@ -222,18 +215,5 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.attested.wallet': 'محفظة',
     'devices.attested.walletHint': 'مُثبت بتوقيع من المحفظة المرتبطة بهذا الحساب.',
     'devices.attested.contract': 'محفظة عقد ذكي',
-    'devices.attested.contractHint': 'مُثبت على السلسلة بعقد المحفظة المرتبط بهذا الحساب.',
-
-    'chain.published': 'نُشر. السجل يقول الآن ما تقوله هذه الصفحة.',
-    'chain.rejected': 'لم يُرسل شيء. رفضته في محفظتك.',
-    'chain.reverted': 'رفضته السلسلة، فلم يتغير شيء.',
-    'chain.pending': 'أُرسل، لكنه لم يُعدَّن بعد. يظهر هنا حين يصل.',
-    'chain.unavailable': 'تعذّر الوصول إلى السجل، فلم يُرسل شيء.',
-    'chain.wrongChain': 'محفظتك على شبكة أخرى. بدّلها إلى {chain} وحاول مجددًا.',
-    'chain.locked': 'محفظتك مقفلة. ألغِ قفلها وحاول مجددًا.',
-    'chain.asking': 'محفظتك تطلب منك شيئًا بالفعل. افتحها وأجب.',
-    'chain.noWallet': 'محفظتك غير مرتبطة بهذا الموقع. افتحها، واربط هذا الموقع، وحاول مجددًا.',
-    'chain.wrongAccount': 'محفظتك على حساب غير الذي سجّلت الدخول به. بدّل إلى ذلك الحساب وحاول مجددًا.',
-    'chain.walletFailed': 'لم تستطع محفظتك إرساله، وغالبًا لأن الرصيد لا يكفي لرسوم الغاز. تحقّق من محفظتك وحاول مجددًا.',
-    'chain.sponsorLimit': 'محفظتك لا تحتوي ما يكفي من نورا لرسوم الغاز، وقد دفع الخادم اليوم عن كل ما يدفع عنه من حفظ. أضف قليلًا من نورا إلى محفظتك، أو احفظ غدًا.'
+    'devices.attested.contractHint': 'مُثبت على السلسلة بعقد المحفظة المرتبط بهذا الحساب.'
 };

@@ -3,7 +3,6 @@ import type { me as reference } from '../en/me.ts';
 
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': 'Editar perfil',
-    'me.chain.absent': 'Aún no está en Nura Profile',
     'me.share': 'Compartir perfil',
     'me.looks': 'Tu colección',
     'me.looksLead': 'Estilos para tu perfil y tus mesas',
@@ -71,7 +70,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'profile.title': 'Tu perfil',
     'profile.lead': 'Esto es lo que la gente ve en la mesa. Cámbialo cuando quieras.',
-    'profile.leadChain': 'Esto es lo que la gente ve en la mesa. Tu nombre, tu foto y tu biografía también se escriben en tu Nura Profile en la cadena; tu nombre de usuario se queda aquí.',
     'profile.name': 'Nombre visible',
     'profile.nameHint': 'Lo primero que lee la gente. No tiene por qué ser único.',
     'profile.handle': 'Nombre de usuario',
@@ -86,7 +84,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.saved': 'Perfil actualizado.',
     'profile.handleCopy': 'Copiar nombre de usuario',
     'profile.handleCopied': 'Nombre de usuario copiado',
-    'profile.chainFailed': 'No hemos podido leer el Nura Profile en {chain}, así que puede que falten el nombre, la biografía y la foto.',
     'profile.joined': 'Se unió el {date}',
     'profile.pictureTitle': 'Foto de perfil',
     'profile.pictureView': 'Ver foto',
@@ -98,10 +95,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureChoose': 'Elegir una foto',
     'profile.pictureRemove': 'Quitar foto',
     'profile.pictureFailed': 'No se ha podido leer esa imagen. Prueba con una imagen PNG, JPEG o WebP.',
-    'profile.publishing': 'Confirma en tu billetera y espera mientras {chain} lo escribe.',
-    'profile.savedChain': 'Guardado, y escrito en tu Nura Profile en {chain}.',
-    'profile.savedHere': 'Guardado en este servidor. Aquí no hay ningún registro de Nura Profile configurado, así que no se ha enviado nada a la cadena.',
-    'profile.savedNotChain': 'Guardado en este servidor, pero no en la cadena. {reason}',
 
     'me.shared': 'Enlace del perfil copiado',
     'me.admin': 'Administración',
@@ -222,18 +215,5 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.attested.wallet': 'Billetera',
     'devices.attested.walletHint': 'Demostrado con una firma de la billetera de esta cuenta.',
     'devices.attested.contract': 'Billetera de contrato',
-    'devices.attested.contractHint': 'Demostrado en la cadena por el contrato de billetera de esta cuenta.',
-
-    'chain.published': 'Publicado. El registro ya dice lo que muestra esta página.',
-    'chain.rejected': 'No se ha enviado nada. Lo has rechazado en tu billetera.',
-    'chain.reverted': 'La cadena lo ha rechazado, así que no ha cambiado nada.',
-    'chain.pending': 'Enviado, pero aún no minado. Aparecerá aquí cuando se confirme.',
-    'chain.unavailable': 'No se ha podido conectar con el registro, así que no se ha enviado nada.',
-    'chain.wrongChain': 'Tu billetera está en otra red. Cámbiala a {chain} e inténtalo de nuevo.',
-    'chain.locked': 'Tu billetera está bloqueada. Desbloquéala e inténtalo de nuevo.',
-    'chain.asking': 'Tu billetera ya te está preguntando algo. Ábrela y responde.',
-    'chain.noWallet': 'Tu billetera no está conectada a este sitio. Ábrela, conecta este sitio e inténtalo de nuevo.',
-    'chain.wrongAccount': 'Tu billetera está en una cuenta distinta de la que usaste para iniciar sesión. Cambia a esa cuenta e inténtalo de nuevo.',
-    'chain.walletFailed': 'Tu billetera no ha podido enviarlo, casi siempre porque no hay suficiente para el gas. Revisa tu billetera e inténtalo de nuevo.',
-    'chain.sponsorLimit': 'Tu billetera tiene muy poco NURA para el gas, y el servidor ya pagó hoy todos los guardados que paga. Añade un poco de NURA a tu billetera o vuelve a guardar mañana.'
+    'devices.attested.contractHint': 'Demostrado en la cadena por el contrato de billetera de esta cuenta.'
 };

@@ -3,7 +3,6 @@ import type { me as reference } from '../en/me.ts';
 
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': 'प्रोफ़ाइल एडिट करो',
-    'me.chain.absent': 'अभी Nura Profile पर नहीं',
     'me.share': 'प्रोफ़ाइल शेयर करो',
     'me.looks': 'तुम्हारा कलेक्शन',
     'me.looksLead': 'तुम्हारी प्रोफ़ाइल और मेज़ों के लिए लुक',
@@ -71,7 +70,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'profile.title': 'तुम्हारी प्रोफ़ाइल',
     'profile.lead': 'टेबल पर लोग यही देखते हैं। जब चाहो बदल लो।',
-    'profile.leadChain': 'टेबल पर लोग यही देखते हैं। तुम्हारा नाम, फ़ोटो और बायो चेन पर तुम्हारी Nura Profile में भी लिखे जाते हैं; तुम्हारा हैंडल यहीं रहता है।',
     'profile.name': 'दिखने वाला नाम',
     'profile.nameHint': 'लोग सबसे पहले यही पढ़ते हैं। इसका अनोखा होना ज़रूरी नहीं।',
     'profile.handle': 'हैंडल',
@@ -86,7 +84,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.saved': 'प्रोफ़ाइल अपडेट हो गई।',
     'profile.handleCopy': 'हैंडल कॉपी करो',
     'profile.handleCopied': 'हैंडल कॉपी हो गया',
-    'profile.chainFailed': 'हम {chain} पर Nura Profile नहीं पढ़ पाए, इसलिए नाम, बायो और फ़ोटो शायद न दिखें।',
     'profile.joined': '{date} को जुड़े',
     'profile.pictureTitle': 'प्रोफ़ाइल फ़ोटो',
     'profile.pictureView': 'फ़ोटो देखो',
@@ -98,10 +95,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureChoose': 'फ़ोटो चुनो',
     'profile.pictureRemove': 'फ़ोटो हटाओ',
     'profile.pictureFailed': 'वह फ़ोटो पढ़ी नहीं जा सकी। PNG, JPEG या WebP इमेज आज़माओ।',
-    'profile.publishing': 'अपने वॉलेट में कन्फ़र्म करो, फिर {chain} के लिखने तक रुको।',
-    'profile.savedChain': 'सेव हो गया, और {chain} पर तुम्हारी Nura Profile में लिख दिया गया।',
-    'profile.savedHere': 'इस सर्वर पर सेव हो गया। यहाँ कोई Nura Profile रजिस्ट्री सेट नहीं है, इसलिए चेन पर कुछ नहीं गया।',
-    'profile.savedNotChain': 'इस सर्वर पर सेव हो गया, पर चेन पर नहीं। {reason}',
 
     'me.shared': 'प्रोफ़ाइल लिंक कॉपी हो गया',
     'me.admin': 'एडमिन',
@@ -222,18 +215,5 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.attested.wallet': 'वॉलेट',
     'devices.attested.walletHint': 'इस अकाउंट के वॉलेट के साइन से साबित।',
     'devices.attested.contract': 'कॉन्ट्रैक्ट वॉलेट',
-    'devices.attested.contractHint': 'इस अकाउंट के वॉलेट कॉन्ट्रैक्ट से ऑन-चेन साबित।',
-
-    'chain.published': 'पब्लिश हो गया। अब रजिस्ट्री वही कहती है जो यह पेज कहता है।',
-    'chain.rejected': 'कुछ नहीं भेजा गया। तुमने अपने वॉलेट में मना कर दिया।',
-    'chain.reverted': 'चेन ने इसे ठुकरा दिया, इसलिए कुछ नहीं बदला।',
-    'chain.pending': 'भेज दिया, पर अभी माइन नहीं हुआ। पहुँचते ही यहाँ दिखेगा।',
-    'chain.unavailable': 'रजिस्ट्री तक नहीं पहुँच पाए, इसलिए कुछ नहीं भेजा गया।',
-    'chain.wrongChain': 'तुम्हारा वॉलेट किसी दूसरे नेटवर्क पर है। उसे {chain} पर स्विच करो और फिर कोशिश करो।',
-    'chain.locked': 'तुम्हारा वॉलेट लॉक है। उसे अनलॉक करो और फिर कोशिश करो।',
-    'chain.asking': 'तुम्हारा वॉलेट पहले से तुमसे कुछ पूछ रहा है। उसे खोलो और जवाब दो।',
-    'chain.noWallet': 'तुम्हारा वॉलेट इस साइट से जुड़ा नहीं है। उसे खोलो, इस साइट को जोड़ो और फिर कोशिश करो।',
-    'chain.wrongAccount': 'तुम्हारा वॉलेट उस अकाउंट से अलग अकाउंट पर है जिससे तुमने साइन इन किया था। उस अकाउंट पर स्विच करो और फिर कोशिश करो।',
-    'chain.walletFailed': 'तुम्हारा वॉलेट इसे भेज नहीं पाया, अक्सर इसलिए कि गैस के लिए काफ़ी नहीं होता। अपना वॉलेट देखो और फिर कोशिश करो।',
-    'chain.sponsorLimit': 'तुम्हारे वॉलेट में गैस के लिए बहुत कम NURA है, और सर्वर आज जितनी सेव का ख़र्च उठाता है, उठा चुका है। वॉलेट में थोड़ा NURA डालो, या कल फिर सेव करो।'
+    'devices.attested.contractHint': 'इस अकाउंट के वॉलेट कॉन्ट्रैक्ट से ऑन-चेन साबित।'
 };

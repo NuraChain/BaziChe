@@ -15,7 +15,7 @@ import { chairFor, quickOf, type QuickAsk } from '../../backend/src/contract.ts'
 import { TABLE_REFUSALS, type TableRefusal } from '../../backend/src/contract.ts';
 import { guestChairs, teamsOf } from '../../backend/src/contract.ts';
 import type { VoiceScope } from '../../backend/src/contract.ts';
-import type { Account, CallHistory, CallView, AdminPeople, AdminPerson, AdminLive, AdminMatches, AdminNotice, AdminCheck, AdminOverview, AdminPlay, AdminTables, AdminReport, AdminReports, AdminShop, AdminMarkets, AdminShopMoney, AdminShopOrders, AdminVault, AdminMinters, ChainProfile, ChatMessage, ConversationDevices, ConversationSummary, Device, DonationsState, DonationView, ProfileSponsorAsk, MarketPositionView, MarketsState, MarketView, MatchHistoryEntry, MuteSubject, NftItem, PersonSummary, Privacy, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, ShopBalance, ShopCollectionView, ShopOrderView, ShopState, Standing, StaffList, StaffLog, StakeTerms, TableMoney, VaultGames, VaultState, WalletCall } from '../../backend/src/contract.ts';
+import type { Account, CallHistory, CallView, AdminPeople, AdminPerson, AdminLive, AdminMatches, AdminNotice, AdminCheck, AdminOverview, AdminPlay, AdminTables, AdminReport, AdminReports, AdminShop, AdminMarkets, AdminShopMoney, AdminShopOrders, AdminVault, AdminMinters, ChatMessage, ConversationDevices, ConversationSummary, Device, DonationsState, DonationView, MarketPositionView, MarketsState, MarketView, MatchHistoryEntry, MuteSubject, NftItem, PersonSummary, Privacy, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, ShopBalance, ShopCollectionView, ShopOrderView, ShopState, Standing, StaffList, StaffLog, StakeTerms, TableMoney, VaultGames, VaultState, WalletCall } from '../../backend/src/contract.ts';
 import { BUNDLES, FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, bundleOf, lookOf } from '../../backend/src/contract.ts';
 import { repriced } from '../../backend/src/contract.ts';
 import { ESCROW_STATES, STAKE_LADDER } from '../../backend/src/contract.ts';
@@ -599,8 +599,6 @@ function mustDevice(id: string)
     return found;
 }
 
-const CHAIN_REGISTRY = '0x491497D8b191921d6E5AAE92f16Fe3F9BBd93dc9';
-
 export const NURA_VAULT = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
 
 export const nuraState = (): VaultState => ({
@@ -1121,11 +1119,6 @@ const donateFresh = () => ({
     seq: 0
 });
 
-const sponsorFresh = () => ({
-    ask: { sponsored: false, why: 'off' } as ProfileSponsorAsk,
-    sent: [] as { gas: string; deadline: number; signature: string }[]
-});
-
 const donateRefusal = () =>
 {
     const refused = server.donate.refuse;
@@ -1330,12 +1323,7 @@ export const server =
     refuse: null as Refusal | null,
     suspension: {} as Record<string, string>,
     uploaded: null as string | null,
-    chain: { configured: false, profile: null as ChainProfile | null },
-
-    /** Whether the server pays the gas of the profile's next write, and what it was sent to pay for. */
-    sponsor: sponsorFresh(),
     nfts: { configured: false, items: [] as NftItem[] },
-    chainFaces: {} as Record<string, { username: string; displayName: string; bio: string; avatar: string }>,
     calls: [] as string[],
     sessions: 3,
 
@@ -1705,7 +1693,6 @@ export const server =
         server.effects = {};
         server.looks = {};
         server.seen = {};
-        server.sponsor = sponsorFresh();
         server.asked = [];
         server.sought = [];
         server.searched = [];
@@ -1748,9 +1735,7 @@ export const server =
         server.refuse = null;
         server.suspension = {};
         server.uploaded = null;
-        server.chain = { configured: false, profile: null };
         server.nfts = { configured: false, items: [] };
-        server.chainFaces = {};
         server.calls = [];
         server.sessions = 3;
         server.mutes = [];
@@ -3393,52 +3378,6 @@ export const client =
 
     chain:
     {
-        async profile()
-        {
-            server.calls.push('chain.profile');
-            return {
-                configured: server.chain.configured,
-                registry: server.chain.configured ? CHAIN_REGISTRY : '',
-                chainId: '',
-                record: '',
-                ...(server.chain.profile === null ? {} : { profile: server.chain.profile })
-            };
-        },
-
-        async sponsor()
-        {
-            server.calls.push('chain.sponsor');
-            return structuredClone(server.sponsor.ask);
-        },
-
-        async sponsored({ input }: { input: { gas: string; deadline: number; signature: string } })
-        {
-            server.calls.push('chain.sponsored');
-            server.sponsor.sent.push(input);
-            return { hash: '0xfee5' };
-        },
-
-        async publish()
-        {
-            server.calls.push('chain.publish');
-            if (!server.chain.configured || server.account?.address === undefined)
-            {
-                return { calls: [] };
-            }
-            return { calls: [{ to: CHAIN_REGISTRY, kind: server.chain.profile === null ? 'create' as const : 'fields' as const, data: '0x5e1f' }] };
-        },
-
-        async person({ params }: { params: { handle: string } })
-        {
-            server.calls.push('chain.person');
-            if (server.refuse === 'chain-unreachable')
-            {
-                throw new ApiError(500, 'internal', 'The request took too long to respond.', undefined);
-            }
-            const face = server.chainFaces[params.handle];
-            return { configured: server.chain.configured, ...(face === undefined ? {} : { profile: { ...face } }) };
-        },
-
         async nfts(input: { query: { offset?: string; limit?: string } })
         {
             server.calls.push('chain.nfts');
@@ -5364,12 +5303,6 @@ export const client =
                 ...(theme === undefined ? {} : { theme }),
                 ...(effect === undefined ? {} : { effect })
             };
-        },
-
-        async face()
-        {
-            server.calls.push('public.face');
-            return { configured: false };
         },
 
         async record({ params }: { params: { handle: string } })

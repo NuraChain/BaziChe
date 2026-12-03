@@ -2,9 +2,7 @@ import { createResource, useHead, useNavigate, useQuery, createMemo, Show, h, co
 
 import Page from '../../../shared/ui/page.component.ts';
 import PersonRecord, { type RecordPart } from '../../social/components/person-record.component.ts';
-import ChainFaceFailed from '../../social/components/chain-face-failed.component.ts';
 import ProfileHeader from '../../social/components/profile-header.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
 import Tabs from '../../../shared/ui/tabs.component.ts';
 import ProfileSheet from '../components/profile-sheet.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.component.ts';
@@ -50,12 +48,12 @@ export default function MePage()
 
         const editProfile = () =>
         {
-            void overlay.open(ProfileSheet, {}, { label: locale.t('profile.title') }).closed.then(() => face.refetch());
+            void overlay.open(ProfileSheet, {}, { label: locale.t('profile.title') });
         };
 
         const editPicture = () =>
         {
-            void overlay.open(ProfileSheet, { only: 'picture' as const }, { label: locale.t('profile.pictureTitle') }).closed.then(() => face.refetch());
+            void overlay.open(ProfileSheet, { only: 'picture' as const }, { label: locale.t('profile.pictureTitle') });
         };
 
         const copyAddress = async () =>
@@ -70,12 +68,6 @@ export default function MePage()
 
         useHead({ title: () => locale.t('app.nav.profile') });
         const user = createMemo(() => account.user());
-        const face = createResource(
-            () => { const userNow = user(); return userNow === null ? null : { handle: userNow.handle, lang: locale.locale() }; },
-            (asked) => client.chain.person({ params: { handle: asked.handle }, query: { lang: asked.lang } }),
-            { name: 'chain.person' }
-        );
-        const shown = createMemo(() => face.data()?.profile);
         const held = createMemo(() => record.record());
         const nfts = createResource(
             () => account.address(),
@@ -83,11 +75,6 @@ export default function MePage()
             { name: 'chain.nfts' }
         );
 
-        const retryChain = () =>
-        {
-            face.refetch();
-            nfts.refetch();
-        };
         const nftStat = createMemo(() => nfts.data()?.configured === true
             ? [{ label: locale.t('profile.stat.nfts'), value: nfts.data()!.total, to: '/app/me/nfts' }]
             : []);
@@ -102,7 +89,6 @@ export default function MePage()
             const link = `${ window.location.origin }/app/people/${ user()?.handle ?? '' }`;
             await copyText(link, 'me.shared');
         };
-        const unpublished = createMemo(() => face.data()?.configured === true && shown() === undefined);
         const staffed = createMemo(() => sectionsFor(session.account()?.staff ?? null).length > 0);
 
         return Page({
@@ -119,13 +105,9 @@ export default function MePage()
                 }),
                 children: () => h('div', { class: 'flex flex-col gap-6' },
                     ProfileHeader({
-                        get person()
-                        {
-                            const shownNow = shown();
-                            return ({ ...user()!, displayName: shownNow?.displayName ?? '', avatar: shownNow?.avatar ?? '' });
-                        },
+                        get person() { return user()!; },
                         get presence() { return null; },
-                        get bio() { return shown()?.bio ?? ''; },
+                        get bio() { return user()!.bio; },
                         get stats() { return stats(); },
                         get progress() { return held()?.progress ?? null; },
                         get joined() { return session.account()?.joinedAt ?? ''; },
@@ -146,19 +128,6 @@ export default function MePage()
                                 Icon({ name: 'key', get size() { return 12; }, class: 'shrink-0 text-live' }),
                                 h('span', { class: 'tally' }, () => shortAddress(account.address() ?? '')),
                                 Icon({ name: 'copy', get size() { return 12; }, class: 'shrink-0 text-accent' })
-                            );
-                        },
-                        get badges()
-                        {
-                            return h('span', { class: 'contents' },
-                                Show({
-                                    get when() { return unpublished(); },
-                                    children: () => Badge({
-                                        dot: true,
-                                        get text() { return locale.t('me.chain.absent'); },
-                                        tone: 'gold'
-                                    })
-                                })
                             );
                         },
                         get corner()
@@ -197,10 +166,6 @@ export default function MePage()
                                 })
                             );
                         }
-                    }),
-                    Show({
-                        get when() { return face.error() !== null; },
-                        children: () => ChainFaceFailed({ get onRetry() { return retryChain; } })
                     }),
                     h('div', { class: 'hidden flex-wrap gap-3 has-[*]:flex' },
                         VaultChip({ class: 'min-w-0 flex-[1_1_18rem]' }),

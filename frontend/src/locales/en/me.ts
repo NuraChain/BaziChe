@@ -1,6 +1,5 @@
 export const me = {
     'me.edit': 'Edit profile',
-    'me.chain.absent': 'Not on Nura Profile yet',
     'me.share': 'Share profile',
     'me.looks': 'Your collection',
     'me.looksLead': 'Looks for your profile and your tables',
@@ -68,7 +67,6 @@ export const me = {
 
     'profile.title': 'Your profile',
     'profile.lead': 'This is what people see at the table. Change it whenever you like.',
-    'profile.leadChain': 'This is what people see at the table. Your name, picture and bio are also written to your Nura Profile on the chain; your handle stays here.',
     'profile.name': 'Display name',
     'profile.nameHint': 'What people read first. It does not have to be unique.',
     'profile.handle': 'Handle',
@@ -83,7 +81,6 @@ export const me = {
     'profile.saved': 'Profile updated.',
     'profile.handleCopy': 'Copy handle',
     'profile.handleCopied': 'Handle copied',
-    'profile.chainFailed': 'We could not read the Nura Profile on {chain}, so the name, bio and picture may be missing.',
     'profile.joined': 'Joined {date}',
     'profile.pictureTitle': 'Profile picture',
     'profile.pictureView': 'View picture',
@@ -95,10 +92,6 @@ export const me = {
     'profile.pictureChoose': 'Choose a picture',
     'profile.pictureRemove': 'Remove picture',
     'profile.pictureFailed': 'That picture could not be read. Try a PNG, JPEG or WebP image.',
-    'profile.publishing': 'Confirm in your wallet, then wait while {chain} writes it.',
-    'profile.savedChain': 'Saved, and written to your Nura Profile on {chain}.',
-    'profile.savedHere': 'Saved on this server. No Nura Profile registry is set up here, so nothing went to the chain.',
-    'profile.savedNotChain': 'Saved on this server, but not on the chain. {reason}',
 
     'me.shared': 'Profile link copied',
     'me.admin': 'Admin',
@@ -219,18 +212,5 @@ export const me = {
     'devices.attested.wallet': 'Wallet',
     'devices.attested.walletHint': 'Proved by a signature from the wallet on this account.',
     'devices.attested.contract': 'Contract wallet',
-    'devices.attested.contractHint': 'Proved on-chain by the wallet contract on this account.',
-
-    'chain.published': 'Published. The registry now says what this page does.',
-    'chain.rejected': 'Nothing was sent. You declined it in your wallet.',
-    'chain.reverted': 'The chain refused it, so nothing changed.',
-    'chain.pending': 'Sent, but not mined yet. It shows here once it lands.',
-    'chain.unavailable': 'The registry could not be reached, so nothing was sent.',
-    'chain.wrongChain': 'Your wallet is on another network. Switch it to {chain} and try again.',
-    'chain.locked': 'Your wallet is locked. Unlock it and try again.',
-    'chain.asking': 'Your wallet is already asking you something. Open it and answer.',
-    'chain.noWallet': 'Your wallet is not connected to this site. Open it, connect this site and try again.',
-    'chain.wrongAccount': 'Your wallet is on a different account from the one you signed in with. Switch to that account and try again.',
-    'chain.walletFailed': 'Your wallet could not send it, most often because there is not enough for gas. Check your wallet and try again.',
-    'chain.sponsorLimit': 'Your wallet holds too little NURA for the gas, and the server has already paid for as many saves as it does today. Add a little NURA to your wallet, or save again tomorrow.'
+    'devices.attested.contractHint': 'Proved on-chain by the wallet contract on this account.'
 };

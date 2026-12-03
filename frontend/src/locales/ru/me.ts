@@ -3,7 +3,6 @@ import type { me as reference } from '../en/me.ts';
 
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': 'Редактировать профиль',
-    'me.chain.absent': 'Ещё нет в Nura Profile',
     'me.share': 'Поделиться профилем',
     'me.looks': 'Твоя коллекция',
     'me.looksLead': 'Оформление для профиля и твоих столов',
@@ -71,7 +70,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'profile.title': 'Твой профиль',
     'profile.lead': 'Так тебя видят за столом. Меняй, когда захочешь.',
-    'profile.leadChain': 'Так тебя видят за столом. Имя, фото и описание также записываются в твой Nura Profile в блокчейне; ник остаётся здесь.',
     'profile.name': 'Отображаемое имя',
     'profile.nameHint': 'Это видят первым. Имя не обязано быть уникальным.',
     'profile.handle': 'Ник',
@@ -86,7 +84,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.saved': 'Профиль обновлён.',
     'profile.handleCopy': 'Скопировать ник',
     'profile.handleCopied': 'Ник скопирован',
-    'profile.chainFailed': 'Не удалось прочитать Nura Profile в сети {chain}, поэтому имени, описания и фото может не быть.',
     'profile.joined': 'С нами с {date}',
     'profile.pictureTitle': 'Фото профиля',
     'profile.pictureView': 'Посмотреть фото',
@@ -98,10 +95,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureChoose': 'Выбрать фото',
     'profile.pictureRemove': 'Удалить фото',
     'profile.pictureFailed': 'Не удалось прочитать это изображение. Попробуй PNG, JPEG или WebP.',
-    'profile.publishing': 'Подтверди в кошельке и подожди, пока {chain} всё запишет.',
-    'profile.savedChain': 'Сохранено и записано в твой Nura Profile в сети {chain}.',
-    'profile.savedHere': 'Сохранено на этом сервере. Реестр Nura Profile здесь не настроен, так что в блокчейн ничего не ушло.',
-    'profile.savedNotChain': 'Сохранено на этом сервере, но не в блокчейне. {reason}',
 
     'me.shared': 'Ссылка на профиль скопирована',
     'me.admin': 'Админка',
@@ -222,18 +215,5 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.attested.wallet': 'Кошелёк',
     'devices.attested.walletHint': 'Подтверждено подписью кошелька этого аккаунта.',
     'devices.attested.contract': 'Контрактный кошелёк',
-    'devices.attested.contractHint': 'Подтверждено в блокчейне контрактом кошелька этого аккаунта.',
-
-    'chain.published': 'Опубликовано. Теперь реестр говорит то же, что и эта страница.',
-    'chain.rejected': 'Ничего не отправлено: запрос отклонён в кошельке.',
-    'chain.reverted': 'Блокчейн отклонил операцию, так что ничего не изменилось.',
-    'chain.pending': 'Отправлено, но ещё не в блоке. Появится здесь, как только пройдёт.',
-    'chain.unavailable': 'Не удалось связаться с реестром, так что ничего не отправлено.',
-    'chain.wrongChain': 'Кошелёк в другой сети. Переключи его на {chain} и попробуй ещё раз.',
-    'chain.locked': 'Кошелёк заблокирован. Разблокируй его и попробуй ещё раз.',
-    'chain.asking': 'Кошелёк уже о чём-то тебя спрашивает. Открой его и ответь.',
-    'chain.noWallet': 'Кошелёк не подключён к этому сайту. Открой его, подключи сайт и попробуй ещё раз.',
-    'chain.wrongAccount': 'В кошельке выбран не тот аккаунт, с которым выполнен вход. Переключись на него и попробуй ещё раз.',
-    'chain.walletFailed': 'Кошелёк не смог отправить операцию, чаще всего из-за нехватки средств на газ. Проверь кошелёк и попробуй ещё раз.',
-    'chain.sponsorLimit': 'В твоём кошельке слишком мало NURA на газ, а сервер сегодня уже оплатил все сохранения, какие оплачивает. Пополни кошелёк немного NURA или сохрани завтра.'
+    'devices.attested.contractHint': 'Подтверждено в блокчейне контрактом кошелька этого аккаунта.'
 };

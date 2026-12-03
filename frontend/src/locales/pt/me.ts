@@ -3,7 +3,6 @@ import type { me as reference } from '../en/me.ts';
 
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': 'Editar perfil',
-    'me.chain.absent': 'Ainda não está no Nura Profile',
     'me.share': 'Compartilhar perfil',
     'me.looks': 'Sua coleção',
     'me.looksLead': 'Estilos para o seu perfil e as suas mesas',
@@ -71,7 +70,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'profile.title': 'Seu perfil',
     'profile.lead': 'É isto que as pessoas veem na mesa. Mude quando quiser.',
-    'profile.leadChain': 'É isto que as pessoas veem na mesa. Seu nome, foto e bio também são gravados no seu Nura Profile na rede; seu @ fica só aqui.',
     'profile.name': 'Nome de exibição',
     'profile.nameHint': 'O que as pessoas leem primeiro. Não precisa ser único.',
     'profile.handle': 'Nome de usuário',
@@ -86,7 +84,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.saved': 'Perfil atualizado.',
     'profile.handleCopy': 'Copiar nome de usuário',
     'profile.handleCopied': 'Nome de usuário copiado',
-    'profile.chainFailed': 'Não deu para ler o Nura Profile na {chain}, então o nome, a bio e a foto podem estar faltando.',
     'profile.joined': 'Entrou em {date}',
     'profile.pictureTitle': 'Foto de perfil',
     'profile.pictureView': 'Ver foto',
@@ -98,10 +95,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureChoose': 'Escolher uma foto',
     'profile.pictureRemove': 'Remover foto',
     'profile.pictureFailed': 'Não deu para ler essa foto. Tente uma imagem PNG, JPEG ou WebP.',
-    'profile.publishing': 'Confirme na sua carteira e espere enquanto a {chain} grava.',
-    'profile.savedChain': 'Salvo, e gravado no seu Nura Profile na {chain}.',
-    'profile.savedHere': 'Salvo neste servidor. Não há registro de Nura Profile configurado aqui, então nada foi para a rede.',
-    'profile.savedNotChain': 'Salvo neste servidor, mas não na rede. {reason}',
 
     'me.shared': 'Link do perfil copiado',
     'me.admin': 'Admin',
@@ -222,18 +215,5 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.attested.wallet': 'Carteira',
     'devices.attested.walletHint': 'Comprovado por uma assinatura da carteira desta conta.',
     'devices.attested.contract': 'Carteira de contrato',
-    'devices.attested.contractHint': 'Comprovado na rede pelo contrato da carteira desta conta.',
-
-    'chain.published': 'Publicado. O registro agora diz o que esta página diz.',
-    'chain.rejected': 'Nada foi enviado. Você recusou na sua carteira.',
-    'chain.reverted': 'A rede recusou, então nada mudou.',
-    'chain.pending': 'Enviado, mas ainda não minerado. Aparece aqui quando for confirmado.',
-    'chain.unavailable': 'Não deu para falar com o registro, então nada foi enviado.',
-    'chain.wrongChain': 'Sua carteira está em outra rede. Mude para a {chain} e tente de novo.',
-    'chain.locked': 'Sua carteira está bloqueada. Desbloqueie e tente de novo.',
-    'chain.asking': 'Sua carteira já está te pedindo outra coisa. Abra e responda.',
-    'chain.noWallet': 'Sua carteira não está conectada a este site. Abra, conecte este site e tente de novo.',
-    'chain.wrongAccount': 'Sua carteira está numa conta diferente da que você usou para entrar. Mude para essa conta e tente de novo.',
-    'chain.walletFailed': 'Sua carteira não conseguiu enviar, quase sempre porque não tem saldo suficiente para o gas. Confira sua carteira e tente de novo.',
-    'chain.sponsorLimit': 'Sua carteira tem pouco NURA para o gás, e o servidor já pagou hoje todos os salvamentos que paga. Ponha um pouco de NURA na carteira ou salve de novo amanhã.'
+    'devices.attested.contractHint': 'Comprovado na rede pelo contrato da carteira desta conta.'
 };

@@ -3,7 +3,6 @@ import type { me as reference } from '../en/me.ts';
 
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': '编辑资料',
-    'me.chain.absent': '尚未加入 Nura Profile',
     'me.share': '分享资料',
     'me.looks': '我的收藏',
     'me.looksLead': '你的个人资料和牌桌外观',
@@ -71,7 +70,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'profile.title': '你的资料',
     'profile.lead': '这是大家在牌桌上看到的你。随时都可以修改。',
-    'profile.leadChain': '这是大家在牌桌上看到的你。你的名字、头像和简介也会写入链上的 Nura Profile；你的用户名只保存在这里。',
     'profile.name': '显示名称',
     'profile.nameHint': '大家首先看到的名字，不必唯一。',
     'profile.handle': '用户名',
@@ -86,7 +84,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.saved': '资料已更新。',
     'profile.handleCopy': '复制用户名',
     'profile.handleCopied': '用户名已复制',
-    'profile.chainFailed': '我们无法读取 {chain} 上的 Nura Profile，所以名字、简介和头像可能缺失。',
     'profile.joined': '{date} 加入',
     'profile.pictureTitle': '头像',
     'profile.pictureView': '查看头像',
@@ -98,10 +95,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureChoose': '选择图片',
     'profile.pictureRemove': '移除头像',
     'profile.pictureFailed': '无法读取这张图片。试试 PNG、JPEG 或 WebP 格式。',
-    'profile.publishing': '请在钱包中确认，然后等待 {chain} 写入。',
-    'profile.savedChain': '已保存，并写入你在 {chain} 上的 Nura Profile。',
-    'profile.savedHere': '已保存在此服务器上。这里没有设置 Nura Profile 注册表，所以没有写入链上。',
-    'profile.savedNotChain': '已保存在此服务器上，但没有写入链上。{reason}',
 
     'me.shared': '资料链接已复制',
     'me.admin': '管理',
@@ -222,18 +215,5 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.attested.wallet': '钱包',
     'devices.attested.walletHint': '已由此账户钱包的签名证明。',
     'devices.attested.contract': '合约钱包',
-    'devices.attested.contractHint': '已由此账户的钱包合约在链上证明。',
-
-    'chain.published': '已发布。注册表现在与此页面一致。',
-    'chain.rejected': '什么都没有发送。你在钱包中拒绝了。',
-    'chain.reverted': '链拒绝了它，所以什么都没变。',
-    'chain.pending': '已发送，但还未被打包。上链后会显示在这里。',
-    'chain.unavailable': '无法连接注册表，所以什么都没有发送。',
-    'chain.wrongChain': '你的钱包在另一个网络上。切换到 {chain} 后重试。',
-    'chain.locked': '你的钱包已锁定。解锁后重试。',
-    'chain.asking': '你的钱包已经在向你请求别的操作了。打开它并作出回应。',
-    'chain.noWallet': '你的钱包尚未连接此网站。打开钱包，连接此网站后重试。',
-    'chain.wrongAccount': '你的钱包当前账户与你登录时使用的不同。切换到那个账户后重试。',
-    'chain.walletFailed': '你的钱包无法发送，最常见的原因是 Gas 不足。检查你的钱包后重试。',
-    'chain.sponsorLimit': '你的钱包里的 NURA 不够支付 gas，而服务器今天能代付的保存次数已经用完。往钱包里加一点 NURA，或明天再保存。'
+    'devices.attested.contractHint': '已由此账户的钱包合约在链上证明。'
 };

@@ -3,7 +3,6 @@ import type { me as reference } from '../en/me.ts';
 
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': 'Profili düzenle',
-    'me.chain.absent': 'Henüz Nura Profile üzerinde değil',
     'me.share': 'Profili paylaş',
     'me.looks': 'Koleksiyonun',
     'me.looksLead': 'Profilin ve masaların için görünümler',
@@ -71,7 +70,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'profile.title': 'Profilin',
     'profile.lead': 'Masada insanların gördüğü bu. İstediğin zaman değiştir.',
-    'profile.leadChain': 'Masada insanların gördüğü bu. Adın, resmin ve biyografin zincirdeki Nura Profile kaydına da yazılır; kullanıcı adın burada kalır.',
     'profile.name': 'Görünen ad',
     'profile.nameHint': 'İnsanların ilk okuduğu şey. Benzersiz olması gerekmez.',
     'profile.handle': 'Kullanıcı adı',
@@ -86,7 +84,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.saved': 'Profil güncellendi.',
     'profile.handleCopy': 'Kullanıcı adını kopyala',
     'profile.handleCopied': 'Kullanıcı adı kopyalandı',
-    'profile.chainFailed': 'Nura Profile okunamadı ({chain}), bu yüzden ad, biyografi ve resim eksik olabilir.',
     'profile.joined': 'Katılma: {date}',
     'profile.pictureTitle': 'Profil resmi',
     'profile.pictureView': 'Resmi gör',
@@ -98,10 +95,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureChoose': 'Resim seç',
     'profile.pictureRemove': 'Resmi kaldır',
     'profile.pictureFailed': 'Bu resim okunamadı. PNG, JPEG ya da WebP bir resim dene.',
-    'profile.publishing': 'Cüzdanında onayla, sonra zincir yazarken bekle ({chain}).',
-    'profile.savedChain': 'Kaydedildi ve zincirdeki Nura Profile kaydına yazıldı ({chain}).',
-    'profile.savedHere': 'Bu sunucuya kaydedildi. Burada Nura Profile kaydı kurulu değil, bu yüzden zincire bir şey gitmedi.',
-    'profile.savedNotChain': 'Bu sunucuya kaydedildi ama zincire yazılmadı. {reason}',
 
     'me.shared': 'Profil bağlantısı kopyalandı',
     'me.admin': 'Yönetim',
@@ -222,18 +215,5 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.attested.wallet': 'Cüzdan',
     'devices.attested.walletHint': 'Bu hesaptaki cüzdanın imzasıyla kanıtlandı.',
     'devices.attested.contract': 'Sözleşme cüzdanı',
-    'devices.attested.contractHint': 'Bu hesaptaki cüzdan sözleşmesiyle zincir üzerinde kanıtlandı.',
-
-    'chain.published': 'Yayımlandı. Kayıt artık bu sayfanın söylediğini söylüyor.',
-    'chain.rejected': 'Hiçbir şey gönderilmedi. Cüzdanında reddettin.',
-    'chain.reverted': 'Zincir bunu reddetti, hiçbir şey değişmedi.',
-    'chain.pending': 'Gönderildi ama henüz işlenmedi. İşlenince burada görünür.',
-    'chain.unavailable': 'Kayda ulaşılamadı, hiçbir şey gönderilmedi.',
-    'chain.wrongChain': 'Cüzdanın başka bir ağda. Şu ağa geçip tekrar dene: {chain}.',
-    'chain.locked': 'Cüzdanın kilitli. Kilidini açıp tekrar dene.',
-    'chain.asking': 'Cüzdanın sana zaten bir şey soruyor. Aç ve yanıtla.',
-    'chain.noWallet': 'Cüzdanın bu siteye bağlı değil. Aç, bu siteyi bağla ve tekrar dene.',
-    'chain.wrongAccount': 'Cüzdanın giriş yaptığın hesaptan farklı bir hesapta. O hesaba geçip tekrar dene.',
-    'chain.walletFailed': 'Cüzdanın gönderemedi; çoğu zaman gas için yeterli bakiye olmadığından. Cüzdanını kontrol edip tekrar dene.',
-    'chain.sponsorLimit': 'Cüzdanında gaz için çok az NURA var ve sunucu bugün ödediği kadar kaydı zaten ödedi. Cüzdanına biraz NURA ekle ya da yarın yeniden kaydet.'
+    'devices.attested.contractHint': 'Bu hesaptaki cüzdan sözleşmesiyle zincir üzerinde kanıtlandı.'
 };

@@ -2,13 +2,11 @@ import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { checkHandle, normalizeHandle, type HandleRefusal } from '../../../../../backend/src/contract.ts';
 import { ApiError } from '../../../shared/api/api.ts';
-import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import { whyFailed } from '../../../shared/lib/failure.ts';
 import { describedBy, focusFirstInvalid, refusedFields } from '../../../shared/lib/form.ts';
 import { shrinkPicture } from '../../../shared/lib/picture.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../stores/account.store.ts';
-import { PUBLISH_COPY, useChain } from '../../wallet/stores/chain.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
@@ -43,9 +41,8 @@ interface Said
  *
  * The @handle is CLAIMED on this server against a unique index and can come back refused, so it
  * goes first and a refusal leaves everything else unwritten with the value still in the box. The
- * name, the picture and the bio are then stored here and, on a deployment with a registry,
- * written to the person's Nura Profile by their own wallet - and the sheet says which of those
- * happened, because "saved" when the chain said no is the complaint this answers.
+ * name, the picture and the bio are then stored on this server, and only here: a profile is never
+ * written to a chain, so saving needs no wallet, no gas and no signature.
  *
  * A field is checked once the reader has left it changed, or pressed Save, and from then on as
  * they type, so a fix is seen the moment it is made. Save is never greyed out: pressed with
@@ -62,7 +59,6 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
     {
         const locale = useLocale();
         const account = useAccount();
-        const chain = useChain();
         const toasts = useToasts();
 
         const current = account.user();
@@ -73,7 +69,6 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
         const [picked, setPicked] = createSignal('');
         const [preview, setPreview] = createSignal('');
         const [busy, setBusy] = createSignal(false);
-        const [publishing, setPublishing] = createSignal(false);
         const [pictureRefusal, setPictureRefusal] = createSignal('');
         const [tried, setTried] = createSignal(false);
         const [handleLeft, setHandleLeft] = createSignal(false);
@@ -121,11 +116,6 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
             const failureNow = failure();
             return failureNow === null ? '' : locale.t(failureNow);
         });
-        const changedOnChain = createMemo(() => trimmedName() !== (current?.displayName ?? '')
-            || bio().trim() !== (current?.bio ?? '')
-            || picked() !== ''
-            || picture() !== (current?.avatar ?? ''));
-        const lead = createMemo(() => chain.configured() ? 'profile.leadChain' : 'profile.lead');
         const face = createMemo(() => { const trimmedNameNow = trimmedName(); const previewNow = preview(); return ({
             displayName: trimmedNameNow === '' ? (current?.displayName ?? '') : trimmedNameNow,
             hue: current?.hue ?? 200,
@@ -157,14 +147,6 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
             setPicked.set('');
             setPreview.set('');
             setPictureRefusal.set('');
-        };
-
-        const finish = (kind: 'success' | 'warning', text: string) =>
-        {
-            setBusy.set(false);
-            setPublishing.set(false);
-            toasts.show({ kind, text });
-            props.close(true);
         };
 
         /**
@@ -248,50 +230,15 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
                 return;
             }
 
-            try
-            {
-                await chain.ready();
-            }
-            catch
-            {
-                finish('warning', locale.t('profile.savedNotChain', { reason: locale.t('chain.unavailable') }));
-                return;
-            }
-
-            if (chain.failed())
-            {
-                finish('warning', locale.t('profile.savedNotChain', { reason: locale.t('chain.unavailable') }));
-                return;
-            }
-
-            if (!chain.configured())
-            {
-                finish('success', locale.t('profile.savedHere'));
-                return;
-            }
-
-            if (!changedOnChain() && chain.sync() === 'synced')
-            {
-                finish('success', locale.t('profile.saved'));
-                return;
-            }
-
-            setPublishing.set(true);
-            const outcome = await chain.publish();
-
-            if (outcome === 'published')
-            {
-                finish('success', locale.t('profile.savedChain', { chain: NURA_CHAIN.name }));
-                return;
-            }
-
-            finish('warning', locale.t('profile.savedNotChain', { reason: locale.t(PUBLISH_COPY[outcome], { chain: NURA_CHAIN.name }) }));
+            setBusy.set(false);
+            toasts.show({ kind: 'success', text: locale.t('profile.saved') });
+            props.close(true);
         };
 
         return h('div', { class: 'flex flex-col gap-5 p-5', ref: (element: HTMLDivElement) => sheet = element },
             SheetHeader({
                 get title() { return locale.t(pictureOnly() ? 'profile.pictureTitle' : 'profile.title'); },
-                get lead() { return locale.t(lead()); },
+                get lead() { return locale.t('profile.lead'); },
                 onClose: () => props.close(false)
             }),
             Show({
@@ -400,12 +347,6 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
                             get label() { return locale.t('profile.bio'); }
                         })
                     })
-                )
-            }),
-            Show({
-                get when() { return publishing(); },
-                children: () => h('p', { role: 'status', class: 'rounded-tile bg-accent/10 px-3 py-2 text-ui-sm text-text' },
-                    () => locale.t('profile.publishing', { chain: NURA_CHAIN.name })
                 )
             }),
             Show({

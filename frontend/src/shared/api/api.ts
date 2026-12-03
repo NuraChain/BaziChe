@@ -13,11 +13,6 @@ export type {
     AchievementTier,
     Attestation,
     Challenge,
-    ChainCall,
-    ChainFace,
-    ChainPerson,
-    ChainProfile,
-    ChainProfileState,
     CallHistory,
     CallView,
     CallsState,
@@ -55,7 +50,6 @@ export type {
     GroupSummary,
     ChannelPost,
     ChannelSummary,
-    ProfileSponsorAsk,
     LeaderboardWindow,
     Standing,
     MatchHistory,

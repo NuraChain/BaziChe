@@ -3,7 +3,6 @@ import type { me as reference } from '../en/me.ts';
 
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': 'Modifier le profil',
-    'me.chain.absent': 'Pas encore sur Nura Profile',
     'me.share': 'Partager le profil',
     'me.looks': 'Ta collection',
     'me.looksLead': 'Des styles pour ton profil et tes tables',
@@ -71,7 +70,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'profile.title': 'Ton profil',
     'profile.lead': 'C’est ce que les autres voient à la table. Change-le quand tu veux.',
-    'profile.leadChain': 'C’est ce que les autres voient à la table. Ton nom, ta photo et ta bio sont aussi inscrits sur ton Nura Profile sur la chaîne ; ton pseudo reste ici.',
     'profile.name': 'Nom affiché',
     'profile.nameHint': 'Ce qu’on lit en premier. Il n’a pas besoin d’être unique.',
     'profile.handle': 'Pseudo',
@@ -86,7 +84,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.saved': 'Profil mis à jour.',
     'profile.handleCopy': 'Copier le pseudo',
     'profile.handleCopied': 'Pseudo copié',
-    'profile.chainFailed': 'Impossible de lire le Nura Profile sur {chain} : le nom, la bio et la photo peuvent manquer.',
     'profile.joined': 'Inscrit le {date}',
     'profile.pictureTitle': 'Photo de profil',
     'profile.pictureView': 'Voir la photo',
@@ -98,10 +95,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureChoose': 'Choisir une photo',
     'profile.pictureRemove': 'Retirer la photo',
     'profile.pictureFailed': 'Impossible de lire cette image. Essaie une image PNG, JPEG ou WebP.',
-    'profile.publishing': 'Confirme dans ton portefeuille, puis patiente pendant que {chain} l’inscrit.',
-    'profile.savedChain': 'Enregistré, et inscrit sur ton Nura Profile sur {chain}.',
-    'profile.savedHere': 'Enregistré sur ce serveur. Aucun registre Nura Profile n’est configuré ici : rien n’a été envoyé sur la chaîne.',
-    'profile.savedNotChain': 'Enregistré sur ce serveur, mais pas sur la chaîne. {reason}',
 
     'me.shared': 'Lien du profil copié',
     'me.admin': 'Admin',
@@ -222,18 +215,5 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.attested.wallet': 'Portefeuille',
     'devices.attested.walletHint': 'Prouvé par une signature du portefeuille de ce compte.',
     'devices.attested.contract': 'Portefeuille contrat',
-    'devices.attested.contractHint': 'Prouvé sur la chaîne par le contrat du portefeuille de ce compte.',
-
-    'chain.published': 'Publié. Le registre indique maintenant ce que montre cette page.',
-    'chain.rejected': 'Rien n’a été envoyé. Tu l’as refusé dans ton portefeuille.',
-    'chain.reverted': 'La chaîne l’a refusé : rien n’a changé.',
-    'chain.pending': 'Envoyé, mais pas encore miné. Ça s’affichera ici une fois arrivé.',
-    'chain.unavailable': 'Impossible de joindre le registre : rien n’a été envoyé.',
-    'chain.wrongChain': 'Ton portefeuille est sur un autre réseau. Passe-le sur {chain} et réessaie.',
-    'chain.locked': 'Ton portefeuille est verrouillé. Déverrouille-le et réessaie.',
-    'chain.asking': 'Ton portefeuille te demande déjà quelque chose. Ouvre-le et réponds.',
-    'chain.noWallet': 'Ton portefeuille n’est pas connecté à ce site. Ouvre-le, connecte ce site et réessaie.',
-    'chain.wrongAccount': 'Ton portefeuille est sur un autre compte que celui avec lequel tu t’es connecté. Passe sur ce compte et réessaie.',
-    'chain.walletFailed': 'Ton portefeuille n’a pas pu l’envoyer, le plus souvent faute de fonds pour le gas. Vérifie ton portefeuille et réessaie.',
-    'chain.sponsorLimit': 'Ton portefeuille a trop peu de NURA pour le gaz, et le serveur a déjà payé aujourd’hui tous les enregistrements qu’il paie. Ajoute un peu de NURA à ton portefeuille, ou enregistre demain.'
+    'devices.attested.contractHint': 'Prouvé sur la chaîne par le contrat du portefeuille de ce compte.'
 };

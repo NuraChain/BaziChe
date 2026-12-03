@@ -3,7 +3,6 @@ import { createResource, untrack, useHead, useNavigate, useParams, createEffect,
 
 import { ApiError, client } from '../../../shared/api/api.ts';
 import Page from '../../../shared/ui/page.component.ts';
-import ChainFaceFailed from '../components/chain-face-failed.component.ts';
 import PersonActions from '../components/person-actions.component.ts';
 import ProfileHeader from '../components/profile-header.component.ts';
 import PicturePreview from '../components/picture-preview.component.ts';
@@ -75,15 +74,9 @@ export default function PersonPage()
         const person = createMemo(() => missing() ? null : view.data()?.person ?? people.byHandle(opened) ?? null);
         const failed = createMemo(() => person() === null && view.error() !== null);
         const loading = createMemo(() => person() === null && !missing() && !failed());
-        const face = createResource(
-            () => (opened === '' ? null : { handle: opened, lang: locale.locale() }),
-            (asked) => client.chain.person({ params: { handle: asked.handle }, query: { lang: asked.lang } }),
-            { name: 'chain.person' }
-        );
-        const shown = createMemo(() => face.data()?.profile);
-        const name = createMemo(() => { const personNow = person(); const shownNow = shown(); return personNow === null
+        const name = createMemo(() => { const personNow = person(); return personNow === null
             ? missing() ? locale.t('person.notFound') : opened
-            : (shownNow?.displayName ?? '') === '' ? personNow.handle : shownNow!.displayName; });
+            : personNow.displayName === '' ? personNow.handle : personNow.displayName; });
         useHead({ title: () => name() });
         onMount(() => {
             return shell.claimTitle(() => name());
@@ -101,7 +94,6 @@ export default function PersonPage()
             return personNow === null ? null : presence.dot(personNow.id);
         });
         const minor = createMemo(() => person()?.isMinor === true);
-        const faceFailed = createMemo(() => face.error() !== null);
         const blocked = createMemo(() => relation() === 'blocked');
         const held = createMemo(() => record.record());
         const stats = createMemo(() => { const heldNow = held(); return [
@@ -111,7 +103,7 @@ export default function PersonPage()
         ]; });
         const viewPicture = () =>
         {
-            const src = shown()?.avatar ?? '';
+            const src = person()?.avatar ?? '';
             if (src !== '')
             {
                 void overlay.open(PicturePreview, { src, name: name() }, { label: locale.t('profile.pictureOf', { name: name() }) });
@@ -174,20 +166,16 @@ export default function PersonPage()
                     get when() { return person(); },
                     children: (them) => h('div', { class: 'flex flex-col gap-6' },
                         ProfileHeader({
-                            get person()
-                            {
-                                const shownNow = shown();
-                                return ({ ...them(), displayName: shownNow?.displayName ?? '', avatar: shownNow?.avatar ?? '' });
-                            },
+                            get person() { return them(); },
                             get presence() { return dot(); },
-                            get bio() { return shown()?.bio ?? ''; },
+                            get bio() { return them().bio; },
                             get stats() { return stats(); },
                             get progress() { return held()?.progress ?? null; },
                             get joined() { return view.data()?.joinedAt ?? ''; },
                             get theme() { return view.data()?.theme; },
                             get effect() { return view.data()?.effect; },
                             get pictureLabel() { return locale.t('profile.pictureView'); },
-                            get onPicture() { return (shown()?.avatar ?? '') === '' ? undefined : viewPicture; },
+                            get onPicture() { return (them().avatar ?? '') === '' ? undefined : viewPicture; },
                             get badges()
                             {
                                 return h('span', { class: 'contents' },
@@ -305,10 +293,6 @@ export default function PersonPage()
                                     })
                                 );
                             }
-                        }),
-                        Show({
-                            get when() { return faceFailed(); },
-                            children: () => ChainFaceFailed({ onRetry: () => face.refetch() })
                         }),
                         Show({
                             get when() { return blocked(); },

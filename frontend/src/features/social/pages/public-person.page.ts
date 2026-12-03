@@ -58,19 +58,13 @@ export default function PublicPersonPage()
             { name: 'public.person' }
         );
 
-        const face = createResource(
-            () => (opened === '' ? null : { handle: opened, lang: locale.locale() }),
-            (asked) => client.public.face({ params: { handle: asked.handle }, query: { lang: asked.lang } }),
-            { name: 'public.face' }
-        );
         const person = createMemo(() => view.data()?.person ?? null);
         const missing = createMemo(() => view.data() === null);
         const failed = createMemo(() => person() === null && view.error() !== null);
         const loading = createMemo(() => person() === null && !missing() && !failed());
-        const shown = createMemo(() => face.data()?.profile);
-        const name = createMemo(() => { const personNow = person(); const shownNow = shown(); return personNow === null
+        const name = createMemo(() => { const personNow = person(); return personNow === null
             ? missing() ? locale.t('person.notFound') : opened
-            : (shownNow?.displayName ?? '') === '' ? personNow.handle : shownNow!.displayName; });
+            : personNow.displayName === '' ? personNow.handle : personNow.displayName; });
         useHead({ title: () => `${ name() } · ${ locale.t('app.title') }` });
         const held = createMemo(() => record.record());
         const stats = createMemo(() => { const heldNow = held(); return [
@@ -128,13 +122,9 @@ export default function PublicPersonPage()
                     get when() { return person(); },
                     children: (them) => h('div', { class: 'flex flex-col gap-6' },
                         ProfileHeader({
-                            get person()
-                            {
-                                const shownNow = shown();
-                                return ({ ...them(), displayName: shownNow?.displayName ?? '', avatar: shownNow?.avatar ?? '' });
-                            },
+                            get person() { return them(); },
                             get presence() { return null; },
-                            get bio() { return shown()?.bio ?? ''; },
+                            get bio() { return them().bio; },
                             get stats() { return stats(); },
                             get progress() { return held()?.progress ?? null; },
                             get joined() { return view.data()?.joinedAt ?? ''; },

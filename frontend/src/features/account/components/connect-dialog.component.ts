@@ -2,6 +2,7 @@ import { componentScope, createMemo, createSignal, onMount, Show } from 'azeroth
 
 import type { Account } from '../../../shared/api/api.ts';
 import { NURA_CHAIN } from '../../wallet/data/chain.ts';
+import { NURA_WALLET_LINKS, nuraWalletDownload } from '../../wallet/data/nura-wallet.ts';
 import { openWalletFile, privateKeyOf, WalletFileError, walletFileAddress, walletFileText } from '../../wallet/lib/browser-wallet.ts';
 import { announcedWallets, discoverWallets, NURA_RDNS, shortAddress, type AnnouncedWallet, type WalletFailure } from '../../wallet/lib/wallet.ts';
 import { PHRASE_WORDS, phraseKey } from '../../wallet/lib/wallet-phrase.ts';
@@ -50,24 +51,17 @@ const WAYS: { id: Way; label: MessageKey; icon: IconName }[] = [
     { id: 'connect', label: 'wallet.loadConnect', icon: 'share' }
 ];
 
-/**
- * The wallet apps offered by name. A product name is not translated: MetaMask is MetaMask in Persian
- * too. `site` is where to get one this browser does not have; Nura Wallet's lists every platform.
- */
-const APPS = [
-    { rdns: NURA_RDNS, name: 'Nura Wallet', site: NURA_CHAIN.site },
-    { rdns: 'io.metamask', name: 'MetaMask', site: 'https://metamask.io/download/' },
-    { rdns: 'com.trustwallet.app', name: 'Trust Wallet', site: 'https://trustwallet.com/download' }
-] as const;
+/** Nura Wallet's logo, kept in public/images: the wallet the connect tab offers. */
+const NURA_LOGO = '/images/nura-wallet.webp';
 
 /**
  * The way back into an account, four ways, a tab each, shown as its icon: the wallet's 12-word
  * phrase, the account file and its password, the wallet's private key, or a wallet app in this
- * browser (Nura Wallet, MetaMask, Trust Wallet) that signs in as itself.
+ * browser, Nura Wallet first, that signs in as itself.
  *
  * A phrase or a key becomes this browser's own wallet; a wallet app stays the wallet, and is asked
- * for its account as the app always asks (`wallet.connect`). An app this browser does not have opens
- * the page to get it.
+ * for its account as the app always asks (`wallet.connect`). The connect tab also lists where to
+ * get Nura Wallet, one link a platform, this device's first.
  *
  * The phrase is the one a wallet app shows (`lib/wallet-phrase.ts`), so an account kept in MetaMask
  * and the like comes in as the same address. The account file is the ZIP that settings exports (`sealAccountFile`), locked with a password.
@@ -96,7 +90,6 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
         const [key, setKey] = createSignal('');
         const [words, setWords] = createSignal<string[]>(Array.from({ length: PHRASE_WORDS }, () => ''));
         const [present, setPresent] = createSignal<AnnouncedWallet[]>([]);
-        const [reaching, setReaching] = createSignal('');
         const chosen = createMemo(() => address() !== '');
         const failure = createMemo(() => wallet.failure());
         const refused = () => { const said = refusal(); return said === null ? '' : locale.t(said); };
@@ -190,35 +183,43 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
             });
         };
 
-        /** Signs in through a wallet app, or opens the page to get it when this browser has none. */
-        const reach = async (app: typeof APPS[number]) =>
+        /**
+         * Signs in through the wallet app in this browser: Nura Wallet when it is here, else the first
+         * app that announced itself, else whatever the page was given (`window.ethereum`). With none,
+         * the wallet store says so, under the buttons.
+         */
+        const connectWallet = async () =>
         {
-            const there = installed(app.rdns);
-
-            if (there === undefined)
-            {
-                window.open(app.site, '_blank', 'noopener,noreferrer');
-                return;
-            }
-
             if (busy())
             {
                 return;
             }
 
+            const there = installed(NURA_RDNS) ?? present()[0];
+
             setBusy.set(true);
-            setReaching.set(app.rdns);
 
             try
             {
-                wallet.adopt(there.provider);
+                if (there !== undefined)
+                {
+                    wallet.adopt(there.provider);
+                }
+
                 land(await wallet.connect());
             }
             finally
             {
                 setBusy.set(false);
-                setReaching.set('');
             }
+        };
+
+        /** Nura Wallet's downloads, this device's first. */
+        const downloads = () =>
+        {
+            const mine = nuraWalletDownload(navigator.userAgent, navigator.maxTouchPoints);
+
+            return [...NURA_WALLET_LINKS].sort((one, other) => Number(other.url === mine) - Number(one.url === mine));
         };
 
         const pick = async (file: File) =>
@@ -256,6 +257,7 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
 
         return Modal({
             get title() { return locale.t('wallet.choose'); },
+            get aside() { const now = WAYS.find((one) => one.id === way()); return now === undefined ? '' : locale.t(now.label); },
             get closeLabel() { return locale.t('wallet.chooseClose'); },
             get locked() { return busy(); },
             onClose: () => props.close(),
@@ -305,19 +307,31 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
                     Show({
                         get when() { return way() === 'connect'; },
                         children: () => Stack({
-                            gap: 2,
-                            children: APPS.map((app) => Action({
-                                look: 'ghost',
-                                size: 'lg',
-                                block: true,
-                                icon: 'wallet',
-                                get busy() { return reaching() === app.rdns; },
-                                get disabled() { return busy() && reaching() !== app.rdns; },
-                                onClick: () => void reach(app),
-                                children: () => installed(app.rdns) === undefined
-                                    ? locale.t('wallet.getApp', { name: app.name })
-                                    : locale.t('wallet.connectTo', { name: app.name })
-                            }))
+                            gap: 4,
+                            children: [
+                                // Where to get Nura Wallet, one link a platform, then the one way to connect it.
+                                Stack({
+                                    gap: 2,
+                                    columns: 2,
+                                    children: downloads().map((link) => Action({
+                                        look: 'ghost',
+                                        block: true,
+                                        icon: 'download',
+                                        mark: link.mark,
+                                        href: link.url,
+                                        children: () => link.kind === 'apk' ? locale.t('wallet.nuraApk', { platform: link.platform }) : link.platform
+                                    }))
+                                }),
+                                Action({
+                                    look: 'primary',
+                                    size: 'lg',
+                                    block: true,
+                                    picture: NURA_LOGO,
+                                    get busy() { return busy(); },
+                                    onClick: () => void connectWallet(),
+                                    children: () => locale.t('wallet.connectWallet')
+                                })
+                            ]
                         })
                     }),
 

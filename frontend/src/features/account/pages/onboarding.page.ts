@@ -52,6 +52,7 @@ export default function OnboardingPage()
         const [tried, setTried] = createSignal(false);
         const [busy, setBusy] = createSignal(false);
         const [failed, setFailed] = createSignal(false);
+        const [unreadable, setUnreadable] = createSignal(false);
 
         const short = createMemo(() => name().trim().length < NAME_LEAST);
         const refused = createMemo(() => tried() && short());
@@ -76,10 +77,12 @@ export default function OnboardingPage()
             {
                 setOwn.set(await shrinkPicture(file));
                 setFace.set('own');
+                setUnreadable.set(false);
             }
             catch
             {
-                // Not a picture this browser can read: the face already chosen stays.
+                // Not a picture this browser can read: the face already chosen stays, and the page says why.
+                setUnreadable.set(true);
             }
         };
 
@@ -155,7 +158,11 @@ export default function OnboardingPage()
                     value: () => one(),
                     class: 'peer absolute inset-0 z-1 m-0 size-full cursor-pointer opacity-0',
                     checked: () => face() === one(),
-                    onChange: () => setFace.set(one()),
+                    onChange: () =>
+                    {
+                        setFace.set(one());
+                        setUnreadable.set(false);
+                    },
                     'aria-label': () => locale.t('onboarding.faceN', { number: index() + 1 })
                 }),
                 // daisyUI rounds and clips only a <div> inside an avatar, and a label may hold no <div>, so this
@@ -257,7 +264,8 @@ export default function OnboardingPage()
                             h('input', {
                                 ref: (element: HTMLInputElement) => picker = element,
                                 type: 'file',
-                                accept: 'image/*',
+                                // Named types, not image/*: an iPhone then hands over a JPEG instead of a HEIC no browser here can draw.
+                                accept: 'image/png,image/jpeg,image/webp',
                                 class: 'hidden',
                                 tabindex: '-1',
                                 onChange: (event: Event) => void pick(event)
@@ -275,6 +283,10 @@ export default function OnboardingPage()
                         h('fieldset', { class: 'm-0 flex min-w-0 justify-center gap-4 border-0 p-0' },
                             h('legend', { class: 'sr-only' }, () => locale.t('onboarding.face')),
                             For({ each: [...FACES], key: (one) => one, children: choice })),
+
+                        h('p',
+                            { class: 'm-0 -mt-3 text-center text-ui-xs text-error', role: 'alert', hidden: () => !unreadable() },
+                            () => unreadable() ? locale.t('profile.pictureFailed') : ''),
 
                         h('div', { class: 'flex w-full flex-col gap-1.5' },
                             h('div', { class: 'flex flex-wrap items-baseline gap-x-2' },

@@ -64,6 +64,8 @@ export const app: Pick<Dictionary, keyof typeof reference> = {
     'common.loading': 'लोड हो रहा है…',
     'common.close': 'बंद करो',
     'common.clear': 'साफ़ करो',
+    'common.showPassword': 'पासवर्ड दिखाओ',
+    'common.hidePassword': 'पासवर्ड छिपाओ',
     'common.seeAll': 'सब देखो',
     'common.you': 'तुम',
     'common.listJoin': ', ',

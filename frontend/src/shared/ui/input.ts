@@ -1,4 +1,4 @@
-import { createMemo, h, Show, componentScope } from 'azerothjs';
+import { createMemo, createSignal, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
@@ -32,6 +32,8 @@ export default function Input(props: {
         const locale = useLocale();
 
         let field: HTMLInputElement | null = null;
+        const [shown, setShown] = createSignal(false);
+        const secret = createMemo(() => props.type === 'password');
         const shell = createMemo(() => [
             'flex h-12 items-center gap-2 rounded-control border bg-field px-3 text-text',
             'transition-colors duration-150',
@@ -48,10 +50,12 @@ export default function Input(props: {
             h('input',
                 {
                     class: 'h-full min-w-0 flex-1 bg-transparent text-ui-input text-text outline-none placeholder:text-faint',
-                    dir: 'auto',
+                    // A password reads in the page's direction: its dots carry none of their own, and `auto`
+                    // lays an empty one, placeholder included, left to right in a right-to-left page.
+                    dir: () => secret() ? locale.dir() : 'auto',
                     ref: (element: HTMLInputElement) => field = element,
                     id: () => props.id,
-                    type: () => props.type ?? 'text',
+                    type: () => secret() && shown() ? 'text' : props.type ?? 'text',
                     value: () => props.value,
                     placeholder: () => props.placeholder,
                     disabled: () => props.disabled === true,
@@ -82,6 +86,27 @@ export default function Input(props: {
                     onBlur: () => props.onBlur?.()
                 }
             ),
+            Show({
+                get when() { return secret(); },
+                // No box of its own, so the eye sits at the field's edge like the leading icon; the
+                // field's full height is what a finger presses.
+                children: () => h('button',
+                    {
+                        type: 'button',
+                        class: 'flex h-full shrink-0 cursor-pointer items-center justify-center text-faint transition-colors duration-150 hover:text-text',
+                        'aria-label': () => locale.t(shown() ? 'common.hidePassword' : 'common.showPassword'),
+                        'aria-pressed': () => shown(),
+                        'aria-controls': () => props.id,
+                        disabled: () => props.disabled === true,
+                        onClick: () =>
+                        {
+                            setShown.set(!shown());
+                            field?.focus();
+                        }
+                    },
+                    Icon({ get name() { return shown() ? 'hide' as const : 'show' as const; }, get size() { return 18; } })
+                )
+            }),
             Show({
                 get when() { return props.clearable === true && props.value !== ''; },
                 children: () => h('button',

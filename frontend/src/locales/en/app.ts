@@ -61,6 +61,8 @@ export const app = {
     'common.loading': 'Loading…',
     'common.close': 'Close',
     'common.clear': 'Clear',
+    'common.showPassword': 'Show password',
+    'common.hidePassword': 'Hide password',
     'common.seeAll': 'See all',
     'common.you': 'You',
     'common.listJoin': ', ',

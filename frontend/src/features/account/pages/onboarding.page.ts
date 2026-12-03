@@ -2,8 +2,6 @@ import { componentScope, createMemo, createSignal, For, h, onMount, useHead, use
 
 import '../../../shared/icons/all.ts';
 import LanguageSwitch from '../../../shared/ui/language-switch.component.ts';
-import LiquidGlass from '../../../shared/ui/liquid-glass.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { shrinkPicture } from '../../../shared/lib/picture.ts';
 import '../../../locales/app-catalogue.ts';
@@ -20,31 +18,8 @@ type Face = typeof FACES[number];
 export const NAME_LEAST = 3;
 export const NAME_MOST = 16;
 
-/** A face on nothing, framed to sit inside one of the discs in `public/onboarding`. */
-const faceSrc = (face: Face) => `/faces/${ face }.webp`;
-
-/** The same face on the disc's blue, filling its square: the picture the new profile keeps. */
+/** A face on the disc's blue, filling its square: what the avatars show, and the picture the new profile keeps. */
 const pictureSrc = (face: Face) => `/faces/picture/${ face }.webp`;
-
-/** A piece of the screen's artwork from `public/onboarding`. It says nothing a reader needs. */
-const art = (name: string, look: string) =>
-    h('img', { class: look, src: `/onboarding/${ name }.svg`, alt: '', decoding: 'async', draggable: 'false' });
-
-/** A glow, drawn a tenth wider than its disc on every side. */
-const HALO = 'absolute -top-[10%] -left-[10%] size-[120%] max-w-none';
-
-/** The disc, the face and the rim each fill the avatar's square. */
-const FILL = 'absolute inset-0 size-full';
-
-/**
- * Aceternity's Liquid Glass App Chrome, in its dark look: the name field is its top bar and the
- * language picker its tab bar, with the same lens and tint, in the source's dark-mode neutral-900.
- * Where a browser cannot bend light the glass is frosted, or solid for a viewer who asked for less
- * transparency, both in the source's dark colours.
- */
-const GLASS_FALLBACK = { tone: 'dark' as const, simpleClass: 'bg-neutral-900/60', opaqueClass: 'bg-neutral-900' };
-const GLASS_BAR = { ...GLASS_FALLBACK, radius: 28, bevelDepth: 12, scale: 36, tint: 0.35 };
-const GLASS_PILL = { ...GLASS_FALLBACK, bevelDepth: 10, scale: 28, aberration: 2, tint: 0.55 };
 
 /**
  * Where somebody who is not signed in lands: a face, a name, and they are in.
@@ -57,9 +32,9 @@ const GLASS_PILL = { ...GLASS_FALLBACK, bevelDepth: 10, scale: 28, aberration: 2
  * Load account goes to `/sign-in`, which is where a wallet app, a wallet file and the wallet this
  * browser already holds are all offered.
  *
- * The look is the designer's (`frontend/Baziche-Onboarding-Assets`), drawn on a phone 316 wide with
- * 282 of it for the column. The column here is measured in container units against that, so the
- * avatar and the sweep behind it keep the drawing's proportions on any phone.
+ * The look is daisyUI's `night` theme, which the page turns on for itself with `data-theme`: the
+ * plugin in `shared/styles/styles.css` builds no other theme and makes none the default, so the
+ * rest of the app keeps its own colours. Its classes carry the `daisy-` prefix.
  */
 export default function OnboardingPage()
 {
@@ -165,14 +140,13 @@ export default function OnboardingPage()
         };
 
         /**
-         * One face to choose. A native radio, so the arrow keys move along the row on their own. The dark
-         * disc is always there; the lit disc, its glow and the badge fade in over it while it is chosen.
-         * The face is cut to the inside of whichever disc shows, and the rim is laid over its edge.
+         * One face to choose. A native radio laid over the avatar, so the arrow keys move along the row on
+         * their own; the avatar only shows which one is chosen, with the primary ring and a check.
          */
         const choice = (one: () => Face, index: () => number) =>
             h('label',
                 {
-                    class: 'group/face relative aspect-square w-[calc((100cqw-1.5rem)*0.21)] cursor-pointer',
+                    class: 'group/face relative cursor-pointer',
                     'data-on': () => face() === one() ? '' : undefined
                 },
                 h('input', {
@@ -184,259 +158,186 @@ export default function OnboardingPage()
                     onChange: () => setFace.set(one()),
                     'aria-label': () => locale.t('onboarding.faceN', { number: index() + 1 })
                 }),
-                h('span',
-                    {
-                        class: [
-                            'pointer-events-none absolute inset-0 rounded-full',
-                            'transition-[scale,filter] duration-(--duration-ui) ease-ui',
-                            'group-hover/face:brightness-115 group-data-on/face:scale-106 group-data-on/face:brightness-100',
-                            // Pressed wins over chosen, so a press on the chosen face still gives way under the finger.
-                            'group-active/face:scale-94! group-active/face:brightness-90! group-active/face:duration-(--duration-fast)!',
-                            'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-night-ink'
-                        ].join(' '),
-                        'aria-hidden': 'true'
-                    },
-                    art('idle-disc', FILL),
-                    art('idle-rim', `${ FILL } transition-opacity duration-(--duration-ui) ease-ui group-data-on/face:opacity-0`),
-                    h('span', { class: 'absolute inset-0 opacity-0 transition-opacity duration-(--duration-ui) ease-ui group-data-on/face:opacity-100' },
-                        art('selected-glow', HALO),
-                        art('selected-disc', FILL)),
-                    h('img', {
-                        class: [
-                            `${ FILL } [clip-path:circle(48.7%)] transition-[clip-path] duration-(--duration-ui) ease-ui`,
-                            'group-data-on/face:[clip-path:circle(46.7%)]'
-                        ].join(' '),
-                        src: () => faceSrc(one()),
-                        alt: '',
-                        width: 400,
-                        height: 400,
-                        decoding: 'async',
-                        draggable: 'false'
-                    }),
-                    art('selected-rim', `${ FILL } opacity-0 transition-opacity duration-(--duration-ui) ease-ui group-data-on/face:opacity-100`),
+                // daisyUI rounds and clips only a <div> inside an avatar, and a label may hold no <div>, so this
+                // span clips itself.
+                h('span', { class: 'daisy-avatar', 'aria-hidden': 'true' },
                     h('span',
                         {
                             class: [
-                                'absolute -end-[3%] -top-[3%] grid size-[33%] place-items-center rounded-full',
-                                'border-2 border-night bg-[linear-gradient(180deg,#4A8DFF_0%,#1F5FEA_100%)] text-white',
-                                'scale-50 opacity-0 transition-[opacity,scale] duration-(--duration-ui) ease-pop',
-                                'group-data-on/face:scale-100 group-data-on/face:opacity-100'
+                                'block aspect-square w-16 overflow-hidden rounded-full ring-2 ring-base-content/15 ring-offset-2 ring-offset-base-200',
+                                'transition-[scale,box-shadow] duration-(--duration-ui) ease-ui',
+                                'group-hover/face:ring-base-content/40 group-data-on/face:scale-105 group-data-on/face:ring-primary',
+                                // Pressed wins over chosen, so a press on the chosen face still gives way under the finger.
+                                'group-active/face:scale-95! group-active/face:duration-(--duration-fast)!',
+                                'group-has-[:focus-visible]/face:outline-2 group-has-[:focus-visible]/face:outline-offset-6 group-has-[:focus-visible]/face:outline-primary'
                             ].join(' ')
                         },
-                        Icon({ name: 'selected', size: 14, class: 'stroke-3' }))));
+                        h('img', { class: 'size-full object-cover', src: () => pictureSrc(one()), alt: '', width: 512, height: 512, decoding: 'async', draggable: 'false' }))),
+                h('span',
+                    {
+                        class: [
+                            'pointer-events-none absolute -end-1 -top-1 grid size-6 place-items-center rounded-full',
+                            'bg-primary text-primary-content ring-2 ring-base-200',
+                            'scale-50 opacity-0 transition-[opacity,scale] duration-(--duration-ui) ease-pop',
+                            'group-data-on/face:scale-100 group-data-on/face:opacity-100'
+                        ].join(' '),
+                        'aria-hidden': 'true'
+                    },
+                    Icon({ name: 'selected', size: 14, class: 'stroke-3' })));
 
-        return h('div', { class: 'relative isolate flex min-h-dvh flex-col overflow-hidden bg-night text-night-ink [color-scheme:dark]' },
-            // The wallpaper, in its layers: the night stretched to the screen, the stars at the size they
-            // were drawn, and the two arcs kept to their own corners whatever the screen's shape.
-            h('div', { class: 'pointer-events-none absolute inset-0 -z-1', 'aria-hidden': 'true' },
-                art('base', `${ FILL } object-fill`),
-                h('span', { class: 'absolute inset-0 bg-[url(/onboarding/specks.svg)] bg-size-[19.75rem_43.5rem] bg-top' }),
-                art('arc-top', 'absolute top-0 left-0 w-[min(45.6vw,12rem)] max-w-none sm:w-[19rem] lg:w-[26rem]'),
-                art('arc-bottom', 'absolute right-0 bottom-0 w-[min(57.6vw,15rem)] max-w-none sm:w-[24rem] lg:w-[33rem]')),
-
+        return h('div',
+            {
+                'data-theme': 'night',
+                class: [
+                    'flex min-h-dvh flex-col bg-base-100 text-base-content',
+                    // One focus colour for the whole page: whatever is being used is outlined in primary. The
+                    // name field is outlined by daisyUI around its label, so it takes primary there, not on the input.
+                    '[&_:focus-visible:not(input)]:outline-2! [&_:focus-visible:not(input)]:outline-offset-2! [&_:focus-visible:not(input)]:outline-primary!',
+                    '[&_.daisy-input:focus-within]:outline-primary! [&_.daisy-input:focus-within]:border-base-content/20!',
+                    // A faint wash of the theme's primary from above, so the page is not one flat colour.
+                    'bg-[radial-gradient(60rem_28rem_at_50%_-8rem,color-mix(in_oklab,var(--color-primary)_20%,transparent),transparent_70%)]'
+                ].join(' ')
+            },
+            // The language picker is the app's own select in its daisyUI look, so it and its list match the page.
             h('div',
                 {
                     class: [
-                        'flex justify-end rtl:justify-start pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]',
+                        'flex justify-end rtl:justify-start bg-transparent pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]',
                         'pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]'
                     ].join(' ')
                 },
-                LiquidGlass({
-                    ...GLASS_PILL,
-                    class: 'w-36 brightness-160 shadow-[0_6px_20px_rgb(0_0_0/0.30),0_0_0_1px_rgb(255_255_255/0.08),inset_0_1px_0_rgb(255_255_255/0.15)]',
-                    children: LanguageSwitch({ look: 'glass' })
-                })),
+                LanguageSwitch({ iconOnly: true, look: 'daisy' })),
 
             h('main',
                 {
                     id: 'main',
                     class: [
-                        '@container mx-auto flex w-full max-w-[27rem] flex-1 flex-col items-center',
-                        'px-5 pt-5 pb-[calc(env(safe-area-inset-bottom,0px)+2rem)]',
+                        'mx-auto flex w-full max-w-md flex-1 flex-col items-center gap-6',
+                        'px-4 pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+2rem)]',
                         '[@media(min-height:46rem)]:justify-center [@media(min-height:46rem)]:pt-0'
                     ].join(' ')
                 },
                 h('h1', { class: 'sr-only' }, () => locale.t('onboarding.title')),
 
-                // The emblem over the wordmark, one drawing. It lives in `public/images`, not `public/onboarding`,
-                // because `tools/art/onboarding.mjs` empties that folder each time it cuts the screen's art.
+                // The emblem over the wordmark, one drawing in the brand's own colours.
                 h('img', {
-                    class: 'h-auto w-40 max-w-[45cqw]',
+                    class: 'h-auto w-40',
                     src: '/images/onboarding.svg',
                     alt: () => locale.t('brand.name'),
                     width: 290,
-                    height: 195,
+                    height: 233,
                     decoding: 'async',
                     draggable: 'false'
                 }),
 
-                // The large avatar, with the wallpaper's sweep passing behind it. The sweep is a phone's
-                // width and is drawn running off both its edges, so where the column is narrower than the
-                // screen its ends fade instead of stopping.
-                // Every drawing here has an empty alt; only the camera button is read out.
-                h('div', { class: 'relative mt-9 grid w-full place-items-center' },
-                    art('sweep', [
-                        'pointer-events-none absolute top-1/2 left-1/2 -z-1 w-[calc(100cqw+2.5rem)] max-w-none',
-                        '-translate-x-1/2 -translate-y-[58.7%]',
-                        'min-[27rem]:mask-x-from-80% min-[27rem]:mask-x-to-100%'
-                    ].join(' ')),
-                    h('div', { class: 'relative size-[47.5cqw] motion-safe:animate-arrive' },
-                        art('hero-glow', HALO),
-                        art('hero-disc', FILL),
-                        h('img', {
-                            class: `${ FILL } object-cover [clip-path:circle(46.4%)]`,
-                            src: () =>
-                            {
-                                const chosen = face();
-                                const mine = own();
-                                return chosen === 'own' && mine !== null ? mine.preview : faceSrc(chosen === 'own' ? FACES[0] : chosen);
-                            },
-                            alt: '',
-                            width: 400,
-                            height: 400,
-                            decoding: 'async',
-                            draggable: 'false'
-                        }),
-                        art('hero-rim', FILL),
-                        h('input', {
-                            ref: (element: HTMLInputElement) => picker = element,
-                            type: 'file',
-                            accept: 'image/*',
-                            class: 'hidden',
-                            tabindex: '-1',
-                            onChange: (event: Event) => void pick(event)
-                        }),
-                        h('button',
-                            {
-                                type: 'button',
-                                class: [
-                                    'absolute end-[4%] bottom-[4%] grid size-[24%] cursor-pointer place-items-center rounded-full',
-                                    'border-2 border-night bg-[linear-gradient(180deg,#4A8DFF_0%,#1F5FEA_100%)] text-white',
-                                    'shadow-[0_4px_14px_rgb(31_95_234/45%)] transition-[scale,filter] duration-(--duration-fast) ease-ui',
-                                    'hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50',
-                                    'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-night-ink'
-                                ].join(' '),
-                                disabled: () => busy(),
-                                'aria-label': () => locale.t('onboarding.upload'),
-                                onClick: () => picker?.click()
-                            },
-                            Icon({ name: 'camera', size: 18 })))),
-
-                h('form', { class: 'mt-4 flex w-full flex-col', novalidate: true, onSubmit: (event: Event) => void start(event) },
-                    h('fieldset', { class: 'm-0 flex min-w-0 justify-center gap-2 border-0 p-0' },
-                        h('legend', { class: 'sr-only' }, () => locale.t('onboarding.face')),
-                        For({ each: [...FACES], key: (one) => one, children: choice })),
-
-                    h('div', { class: 'mt-9 flex flex-col' },
-                        h('div', { class: 'flex flex-wrap items-baseline gap-x-2' },
-                            h('label', { class: 'text-ui-base font-semibold', for: 'ob-name' }, () => locale.t('onboarding.name')),
-                            h('p', { id: 'ob-name-hint', class: 'm-0 text-ui-xs text-night-soft' }, () => locale.t('onboarding.nameHint'))),
-                        // The glass clips what overflows it, so the focus and refused rings are drawn inside the edge.
-                        LiquidGlass({
-                            ...GLASS_BAR,
-                            class: 'mt-1.5 h-14 shadow-[0_4px_20px_rgb(0_0_0/0.25),0_0_0_1px_rgb(255_255_255/0.08),inset_0_1px_0_rgb(255_255_255/0.12)]',
-                            children: h('div',
-                            {
-                                class: [
-                                    'flex h-full items-center gap-3 rounded-[28px] ps-5 pe-5',
-                                    'transition-[background-color,box-shadow] duration-(--duration-ui) ease-ui',
-                                    'hover:bg-white/[0.04]',
-                                    'focus-within:shadow-[inset_0_0_0_2px_rgb(59_130_246/55%)]',
-                                    'data-refused:shadow-[inset_0_0_0_2px_var(--color-night-refused)]'
-                                ].join(' '),
-                                'data-refused': () => refused() ? '' : undefined
-                            },
-                            Icon({ name: 'person', size: 20, class: 'shrink-0 text-neutral-400' }),
-                            h('input', {
-                                id: 'ob-name',
-                                class: 'h-full min-w-0 flex-1 border-0 bg-transparent text-base font-medium text-white outline-none placeholder:text-neutral-400',
-                                ref: (element: HTMLInputElement) => field = element,
-                                type: 'text',
-                                name: 'name',
-                                autocomplete: 'nickname',
-                                spellcheck: 'false',
-                                enterkeyhint: 'go',
-                                maxlength: NAME_MOST,
-                                required: true,
-                                placeholder: () => locale.t('onboarding.namePlaceholder'),
-                                value: () => name(),
-                                'aria-invalid': () => refused() ? 'true' : undefined,
-                                'aria-describedby': () => refused() ? 'ob-name-refused ob-name-hint' : 'ob-name-hint',
-                                onInput: (event: Event) => setName.set((event.currentTarget as HTMLInputElement).value)
-                            }))
-                        }),
-                        h('p',
-                            { id: 'ob-name-refused', class: 'mt-2 mb-0 text-ui-xs text-night-refused', role: 'alert', hidden: () => !refused() },
-                            () => refused() ? locale.t('onboarding.nameShort') : '')),
-
-                    // Start is the same glass as the field, tinted blue so it stays the page's one strong choice.
-                    // The glass clips what overflows it, so the button's focus ring is drawn inside the edge, and
-                    // the lift and the press move the glass itself.
-                    LiquidGlass({
-                        ...GLASS_FALLBACK,
-                        color: '59 130 246',
-                        simpleClass: 'bg-blue-500/60',
-                        opaqueClass: 'bg-blue-600',
-                        radius: 30,
-                        bevelDepth: 12,
-                        scale: 36,
-                        aberration: 2,
-                        tint: 0.55,
-                        class: [
-                            // The glass buttons sit 60% brighter than the glass field, so they read as pressable.
-                            'mt-5.5 h-[3.75rem] brightness-160',
-                            'shadow-[0_8px_24px_rgb(21_138_255/35%),0_0_0_1px_rgb(255_255_255/0.15),inset_0_1px_0_rgb(255_255_255/0.4)]',
-                            'transition-[translate,scale,box-shadow] duration-(--duration-fast) ease-ui',
-                            'has-[button:hover:enabled]:-translate-y-0.5',
-                            'has-[button:hover:enabled]:shadow-[0_12px_32px_rgb(21_138_255/55%),0_0_0_1px_rgb(255_255_255/0.22),inset_0_1px_0_rgb(255_255_255/0.5)]',
-                            'has-[button:active:enabled]:translate-y-0 has-[button:active:enabled]:scale-[0.97]',
-                            'has-[button:active:enabled]:shadow-[0_4px_12px_rgb(21_138_255/25%),0_0_0_1px_rgb(255_255_255/0.12),inset_0_1px_0_rgb(255_255_255/0.3)]'
-                        ].join(' '),
-                        children: h('button',
-                            {
-                                type: 'submit',
-                                class: [
-                                    'group/start relative grid size-full cursor-pointer place-items-center rounded-[30px] bg-transparent',
-                                    'text-ui-lg font-bold text-white transition-[background-color] duration-(--duration-fast) ease-ui',
-                                    'hover:bg-white/10 active:bg-white/5 disabled:cursor-progress',
-                                    'focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_rgb(255_255_255/85%)]'
-                                ].join(' '),
-                                disabled: () => busy(),
-                                'aria-busy': () => busy() ? 'true' : undefined
-                            },
-                            h('span', { class: 'inline-flex items-center gap-1.5 group-aria-busy/start:invisible' },
-                                () => locale.t('onboarding.start'),
-                                // The arrow leans the way it points: right, or left in a right-to-left language.
-                                h('span', {
-                                    class: [
-                                        'inline-flex transition-[translate] duration-(--duration-ui) ease-ui',
-                                        'group-hover/start:translate-x-1 rtl:group-hover/start:-translate-x-1'
-                                    ].join(' ')
-                                }, Icon({ name: 'chevron-right', size: 20, class: 'icon-flip' }))),
-                            h('span', { class: 'absolute grid place-items-center', hidden: () => !busy() }, Spinner({})))
-                    }),
-
-                    h('button',
+                h('div', { class: 'daisy-card w-full border border-base-content/10 bg-base-200 shadow-xl' },
+                    h('form',
                         {
-                            type: 'button',
-                            class: [
-                                // No surface at rest: a quiet second choice under Start, lit only under the pointer.
-                                // A ghost: the shared `ghost` button, in the night colours.
-                                'mt-3 h-12 cursor-pointer rounded-[1.4rem] bg-transparent',
-                                'text-ui-base font-semibold text-night-soft',
-                                'transition-[color,background-color,scale] duration-(--duration-ui) ease-ui',
-                                'hover:bg-white/6 hover:text-night-ink',
-                                'active:scale-[0.98] active:bg-white/10 active:text-night-ink',
-                                'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-night-ink',
-                                'disabled:cursor-not-allowed disabled:opacity-50'
-                            ].join(' '),
-                            disabled: () => busy(),
-                            onClick: () => navigate('/sign-in')
+                            class: 'daisy-card-body items-center gap-6',
+                            novalidate: true,
+                            onSubmit: (event: Event) => void start(event)
                         },
-                        () => locale.t('onboarding.load')),
+                        // The large avatar shows the face that will be kept; only its camera button is read out.
+                        h('div', { class: 'relative motion-safe:animate-arrive' },
+                            h('div', { class: 'daisy-avatar', 'aria-hidden': 'true' },
+                                h('div', { class: 'w-36 rounded-full ring-4 ring-primary ring-offset-4 ring-offset-base-200' },
+                                    h('img', {
+                                        src: () =>
+                                        {
+                                            const chosen = face();
+                                            const mine = own();
+                                            return chosen === 'own' && mine !== null ? mine.preview : pictureSrc(chosen === 'own' ? FACES[0] : chosen);
+                                        },
+                                        alt: '',
+                                        width: 512,
+                                        height: 512,
+                                        decoding: 'async',
+                                        draggable: 'false'
+                                    }))),
+                            h('input', {
+                                ref: (element: HTMLInputElement) => picker = element,
+                                type: 'file',
+                                accept: 'image/*',
+                                class: 'hidden',
+                                tabindex: '-1',
+                                onChange: (event: Event) => void pick(event)
+                            }),
+                            h('button',
+                                {
+                                    type: 'button',
+                                    class: 'daisy-btn daisy-btn-circle daisy-btn-neutral absolute -end-1 -bottom-1 shadow-lg',
+                                    disabled: () => busy(),
+                                    'aria-label': () => locale.t('onboarding.upload'),
+                                    onClick: () => picker?.click()
+                                },
+                                Icon({ name: 'camera', size: 18 }))),
 
-                    h('p',
-                        { class: 'mt-3.5 mb-0 text-center text-ui-sm text-night-refused', role: 'alert', hidden: () => !failed() },
-                        () => failed() ? locale.t('onboarding.failed') : ''))));
+                        h('fieldset', { class: 'm-0 flex min-w-0 justify-center gap-4 border-0 p-0' },
+                            h('legend', { class: 'sr-only' }, () => locale.t('onboarding.face')),
+                            For({ each: [...FACES], key: (one) => one, children: choice })),
+
+                        h('div', { class: 'flex w-full flex-col gap-1.5' },
+                            h('div', { class: 'flex flex-wrap items-baseline gap-x-2' },
+                                h('label', { class: 'text-ui-base font-semibold', for: 'ob-name' }, () => locale.t('onboarding.name')),
+                                h('p', { id: 'ob-name-hint', class: 'm-0 text-ui-xs text-base-content/60' }, () => locale.t('onboarding.nameHint'))),
+                            // daisyUI styles the box that holds the input, so the icon sits inside the field.
+                            h('label',
+                                {
+                                    class: () => ['daisy-input daisy-input-lg w-full', refused() ? 'daisy-input-error' : ''].filter(Boolean).join(' ')
+                                },
+                                Icon({ name: 'person', size: 20, class: 'shrink-0 opacity-60' }),
+                                h('input', {
+                                    id: 'ob-name',
+                                    class: 'grow text-ui-input',
+                                    ref: (element: HTMLInputElement) => field = element,
+                                    type: 'text',
+                                    name: 'name',
+                                    autocomplete: 'nickname',
+                                    spellcheck: 'false',
+                                    enterkeyhint: 'go',
+                                    maxlength: NAME_MOST,
+                                    required: true,
+                                    placeholder: () => locale.t('onboarding.namePlaceholder'),
+                                    value: () => name(),
+                                    'aria-invalid': () => refused() ? 'true' : undefined,
+                                    'aria-describedby': () => refused() ? 'ob-name-refused ob-name-hint' : 'ob-name-hint',
+                                    onInput: (event: Event) => setName.set((event.currentTarget as HTMLInputElement).value)
+                                })),
+                            h('p',
+                                { id: 'ob-name-refused', class: 'm-0 text-ui-xs text-error', role: 'alert', hidden: () => !refused() },
+                                () => refused() ? locale.t('onboarding.nameShort') : '')),
+
+                        h('div', { class: 'flex w-full flex-col gap-2' },
+                            // Start is the page's one primary action.
+                            h('button',
+                                {
+                                    type: 'submit',
+                                    class: 'group/start daisy-btn daisy-btn-primary daisy-btn-lg daisy-btn-block relative text-white',
+                                    disabled: () => busy(),
+                                    'aria-busy': () => busy() ? 'true' : undefined
+                                },
+                                h('span', { class: 'inline-flex items-center gap-1.5 group-aria-busy/start:invisible' },
+                                    () => locale.t('onboarding.start'),
+                                    // The arrow leans the way it points: right, or left in a right-to-left language.
+                                    h('span', {
+                                        class: [
+                                            'inline-flex transition-[translate] duration-(--duration-ui) ease-ui',
+                                            'group-hover/start:translate-x-1 rtl:group-hover/start:-translate-x-1'
+                                        ].join(' ')
+                                    }, Icon({ name: 'chevron-right', size: 20, class: 'icon-flip' }))),
+                                h('span', { class: 'daisy-loading daisy-loading-spinner absolute', hidden: () => !busy() })),
+
+                            h('button',
+                                {
+                                    type: 'button',
+                                    class: 'daisy-btn daisy-btn-ghost daisy-btn-block',
+                                    disabled: () => busy(),
+                                    onClick: () => navigate('/sign-in')
+                                },
+                                () => locale.t('onboarding.load'))),
+
+                        h('div',
+                            { class: 'daisy-alert daisy-alert-error daisy-alert-soft w-full', role: 'alert', hidden: () => !failed() },
+                            () => failed() ? locale.t('onboarding.failed') : '')))));
     });
 }

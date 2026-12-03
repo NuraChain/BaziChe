@@ -41,7 +41,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.address.copy': 'वॉलेट एड्रेस कॉपी करो',
     'wallet.address.copied': 'वॉलेट एड्रेस कॉपी हो गया',
 
-    'wallet.choose': 'वॉलेट जोड़ो',
+    'wallet.choose': 'अपना खाता लोड करो',
     'wallet.chooseLead': 'जो तुम इस्तेमाल करते हो, वह चुनो। साइन करना मुफ़्त है, और बस यही एक क़दम है।',
     'wallet.chooseClose': 'बंद करो',
     'wallet.missing': 'इस ब्राउज़र में नहीं है',

@@ -38,7 +38,7 @@ export const wallet = {
     'wallet.address.copy': 'Copy wallet address',
     'wallet.address.copied': 'Wallet address copied',
 
-    'wallet.choose': 'Connect a wallet',
+    'wallet.choose': 'Load your account',
     'wallet.chooseLead': 'Pick the one you use. Signing is free, and it is the only step.',
     'wallet.chooseClose': 'Close',
     'wallet.missing': 'Not in this browser',

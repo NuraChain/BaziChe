@@ -41,7 +41,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.address.copy': 'Cüzdan adresini kopyala',
     'wallet.address.copied': 'Cüzdan adresi kopyalandı',
 
-    'wallet.choose': 'Cüzdan bağla',
+    'wallet.choose': 'Hesabını yükle',
     'wallet.chooseLead': 'Kullandığını seç. İmzalamak ücretsiz ve tek adım bu.',
     'wallet.chooseClose': 'Kapat',
     'wallet.missing': 'Bu tarayıcıda yok',

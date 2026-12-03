@@ -41,7 +41,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.address.copy': 'کپی آدرس کیف پول',
     'wallet.address.copied': 'آدرس کیف پول کپی شد',
 
-    'wallet.choose': 'یه کیف پول وصل کن',
+    'wallet.choose': 'حسابت رو بیار',
     'wallet.chooseLead': 'همونی رو انتخاب کن که باهاش کار می‌کنی. امضا مجانیه و تنها کاری که باید بکنی همینه.',
     'wallet.chooseClose': 'بستن',
     'wallet.missing': 'توی این مرورگر نیست',

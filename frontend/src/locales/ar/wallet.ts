@@ -41,7 +41,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.address.copy': 'انسخ عنوان المحفظة',
     'wallet.address.copied': 'نُسخ عنوان المحفظة',
 
-    'wallet.choose': 'اربط محفظة',
+    'wallet.choose': 'حمّل حسابك',
     'wallet.chooseLead': 'اختر المحفظة التي تستخدمها. التوقيع مجاني، وهو الخطوة الوحيدة.',
     'wallet.chooseClose': 'إغلاق',
     'wallet.missing': 'غير موجودة في هذا المتصفح',

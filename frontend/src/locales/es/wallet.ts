@@ -41,7 +41,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.address.copy': 'Copiar la dirección de la billetera',
     'wallet.address.copied': 'Dirección de la billetera copiada',
 
-    'wallet.choose': 'Conecta una billetera',
+    'wallet.choose': 'Carga tu cuenta',
     'wallet.chooseLead': 'Elige la que usas. Firmar es gratis y es el único paso.',
     'wallet.chooseClose': 'Cerrar',
     'wallet.missing': 'No está en este navegador',

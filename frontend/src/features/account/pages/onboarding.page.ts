@@ -67,8 +67,8 @@ export const setUp = (account: Account) =>
  *
  * It is also the way back in. A sign-out, an ended session and a page under `/app` opened without one
  * all land here, with `next` (where to go once in) and `why` (said in a note) in the address. Load
- * account opens the wallet dialog (`components/connect-dialog`), which offers a wallet app, a wallet
- * file and the wallet this browser already holds.
+ * account opens the account dialog (`components/connect-dialog`), which takes the account's .zip file
+ * and its password.
  *
  * The page is built only from `shared/ui`'s pieces, in daisyUI's `night` theme, which `Screen`
  * turns on for itself: no element and no class of its own (the UI layer rule in `frontend-ui`).

@@ -41,7 +41,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.address.copy': 'کپی آدرس کیف پول',
     'wallet.address.copied': 'آدرس کیف پول کپی شد',
 
-    'wallet.choose': 'حسابت رو بیار',
+    'wallet.choose': 'بارگذاری حساب کاربری',
     'wallet.chooseLead': 'همونی رو انتخاب کن که باهاش کار می‌کنی. امضا مجانیه و تنها کاری که باید بکنی همینه.',
     'wallet.chooseClose': 'بستن',
     'wallet.missing': 'توی این مرورگر نیست',
@@ -65,7 +65,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.file': 'فایل حساب (.zip)',
     'browserWallet.fileChoose': 'انتخاب فایل',
     'browserWallet.fileOf': 'کیف پول {address}',
-    'browserWallet.password': 'رمز',
+    'browserWallet.password': 'رمز عبور',
     'browserWallet.passwordRepeat': 'تکرار رمز',
     'browserWallet.importGo': 'وارد کردن و ورود',
     'browserWallet.settingsLead': 'کلید این کیف پول فقط در همین مرورگر است. برای امن نگه داشتن یا بردن به دستگاه دیگر، از آن فایل خروجی بگیرید.',

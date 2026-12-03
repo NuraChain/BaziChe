@@ -1,6 +1,6 @@
 import { createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Tooltip from './tooltip.component.ts';
+import Tooltip from './tooltip.ts';
 import { useLocale } from '../i18n/locale.store.ts';
 import {
     BADGE_DOT_SIZE,

@@ -7,8 +7,8 @@ import type { MessageKey } from '../../../locales/en.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Badge from '../../../shared/ui/badge.ts';
 import type { Tone } from '../../../shared/ui/variants.ts';
 
 const STATE_WORD: Record<DonationView['state'], MessageKey> = {

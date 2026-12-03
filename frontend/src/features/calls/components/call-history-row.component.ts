@@ -10,8 +10,8 @@ import { useSocial } from '../../social/stores/social.store.ts';
 import { stampOf } from '../../chat/components/chat-time.ts';
 import { recordMissed, recordSaid } from '../../chat/components/line-said.ts';
 import GroupCrest from '../../groups/components/group-crest.component.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 
 /**
  * One call in the Calls tab: who it was with or the group whose voice chat it was, which way it went

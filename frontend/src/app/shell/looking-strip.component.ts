@@ -8,8 +8,8 @@ import { useCatalogue } from '../../features/games/stores/catalogue.store.ts';
 import { useLobby } from '../../features/games/stores/lobby.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../shared/stores/toasts.store.ts';
-import Button from '../../shared/ui/button.component.ts';
-import Spinner from '../../shared/ui/spinner.component.ts';
+import Button from '../../shared/ui/button.ts';
+import Spinner from '../../shared/ui/spinner.ts';
 
 export default function LookingStrip()
 {

@@ -10,12 +10,12 @@ import { useAccount } from '../stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import TextArea from '../../../shared/ui/text-area.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
+import TextArea from '../../../shared/ui/text-area.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
 
 /** The column bounds, stated in `schemas.ts` and repeated here so the box stops before the server does. */
 const NAME_MAX = 40;

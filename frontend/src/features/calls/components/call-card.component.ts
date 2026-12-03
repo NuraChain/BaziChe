@@ -12,9 +12,9 @@ import { useVoice } from '../stores/voice.store.ts';
 import { voiceClock } from '../../chat/components/gist.ts';
 import { groupOfCall, heardIn, lastedOf, liveSaid, ticking, voiceChatSaid } from './said.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 
 /**
  * The call this page is part of (MS-D38): one ringing for the reader, with Accept and Decline and

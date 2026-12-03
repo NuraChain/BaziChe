@@ -17,12 +17,12 @@ import { useSettings } from '../../account/stores/settings.store.ts';
 import { useShop } from '../stores/shop.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 import FeatureOff from '../../wallet/components/feature-off.component.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import SearchInput from '../../../shared/ui/search-input.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import SearchInput from '../../../shared/ui/search-input.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
 
 const TIER_TONE = { common: 'neutral', rare: 'accent', epic: 'epic', legendary: 'gold' } as const;
 

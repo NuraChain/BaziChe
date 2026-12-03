@@ -5,11 +5,11 @@ import { copyText } from '../../../shared/lib/clipboard.ts';
 import { failureWord, STANDING_SAID, STANDING_TONES, STANDING_WORDS, standingOf, type MinterCard, type MinterChange } from '../lib/minter-words.ts';
 import { explorerTx } from '../../wallet/lib/nura.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import When from '../../../shared/ui/when.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import When from '../../../shared/ui/when.ts';
 
 export default function MinterCard(props: {
     card: MinterCard;

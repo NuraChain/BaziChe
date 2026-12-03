@@ -6,7 +6,7 @@ import { looksForGame } from '../lib/shop.ts';
 import '../../../locales/shop-catalogue.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useShop } from '../stores/shop.store.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
 import LookCard from './look-card.component.ts';
 
 export default function GameLooks(props: { game: GameId })

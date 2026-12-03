@@ -7,9 +7,9 @@ import { keyName } from '../../calls/lib/talk-key.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
 import { useVoice } from '../../calls/stores/voice.store.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
-import Tooltip from '../../../shared/ui/tooltip.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
+import Tooltip from '../../../shared/ui/tooltip.ts';
 
 export default function VoiceControl(props: { table: string })
 {

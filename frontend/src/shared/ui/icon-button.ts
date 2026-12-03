@@ -3,8 +3,8 @@ import { Link, type NavigateTarget, createMemo, Show, h, componentScope } from '
 import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
 import type { Side } from '../lib/anchor.ts';
-import Badge from './badge.component.ts';
-import Tooltip from './tooltip.component.ts';
+import Badge from './badge.ts';
+import Tooltip from './tooltip.ts';
 import { BUTTON_VARIANT, ICON_BUTTON_SIZE, type ButtonSize, type ButtonVariant } from './variants.ts';
 
 export default function IconButton(props: {

@@ -1,17 +1,17 @@
 import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import type { MatchHistoryEntry } from '../../../shared/api/api.ts';
-import Page from '../../../shared/ui/page.component.ts';
-import BrandLogo from '../../../shared/ui/brand-logo.component.ts';
-import BrandMark from '../../../shared/ui/brand-mark.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import BrandLogo from '../../../shared/ui/brand-logo.ts';
+import BrandMark from '../../../shared/ui/brand-mark.ts';
 import GameTile from '../components/game-tile.component.ts';
 import TableRow from '../components/table-row.component.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import type { Game, GameId } from '../../../shared/data/games.ts';
 import type { Person } from '../../../shared/data/person.ts';
 import Icon from '../../../shared/icons/icon.component.ts';

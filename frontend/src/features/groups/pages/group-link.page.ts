@@ -1,12 +1,12 @@
 import { createResource, untrack, useHead, useNavigate, useParams, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { GroupLinkFace } from '../../../shared/api/api.ts';
-import Page from '../../../shared/ui/page.component.ts';
+import Page from '../../../shared/ui/page.ts';
 import GroupCrest from '../components/group-crest.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import type { GameId } from '../../../shared/data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { whyGroup } from '../lib/group-refusal.ts';

@@ -3,8 +3,8 @@ import { createMemo, h, For, Show, componentScope } from 'azerothjs';
 import type { Reaction } from '../data/chat.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Tooltip from '../../../shared/ui/tooltip.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Tooltip from '../../../shared/ui/tooltip.ts';
 
 interface Tally
 {

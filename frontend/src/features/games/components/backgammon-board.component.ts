@@ -5,7 +5,7 @@ import TurnClock from './turn-clock.component.ts';
 import CoachLine from './coach-line.component.ts';
 import TablePlate from './table-plate.component.ts';
 import { missesOf, plateTag, withMisses } from './plate-tag.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 import { backgammonOf } from '../../../engine/core/match.ts';
 import { useBoard, type EventBatch } from '../stores/match.store.ts';
 import { useDevice } from '../../../shared/stores/device.store.ts';

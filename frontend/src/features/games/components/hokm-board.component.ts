@@ -6,7 +6,7 @@ import TableResult, { RESULT_OUT, RESULT_WAIT } from './table-result.component.t
 import HokmSeat, { SIDE_TONE } from './hokm-seat.component.ts';
 import type { SeatMark } from './hokm-mark.component.ts';
 import { missesOf, plateTag, withMisses } from './plate-tag.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { FACE_KEY, SUITS, SUIT_ICON, arrangeHand, rankOf, suitOf, type Suit } from '../data/cards.ts';
 import { aroundTable, type Chair } from './table-seats.ts';

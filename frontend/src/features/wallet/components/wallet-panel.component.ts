@@ -8,9 +8,9 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useWallet } from '../stores/wallet.store.ts';
 import NuraWalletLinks from './nura-wallet-links.component.ts';
 import SuspendedNotice from '../../account/components/suspended-notice.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
-import Tooltip from '../../../shared/ui/tooltip.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
+import Tooltip from '../../../shared/ui/tooltip.ts';
 import { PANEL_TONE } from '../../../shared/ui/variants.ts';
 
 export default function WalletPanel(props: { onConnected: (account: Account) => void; onChoose: () => void })

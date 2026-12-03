@@ -9,9 +9,9 @@ import '../../../locales/shop-catalogue.ts';
 import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../shared/stores/overlay.store.ts';
-import FilterBar from '../../../shared/ui/filter-bar.component.ts';
-import Pagination from '../../../shared/ui/pagination.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import FilterBar from '../../../shared/ui/filter-bar.ts';
+import Pagination from '../../../shared/ui/pagination.ts';
+import Panel from '../../../shared/ui/panel.ts';
 import PersonLook, { type AdminLook } from './person-look.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';
 

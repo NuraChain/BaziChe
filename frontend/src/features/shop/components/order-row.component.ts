@@ -6,7 +6,7 @@ import { itemName, ORDER_TONES } from '../lib/shop.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useShop } from '../stores/shop.store.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
 
 export default function OrderRow(props: { order: ShopOrderView })
 {

@@ -9,9 +9,9 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSession } from '../../account/stores/session.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useWallet } from '../stores/wallet.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
 import WalletFileImport from './wallet-file-import.component.ts';
 
 /** Long enough that the file is not opened by guessing, short enough to type on a phone. */

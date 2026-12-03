@@ -2,7 +2,7 @@ import { h, For, componentScope } from 'azerothjs';
 
 import { SWITCHES, type GroupSwitch, type GroupSwitches } from '../../../../../backend/src/contract.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
+import Toggle from '../../../shared/ui/switch.ts';
 
 /** What a group's members may do, a switch each, and whether joining asks first: the owner's tab and a group being made draw the same rows. */
 export default function GroupSwitchList(props: {

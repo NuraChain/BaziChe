@@ -14,10 +14,10 @@ import { usePeople } from '../../social/stores/people.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import GroupCrest from '../../groups/components/group-crest.component.ts';
 import { gistOf } from './gist.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import SearchInput from '../../../shared/ui/search-input.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import SearchInput from '../../../shared/ui/search-input.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
 import { gameNameOf, groupNameOf, othersOf, sealSentenceOf, titleOf } from './chat-title.ts';
 
 export default function ForwardSheet(props: OverlayProps & { message: Message })

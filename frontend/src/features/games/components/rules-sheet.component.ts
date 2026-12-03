@@ -6,7 +6,7 @@ import '../../../locales/rules-catalogue.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
 
 /** A game's full rules, section by section: opened from the game's page and from its table. */
 export default function RulesSheet(props: OverlayProps & { game: GameId })

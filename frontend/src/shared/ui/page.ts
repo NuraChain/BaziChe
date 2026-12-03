@@ -9,7 +9,7 @@ import { scrollMemory } from '../lib/scroll-memory.ts';
 import { useDevice } from '../stores/device.store.ts';
 import { useLocale } from '../i18n/locale.store.ts';
 import { leave, useShell } from '../stores/shell.store.ts';
-import Spinner from './spinner.component.ts';
+import Spinner from './spinner.ts';
 
 /**
  * How wide the column inside a page is allowed to get.

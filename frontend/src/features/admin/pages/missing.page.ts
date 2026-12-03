@@ -1,7 +1,7 @@
 import { useHead, h, componentScope } from 'azerothjs';
 
 import AdminHead from '../components/admin-head.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 
 export default function AdminMissingPage()

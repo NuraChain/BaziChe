@@ -8,8 +8,8 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import FileSheet from '../../chat/components/file-sheet.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import TextArea from '../../../shared/ui/text-area.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import TextArea from '../../../shared/ui/text-area.ts';
 import PollSheet from './poll-sheet.component.ts';
 
 /**

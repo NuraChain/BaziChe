@@ -1,8 +1,8 @@
 import { createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import Button from '../../../shared/ui/button.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
 import VoiceInputSettings from './voice-input-settings.component.ts';
 import VoiceOutputSettings from './voice-output-settings.component.ts';
 import VoicePeer from './voice-peer.component.ts';

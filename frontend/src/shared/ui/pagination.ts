@@ -3,7 +3,7 @@ import { createMemo, Show, h, For, componentScope } from 'azerothjs';
 import Icon from '../icons/icon.component.ts';
 import { windowOf, type Paging } from '../lib/pagination.ts';
 import { useLocale } from '../i18n/locale.store.ts';
-import Button from './button.component.ts';
+import Button from './button.ts';
 
 export default function Pagination(props: {
     total: number;

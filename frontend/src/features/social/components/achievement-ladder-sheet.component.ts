@@ -1,9 +1,9 @@
 import { createResource, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import AchievementTile from './achievement-tile.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import { MEDAL } from '../../../shared/ui/variants.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';

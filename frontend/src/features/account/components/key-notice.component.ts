@@ -5,7 +5,7 @@ import type { IconName } from '../../../shared/icons/registry.ts';
 import type { Readiness } from '../../../shared/crypto/device-state.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import Panel from '../../../shared/ui/panel.ts';
 
 const ICON: Record<Readiness, IconName> = {
     unsupported: 'error-circle',

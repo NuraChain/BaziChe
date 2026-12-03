@@ -1,18 +1,18 @@
 import { untrack, useHead, useParams, onMount, createMemo, createEffect, Switch, h, Show, For, Match, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
-import Page from '../../../shared/ui/page.component.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
+import Page from '../../../shared/ui/page.ts';
 import ChannelComposer from '../components/channel-composer.component.ts';
 import ChannelFace from '../components/channel-face.component.ts';
 import ChannelForm from '../components/channel-form.component.ts';
 import ChannelInvite from '../components/channel-invite.component.ts';
 import ChannelMembers from '../components/channel-members.component.ts';
 import ChannelPostView from '../components/channel-post.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import LoadMore from '../../../shared/ui/load-more.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import LoadMore from '../../../shared/ui/load-more.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { attempt } from '../../../shared/lib/attempt.ts';
 import { useAccount } from '../../account/stores/account.store.ts';

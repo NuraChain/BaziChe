@@ -8,7 +8,7 @@ import { nuraOf } from '../../wallet/lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
 import type { Tone } from '../../../shared/ui/variants.ts';
 import GameIcon from './game-icon.component.ts';
 

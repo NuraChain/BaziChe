@@ -21,10 +21,10 @@ import { useWallet } from '../../wallet/stores/wallet.store.ts';
 import BrowserWalletPanel from '../../wallet/components/browser-wallet-panel.component.ts';
 import NuraWalletLinks from '../../wallet/components/nura-wallet-links.component.ts';
 import SuspendedNotice from './suspended-notice.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
+import Panel from '../../../shared/ui/panel.ts';
 import { OVERLAY_HIDDEN, OVERLAY_PANEL, OVERLAY_SCRIM } from '../../../shared/ui/overlay-classes.ts';
 
 interface Choice

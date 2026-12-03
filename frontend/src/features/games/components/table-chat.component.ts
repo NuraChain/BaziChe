@@ -1,6 +1,6 @@
 import { untrack, createMemo, createSignal, createEffect, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import Rail from '../../../shared/ui/rail.component.ts';
+import Rail from '../../../shared/ui/rail.ts';
 import { attachStick, centreOn } from '../../../shared/lib/stick.ts';
 import { threadRows } from '../../chat/lib/thread.ts';
 import { sendBlockOf } from '../../../shared/crypto/seal-state.ts';
@@ -14,7 +14,7 @@ import MessageBubble from '../../chat/components/message-bubble.component.ts';
 import MessageMenu from '../../chat/components/message-menu.component.ts';
 import { deleteAsked, type LineHandlers, type MenuPoint } from '../../chat/components/actions.ts';
 import Composer from '../../chat/components/composer.component.ts';
-import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
 import ChessMoves from './chess-moves.component.ts';
 import type { Message } from '../../chat/data/chat.ts';
 import { gistOf } from '../../chat/components/gist.ts';
@@ -31,13 +31,13 @@ import { useSocial } from '../../social/stores/social.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { LOUDEST, useVoice } from '../../calls/stores/voice.store.ts';
 import type { MessageKey } from '../../../locales/en.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Slider from '../../../shared/ui/slider.component.ts';
-import Segmented, { type SegmentItem } from '../../../shared/ui/segmented.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Slider from '../../../shared/ui/slider.ts';
+import Segmented, { type SegmentItem } from '../../../shared/ui/segmented.ts';
 import { CHAT_WELL } from '../../../shared/ui/variants.ts';
 import { nextMissForfeits } from '../../../../../backend/src/contract.ts';
 

@@ -1,7 +1,7 @@
 import { createMemo, h, componentScope } from 'azerothjs';
 
 import { useLocale } from '../i18n/locale.store.ts';
-import Tooltip from './tooltip.component.ts';
+import Tooltip from './tooltip.ts';
 
 export default function When(props: { at: string; said?: string })
 {

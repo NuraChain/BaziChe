@@ -8,10 +8,10 @@ import { nuraOf } from '../../wallet/lib/nura.ts';
 import { whyStaffRefused } from '../lib/staff-words.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../shared/stores/overlay.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
+import Panel from '../../../shared/ui/panel.ts';
 import ReasonSheet from './reason-sheet.component.ts';
 
 /**

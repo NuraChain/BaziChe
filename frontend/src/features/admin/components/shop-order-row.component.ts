@@ -7,10 +7,10 @@ import { itemName, ORDER_TONES } from '../../shop/lib/shop.ts';
 import { handleParts } from '../lib/staff-words.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
 import Said from './said.component.ts';
-import When from '../../../shared/ui/when.component.ts';
+import When from '../../../shared/ui/when.ts';
 
 export type AdminShopOrder = AdminShopOrders['rows'][number];
 

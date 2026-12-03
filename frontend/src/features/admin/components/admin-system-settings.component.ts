@@ -8,14 +8,14 @@ import { readSettings, sameSettings, typedSettings, type TypedSettings } from '.
 import { useAdminSystem } from '../stores/admin-system.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../shared/stores/overlay.store.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import Select from '../../../shared/ui/select.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
+import Select from '../../../shared/ui/select.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
+import Toggle from '../../../shared/ui/switch.ts';
 import AdminEmpty from './admin-empty.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';
 

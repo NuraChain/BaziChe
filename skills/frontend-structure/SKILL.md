@@ -46,7 +46,8 @@ the old file-kind folders (`components/`, `pages/`, `stores/`, `services/`, `lib
 
 1. The feature whose pages use it owns it: `features/<name>/<kind>/`, with the kind folder named for
    what the file is (a `*.component.ts` in `components/`, a `*.store.ts` in `stores/`, a `*.page.ts` in
-   `pages/`, a `*.service.ts` in `services/`, plain helpers in `lib/`, fixed tables in `data/`).
+   `pages/`, a `*.service.ts` in `services/`, plain helpers in `lib/`, fixed tables in `data/`). In
+   `shared/ui` a component drops the suffix: `button.ts`, `text-field.ts`.
 2. Used by three or more features and knowing nothing about any of them: `shared/`. A building block the
    user sees goes in `shared/ui` (load `frontend-ui`); a generic helper in `shared/lib`; a store with no
    feature words (overlay, toasts, theme, shell) in `shared/stores`.

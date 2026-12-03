@@ -7,7 +7,7 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import { aboutPerson } from '../lib/person-menu.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../stores/presence.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
 import type { Child } from 'azerothjs';
 
 export default function FriendRow(props: {

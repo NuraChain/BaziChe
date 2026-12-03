@@ -10,7 +10,7 @@ import { usePeople } from '../../social/stores/people.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import FileNote from '../../chat/components/file-note.component.ts';
 import RichText from '../../chat/components/rich-text.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 
 /**
  * One post in a channel: who posted it and when, its words, its photo, video or file (drawn by the

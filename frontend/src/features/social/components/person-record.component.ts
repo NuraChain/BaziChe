@@ -1,19 +1,19 @@
 import { onMount, createMemo, Show, h, For, componentScope } from 'azerothjs';
 
 import { playerName } from '../../games/lib/player-name.ts';
-import LoadMore from '../../../shared/ui/load-more.component.ts';
+import LoadMore from '../../../shared/ui/load-more.ts';
 import AchievementFamilyCard from './achievement-family.component.ts';
 import AchievementTile from './achievement-tile.component.ts';
-import FilterBar from '../../../shared/ui/filter-bar.component.ts';
+import FilterBar from '../../../shared/ui/filter-bar.ts';
 import type { GameId } from '../../../shared/data/games.ts';
 import type { AchievementFamily } from '../../../shared/api/api.ts';
 import RecordStrip from './record-strip.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Panel from '../../../shared/ui/panel.ts';
 import LevelBar from './level-bar.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import { useAddress } from '../../../shared/lib/page-param.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

@@ -7,10 +7,10 @@ import { nuraOf } from '../../wallet/lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import GameIcon from '../../games/components/game-icon.component.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import When from '../../../shared/ui/when.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
+import When from '../../../shared/ui/when.ts';
 
 export type AdminMatchRow = AdminMatches['rows'][number];
 

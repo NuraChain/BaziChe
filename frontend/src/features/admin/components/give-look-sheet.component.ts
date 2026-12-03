@@ -6,10 +6,10 @@ import { collectionName, itemName, kindLabel } from '../../shop/lib/shop.ts';
 import '../../../locales/shop-catalogue.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Select from '../../../shared/ui/select.component.ts';
-import TextArea from '../../../shared/ui/text-area.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import Select from '../../../shared/ui/select.ts';
+import TextArea from '../../../shared/ui/text-area.ts';
 
 export interface GiveAsk
 {

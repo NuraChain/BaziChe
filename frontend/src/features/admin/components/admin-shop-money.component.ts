@@ -10,15 +10,15 @@ import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useSession } from '../../account/stores/session.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../../wallet/stores/vault.store.ts';
-import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
 import FeatureOff from '../../wallet/components/feature-off.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 
 export default function AdminShopMoney()
 {

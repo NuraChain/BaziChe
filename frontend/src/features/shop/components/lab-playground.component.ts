@@ -6,10 +6,10 @@ import type { Voiced } from '../../../engine/core/sound-files.ts';
 import { lazyVfx } from '../../../engine/core/vfx/lazy.ts';
 import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Select from '../../../shared/ui/select.component.ts';
-import Slider from '../../../shared/ui/slider.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Select from '../../../shared/ui/select.ts';
+import Slider from '../../../shared/ui/slider.ts';
+import Toggle from '../../../shared/ui/switch.ts';
 
 /** Every moment the tables play, once each, in the order their tables offer them. */
 const MOMENTS = [...new Set(Object.values(STAGES).flat())];

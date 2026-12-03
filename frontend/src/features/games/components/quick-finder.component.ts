@@ -1,11 +1,11 @@
 import { useNavigate, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import FeatureOff from '../../wallet/components/feature-off.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
-import Chip from '../../../shared/ui/chip.component.ts';
-import Segmented, { type SegmentItem } from '../../../shared/ui/segmented.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Toggle from '../../../shared/ui/switch.ts';
+import Chip from '../../../shared/ui/chip.ts';
+import Segmented, { type SegmentItem } from '../../../shared/ui/segmented.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
 import { STAKE_LADDER } from '../../../../../backend/src/contract.ts';
 import type { GameId } from '../../../shared/data/games.ts';
 import { formatsOf, type TableMode } from '../data/tables.ts';

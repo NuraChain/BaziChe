@@ -1,7 +1,7 @@
 import AiBadge from './ai-badge.component.ts';
 import { Link, untrack, createMemo, createSignal, createEffect, h, Show, For, componentScope } from 'azerothjs';
-import Button from '../../../shared/ui/button.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Panel from '../../../shared/ui/panel.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { explorerTx, nuraOf } from '../../wallet/lib/nura.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

@@ -4,7 +4,7 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import { nuraOf } from '../lib/nura.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useVault } from '../stores/vault.store.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import Panel from '../../../shared/ui/panel.ts';
 
 export default function VaultChip(props: { class?: string })
 {

@@ -9,7 +9,7 @@ import type { MessageKey } from '../../../locales/en.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import GameIcon from '../../games/components/game-icon.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 
 const WORD: Record<VaultGame['state'], MessageKey> = {
     locking: 'vault.games.locking',

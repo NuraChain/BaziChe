@@ -3,8 +3,8 @@ import { createMemo, h, Show, componentScope } from 'azerothjs';
 import type { GroupReport } from '../../../shared/api/api.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { voiceClock } from '../../chat/components/gist.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import FriendRow from '../../social/components/friend-row.component.ts';
 
 /**

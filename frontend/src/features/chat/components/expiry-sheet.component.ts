@@ -5,7 +5,7 @@ import { useChat } from '../stores/chat.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { attempt } from '../../../shared/lib/attempt.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
 
 /**
  * How long a message in this room lasts.

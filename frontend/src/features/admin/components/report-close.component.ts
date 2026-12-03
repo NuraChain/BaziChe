@@ -3,10 +3,10 @@ import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 import type { ReportOutcome, ReportStatus } from '../../../../../backend/src/contract.ts';
 import { focusFirstInvalid } from '../../../shared/lib/form.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import TextArea from '../../../shared/ui/text-area.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import TextArea from '../../../shared/ui/text-area.ts';
 
 const REASON_MIN = 3;
 

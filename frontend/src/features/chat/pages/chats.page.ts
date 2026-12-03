@@ -1,7 +1,7 @@
 import { useHead, createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
 import ChatList from '../components/chat-list.component.ts';
 import ChatPane from '../components/chat-pane.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';

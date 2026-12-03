@@ -1,15 +1,15 @@
 import { untrack, useHead, createMemo, onMount, createEffect, Show, h, For, componentScope } from 'azerothjs';
 
 import { CELEBRATION_SLOT, GAME_SLOTS, PROFILE_SLOTS, SHOP_SLOTS, type ShopSlot } from '../../../../../backend/src/contract.ts';
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
 import NftMark from '../components/nft-mark.component.ts';
 import OrderRow from '../components/order-row.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import LoadMore from '../../../shared/ui/load-more.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import LoadMore from '../../../shared/ui/load-more.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import { GAMES } from '../../../shared/data/games.ts';
 import { burstOver } from '../../../engine/looks/equip.ts';
 import { createVoices, type SoundHandle } from '../../../engine/core/sound.ts';

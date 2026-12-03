@@ -10,8 +10,8 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import { copyText } from '../../../shared/lib/clipboard.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
-import Avatar, { type Facade, type Presence } from '../../../shared/ui/avatar.component.ts';
-import Tooltip from '../../../shared/ui/tooltip.component.ts';
+import Avatar, { type Facade, type Presence } from '../../../shared/ui/avatar.ts';
+import Tooltip from '../../../shared/ui/tooltip.ts';
 import { COPY_CHIP } from '../../../shared/ui/variants.ts';
 
 export interface ProfileStat

@@ -9,8 +9,8 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { VOICE_TICK_MS, type VoiceFault } from '../../calls/stores/voice-player.store.ts';
 import { voiceClock } from '../../chat/components/gist.ts';
 import VoiceWave from '../../chat/components/voice-wave.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
 
 /** A place this close to the end plays from the start. */
 const AT_END = 0.25;

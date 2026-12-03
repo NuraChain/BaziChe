@@ -6,10 +6,10 @@ import { nuraOf } from '../../wallet/lib/nura.ts';
 import { itemName } from '../../shop/lib/shop.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
 import type { Tone } from '../../../shared/ui/variants.ts';
-import When from '../../../shared/ui/when.component.ts';
+import When from '../../../shared/ui/when.ts';
 
 export type AdminShopItem = AdminShop['items'][number];
 

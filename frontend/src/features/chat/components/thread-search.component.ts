@@ -1,7 +1,7 @@
 import { onMount, h, componentScope } from 'azerothjs';
 
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import SearchInput from '../../../shared/ui/search-input.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import SearchInput from '../../../shared/ui/search-input.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 
 /**

@@ -1,7 +1,7 @@
 import { onCleanup, untrack, createSignal, createMemo, createEffect, Show, h, componentScope } from 'azerothjs';
 
 import MatchResult from './match-result.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 import { runtime } from '../../../shared/lib/runtime.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { MatchView } from '../../../shared/api/api.ts';

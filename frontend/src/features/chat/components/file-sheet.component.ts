@@ -10,12 +10,12 @@ import { boxAt, moved } from '../../../shared/lib/reorder.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
-import TextArea from '../../../shared/ui/text-area.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
+import Toggle from '../../../shared/ui/switch.ts';
+import TextArea from '../../../shared/ui/text-area.ts';
 import { thumbOf } from './file-parts.ts';
 import { sizeSaid } from './gist.ts';
 

@@ -4,7 +4,7 @@ import ChessClock from './chess-clock.component.ts';
 import CoachLine from './coach-line.component.ts';
 import TablePlate from './table-plate.component.ts';
 import TurnClock from './turn-clock.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { Colour } from '../../../../../backend/src/contract.ts';
 import type { Tip } from '../../../engine/core/tip.ts';

@@ -7,8 +7,8 @@ import { runtime } from '../../../shared/lib/runtime.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useVoicePlayer, VOICE_TICK_MS } from '../../calls/stores/voice-player.store.ts';
 import { useVoiceRecorder } from '../../calls/stores/voice-recorder.store.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
 import { voiceClock } from './gist.ts';
 import VoiceWave from './voice-wave.component.ts';
 

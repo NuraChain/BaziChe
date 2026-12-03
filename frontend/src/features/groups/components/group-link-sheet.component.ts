@@ -6,9 +6,9 @@ import { whyGroup } from '../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupLink } from '../stores/group-admin.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
+import Toggle from '../../../shared/ui/switch.ts';
 
 /** How long a link works, or none for until it is revoked. */
 type Lasts = (typeof LINK_HOURS)[number] | null;

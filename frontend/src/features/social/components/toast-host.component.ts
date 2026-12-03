@@ -9,8 +9,8 @@ import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay, type OverlayEntry } from '../../../shared/stores/overlay.store.ts';
 import { useToasts, type Toast, type ToastKind } from '../../../shared/stores/toasts.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
 
 const ICON: Record<ToastKind, IconName> = {
     info: 'info',

@@ -3,9 +3,9 @@ import { createMemo, h, Show, For, componentScope } from 'azerothjs';
 import { handleParts } from '../../social/lib/handle-parts.ts';
 import type { GroupLink } from '../stores/group-admin.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 
 /**
  * One invite link: its address to copy while it works, a line of facts (its uses, how long it lasts,

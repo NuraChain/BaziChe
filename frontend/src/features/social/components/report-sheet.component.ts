@@ -11,9 +11,9 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Toggle from '../../../shared/ui/switch.ts';
 
 const CATEGORIES: ReportCategory[] = ['harassment', 'spam', 'cheating', 'inappropriate', 'other'];
 

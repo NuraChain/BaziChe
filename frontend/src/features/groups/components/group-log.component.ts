@@ -3,10 +3,10 @@ import { onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 import { worded } from '../lib/group-words.ts';
 import { useGroupAdmin } from '../stores/group-admin.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import LoadMore from '../../../shared/ui/load-more.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import LoadMore from '../../../shared/ui/load-more.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import GroupLogEntry from './group-log-entry.component.ts';
 
 /** What the staff did in a group, newest first, older ones a page at a time. */

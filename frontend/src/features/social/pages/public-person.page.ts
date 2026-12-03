@@ -2,16 +2,16 @@ import { createResource, untrack, useHead, useNavigate, useParams, type MountNod
 
 import '../../../shared/icons/all.ts';
 import { ApiError, client } from '../../../shared/api/api.ts';
-import OverlayHost from '../../../shared/ui/overlay-host.component.ts';
+import OverlayHost from '../../../shared/ui/overlay-host.ts';
 import SiteFooter from '../../account/components/site-footer.component.ts';
 import SiteHeader from '../../account/components/site-header.component.ts';
 import PersonRecord from '../components/person-record.component.ts';
 import ProfileHeader from '../components/profile-header.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import '../../../locales/app-catalogue.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useRecord } from '../../games/stores/record.store.ts';

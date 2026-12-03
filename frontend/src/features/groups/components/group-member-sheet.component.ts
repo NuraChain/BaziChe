@@ -7,10 +7,10 @@ import { whyGroup } from '../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupMember } from '../stores/group-admin.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay, type OverlayProps } from '../../../shared/stores/overlay.store.ts';
-import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
+import Button from '../../../shared/ui/button.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
+import Toggle from '../../../shared/ui/switch.ts';
 
 /**
  * What can be done about one member of a group, by whoever opened it, and nothing they may not do:

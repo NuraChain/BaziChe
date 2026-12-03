@@ -2,7 +2,7 @@ import AiBadge from './ai-badge.component.ts';
 import { onCleanup, untrack, type Child, createMemo, createSignal, createEffect, h, For, Show, componentScope } from 'azerothjs';
 
 import type { MatchPlayer } from '../../../engine/core/match.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { aboutPerson } from '../../social/lib/person-menu.ts';
 import { runtime } from '../../../shared/lib/runtime.ts';

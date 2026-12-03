@@ -6,12 +6,12 @@ import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Input from '../../../shared/ui/input.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
+import Toggle from '../../../shared/ui/switch.ts';
 
 /**
  * A poll, asked: the question, 2 to 10 different answers, whether it is anonymous (nobody in the

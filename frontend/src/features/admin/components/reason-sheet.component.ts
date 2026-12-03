@@ -4,9 +4,9 @@ import { focusFirstInvalid } from '../../../shared/lib/form.ts';
 import { haptic } from '../../../shared/lib/haptics.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import TextArea from '../../../shared/ui/text-area.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import TextArea from '../../../shared/ui/text-area.ts';
 
 const REASON_MIN = 3;
 

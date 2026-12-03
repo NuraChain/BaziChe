@@ -1,12 +1,12 @@
 import { createResource, untrack, useHead, useParams, createSignal, createEffect, createMemo, Show, h, For, componentScope } from 'azerothjs';
 
 import { ApiError, client } from '../../../shared/api/api.ts';
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import type { GameId } from '../../../shared/data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { chunk } from '../../../shared/lib/chunks.ts';

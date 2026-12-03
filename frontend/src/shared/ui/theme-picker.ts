@@ -2,8 +2,8 @@ import { createMemo, Show, h, componentScope } from 'azerothjs';
 
 import { useLocale } from '../i18n/locale.store.ts';
 import { useTheme } from '../stores/theme.store.ts';
-import IconButton from './icon-button.component.ts';
-import Segmented from './segmented.component.ts';
+import IconButton from './icon-button.ts';
+import Segmented from './segmented.ts';
 
 export default function ThemePicker(props: { compact?: boolean; block?: boolean } = {})
 {

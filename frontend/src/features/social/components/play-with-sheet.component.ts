@@ -11,9 +11,9 @@ import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { useParty } from '../stores/party.store.ts';
 import { usePeople } from '../stores/people.store.ts';
 import GameIcon from '../../games/components/game-icon.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
 import PartyPanel from './party-panel.component.ts';
 
 export default function PlayWithSheet(props: OverlayProps & { personId: string; teamable: boolean })

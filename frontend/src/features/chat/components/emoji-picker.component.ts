@@ -7,8 +7,8 @@ import type { IconName } from '../../../shared/icons/registry.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import SearchInput from '../../../shared/ui/search-input.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import SearchInput from '../../../shared/ui/search-input.ts';
 
 const RECENT_MAX = 24;
 

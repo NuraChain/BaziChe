@@ -1,9 +1,9 @@
 import { onCleanup, untrack, createSignal, createMemo, createEffect, onMount, Show, h, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
-import AvatarGroup from '../../../shared/ui/avatar-group.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import AvatarGroup from '../../../shared/ui/avatar-group.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import type { Person } from '../../../shared/data/person.ts';
 import { openCallView } from '../lib/call-view.ts';
 import { runtime } from '../../../shared/lib/runtime.ts';

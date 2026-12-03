@@ -5,7 +5,7 @@ import { reloadPage } from '../lib/chunks.ts';
 import { whyFailed } from '../lib/failure.ts';
 import { runtime } from '../lib/runtime.ts';
 import { useLocale } from '../i18n/locale.store.ts';
-import Button from './button.component.ts';
+import Button from './button.ts';
 
 /**
  * What a shell draws where a page threw, so the nav around it stays. Try again asks again for

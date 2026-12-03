@@ -9,7 +9,7 @@ import { useGroups } from '../../groups/stores/groups.store.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import { gameNameOf, groupNameOf, titleOf } from './chat-title.ts';
 import { conversationActions } from './conversation-actions.ts';
 

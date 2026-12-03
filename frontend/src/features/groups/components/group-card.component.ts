@@ -7,7 +7,7 @@ import { usePeople } from '../../social/stores/people.store.ts';
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
-import AvatarGroup from '../../../shared/ui/avatar-group.component.ts';
+import AvatarGroup from '../../../shared/ui/avatar-group.ts';
 import GroupCrest from './group-crest.component.ts';
 import { PANEL_HOVER, PANEL_TONE } from '../../../shared/ui/variants.ts';
 

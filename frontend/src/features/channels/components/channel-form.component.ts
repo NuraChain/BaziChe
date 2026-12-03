@@ -9,12 +9,12 @@ import { useChannels } from '../stores/channels.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import Segmented from '../../../shared/ui/segmented.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
-import TextArea from '../../../shared/ui/text-area.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
+import Segmented from '../../../shared/ui/segmented.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
+import TextArea from '../../../shared/ui/text-area.ts';
 import ChannelFace from './channel-face.component.ts';
 
 /**

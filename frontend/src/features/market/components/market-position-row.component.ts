@@ -9,7 +9,7 @@ import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
 import type { Tone } from '../../../shared/ui/variants.ts';
 
 const STATE_WORD: Record<MarketPositionView['state'], MessageKey> = {

@@ -2,7 +2,7 @@ import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/all.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 
 export default function AdminEmpty(props: { icon: IconName; title: string; lead?: string; action?: string; onAction?: () => void })
 {

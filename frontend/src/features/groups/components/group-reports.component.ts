@@ -10,12 +10,12 @@ import { useGroupAdmin, type GroupReportList } from '../stores/group-admin.store
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import FilterBar from '../../../shared/ui/filter-bar.component.ts';
-import LoadMore from '../../../shared/ui/load-more.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import FilterBar from '../../../shared/ui/filter-bar.ts';
+import LoadMore from '../../../shared/ui/load-more.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import GroupMemberSheet from './group-member-sheet.component.ts';
 import GroupReportRow from './group-report-row.component.ts';
 

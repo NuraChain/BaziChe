@@ -1,7 +1,7 @@
 import { useHead, componentScope } from 'azerothjs';
 
-import Page from '../../shared/ui/page.component.ts';
-import EmptyState from '../../shared/ui/empty-state.component.ts';
+import Page from '../../shared/ui/page.ts';
+import EmptyState from '../../shared/ui/empty-state.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 
 export default function MissingPage()

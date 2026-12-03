@@ -1,8 +1,8 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Slider from '../../../shared/ui/slider.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Slider from '../../../shared/ui/slider.ts';
 import { aboutPerson } from '../../social/lib/person-menu.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';

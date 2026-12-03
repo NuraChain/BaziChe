@@ -12,10 +12,10 @@ import { usePeople } from '../stores/people.store.ts';
 import { usePresence } from '../stores/presence.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 import NotificationLead from '../../notifications/components/notification-lead.component.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 
 export default function SocialPanel()
 {

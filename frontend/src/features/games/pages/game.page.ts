@@ -1,15 +1,15 @@
 import { untrack, useHead, useParams, createMemo, onMount, Show, h, For, componentScope } from 'azerothjs';
 
-import Page from '../../../shared/ui/page.component.ts';
+import Page from '../../../shared/ui/page.ts';
 import GameHero from '../components/game-hero.component.ts';
 import LazyGameLooks from '../components/lazy-game-looks.component.ts';
 import Leaderboard from '../components/leaderboard.component.ts';
 import PersonRecord from '../../social/components/person-record.component.ts';
 import WatchableList from '../components/watchable-list.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { GameId } from '../../../shared/data/games.ts';
 import type { MessageKey } from '../../../locales/en.ts';

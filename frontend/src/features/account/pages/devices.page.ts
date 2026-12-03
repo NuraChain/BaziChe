@@ -2,14 +2,14 @@ import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azer
 
 import DeviceRow from '../components/device-row.component.ts';
 import KeyNotice from '../components/key-notice.component.ts';
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
 import RecoveryPanel from '../components/recovery-panel.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import { whyFailed } from '../../../shared/lib/failure.ts';
 import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useDevices } from '../stores/devices.store.ts';

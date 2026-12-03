@@ -5,8 +5,8 @@ import { GAMES } from '../../../shared/data/games.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import GameIcon from '../../games/components/game-icon.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
 import type { Tone } from '../../../shared/ui/variants.ts';
 
 export type PlayRow = AdminPlay['games'][number];

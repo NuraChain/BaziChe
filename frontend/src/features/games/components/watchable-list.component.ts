@@ -1,8 +1,8 @@
 import { createResource, createMemo, createEffect, Show, h, For, componentScope } from 'azerothjs';
 
-import Button from '../../../shared/ui/button.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import AvatarGroup from '../../../shared/ui/avatar-group.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import AvatarGroup from '../../../shared/ui/avatar-group.ts';
 import { playerName } from '../lib/player-name.ts';
 import { client } from '../../../shared/api/api.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

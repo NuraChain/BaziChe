@@ -3,7 +3,7 @@ import type { NavigateTarget } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
-import Button from './button.component.ts';
+import Button from './button.ts';
 
 export default function EmptyState(props: {
     icon?: IconName;

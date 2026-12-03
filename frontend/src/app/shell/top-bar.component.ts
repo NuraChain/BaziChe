@@ -1,4 +1,4 @@
-import BrandLogo from '../../shared/ui/brand-logo.component.ts';
+import BrandLogo from '../../shared/ui/brand-logo.ts';
 import { Link, useMatch, useNavigate, createMemo, onMount, h, Show, componentScope } from 'azerothjs';
 
 import Icon from '../../shared/icons/icon.component.ts';
@@ -10,11 +10,11 @@ import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useSettings } from '../../features/account/stores/settings.store.ts';
 import { leave, useShell } from '../../shared/stores/shell.store.ts';
 import BuyNuraLink from '../../features/wallet/components/buy-nura-link.component.ts';
-import BrandMark from '../../shared/ui/brand-mark.component.ts';
+import BrandMark from '../../shared/ui/brand-mark.ts';
 import { RAIL } from './nav-items.ts';
-import Avatar from '../../shared/ui/avatar.component.ts';
-import Button from '../../shared/ui/button.component.ts';
-import IconButton from '../../shared/ui/icon-button.component.ts';
+import Avatar from '../../shared/ui/avatar.ts';
+import Button from '../../shared/ui/button.ts';
+import IconButton from '../../shared/ui/icon-button.ts';
 
 export default function TopBar()
 {

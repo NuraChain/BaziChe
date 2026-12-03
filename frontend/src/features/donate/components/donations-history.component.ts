@@ -3,12 +3,12 @@ import { createSignal, createMemo, createEffect, onMount, h, Show, For, componen
 import { useDonations, type Side } from '../stores/donations.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import LoadMore from '../../../shared/ui/load-more.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import Segmented from '../../../shared/ui/segmented.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import LoadMore from '../../../shared/ui/load-more.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import Segmented from '../../../shared/ui/segmented.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import DonationRow from './donation-row.component.ts';
 import '../../../locales/donate-catalogue.ts';
 

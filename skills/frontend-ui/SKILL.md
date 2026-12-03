@@ -35,7 +35,9 @@ export default function SeatNote(props: { text: string; warn?: boolean; class?: 
 }
 ```
 
-- One default export per `*.component.ts`, named in PascalCase, its body wrapped in `componentScope`.
+- One default export per component file, named in PascalCase, its body wrapped in `componentScope`. A
+  feature's is `<name>.component.ts`; a `shared/ui` piece is plain `<name>.ts` (`button.ts`, `text-field.ts`),
+  since everything in that folder is one.
 - `h(tag, props, ...children)`. A prop or child that reads a signal is a function: `class: () => ...`,
   `() => props.text`. The build refuses a class that reads a signal unwrapped (`tools/budgets.mjs`).
 - Components are called, not written as tags: `Button({ variant: 'primary', onClick, children: () => 'Go' })`.

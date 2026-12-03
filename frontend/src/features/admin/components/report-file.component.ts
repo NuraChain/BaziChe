@@ -9,7 +9,7 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { extensionOf, FILE_FAULTS, middleOf, thumbOf } from '../../chat/components/file-parts.ts';
 import { sizeSaid } from '../../chat/components/gist.ts';
 import LazyMediaPlayer from '../../chat/components/lazy-media-player.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
 
 /**
  * A reported photo, video or file, fetched from the file its report keeps and opened under the key

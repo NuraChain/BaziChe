@@ -7,10 +7,10 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 
 type Role = 'owner' | 'admin' | 'member';
 

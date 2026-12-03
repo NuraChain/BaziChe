@@ -4,11 +4,11 @@ import { client, type VaultGame } from '../../../shared/api/api.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../stores/vault.store.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import LoadMore from '../../../shared/ui/load-more.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import LoadMore from '../../../shared/ui/load-more.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import VaultGameRow from './vault-game-row.component.ts';
 
 export default function VaultGames(props: { owner: string; chainId: number; reclaimAfter: number })

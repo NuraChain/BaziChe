@@ -1,7 +1,7 @@
 import { For, h, Show, componentScope } from 'azerothjs';
 
-import Chip from './chip.component.ts';
-import Rail from './rail.component.ts';
+import Chip from './chip.ts';
+import Rail from './rail.ts';
 import type { IconName } from '../icons/registry.ts';
 import { useLocale } from '../i18n/locale.store.ts';
 

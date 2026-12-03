@@ -5,8 +5,8 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import AvatarGroup from '../../../shared/ui/avatar-group.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import AvatarGroup from '../../../shared/ui/avatar-group.ts';
 import GroupCrest from '../../groups/components/group-crest.component.ts';
 import { othersOf } from './chat-title.ts';
 

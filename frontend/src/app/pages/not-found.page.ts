@@ -1,9 +1,9 @@
 import { createMemo, Show, h, componentScope } from 'azerothjs';
 
-import BrandLogo from '../../shared/ui/brand-logo.component.ts';
-import BrandMark from '../../shared/ui/brand-mark.component.ts';
-import Button from '../../shared/ui/button.component.ts';
-import Spinner from '../../shared/ui/spinner.component.ts';
+import BrandLogo from '../../shared/ui/brand-logo.ts';
+import BrandMark from '../../shared/ui/brand-mark.ts';
+import Button from '../../shared/ui/button.ts';
+import Spinner from '../../shared/ui/spinner.ts';
 import Icon from '../../shared/icons/icon.component.ts';
 import { heldUp } from '../../shared/lib/held-up.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';

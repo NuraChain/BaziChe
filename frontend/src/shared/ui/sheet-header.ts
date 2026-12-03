@@ -1,7 +1,7 @@
 import { h, Show, componentScope } from 'azerothjs';
 
 import { useLocale } from '../i18n/locale.store.ts';
-import IconButton from './icon-button.component.ts';
+import IconButton from './icon-button.ts';
 
 export default function SheetHeader(props: { title: string; lead?: string; onClose: () => void })
 {

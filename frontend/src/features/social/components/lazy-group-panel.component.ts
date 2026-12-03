@@ -3,8 +3,8 @@ import { Dynamic, type MountNode, createSignal, onMount, createMemo, Show, h, co
 import type { GroupSummary } from '../../../shared/api/api.ts';
 import { chunk } from '../../../shared/lib/chunks.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import { asDynamic } from '../../../shared/lib/dynamic.ts';
 
 /** The panels of a group's page only some of its staff open, each a chunk of its own. */

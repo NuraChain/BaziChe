@@ -1,7 +1,7 @@
 import { componentScope, createMemo, createSignal, For, h, onMount, useHead, useNavigate } from 'azerothjs';
 
 import '../../../shared/icons/all.ts';
-import LanguageSwitch from '../../../shared/ui/language-switch.component.ts';
+import LanguageSwitch from '../../../shared/ui/language-switch.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { shrinkPicture } from '../../../shared/lib/picture.ts';
 import '../../../locales/app-catalogue.ts';

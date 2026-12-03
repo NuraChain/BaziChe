@@ -4,7 +4,7 @@ import TableResult, { RESULT_OUT, RESULT_WAIT } from './table-result.component.t
 import ChessRail, { type TrayGroup } from './chess-rail.component.ts';
 import { missesOf, plateTag, withMisses } from './plate-tag.ts';
 import { turnChime } from './table-cues.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 import { chessOf } from '../../../engine/core/match.ts';
 import { useBoard, type EventBatch } from '../stores/match.store.ts';
 import { coachOf } from '../../../engine/chess/helpers/chess.ts';

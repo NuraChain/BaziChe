@@ -7,7 +7,7 @@ import type { AchievementRarity, AchievementTier } from '../../../shared/api/api
 import type { MessageKey } from '../../../locales/en.ts';
 import type { LocalizedText } from '../../../shared/lib/text.ts';
 import NftMark from '../../shop/components/nft-mark.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
 import { MEDAL } from '../../../shared/ui/variants.ts';
 
 const RARITY: Record<AchievementRarity, { key: MessageKey; tone: 'neutral' | 'accent' | 'gold' }> = {

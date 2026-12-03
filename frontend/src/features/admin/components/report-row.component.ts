@@ -5,10 +5,10 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import { CATEGORY_WORDS, handleParts, ROLE_WORDS, STATUS_WORDS } from '../lib/staff-words.ts';
 import { REPORT_TONES } from '../lib/report-status.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Badge from '../../../shared/ui/badge.ts';
 import Said from './said.component.ts';
-import When from '../../../shared/ui/when.component.ts';
+import When from '../../../shared/ui/when.ts';
 
 export type AdminReportRow = AdminReports['rows'][number];
 

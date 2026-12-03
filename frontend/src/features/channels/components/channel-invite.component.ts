@@ -11,11 +11,11 @@ import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import SearchInput from '../../../shared/ui/search-input.component.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import SearchInput from '../../../shared/ui/search-input.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
 
 /**
  * Who can be invited into a channel: the people this account has added, minus whoever is in it

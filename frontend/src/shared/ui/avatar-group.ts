@@ -2,7 +2,7 @@ import { createMemo, h, For, Show, componentScope } from 'azerothjs';
 
 import type { Person } from '../data/person.ts';
 import { useLocale } from '../i18n/locale.store.ts';
-import Avatar from './avatar.component.ts';
+import Avatar from './avatar.ts';
 import { AVATAR_SIZE, type AvatarSize } from './variants.ts';
 
 /** `total` is everybody the row stands for, where `people` are only the first few of them. */

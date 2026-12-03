@@ -1,4 +1,4 @@
-import BrandLogo from '../../shared/ui/brand-logo.component.ts';
+import BrandLogo from '../../shared/ui/brand-logo.ts';
 import { Link, useMatch, createMemo, h, For, Show, componentScope } from 'azerothjs';
 
 import Icon from '../../shared/icons/icon.component.ts';
@@ -6,9 +6,9 @@ import { routeMeta } from '../../shared/lib/route-meta.ts';
 import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useRealtime } from '../../shared/api/realtime.store.ts';
-import BrandMark from '../../shared/ui/brand-mark.component.ts';
-import Avatar from '../../shared/ui/avatar.component.ts';
-import Badge from '../../shared/ui/badge.component.ts';
+import BrandMark from '../../shared/ui/brand-mark.ts';
+import Avatar from '../../shared/ui/avatar.ts';
+import Badge from '../../shared/ui/badge.ts';
 import { useNavCounts } from './nav-counts.ts';
 import { RAIL, lit } from './nav-items.ts';
 

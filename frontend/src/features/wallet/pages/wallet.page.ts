@@ -1,15 +1,15 @@
 import { useHead, createSignal, createMemo, onMount, Show, h, For, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
 import FeatureOff from '../components/feature-off.component.ts';
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
+import Toggle from '../../../shared/ui/switch.ts';
 import DonationsHistory from '../../donate/components/donations-history.component.ts';
 import LazyMarketPositions from '../../market/components/lazy-market-positions.component.ts';
 import VaultGames from '../components/vault-games.component.ts';

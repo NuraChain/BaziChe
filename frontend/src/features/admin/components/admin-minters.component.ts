@@ -10,10 +10,10 @@ import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../../wallet/stores/vault.store.ts';
 import MinterCard from './minter-card.component.ts';
 import ReasonSheet from './reason-sheet.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 
 export default function AdminMinters()
 {

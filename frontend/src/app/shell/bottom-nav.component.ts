@@ -4,7 +4,7 @@ import Icon from '../../shared/icons/icon.component.ts';
 import { haptic } from '../../shared/lib/haptics.ts';
 import { routeMeta } from '../../shared/lib/route-meta.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
-import Badge from '../../shared/ui/badge.component.ts';
+import Badge from '../../shared/ui/badge.ts';
 import { useNavCounts } from './nav-counts.ts';
 import { NAV, lit } from './nav-items.ts';
 import type { NavItem } from './nav-items.ts';

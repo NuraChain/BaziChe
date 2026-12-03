@@ -4,9 +4,9 @@ import { WalletFileError, walletFileAddress, openWalletFile } from '../lib/brows
 import { shortAddress } from '../lib/wallet.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
 
 /** A wallet file is a few hundred bytes; anything far bigger is not one, and is not read. */
 const FILE_MOST = 16 * 1024;

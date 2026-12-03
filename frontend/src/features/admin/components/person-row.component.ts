@@ -5,9 +5,9 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import { ROLE_WORDS } from '../lib/staff-words.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import When from '../../../shared/ui/when.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import When from '../../../shared/ui/when.ts';
 
 export type AdminPersonRow = AdminPeople['rows'][number];
 

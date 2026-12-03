@@ -13,17 +13,17 @@ import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useSession } from '../../account/stores/session.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../../wallet/stores/vault.store.ts';
-import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import Select from '../../../shared/ui/select.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import Select from '../../../shared/ui/select.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import AdminEmpty from './admin-empty.component.ts';
-import When from '../../../shared/ui/when.component.ts';
+import When from '../../../shared/ui/when.ts';
 
 const STATE_WORDS = {
     locking: 'admin.vault.state.locking',

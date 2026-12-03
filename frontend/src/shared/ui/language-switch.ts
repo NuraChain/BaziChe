@@ -1,6 +1,6 @@
 import { componentScope } from 'azerothjs';
 
-import Select, { type SelectLook } from './select.component.ts';
+import Select, { type SelectLook } from './select.ts';
 import { LOCALES, LOCALE_LABEL, useLocale, type Locale } from '../i18n/locale.store.ts';
 
 const OPTIONS = LOCALES.map((name) => ({ value: name, label: LOCALE_LABEL[name], lang: name, image: `/flags/${ name }.svg` }));

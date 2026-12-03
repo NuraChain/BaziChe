@@ -14,8 +14,8 @@ import { usePeople } from '../stores/people.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { INVITE_MS } from '../../../../../backend/src/contract.ts';
 import GameIcon from '../../games/components/game-icon.component.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
 
 type Drawable = Invitation & { game: GameId };
 

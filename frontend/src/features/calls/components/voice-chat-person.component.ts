@@ -1,7 +1,7 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 
-import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
+import Button from '../../../shared/ui/button.ts';
 import VoicePeer from './voice-peer.component.ts';
 import { groupOutranks as outranks } from '../../../../../backend/src/contract.ts';
 import { useAccount } from '../../account/stores/account.store.ts';

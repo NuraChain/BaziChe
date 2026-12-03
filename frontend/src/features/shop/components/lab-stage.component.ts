@@ -3,7 +3,7 @@ import type { Child } from 'azerothjs';
 
 import type { TableMoment } from '../../../engine/looks/moments.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 
 /**
  * One table of the fitting room: its name, its scene, and a press for every moment that table plays a

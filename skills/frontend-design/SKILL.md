@@ -32,7 +32,7 @@ grouping readable without any lines.
 |---|---|---|
 | Icon and label inside a control | `gap-1.5` (sm), `gap-2` (md), `gap-2.5` (lg) | `BUTTON_SIZE` in `shared/ui/variants.ts` |
 | Items in one line: meta, chips, small actions | `gap-1` to `gap-2` | `SectionHeading` actions use `gap-1` |
-| Label, input, hint and error of one field | `gap-1.5` | `shared/ui/field.component.ts` |
+| Label, input, hint and error of one field | `gap-1.5` | `shared/ui/field.ts` |
 | Rows of a list, cards in a grid | `gap-2` or `gap-3` | the two most used gaps in the app |
 | Blocks inside a panel | `gap-3` (dense) or `gap-4` | `PANEL_STACK` (`stack: 'sm' \| 'md'`) |
 | Title and lead text | `mt-1.5` or `mt-2` | `EmptyState`, `SheetHeader` |
@@ -49,8 +49,8 @@ grouping readable without any lines.
   `gap-3` or less inside it, never `gap-4`.
 - **Controls:** horizontal padding comes with the height. `h-8` takes `px-3`, `h-10` takes `px-4`,
   `h-12` takes `px-6`. A chip or tag takes `px-2.5` (`COPY_CHIP`), a badge `px-1` or `px-1.5`
-  (`BADGE_SIZE`). An input is `h-12 px-3` (`shared/ui/input.component.ts`).
-- **A page doesn't pad itself.** `Page` (`shared/ui/page.component.ts`) sets `--page-pad` to `1rem`,
+  (`BADGE_SIZE`). An input is `h-12 px-3` (`shared/ui/input.ts`).
+- **A page doesn't pad itself.** `Page` (`shared/ui/page.ts`) sets `--page-pad` to `1rem`,
   `1.5rem` from `sm` and `2rem` from `lg`, and pads the column with it (plus `pb-8`). Inside a page,
   don't add an outer `px-*`. To let a rail run to the screen's edge use `bleed` (pulls out by the
   page padding) with `bleed-pad` (pads it back in), from `shared/styles/base.css`.

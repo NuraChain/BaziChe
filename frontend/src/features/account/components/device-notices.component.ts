@@ -6,8 +6,8 @@ import { allowNotices, noticesAllowed, noticesBlocked, noticesSupported } from '
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../stores/settings.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Panel from '../../../shared/ui/panel.ts';
 
 type Standing = 'unsupported' | 'denied' | 'off' | 'on';
 

@@ -1,9 +1,9 @@
 import { Dynamic, untrack, createEffect, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { reloadPage } from '../../../shared/lib/chunks.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

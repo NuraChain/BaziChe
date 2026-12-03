@@ -5,7 +5,7 @@ import { browserAddress, heldBrowserKey } from '../lib/browser-wallet.ts';
 import { shortAddress } from '../lib/wallet.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useWallet } from '../stores/wallet.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 import { PANEL_TONE } from '../../../shared/ui/variants.ts';
 import WalletFileImport from './wallet-file-import.component.ts';
 

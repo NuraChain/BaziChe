@@ -1,6 +1,6 @@
 import { h, componentScope } from 'azerothjs';
 
-import Input from './input.component.ts';
+import Input from './input.ts';
 
 export default function SearchInput(props: {
     value: string;

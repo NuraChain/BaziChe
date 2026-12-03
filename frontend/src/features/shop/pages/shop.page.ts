@@ -2,14 +2,14 @@ import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azer
 
 import { BUNDLES, COLLECTION_BLURBS } from '../../../../../backend/src/contract.ts';
 import FeatureOff from '../../wallet/components/feature-off.component.ts';
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
 import LookCard from '../components/look-card.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import FilterBar from '../../../shared/ui/filter-bar.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import FilterBar from '../../../shared/ui/filter-bar.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import { NURA_PURCHASE_URL } from '../../wallet/data/chain.ts';
 import { GAMES } from '../../../shared/data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';

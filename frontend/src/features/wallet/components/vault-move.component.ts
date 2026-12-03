@@ -1,10 +1,10 @@
 import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
-import Segmented from '../../../shared/ui/segmented.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import Segmented from '../../../shared/ui/segmented.ts';
 import { parseNura, typedNura } from '../lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

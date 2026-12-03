@@ -1,10 +1,10 @@
 import { useHead, createMemo, h, componentScope } from 'azerothjs';
 
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
+import Button from '../../../shared/ui/button.ts';
 import GameGrid from '../components/game-grid.component.ts';
-import FilterBar, { type FilterItem } from '../../../shared/ui/filter-bar.component.ts';
+import FilterBar, { type FilterItem } from '../../../shared/ui/filter-bar.ts';
 import type { GameCategory } from '../../../shared/data/games.ts';
 import { useAddress } from '../../../shared/lib/page-param.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';

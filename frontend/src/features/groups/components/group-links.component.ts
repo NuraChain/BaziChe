@@ -6,11 +6,11 @@ import { whyGroup } from '../lib/group-refusal.ts';
 import { useGroupAdmin, type GroupLink } from '../stores/group-admin.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../shared/stores/overlay.store.ts';
-import ConfirmSheet from '../../../shared/ui/confirm-sheet.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import GroupLinkRow from './group-link-row.component.ts';
 import GroupLinkSheet from './group-link-sheet.component.ts';
 

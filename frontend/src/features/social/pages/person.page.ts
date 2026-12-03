@@ -2,15 +2,15 @@ import PersonRecord from '../components/person-record.component.ts';
 import { createResource, untrack, useHead, useNavigate, useParams, createEffect, createMemo, onMount, Show, h, componentScope } from 'azerothjs';
 
 import { ApiError, client } from '../../../shared/api/api.ts';
-import Page from '../../../shared/ui/page.component.ts';
+import Page from '../../../shared/ui/page.ts';
 import PersonActions from '../components/person-actions.component.ts';
 import ProfileHeader from '../components/profile-header.component.ts';
 import PicturePreview from '../components/picture-preview.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { usePeople } from '../stores/people.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
@@ -23,7 +23,7 @@ import { useSocial } from '../stores/social.store.ts';
 import { playWith } from '../../games/lib/play-with.ts';
 import { attempt } from '../../../shared/lib/attempt.ts';
 import { whyMessage } from '../../chat/lib/message-refusal.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import Panel from '../../../shared/ui/panel.ts';
 
 export default function PersonPage()
 {

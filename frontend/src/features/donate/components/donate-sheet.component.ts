@@ -9,11 +9,11 @@ import { useDonations } from '../stores/donations.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import Input from '../../../shared/ui/input.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
 import '../../../locales/donate-catalogue.ts';
 
 /**

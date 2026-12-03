@@ -21,13 +21,13 @@ import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
 import { useVault } from '../../wallet/stores/vault.store.ts';
 import FeatureOff from '../../wallet/components/feature-off.component.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Chip from '../../../shared/ui/chip.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import SearchInput from '../../../shared/ui/search-input.component.ts';
-import Segmented, { type SegmentItem } from '../../../shared/ui/segmented.component.ts';
-import Toggle from '../../../shared/ui/switch.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
+import Chip from '../../../shared/ui/chip.ts';
+import Input from '../../../shared/ui/input.ts';
+import SearchInput from '../../../shared/ui/search-input.ts';
+import Segmented, { type SegmentItem } from '../../../shared/ui/segmented.ts';
+import Toggle from '../../../shared/ui/switch.ts';
 import { PANEL_TONE } from '../../../shared/ui/variants.ts';
 
 /** The dollar shortcuts a paid table is offered, once the staff have said what a dollar is in NURA. */

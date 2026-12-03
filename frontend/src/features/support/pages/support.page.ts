@@ -1,6 +1,6 @@
 import { componentScope } from 'azerothjs';
 
-import Page from '../../../shared/ui/page.component.ts';
+import Page from '../../../shared/ui/page.ts';
 import SupportDesk from '../components/desk.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 

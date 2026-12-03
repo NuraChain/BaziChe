@@ -2,7 +2,7 @@ import { Link, type Child, type NavigateTarget, createMemo, Show, h, componentSc
 
 import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
-import Spinner from './spinner.component.ts';
+import Spinner from './spinner.ts';
 import { BUTTON_SIZE, BUTTON_VARIANT, type ButtonSize, type ButtonVariant } from './variants.ts';
 
 export default function Button(props: {

@@ -7,12 +7,12 @@ import { nuraOf, parseNura, typedNura } from '../../wallet/lib/nura.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import Field from '../../../shared/ui/field.component.ts';
-import Input from '../../../shared/ui/input.component.ts';
-import Segmented from '../../../shared/ui/segmented.component.ts';
-import Select from '../../../shared/ui/select.component.ts';
-import TextArea from '../../../shared/ui/text-area.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import Input from '../../../shared/ui/input.ts';
+import Segmented from '../../../shared/ui/segmented.ts';
+import Select from '../../../shared/ui/select.ts';
+import TextArea from '../../../shared/ui/text-area.ts';
 import { STATUS_WORDS, type AdminShopItem } from './shop-item-row.component.ts';
 
 export type ShopChange = { price: string } | { sale: { price: string; hours: SaleHours } } | { sale: false } | { status: ShopItemStatus };

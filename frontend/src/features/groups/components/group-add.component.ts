@@ -9,11 +9,11 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import SearchInput from '../../../shared/ui/search-input.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import SearchInput from '../../../shared/ui/search-input.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import { whyFailed } from '../../../shared/lib/failure.ts';
 import { namesOf, narrowed, SEARCH_FROM } from '../../../shared/lib/search.service.ts';
 

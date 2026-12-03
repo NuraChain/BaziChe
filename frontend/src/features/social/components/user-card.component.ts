@@ -7,8 +7,8 @@ import { aboutPerson } from '../lib/person-menu.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../stores/presence.store.ts';
 import { useSocial } from '../stores/social.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
 import { PANEL_TONE } from '../../../shared/ui/variants.ts';
 
 export default function UserCard(props: { person: Person; onAdd: (id: string) => void })

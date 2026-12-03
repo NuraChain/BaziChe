@@ -1,15 +1,15 @@
 import { createResource, untrack, useHead, useNavigate, useQuery, createMemo, createEffect, createSignal, onMount, h, Show, For, componentScope } from 'azerothjs';
 
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
 import GameIcon from '../components/game-icon.component.ts';
-import AvatarGroup from '../../../shared/ui/avatar-group.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import FilterBar from '../../../shared/ui/filter-bar.component.ts';
-import Pagination from '../../../shared/ui/pagination.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import AvatarGroup from '../../../shared/ui/avatar-group.ts';
+import Button from '../../../shared/ui/button.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import FilterBar from '../../../shared/ui/filter-bar.ts';
+import Pagination from '../../../shared/ui/pagination.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import { GAMES, type GameId } from '../../../shared/data/games.ts';
 import { playerName } from '../lib/player-name.ts';
 import { client } from '../../../shared/api/api.ts';

@@ -4,8 +4,8 @@ import { NURA_CHAIN, NURA_PURCHASE_URL } from '../../wallet/data/chain.ts';
 import { GAMES } from '../../../shared/data/games.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import BrandLogo from '../../../shared/ui/brand-logo.component.ts';
-import BrandMark from '../../../shared/ui/brand-mark.component.ts';
+import BrandLogo from '../../../shared/ui/brand-logo.ts';
+import BrandMark from '../../../shared/ui/brand-mark.ts';
 
 const REPO = 'https://github.com/NuraChain/BaziChe';
 

@@ -1,8 +1,8 @@
 import { createSignal, createMemo, onMount, Show, h, componentScope } from 'azerothjs';
 
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import { openCallView } from '../lib/call-view.ts';
 import { runtime } from '../../../shared/lib/runtime.ts';
 import { useCalls } from '../stores/calls.store.ts';

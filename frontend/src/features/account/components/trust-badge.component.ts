@@ -2,7 +2,7 @@ import { h, componentScope } from 'azerothjs';
 
 import type { Attestation } from '../../../shared/api/api.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import Tooltip from '../../../shared/ui/tooltip.component.ts';
+import Tooltip from '../../../shared/ui/tooltip.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';

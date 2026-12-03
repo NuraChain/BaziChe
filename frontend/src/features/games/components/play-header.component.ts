@@ -1,9 +1,9 @@
 import { Link, useNavigate, type Child, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import Rail from '../../../shared/ui/rail.component.ts';
+import Rail from '../../../shared/ui/rail.ts';
 import GameIcon from './game-icon.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { GameId } from '../../../shared/data/games.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';

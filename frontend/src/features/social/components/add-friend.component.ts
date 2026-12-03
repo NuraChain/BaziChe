@@ -11,11 +11,11 @@ import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { usePeople } from '../stores/people.store.ts';
 import { usePresence } from '../stores/presence.store.ts';
 import { useSocial } from '../stores/social.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
-import SearchInput from '../../../shared/ui/search-input.component.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import SearchInput from '../../../shared/ui/search-input.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
 
 export default function AddFriend(props: OverlayProps)
 {

@@ -1,14 +1,14 @@
 import { useHead, useNavigate, onMount, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
 import GameGrid from '../../games/components/game-grid.component.ts';
 import GroupCard from '../../groups/components/group-card.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
 import UserCard from '../components/user-card.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 
 import { useCatalogue } from '../../games/stores/catalogue.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';

@@ -1,12 +1,12 @@
-import LoadMore from '../../../shared/ui/load-more.component.ts';
+import LoadMore from '../../../shared/ui/load-more.ts';
 import { createResource, createMemo, createSignal, createEffect, h, Show, For, componentScope } from 'azerothjs';
 
-import Panel from '../../../shared/ui/panel.component.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
-import Segmented from '../../../shared/ui/segmented.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Panel from '../../../shared/ui/panel.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
+import Segmented from '../../../shared/ui/segmented.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import type { Standing } from '../../../shared/api/api.ts';
 import { client } from '../../../shared/api/api.ts';
 import { plateOf } from '../../../engine/looks/plates.ts';

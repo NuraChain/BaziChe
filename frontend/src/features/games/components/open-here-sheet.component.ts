@@ -1,7 +1,7 @@
 import { useNavigate, createSignal, createMemo, h, For, Show, componentScope } from 'azerothjs';
 
-import Button from '../../../shared/ui/button.component.ts';
-import Segmented from '../../../shared/ui/segmented.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import Segmented from '../../../shared/ui/segmented.ts';
 import { openTable } from '../lib/open-table.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
@@ -10,7 +10,7 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { Game, GameId } from '../../../shared/data/games.ts';
 import { TEAMS_HINT, formatsWithin, type TableFormat } from '../data/tables.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
-import SheetHeader from '../../../shared/ui/sheet-header.component.ts';
+import SheetHeader from '../../../shared/ui/sheet-header.ts';
 
 /** The widest table any game in this product plays, used only while the room's size is unknown. */
 const MOST_SEATS = 8;

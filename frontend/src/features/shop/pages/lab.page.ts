@@ -1,15 +1,15 @@
 import { useHead, createMemo, createSignal, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import { FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, type ShopCollection } from '../../../../../backend/src/contract.ts';
-import Page from '../../../shared/ui/page.component.ts';
-import PageHeader from '../../../shared/ui/page-header.component.ts';
+import Page from '../../../shared/ui/page.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
 import LazyLabTables from '../components/lazy-lab-tables.component.ts';
 import LookCard from '../components/look-card.component.ts';
 import FriendRow from '../../social/components/friend-row.component.ts';
 import ProfileHeader from '../../social/components/profile-header.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import FilterBar from '../../../shared/ui/filter-bar.component.ts';
-import SectionHeading from '../../../shared/ui/section-heading.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import FilterBar from '../../../shared/ui/filter-bar.ts';
+import SectionHeading from '../../../shared/ui/section-heading.ts';
 import { GAMES } from '../../../shared/data/games.ts';
 import { openLook } from '../lib/look-sheet.ts';
 import { useAddress } from '../../../shared/lib/page-param.ts';

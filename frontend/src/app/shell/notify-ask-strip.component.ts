@@ -7,7 +7,7 @@ import { isAppleMobile } from '../../shared/lib/webkit.ts';
 import { useDevice } from '../../shared/stores/device.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../features/account/stores/settings.store.ts';
-import Button from '../../shared/ui/button.component.ts';
+import Button from '../../shared/ui/button.ts';
 
 /**
  * Asks once, on this device, to be told things while Baziche is closed.

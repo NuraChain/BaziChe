@@ -11,10 +11,10 @@ import ShopItemSheet, { type ShopAsk, type ShopChange } from '../components/shop
 import type { AdminShopItem } from '../components/shop-item-row.component.ts';
 import ShopOrders from '../components/shop-orders.component.ts';
 import ShopReprice from '../components/shop-reprice.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import FilterBar from '../../../shared/ui/filter-bar.component.ts';
-import Select from '../../../shared/ui/select.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import FilterBar from '../../../shared/ui/filter-bar.ts';
+import Select from '../../../shared/ui/select.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import { attempt } from '../../../shared/lib/attempt.ts';
 import { createGuesses, type Guess } from '../../../shared/lib/guess.ts';
 import { nuraOf } from '../../wallet/lib/nura.ts';

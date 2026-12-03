@@ -3,7 +3,7 @@ import { createMemo, Show, h, componentScope } from 'azerothjs';
 import Icon from '../icons/icon.component.ts';
 import { whyFailed } from '../lib/failure.ts';
 import { useLocale } from '../i18n/locale.store.ts';
-import Button from './button.component.ts';
+import Button from './button.ts';
 
 export default function ErrorState(props: { title?: string; lead?: string; error?: unknown; class?: string; compact?: boolean; onRetry?: () => void })
 {

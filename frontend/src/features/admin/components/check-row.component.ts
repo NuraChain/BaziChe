@@ -4,9 +4,9 @@ import type { AdminCheck } from '../../../../../backend/src/contract.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { aboutOf, codeOf, FAMILY_MARKS, headlineOf, resolvedOf, sideOf } from '../../wallet/lib/check-words.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 import Said from './said.component.ts';
-import When from '../../../shared/ui/when.component.ts';
+import When from '../../../shared/ui/when.ts';
 
 const TONES = {
     open: 'bg-danger/15 text-danger',

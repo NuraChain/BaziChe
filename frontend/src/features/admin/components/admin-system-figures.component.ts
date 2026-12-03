@@ -4,11 +4,11 @@ import { GAMES } from '../../../shared/data/games.ts';
 import { newestFirst, totalsOf } from '../lib/system-admin.ts';
 import { useAdminSystem } from '../stores/admin-system.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
-import ErrorState from '../../../shared/ui/error-state.component.ts';
-import Skeleton from '../../../shared/ui/skeleton.component.ts';
+import Badge from '../../../shared/ui/badge.ts';
+import ErrorState from '../../../shared/ui/error-state.ts';
+import Skeleton from '../../../shared/ui/skeleton.ts';
 import AdminEmpty from './admin-empty.component.ts';
-import When from '../../../shared/ui/when.component.ts';
+import When from '../../../shared/ui/when.ts';
 
 /** What system players are doing now, per game, with the strategy that plays each; and what the decision runtime counted since the server started. */
 export default function AdminSystemFigures()

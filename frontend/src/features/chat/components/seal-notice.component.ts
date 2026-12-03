@@ -8,7 +8,7 @@ import type { MessageKey } from '../../../locales/en.ts';
 import { useDevices } from '../../account/stores/devices.store.ts';
 import { useEnrolment } from '../../account/stores/enrolment.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 
 type Blocked = Exclude<MemberSealState, 'ready'>;
 

@@ -2,7 +2,7 @@ import { h, componentScope } from 'azerothjs';
 
 import Icon from '../../../shared/icons/icon.component.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Panel from '../../../shared/ui/panel.component.ts';
+import Panel from '../../../shared/ui/panel.ts';
 
 export default function ShopChip(props: { class?: string })
 {

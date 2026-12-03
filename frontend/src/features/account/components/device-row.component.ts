@@ -6,7 +6,7 @@ import type { IconName } from '../../../shared/icons/registry.ts';
 import type { DeviceState } from '../../../shared/crypto/device-state.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Button from '../../../shared/ui/button.component.ts';
+import Button from '../../../shared/ui/button.ts';
 import TrustBadge from './trust-badge.component.ts';
 
 const ICON: Record<DeviceState, IconName> = {

@@ -1,12 +1,12 @@
 import { Link, createEffect, onMount, h, For, componentScope } from 'azerothjs';
 
-import BrandLogo from '../../../shared/ui/brand-logo.component.ts';
-import BrandMark from '../../../shared/ui/brand-mark.component.ts';
-import ThemePicker from '../../../shared/ui/theme-picker.component.ts';
+import BrandLogo from '../../../shared/ui/brand-logo.ts';
+import BrandMark from '../../../shared/ui/brand-mark.ts';
+import ThemePicker from '../../../shared/ui/theme-picker.ts';
 import GameIcon from '../../games/components/game-icon.component.ts';
 import SeatCount from '../../games/components/seat-count.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { GAMES } from '../../../shared/data/games.ts';
 import { runtime } from '../../../shared/lib/runtime.ts';

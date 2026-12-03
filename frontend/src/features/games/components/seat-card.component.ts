@@ -11,8 +11,8 @@ import { usePeople } from '../../social/stores/people.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
 import { useVoice } from '../../calls/stores/voice.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 
 export const CHAIR_OUT = 180;
 

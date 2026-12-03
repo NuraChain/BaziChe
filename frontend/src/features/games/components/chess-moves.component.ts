@@ -1,8 +1,8 @@
 import { untrack, createMemo, createEffect, h, Show, For, componentScope } from 'azerothjs';
 
 import ChessSan from './chess-san.component.ts';
-import Button from '../../../shared/ui/button.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import { copyText } from '../../../shared/lib/clipboard.ts';
 import { pgnOf, type PgnGame } from '../lib/pgn.ts';
 import { chessOf } from '../../../engine/core/match.ts';

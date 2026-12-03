@@ -6,7 +6,7 @@ import type { MessageKey } from '../../../locales/en.ts';
 import { useChat } from '../stores/chat.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useVoicePlayer, type VoiceFault } from '../../calls/stores/voice-player.store.ts';
-import Spinner from '../../../shared/ui/spinner.component.ts';
+import Spinner from '../../../shared/ui/spinner.ts';
 import { voiceClock } from './gist.ts';
 import VoiceWave from './voice-wave.component.ts';
 

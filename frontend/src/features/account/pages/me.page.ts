@@ -1,12 +1,12 @@
 import { createResource, useHead, useNavigate, useQuery, createMemo, Show, h, componentScope } from 'azerothjs';
 
-import Page from '../../../shared/ui/page.component.ts';
+import Page from '../../../shared/ui/page.ts';
 import PersonRecord, { type RecordPart } from '../../social/components/person-record.component.ts';
 import ProfileHeader from '../../social/components/profile-header.component.ts';
-import Tabs from '../../../shared/ui/tabs.component.ts';
+import Tabs from '../../../shared/ui/tabs.ts';
 import ProfileSheet from '../components/profile-sheet.component.ts';
-import EmptyState from '../../../shared/ui/empty-state.component.ts';
-import IconButton from '../../../shared/ui/icon-button.component.ts';
+import EmptyState from '../../../shared/ui/empty-state.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import { COPY_CHIP } from '../../../shared/ui/variants.ts';
 import ShopChip from '../../shop/components/shop-chip.component.ts';
 import VaultChip from '../../wallet/components/vault-chip.component.ts';

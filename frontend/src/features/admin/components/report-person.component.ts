@@ -4,8 +4,8 @@ import type { AdminReport } from '../../../../../backend/src/contract.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { ROLE_WORDS } from '../lib/staff-words.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import Avatar from '../../../shared/ui/avatar.component.ts';
-import Badge from '../../../shared/ui/badge.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
+import Badge from '../../../shared/ui/badge.ts';
 
 export type ReportFace = AdminReport['about'];
 

@@ -1,6 +1,6 @@
 import { h, componentScope } from 'azerothjs';
 
-import Button from './button.component.ts';
+import Button from './button.ts';
 import type { IconName } from '../icons/registry.ts';
 
 export default function LoadMore(props: { label: string; loading?: boolean; icon?: IconName; class?: string; onMore: () => void })

@@ -3,7 +3,7 @@ import { createMemo, Show, h, componentScope } from 'azerothjs';
 import Icon from '../../shared/icons/icon.component.ts';
 import type { IconName } from '../../shared/icons/registry.ts';
 import type { MessageKey } from '../../locales/en.ts';
-import Spinner from '../../shared/ui/spinner.component.ts';
+import Spinner from '../../shared/ui/spinner.ts';
 import type { ConnectionState } from '../../shared/api/connection.store.ts';
 import { useConnection } from '../../shared/api/connection.store.ts';
 import { useLocale } from '../../shared/i18n/locale.store.ts';

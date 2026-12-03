@@ -1,6 +1,6 @@
 import { Link, h, componentScope } from 'azerothjs';
 
-import Avatar from '../../../shared/ui/avatar.component.ts';
+import Avatar from '../../../shared/ui/avatar.ts';
 
 export interface RewardFace
 {

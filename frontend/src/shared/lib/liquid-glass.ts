@@ -1,5 +1,5 @@
 /**
- * The lens behind `shared/ui/liquid-glass.component.ts`: a displacement map that bends what lies
+ * The lens behind `shared/ui/liquid-glass.ts`: a displacement map that bends what lies
  * behind a rounded box the way a glass dome would (Snell's law over a squircle profile), and the SVG
  * filter that applies it as a `backdrop-filter`. Ported from Aceternity UI's Liquid Glass.
  *

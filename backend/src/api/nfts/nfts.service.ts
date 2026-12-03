@@ -166,17 +166,11 @@ export function createNftService(db: DataSource, chain: NftChain)
             const sweep: NftSweep = { owed: 0, sent: 0, minted: 0, burned: 0, failed: 0 };
             const counted = (change: Change | null) =>
             {
-                if (change?.state === 'minted')
+                const state = change?.state;
+
+                if (state === 'minted' || state === 'burned' || state === 'failed')
                 {
-                    sweep.minted += 1;
-                }
-                else if (change?.state === 'burned')
-                {
-                    sweep.burned += 1;
-                }
-                else if (change?.state === 'failed')
-                {
-                    sweep.failed += 1;
+                    sweep[state] += 1;
                 }
             };
 

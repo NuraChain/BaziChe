@@ -723,21 +723,10 @@ export function createStakeService(db: DataSource, vault: Vault, hooks: StakeHoo
             {
                 const step = row.state === 'locking' ? await locking(row) : await paying(row);
 
-                if (step === 'begun')
+                // Every step but a wait is counted under its own name.
+                if (step !== 'waiting')
                 {
-                    tally.begun += 1;
-                }
-                else if (step === 'sent')
-                {
-                    tally.sent += 1;
-                }
-                else if (step === 'closed')
-                {
-                    tally.closed += 1;
-                }
-                else if (step === 'failed')
-                {
-                    tally.failed += 1;
+                    tally[step] += 1;
                 }
             }
             catch (error)

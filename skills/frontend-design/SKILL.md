@@ -1,15 +1,173 @@
 ---
 name: frontend-design
-description: Use when laying out or spacing anything in frontend/src, a page, a component, a sheet or a row: the 4px grid, which spacing step each job takes for gap, padding and margin, control heights and touch targets, radii and how they nest, the type sizes, and the checks a layout passes before it is done.
+description: Use whenever anything the user sees in frontend/src is added or changed, a page, a component, a sheet, a row or a button: which shared/ui piece, colour token and button look and size each job takes, the 4px grid, the spacing step for gap, padding and margin, control heights and touch targets, radii, shadows, motion, the type sizes, and the checks a screen passes before it is done.
 ---
 
-# The design rules: space, size, radius, type
+# The design rules: pieces, colour, buttons, space, size, radius, type
 
 `frontend-ui` says how a look is written (Tailwind classes in the component). This skill says which
 values to write. Every rule here is what the building blocks in `frontend/src/shared/ui/` already do,
 so a new piece that follows it sits beside them without looking different. When a block in
 `shared/ui/` does the job (`Button`, `Panel`, `Field`, `PageHeader`, `SectionHeading`, `EmptyState`,
 `ConfirmSheet`), use it: its spacing is already right.
+
+Every piece in `shared/ui/`, what it is for and the keys it takes, is in
+[references/pieces.md](references/pieces.md). Read it before building anything a piece might already do.
+
+## Which piece for which job
+
+| The job | The piece |
+|---|---|
+| A routed page | `Page` with `PageHeader`; a form or prose is `width: 'narrow'` |
+| A section of a page | `SectionHeading` over a `Panel` or a list |
+| A card, a notice, a settings block | `Panel` (`tone`, `pad`, `stack`) |
+| Something pressed that has words | `Button` |
+| An action that is only an icon | `IconButton`, always with `label` |
+| A filter that toggles | `Chip`, or `FilterBar` for a row of them |
+| Two to four views of one list | `Segmented` |
+| The sections of a page | `Tabs` |
+| A labelled control | `Field` around `Input`, `Select`, `TextArea`; `Switch` and `Slider` carry their own label |
+| A count or a status word | `Badge` |
+| A person | `Avatar`, `AvatarGroup` for several |
+| A time | `When` |
+| Nothing to show yet | `Skeleton` when the shape is known, else `Spinner` |
+| Nothing at all | `EmptyState`, with the action that fills it |
+| A part that failed to load | `ErrorState` with `onRetry` |
+| A form, picker or details over the page | `useOverlay().open(..., { kind: 'auto' })` with `SheetHeader` |
+| "Are you sure?" | `ConfirmSheet`, `destructive` when it deletes |
+
+The onboarding and any other full screen outside the shell is built from the screen pieces (`Screen`,
+`Card`, `Action`, `TextField`, `Alert`, `Modal`), which draw in daisyUI's `night` theme. Those and the
+app pieces are never mixed on one screen.
+
+## Colour
+
+Every colour is a token from `shared/styles/tokens.css`, which has a value for the dark theme and one
+for the light. A raw hex or `white`/`black` is only for art that keeps its colours in both themes (a
+game piece, a medal's metal).
+
+**Surfaces**, from the back of the page forward:
+
+| Token | For |
+|---|---|
+| `bg-void` | The page itself, behind everything |
+| `bg-sunk` | A well cut into a surface: an input, a track, a chat's background |
+| `bg-field` | A surface on the page: `Panel`, a card, a row |
+| `bg-raised` | A surface on a surface, and hover on a row: a secondary button, a neutral chip or badge |
+| `bg-lifted` | What floats over everything: a popover, a menu, a select's list |
+| `bg-(--scrim)` | The dimmed page behind an overlay |
+
+In dark, each step is lighter than the last. In light, `field` is the whitest and `raised` is a pale
+blue tint, so `raised` reads as tinted rather than higher. Use the token for its job, not for its
+lightness.
+
+**Text:** `text-text` for what is read, `text-muted` for what is secondary (a lead, a row's second
+line, a ghost button), `text-faint` for the least (a hint, a timestamp, a placeholder, an empty icon).
+All three pass contrast on every surface, so pick by importance, not by looks.
+
+**Lines:** `border-line` for dividers and the edge of a panel or field. `border-line-strong` for a
+hover edge, an outline button, and any edge that is the only sign a control is there.
+
+**The accent** is the brand blue and means "this is the way" or "this is chosen":
+
+- `bg-accent-fill text-accent-ink` (through `action-primary`) for the one primary action;
+- `text-accent` for a link, a selected item, a current tab, a focus ring;
+- `bg-accent/15 text-accent` for a selected chip or a pressed toggle.
+
+**Status tones.** Each has a meaning; use the tone for its meaning and never for decoration.
+
+| Tone | Means | Seen on |
+|---|---|---|
+| `live` | Online, live now, connected, available | presence dots, a call in progress, "join" (`Button` `live`) |
+| `win` | A win, a good result | a match won, a positive record |
+| `gold` | Money and coins, a warning, a draw, staff, "coming soon", a legendary item | balances, the warning toast, the admin's marks |
+| `danger` | An error, a loss, something that deletes | errors, `destructive` buttons, an unread count |
+| `madder` | A stake: what is wagered on a game | stake badges in lobbies and match rows |
+| `epic` | The epic tier, and system accounts | shop tiers (common `neutral`, rare `accent`, epic `epic`, legendary `gold`) |
+| `neutral` | Nothing in particular | a plain count, a quiet tag |
+
+A tone comes in strengths, from `shared/ui/variants.ts`; take the map instead of writing the classes:
+
+| Map | Classes | For |
+|---|---|---|
+| `TONE_FILL` | `bg-<tone> text-bright-ink` | A solid badge; the strongest, use sparingly |
+| `TONE_SOFT` | `bg-<tone>/15 text-<tone>` | The usual tinted badge, chip or icon tile |
+| `TONE_OUTLINE` | `border border-<tone>/50 text-<tone>` | A tag that must stay quiet |
+| `TONE_PILL` | `border-<tone>/30 bg-<tone>/12` | A status pill on a row |
+| `TONE_DOT` | `bg-<tone>` | A dot |
+
+Tint steps for a tone or the accent, and nothing between: `/5` a panel's wash, `/10` a hover over a
+tinted thing, `/12` a pill, `/15` soft, `/25` hover over soft, `/30` a pill's edge, `/40` a tinted
+panel's edge, `/50` an outline's edge, `/60` a selected edge.
+
+## Buttons
+
+`Button` for words, `IconButton` for an icon alone. The look is `variant`, the height is `size`.
+
+| `variant` | For | Rule |
+|---|---|---|
+| `primary` | The one action the screen or sheet exists for: Save, Play, Send | At most one per screen, sheet or dialog |
+| `outline` [Button's default] | A real action beside the primary, or the main one where nothing leads | The usual second button |
+| `secondary` | A filled but quiet action: in a toolbar, on a card | When `outline` would be too light on its surface |
+| `ghost` [IconButton's default] | Cancel, Back, toolbar actions, icon buttons | The most used look |
+| `bare` | Words that act, inline in text, no box | Rare |
+| `destructive` | The confirm of a delete, a leave, a ban | Inside `ConfirmSheet`, after asking |
+| `destructive-ghost` | The way to start a destructive action: "Delete chat" in a menu or at the end of a sheet | Leads to a `ConfirmSheet` |
+| `live` | Join or accept something live (a call) | Only for live things |
+
+| `size` | Height | For |
+|---|---|---|
+| `xs` | 32px, its reach widened under a finger | Inside a row or a dense list |
+| `sm` | 32px, 44px under a finger | A toolbar, a card's actions, a header |
+| `md` [default] | 40px, 44px under a finger | Forms, sheets, most buttons |
+| `lg` | 48px | The primary action of a sheet or a screen, usually `block` |
+
+- A pair of buttons is laid out as `ConfirmSheet` does it: `flex flex-col gap-2 sm:flex-row-reverse`,
+  both `block`, primary first in the code. On a phone they stack with the primary on top; wider, the
+  primary sits at the end of the row.
+- A button's words are a verb for what happens: "Save changes", "Leave game". The toast that follows
+  uses the same verb ("Saved").
+- `loading` keeps the button's width and disables it while the action runs; don't swap the words for
+  "Saving…".
+- An icon before the words is `leading`; an icon alone is an `IconButton` with `label`, which also
+  becomes its tooltip.
+
+## Elevation and layers
+
+| Shadow | For |
+|---|---|
+| none | Everything that sits on the page: panels, rows, cards. The border does the work |
+| `shadow-1` | A small part raised off its track: a segment's thumb, a switch's knob, a slider's thumb, a day divider |
+| `shadow-2` | What floats over the page while it is used: the bottom nav, the composer, a tooltip, a select's list, a pinned bar |
+| `shadow-3` | Overlays: a sheet, a modal, a toast, the drawer, a call card |
+| `shadow-glow-accent`, `-live`, `-gold` | One highlighted item (`Panel` `glow`), never a list of them |
+
+Layers come from tokens in this order, nav lowest: `--z-nav`, `--z-topbar`, `--z-banner`,
+`--z-overlay`, `--z-anchor`, `--z-toast`. Write `z-(--z-overlay)`, never a number.
+
+## Motion
+
+- A control answering a press or hover: `transition duration-150 ease-[var(--ease-ui)]`, and
+  `active:scale-[0.985]` on something pressed (what `Button` does).
+- Something that appears or opens: `ease-reveal` with `duration-(--duration-sheet)` for a sheet,
+  `duration-(--duration-page)` for a page, `animate-toast-in` for a toast, `animate-arrive` for one
+  thing arriving.
+- `ease-pop` (it overshoots) for a small mark that lands: the check on a chosen picture
+  (`PictureChoices`). Not for anything a reader waits on.
+- Live states: `animate-pulse-live` for something live now, `animate-shimmer` for a skeleton.
+- Motion runs only when it shows what changed. Wrap anything that moves on its own in `motion-safe:`,
+  so reduced motion turns it off.
+
+## States
+
+| State | How it looks |
+|---|---|
+| Hover | The edge to `border-line-strong`, or the surface to `bg-raised`; text to `text-text` |
+| Focus | The global `:focus-visible` ring: 2px `accent`, 3px out. Don't remove it or draw another |
+| Pressed or selected | `border-accent/60 bg-accent/15 text-accent` (`pressed`, `selected`, `current`) |
+| Disabled | `opacity-50 cursor-not-allowed`, through `disabled`; don't hide a control a reader could expect |
+| Busy | The piece's own `loading` or `busy` |
+| Invalid | The control's `invalid` or `error`, red edge and the reason under it, in `Field` |
 
 ## The grid
 
@@ -128,9 +286,11 @@ grouping readable without any lines.
 
 ## Before it is done
 
-1. Every spacing class is on the grid and its step fits the job in the table above.
-2. Siblings are spaced by the parent's `gap`; no `mb` meets an `mt`.
-3. Nothing pressable is under 44px with `coarse:`.
-4. Look at it with the dev server: 390px wide and desktop, dark and light, `fa` (right-to-left),
+1. Every piece is the `shared/ui` one for the job, every colour a token used for its meaning, at most
+   one primary button in view.
+2. Every spacing class is on the grid and its step fits the job in the table above.
+3. Siblings are spaced by the parent's `gap`; no `mb` meets an `mt`.
+4. Nothing pressable is under 44px with `coarse:`.
+5. Look at it with the dev server: 390px wide and desktop, dark and light, `fa` (right-to-left),
    and a long name in every text slot.
-5. `npm run check --workspace frontend`, then `npx vitest run` in `frontend/`.
+6. `npm run check --workspace frontend`, then `npx vitest run` in `frontend/`.

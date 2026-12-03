@@ -29,7 +29,6 @@
         "tools:voices": "node tools/art/look-sounds.mjs",
         "tools:call-sounds": "node tools/art/call-sounds.mjs",
         "tools:beds": "node tools/art/beds.mjs",
-        "tools:onboarding": "node tools/art/onboarding.mjs",
         "tools:looks": "node tools/art/looks.mjs && node tools/art/profile-looks.mjs && node tools/art/table-looks.mjs"
     },
     "devDependencies": {

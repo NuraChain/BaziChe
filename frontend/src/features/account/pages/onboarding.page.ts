@@ -20,7 +20,7 @@ import { useAccount } from '../stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useWallet } from '../../wallet/stores/wallet.store.ts';
 
-/** The starter faces in `public/faces`, cut by `tools/art/onboarding.mjs`. The first is chosen to begin with. */
+/** The starter faces in `public/faces`. The first is chosen to begin with. */
 export const FACES = ['hoodie', 'white-hoodie'] as const;
 
 type Face = typeof FACES[number];

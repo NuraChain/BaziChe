@@ -4,7 +4,6 @@ import {
     decodeErrorResult,
     encodeFunctionData,
     getAddress,
-    hashTypedData,
     isAddress,
     keccak256,
     parseAbi,
@@ -173,11 +172,6 @@ export function itemOf(id: string)
 export function quoteDomain(chainId: number, shop: Address)
 {
     return { name: 'ArcadeShop', version: '1', chainId, verifyingContract: shop } as const;
-}
-
-export function quoteDigest(chainId: number, shop: Address, quote: Quote)
-{
-    return hashTypedData({ domain: quoteDomain(chainId, shop), types: { Quote: QUOTE_FIELDS }, primaryType: 'Quote', message: quote });
 }
 
 export function shopRefusalOf(error: unknown): ShopRefusalOnChain | null

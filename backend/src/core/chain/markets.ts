@@ -8,7 +8,6 @@ import {
     encodeFunctionData,
     getAddress,
     hashStruct,
-    hashTypedData,
     isAddress,
     isAddressEqual,
     keccak256,
@@ -252,11 +251,6 @@ export function marketsDomain(chainId: number, markets: Address)
 export function termsHashOf(terms: Terms)
 {
     return hashStruct({ data: terms, primaryType: 'Terms', types: { Terms: TERMS_FIELDS } });
-}
-
-export function ticketDigestOf(chainId: number, markets: Address, ticket: Ticket)
-{
-    return hashTypedData({ domain: marketsDomain(chainId, markets), types: { Ticket: TICKET_FIELDS }, primaryType: 'Ticket', message: ticket });
 }
 
 /** The contract's word for refusing a call, by name, or null for something that was not a refusal. */

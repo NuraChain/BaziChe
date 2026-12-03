@@ -1,5 +1,5 @@
 import type { Infer } from '@azerothjs/schema';
-import type { shopCollection, shopState, shopOrder, shopPaying, shopPurchase, shopOrders, shopBalance, tableLook } from './shop.schema.ts';
+import type { shopCollection, shopState, shopOrder, shopPaying, shopPurchase, shopOrders, shopBalance } from './shop.schema.ts';
 import type { ShopSlot } from './shop.catalogue.ts';
 
 export type ShopCollectionView = Infer<typeof shopCollection>;
@@ -16,9 +16,6 @@ export type ShopOrders = Infer<typeof shopOrders>;
 
 export type ShopBalance = Infer<typeof shopBalance>;
 
-
-export type TableLookView = Infer<typeof tableLook>;
-
 export interface ShopPort
 {
     /** Everything the reader owns and what they chose for each slot. */
@@ -32,12 +29,6 @@ export interface ShopPort
 
     /** The NURA in the reader's wallet. */
     balance(me: string): Promise<Infer<typeof shopBalance>>;
-
-    /**
-     * An order for a look or a bundle, for the reader or a friend by handle, and the purchase their
-     * wallet sends to pay it: the order they already hold for it while it has time left, or a new one.
-     */
-    order(me: string, item: string, recipient: string | undefined): Promise<ShopPaying>;
 
     /** What Buy does: the free buyer's own look given at once, anybody else's purchase an order to pay. */
     purchase(me: string, item: string, recipient: string | undefined): Promise<ShopPurchase>;

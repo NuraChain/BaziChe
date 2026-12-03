@@ -27,8 +27,7 @@ export {
     type ShopPaying,
     type ShopPort,
     type ShopPurchase,
-    type ShopState,
-    type TableLookView
+    type ShopState
 } from './shop.types.ts';
 export {
     BUNDLE_OFF_BPS,
@@ -71,7 +70,6 @@ export {
 } from './shop.catalogue.ts';
 export {
     chosenIn,
-    listLookColumns,
     PROFILE_LOOKS,
     type ProfileLookColumn,
     profileLookColumns,

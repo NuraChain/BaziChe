@@ -20,10 +20,6 @@ export const chosenIn = (alias: string, slot: ShopSlot) =>
 export const profileLookColumns = (alias: string) =>
     (Object.entries(PROFILE_LOOKS) as [ProfileLookColumn, ShopSlot][]).map(([column, slot]) => `${ chosenIn(alias, slot) } as ${ column }`).join(', ');
 
-/** Only the looks a row of a list draws: the frame round the picture and the ground behind the name. */
-export const listLookColumns = (alias: string) =>
-    `${ chosenIn(alias, PROFILE_LOOKS.deco) } as deco, ${ chosenIn(alias, PROFILE_LOOKS.nameplate) } as nameplate`;
-
 /** A look the wire carries only when there is one. */
 export const worn = <K extends string>(key: K, value: string | null | undefined) =>
     (value === null || value === undefined ? {} : { [key]: value }) as Partial<Record<K, string>>;

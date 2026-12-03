@@ -27,6 +27,7 @@ if (import.meta.env.DEV)
 watchChunks();
 
 const lang = document.documentElement.lang;
+
 if (isLocale(lang) && lang !== 'en')
 {
     await loadCatalogue(lang);

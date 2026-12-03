@@ -7,14 +7,21 @@ import { div, p } from './tags.ts';
  *
  * `line` is a short line of red text under what it is about (a field, a choice), centred under a
  * centred row with `center`; `box` is daisyUI's soft alert across the column, for a failure of the
- * whole screen. Hidden, not removed, while `show` is false, so a screen reader hears it as it appears.
+ * whole screen. `note` is the same box in the theme's info colour, for news that is not a failure (why
+ * the reader was signed out), read out politely rather than at once. Hidden, not removed, while
+ * `show` is false, so a screen reader hears it as it appears.
  */
-export default function Alert(props: { show: boolean; text: string; look: 'line' | 'box'; center?: boolean; id?: string })
+export default function Alert(props: { show: boolean; text: string; look: 'line' | 'box' | 'note'; center?: boolean; id?: string })
 {
     return componentScope(() =>
     {
         const said = () => props.show ? props.text : '';
         const hidden = () => !props.show;
+
+        if (props.look === 'note')
+        {
+            return div({ class: 'daisy-alert daisy-alert-info daisy-alert-soft w-full', role: 'status', hidden }, said);
+        }
 
         return props.look === 'box'
             ? div({ class: 'daisy-alert daisy-alert-error daisy-alert-soft w-full', role: 'alert', hidden }, said)

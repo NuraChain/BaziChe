@@ -12,7 +12,7 @@ is `api/chat/`.
 
 | File | Holds |
 |---|---|
-| `<m>.schema.ts` | Wire schemas from `@azerothjs/schema`. Strings use `string()` from `core/lib/wire.ts` (refuses NUL), never the raw one. Shared helpers there too: `ack`, `cursorQuery`, `sinceQuery`, `langQuery`, `WEI`. |
+| `<m>.schema.ts` | Wire schemas from `@azerothjs/schema`. Strings use `string()` from `core/lib/wire.ts` (refuses NUL), never the raw one. Shared helpers there too: `ack`, `cursorQuery`, `sinceQuery`, `WEI`. |
 | `<m>.types.ts` | `Infer<typeof schema>` types and the port interface (`SupportPort`). A port method takes `me` (the user id) first and answers `null` for "not there, or not yours". |
 | `<m>.rules.ts`, `.pages.ts`, ... | Pure constants and helpers (limits, page sizes). |
 | `<m>.refusals.ts` | `{ 'word': status } as const` and an `isXRefusal` guard. The words are API: the frontend branches on them. |

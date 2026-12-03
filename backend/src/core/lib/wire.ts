@@ -27,8 +27,6 @@ export const walletCall = object({
 
 export type WalletCall = Infer<typeof walletCall>;
 
-export const langQuery = object({ lang: string({ trim: true, max: 32 }).optional() });
-
 /** The answer to a write that has nothing to report but that it happened. */
 export const ack = object({ ok: boolean() });
 

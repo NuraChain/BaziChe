@@ -1,5 +1,3 @@
-import { CATEGORIES } from '../rules/evaluator.ts';
-
 /**
  * Hand strength for a search that evaluates thousands of hands a decision.
  *
@@ -185,8 +183,6 @@ export function scoreOf(cards: readonly number[])
 }
 
 export const categoryOf = (score: number) => Math.floor(score / CATEGORY_UNIT);
-
-export const categoryName = (score: number) => CATEGORIES[categoryOf(score)];
 
 /** What a holding is on a board, as a reader of the betting thinks of it. */
 export type Made = 'strong' | 'pair' | 'draw' | 'air';

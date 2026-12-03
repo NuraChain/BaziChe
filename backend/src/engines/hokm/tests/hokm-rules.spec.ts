@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { DECK, RANKS, SUITS, cardOf, nameOf, rankOf, suitOf } from '../../shared/cards.ts';
 import { autoCard, deckFor, legalCards, putAway, trickWinner, worthKeeping } from '../rules/cards.ts';
-import { dealerOf, duelResult, matchWinner, nextHakem, teamOf, trickCount, tripleResult, winningTricks } from '../rules/scoring.ts';
+import { dealerOf, duelResult, matchWinner, nextHakem, trickCount, tripleResult, winningTricks } from '../rules/scoring.ts';
+import { sideOf } from '../rules/state.ts';
 
 /**
  * Hokm's rule book, checked against the one this product says it implements.
@@ -406,7 +407,7 @@ describe('who rules the next hand', () =>
 
     it('puts partners opposite each other', () =>
     {
-        expect([0, 1, 2, 3].map(teamOf)).toEqual([0, 1, 0, 1]);
+        expect([0, 1, 2, 3].map((seat) => sideOf(seat, 4))).toEqual([0, 1, 0, 1]);
     });
 });
 

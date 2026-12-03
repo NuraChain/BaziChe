@@ -28,12 +28,6 @@ import { sideCount, sideOf, seatsOfSide, type HokmAction, type HokmEvent, type H
  */
 export const SEATS: readonly number[] = [2, 3, 4];
 
-export interface Applied
-{
-    state: HokmState;
-    events: HokmEvent[];
-}
-
 export type Outcome = { ok: true; state: HokmState; events: HokmEvent[] } | { ok: false; reason: HokmRefusal };
 
 /**

@@ -47,16 +47,6 @@ export function winningTricks(seats: number)
  */
 export const TRIPLE_SWEEP = 7;
 
-/**
- * Partners sit opposite, so the two teams are the two parities. At two and three players there are
- * no teams and a side IS a seat, which is why every scoring function below takes SIDES rather than
- * seats and the caller decides what a side is.
- */
-export function teamOf(seat: number)
-{
-    return seat % 2;
-}
-
 /** The dealer is the player to the Hâkem's left, which in an anticlockwise game is the seat before. */
 export function dealerOf(hakem: number, seats: number)
 {

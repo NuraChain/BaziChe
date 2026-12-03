@@ -47,8 +47,6 @@ export const BISHOP_STEPS: readonly number[] = [15, 17, -15, -17];
 
 const LETTERS = '.PNBRQK..pnbrqk';
 
-const PROMOTION_KINDS: Readonly<Record<string, number>> = { n: KNIGHT, b: BISHOP, r: ROOK, q: QUEEN };
-
 export const PROMOTION_LETTERS = ['', '', 'n', 'b', 'r', 'q'] as const;
 
 /** Which castling rights survive a move from or to each square. */
@@ -754,5 +752,3 @@ export function moveName(move: number): { from: number; to: number; promotion?: 
         ...(promotion === 0 ? {} : { promotion: PROMOTION_LETTERS[promotion] as 'q' | 'r' | 'b' | 'n' })
     };
 }
-
-export const promotionKind = (letter: string | undefined) => (letter === undefined ? 0 : (PROMOTION_KINDS[letter] ?? 0));

@@ -4,13 +4,14 @@ import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
 import Spinner from './spinner.ts';
 import { button, div, input, span } from './tags.ts';
+import { BUTTON_VARIANT } from './variants.ts';
 
 const LOOK = {
     // The app's own primary fill (base.css), so the main action reads the same here as on Home.
-    primary: 'action-primary border-transparent',
+    primary: `${ BUTTON_VARIANT.primary } border-transparent`,
     // A second action: a tone above the card it sits on (the app's raised surface), one more on hover and press.
     ghost: 'border-transparent bg-raised text-text hover:bg-lifted active:bg-lifted'
-} as const;
+};
 
 const SIZE = {
     md: 'h-10 px-4 text-ui-base coarse:h-11',

@@ -2,6 +2,7 @@ import { componentScope, onMount, type Child } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
 import { button, dialog, div, h2 } from './tags.ts';
+import { ICON_BUTTON_SIZE } from './variants.ts';
 
 let made = 0;
 
@@ -80,8 +81,8 @@ export default function Modal(props: {
                     type: 'button',
                     // A step up from the box, the app's raised surface, and one more on hover: a tone, never a hole.
                     class: [
-                        'grid size-10 shrink-0 cursor-pointer place-items-center rounded-control bg-raised text-text',
-                        'transition-colors duration-150 hover:bg-lifted disabled:cursor-not-allowed disabled:opacity-50 coarse:size-11'
+                        'grid shrink-0 cursor-pointer place-items-center rounded-control bg-raised text-text', ICON_BUTTON_SIZE.md,
+                        'transition-colors duration-150 hover:bg-lifted disabled:cursor-not-allowed disabled:opacity-50'
                     ],
                     'aria-label': () => props.closeLabel,
                     disabled: () => props.locked === true,

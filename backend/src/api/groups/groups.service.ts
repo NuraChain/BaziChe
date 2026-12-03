@@ -287,25 +287,6 @@ interface Standing
 
 export function createGroupService(db: DataSource, social: SocialService)
 {
-    /**
-     * This viewer's role, which IS the authorisation for every write.
-     *
-     * Reads are open - groups are discoverable, that is what `discover` is for - but nothing is
-     * written by somebody who is not in the room.
-     */
-    const roleOf = async (me: string, groupId: string): Promise<GroupRole | null> =>
-    {
-        if (!UUID.test(groupId))
-        {
-            return null;
-        }
-        const row = await db.getRepository(GroupMember).findOne({
-            select: { role: true },
-            where: { groupId, userId: me }
-        });
-        return row?.role ?? null;
-    };
-
     const one = async (me: string, groupId: string): Promise<GroupRow | null> =>
     {
         if (!UUID.test(groupId))
@@ -535,8 +516,6 @@ export function createGroupService(db: DataSource, social: SocialService)
         },
 
         byId: one,
-
-        roleOf,
 
         /** Everyone in the group, as uuids. What the realtime layer needs to ring the doorbell. */
         async memberIds(groupId: string): Promise<string[]>

@@ -13,7 +13,7 @@ import { folded, likeLiteral, SEARCH_FROM, searchNeedle } from './friends.names.
 import { PROFILE_LOOKS, chosenIn, profileLookColumns, type ProfileLooks } from '../shop/shop.contract.ts';
 import { GroupReport } from '../groups/index.ts';
 import { Report, type ReportCategory } from './entities/report.entity.ts';
-import { clampPrivacy, mayDiscover, mayMessage, maySeeOnline, maySendRequest, type Party, type Relation } from './friends.policy.ts';
+import { clampPrivacy, mayMessage, maySendRequest, type Party, type Relation } from './friends.policy.ts';
 
 export interface PersonRow extends ProfileLooks
 {
@@ -748,18 +748,6 @@ export function createSocialService(db: DataSource)
         {
             const { mine, theirs, relation } = await bothEnds(me, otherId);
             return mayMessage(partyOf(mine), partyOf(theirs), relation);
-        },
-
-        async maySeeOnline(me: string, otherId: string)
-        {
-            const { mine, theirs, relation } = await bothEnds(me, otherId);
-            return maySeeOnline(partyOf(mine), partyOf(theirs), relation);
-        },
-
-        async mayDiscover(me: string, otherId: string)
-        {
-            const { relation } = await relationOf(me, otherId);
-            return mayDiscover(relation);
         },
 
         partyOf

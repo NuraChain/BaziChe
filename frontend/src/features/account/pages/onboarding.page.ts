@@ -57,8 +57,8 @@ const pictureSrc = (face: Face) => `/faces/${ face }.webp`;
  * account opens the account dialog (`components/connect-dialog`), which takes the account's .zip file
  * and its password.
  *
- * The page is built only from `shared/ui`'s pieces, in daisyUI's `night` theme, which `Screen`
- * turns on for itself: no element and no class of its own (the UI layer rule in `frontend-ui`).
+ * The page is built only from `shared/ui`'s pieces, in the app's own colours: no element and no class
+ * of its own (the UI layer rule in `frontend-ui`).
  */
 export default function OnboardingPage()
 {

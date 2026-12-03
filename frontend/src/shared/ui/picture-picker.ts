@@ -18,9 +18,8 @@ export default function PicturePicker(props: { src: string; label: string; disab
         let chooser: HTMLInputElement | undefined;
 
         return div('relative motion-safe:animate-arrive',
-            div({ class: 'daisy-avatar', 'aria-hidden': 'true' },
-                div('w-36 rounded-full ring-4 ring-primary ring-offset-4 ring-offset-base-200',
-                    img({ src: () => props.src, alt: '', width: 512, height: 512, decoding: 'async', draggable: 'false' }))),
+            div({ class: 'aspect-square w-36 overflow-hidden rounded-full ring-4 ring-accent-fill ring-offset-4 ring-offset-field', 'aria-hidden': 'true' },
+                img({ class: 'size-full object-cover', src: () => props.src, alt: '', width: 512, height: 512, decoding: 'async', draggable: 'false' })),
             input({
                 ref: (element: HTMLInputElement) => chooser = element,
                 type: 'file',
@@ -43,11 +42,12 @@ export default function PicturePicker(props: { src: string; label: string; disab
             }),
             button({
                 type: 'button',
-                // daisyUI makes a disabled button see-through, which over the picture reads as the button
-                // slipping behind it; it stays solid and only dims.
+                // A see-through disabled button over the picture would read as the button slipping behind
+                // it, so while disabled it stays solid and only its icon dims.
                 class: [
-                    'daisy-btn daisy-btn-circle daisy-btn-neutral absolute -end-1 -bottom-1 z-1 shadow-lg',
-                    'disabled:bg-neutral! disabled:text-neutral-content/40!'
+                    'absolute -end-1 -bottom-1 z-1 grid size-10 cursor-pointer place-items-center rounded-full bg-lifted text-text shadow-2',
+                    'transition-[filter,scale] duration-150 ease-ui hover:brightness-125 active:scale-95 coarse:size-11',
+                    'disabled:cursor-not-allowed disabled:text-text/40 disabled:hover:brightness-100 disabled:active:scale-100'
                 ],
                 disabled: () => props.disabled === true,
                 'aria-label': () => props.label,

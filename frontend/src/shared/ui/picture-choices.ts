@@ -8,9 +8,8 @@ import { fieldset, img, input, label, legend, span } from './tags.ts';
  * primary ring and a check.
  *
  * Each is a native radio laid over its picture, so the arrow keys move along the row and a screen
- * reader hears a group of choices, named by `legend` and each by `label`. daisyUI rounds and clips
- * only a `<div>` inside its avatar, and a `<label>` may hold no `<div>`, so the picture's frame clips
- * itself.
+ * reader hears a group of choices, named by `legend` and each by `label`. A `<label>` may hold no
+ * `<div>`, so the picture's frame is a `<span>` that rounds and clips the picture itself.
  */
 export default function PictureChoices<T extends string>(props: {
     /** The radios' group name, the same on the server and in the browser. */
@@ -36,20 +35,22 @@ export default function PictureChoices<T extends string>(props: {
                     onChange: () => props.onChange(one()),
                     'aria-label': () => props.label(index())
                 }),
-                span({ class: 'daisy-avatar', 'aria-hidden': 'true' },
-                    span([
-                        'block aspect-square w-16 overflow-hidden rounded-full ring-2 ring-base-content/15 ring-offset-2 ring-offset-base-200',
+                span({
+                    class: [
+                        'block aspect-square w-16 overflow-hidden rounded-full ring-2 ring-line ring-offset-2 ring-offset-field',
                         'transition-[scale,box-shadow] duration-(--duration-ui) ease-ui',
-                        'group-hover/choice:ring-base-content/40 group-data-on/choice:scale-105 group-data-on/choice:ring-primary',
+                        'group-hover/choice:ring-line-strong group-data-on/choice:scale-105 group-data-on/choice:ring-accent-fill',
                         // Pressed wins over chosen, so a press on the chosen one still gives way under the finger.
                         'group-active/choice:scale-95! group-active/choice:duration-(--duration-fast)!',
-                        'group-has-[:focus-visible]/choice:outline-2 group-has-[:focus-visible]/choice:outline-offset-6 group-has-[:focus-visible]/choice:outline-primary'
+                        'group-has-[:focus-visible]/choice:outline-2 group-has-[:focus-visible]/choice:outline-offset-6 group-has-[:focus-visible]/choice:outline-accent'
                     ],
-                    img({ class: 'size-full object-cover', src: () => props.src(one()), alt: '', width: 512, height: 512, decoding: 'async', draggable: 'false' }))),
+                    'aria-hidden': 'true'
+                },
+                img({ class: 'size-full object-cover', src: () => props.src(one()), alt: '', width: 512, height: 512, decoding: 'async', draggable: 'false' })),
                 span({
                     class: [
                         'pointer-events-none absolute -end-1 -top-1 grid size-6 place-items-center rounded-full',
-                        'bg-primary text-primary-content ring-2 ring-base-200',
+                        'bg-accent-fill text-accent-ink ring-2 ring-field',
                         'scale-50 opacity-0 transition-[opacity,scale] duration-(--duration-ui) ease-pop',
                         'group-data-on/choice:scale-100 group-data-on/choice:opacity-100'
                     ],

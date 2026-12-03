@@ -5,9 +5,9 @@ A look is always a key; there is no class to hand in for it (a page that is comp
 `class:` at all, `frontend-ui`). When a piece lacks a look you need, add the key in `shared/ui`.
 
 Two families live here. The **app pieces** draw in the app's tokens (`tokens.css`, dark and light) and
-are what every page in the shell uses. The **screen pieces** draw in daisyUI's `night` theme and only
-work inside `Screen`, the full screens outside the shell (the onboarding). Don't put a screen piece in
-an app page, or an app piece on a `Screen`: the colours come from two different systems.
+are what every page in the shell uses. The **screen pieces** draw in the same tokens, larger and in
+their own look, and only work inside `Screen`, the full screens outside the shell (the onboarding).
+Don't put a screen piece in an app page, or an app piece on a `Screen`: the two looks don't match.
 
 ## App pieces
 
@@ -47,7 +47,7 @@ Segmented or Tabs: `Segmented` switches how one list is shown or filtered and si
 | `Input` | One line of text (`h-12 px-3`, `text-ui-input`) | `leading` (an icon), `clearable`, `invalid`, `type`, `inputmode`, `autocomplete`, `enterkeyhint`, `maxlength`, `onEnter` |
 | `SearchInput` | A search box with its icon and clear button | `placeholder`, `label`, `onEnter` |
 | `TextArea` | Text that grows as it is written (a message); Enter sends, Shift+Enter breaks the line | `maxlength`, `invalid`, `onEnter` |
-| `Select` | One of a fixed list | `options`, `label`, `hint`, `hideLabel`, `icon`, `look: 'plain' \| 'daisy' \| 'night'` [plain in the app] |
+| `Select` | One of a fixed list | `options`, `label`, `hint`, `hideLabel`, `icon` |
 | `Switch` | On or off, applied at once | `checked`, `label`, `description` |
 | `Slider` | A number on a range | `min`, `max`, `step`, `unit`, `ticks`, `valueText` |
 | `ThemePicker` | Dark, light or the system's | `compact`, `block` |
@@ -91,17 +91,17 @@ Opened with `useOverlay().open(Component, props, { kind })` from `shared/stores/
 | `SheetHeader` | The title, lead and close button at the top of a sheet | `title`, `lead`, `onClose` |
 | `ConfirmSheet` | "Are you sure?" before something that cannot be undone | `title`, `lead`, `confirm`, `cancel`, `destructive` (the confirm button turns red) |
 
-## Screen pieces (daisyUI `night`, inside `Screen` only)
+## Screen pieces (inside `Screen` only)
 
 | Piece | For | Keys |
 |---|---|---|
 | `Screen` | The whole screen: the theme, a corner for a control, one centred column | `title` (the hidden `h1`), `corner` |
-| `Card` | daisyUI's card: one centred column, its pieces `gap-6` apart; a form when given `onSubmit` | `onSubmit` |
+| `Card` | A card on the field surface: one centred column, its pieces `gap-6` apart; a form when given `onSubmit` | `onSubmit` |
 | `Stack` | Pieces one under the other | `gap: 1.5 \| 2 \| 3 \| 4 \| 6` |
-| `Action` | daisyUI's button | `look: 'primary' \| 'ghost'`, `size: 'md' \| 'lg'` [md], `block`, `submit`, `busy`, `aura` (the silver rim, for the one action the screen leads to), `icon`, `pick` (opens the file chooser) |
-| `TextField` | A labelled line of text in daisyUI's large field | `label`, `hint`, `quietLabel`, `icon`, `error`, `type: 'text' \| 'password'`, `maxlength`, `autocomplete`, `onEnter` |
+| `Action` | The screen's button | `look: 'primary' \| 'ghost'`, `size: 'md' \| 'lg'` [md], `block`, `submit`, `busy`, `aura` (the silver rim, for the one action the screen leads to), `icon`, `pick` (opens the file chooser) |
+| `TextField` | A labelled line of text in a large field | `label`, `hint`, `quietLabel`, `icon`, `error`, `type: 'text' \| 'password'`, `maxlength`, `autocomplete`, `onEnter` |
 | `Alert` | A message where the reader is looking | `look: 'line'` (red text under a field), `'box'` (a failure of the whole screen), `'note'` (news that is not a failure); `show`, `center` |
-| `Modal` | daisyUI's modal on the screen's theme, the browser's own `<dialog>` | `title`, `closeLabel`, `onClose`, `locked` |
+| `Modal` | A modal over a dimmed page, the browser's own `<dialog>` | `title`, `closeLabel`, `onClose`, `locked` |
 | `Img` | A picture with its size written down, so nothing moves when it arrives | `width`, `height`, `size: 'sm' \| 'md' \| 'lg'` (w-24, w-40, w-64), `alt` (empty is decoration) |
 | `PicturePicker` | A large round picture with a camera button | `src`, `label`, `onPick` |
 | `PictureChoices` | A row of round pictures to choose one of | `items`, `value`, `src`, `label`, `legend` |

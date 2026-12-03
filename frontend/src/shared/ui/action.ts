@@ -2,25 +2,27 @@ import { componentScope, type Child } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
+import Spinner from './spinner.ts';
 import { button, div, input, span } from './tags.ts';
 
 const LOOK = {
-    primary: 'daisy-btn-primary text-white',
-    ghost: 'daisy-btn-ghost'
+    // The app's own primary fill (base.css), so the main action reads the same here as on Home.
+    primary: 'action-primary border-transparent',
+    // A second action: a tone above the card it sits on (the app's raised surface), one more on hover and press.
+    ghost: 'border-transparent bg-raised text-text hover:bg-lifted active:bg-lifted'
 } as const;
 
 const SIZE = {
-    md: '',
-    lg: 'daisy-btn-lg'
+    md: 'h-10 px-4 text-ui-base coarse:h-11',
+    lg: 'h-12 px-6 text-ui-lg'
 } as const;
 
 /**
- * daisyUI's button, for a screen in its theme: `primary` for the screen's one main action, `ghost`
- * for the quieter ones beside it.
+ * A screen's button: `primary` for the screen's one main action, `ghost` for the quieter ones beside it.
  *
  * While `busy` it holds still: the words stay where they were, unseen, so the button keeps its width,
- * and daisyUI's spinner turns in their place. `aura` gives it daisyUI's silver light running round
- * its rim, for the one action a screen leads to. `icon` leads its words.
+ * and a spinner turns in their place. `aura` gives it a silver light running round its rim
+ * (`aura-silver` in base.css), for the one action a screen leads to. `icon` leads its words.
  *
  * Given `pick`, it chooses a file: a press opens the device's picker for the types `accept` names,
  * and the file chosen goes to `onFile`. The picker's own input is out of sight and out of the tab
@@ -47,7 +49,16 @@ export default function Action(props: {
         let chooser: HTMLInputElement | null = null;
         const made = button({
             type: props.submit === true ? 'submit' : 'button',
-            class: ['group/action daisy-btn relative', LOOK[props.look], SIZE[props.size ?? 'md'], props.block === true && 'daisy-btn-block'],
+            class: [
+                'group/action relative inline-flex shrink-0 cursor-pointer touch-manipulation select-none items-center justify-center',
+                'rounded-control border font-semibold',
+                'transition-[color,background-color,box-shadow,scale] duration-150 ease-ui active:scale-[0.985]',
+                // A busy button is disabled too, but it is working, not refused, so it keeps its colour.
+                'disabled:cursor-not-allowed disabled:opacity-50 aria-busy:cursor-wait aria-busy:opacity-100',
+                LOOK[props.look],
+                SIZE[props.size ?? 'md'],
+                props.block === true && 'w-full'
+            ],
             disabled: () => busy() || props.disabled === true,
             'aria-busy': () => busy() ? 'true' : undefined,
             onClick: pick !== undefined ? () => chooser?.click() : props.onClick === undefined ? undefined : () => props.onClick?.()
@@ -55,7 +66,7 @@ export default function Action(props: {
         span('group-aria-busy/action:invisible inline-flex items-center gap-2',
             props.icon === undefined ? null : Icon({ name: props.icon, size: 20 }),
             props.children),
-        span({ class: 'daisy-loading daisy-loading-spinner absolute', hidden: () => !busy() }));
+        span({ class: 'absolute inset-0 grid place-items-center', hidden: () => !busy() }, Spinner({ size: 20 })));
 
         const chosen = pick === undefined ? made : [
             input({
@@ -81,6 +92,6 @@ export default function Action(props: {
             made
         ];
 
-        return props.aura === true ? div('daisy-aura daisy-aura-silver block', chosen) : chosen;
+        return props.aura === true ? div('aura-silver', chosen) : chosen;
     });
 }

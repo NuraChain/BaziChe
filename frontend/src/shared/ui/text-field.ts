@@ -6,12 +6,21 @@ import { useLocale } from '../i18n/locale.store.ts';
 import Alert from './alert.ts';
 import { button, div, input, label, p } from './tags.ts';
 
+/** The box a field is typed in: a well, ringed as a whole when its input has the keyboard. */
+export const FIELD_BOX = [
+    'flex w-full cursor-text items-center rounded-control border bg-sunk text-text',
+    'transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent'
+].join(' ');
+
+/** The input inside a `FIELD_BOX`, which draws the ring the input would otherwise draw on itself. */
+export const FIELD_INPUT = 'h-full min-w-0 grow bg-transparent text-ui-input text-text outline-none placeholder:text-faint';
+
 /**
- * A line of text to type, in daisyUI's large field: its label with a short hint beside it, an icon
- * inside the box, and what is wrong with it underneath, read out as it appears.
+ * A line of text to type, in a large field: its label with a short hint beside it, an icon inside
+ * the box, and what is wrong with it underneath, read out as it appears.
  *
- * daisyUI draws the box round a `<label>` holding the input, so a press anywhere in it, the icon
- * included, puts the caret in the field. `error` turns the box red and says why; empty, it says nothing.
+ * The box is a `<label>` holding the input, so a press anywhere in it, the icon included, puts the
+ * caret in the field. `error` turns the box red and says why; empty, it says nothing.
  *
  * A `password` field has an eye at its far end that shows what was typed and hides it again. A field
  * whose purpose the screen already names can keep its label for a screen reader only (`quietLabel`).
@@ -48,12 +57,12 @@ export default function TextField(props: {
         return div('flex w-full flex-col gap-1.5',
             div(['flex flex-wrap items-baseline gap-x-2', props.quietLabel === true && 'sr-only'],
                 label({ class: 'text-ui-base font-semibold', for: props.id }, () => props.label),
-                props.hint === undefined ? null : p({ id: hintId, class: 'm-0 text-ui-xs text-base-content/60' }, () => props.hint ?? '')),
-            label(['daisy-input daisy-input-lg w-full', () => wrong() && 'daisy-input-error'],
-                props.icon === undefined ? null : Icon({ name: props.icon, size: 20, class: 'shrink-0 opacity-60' }),
+                props.hint === undefined ? null : p({ id: hintId, class: 'm-0 text-ui-xs text-muted' }, () => props.hint ?? '')),
+            label([FIELD_BOX, 'h-12 gap-2 px-3', () => wrong() ? 'border-danger' : 'border-line hover:border-line-strong'],
+                props.icon === undefined ? null : Icon({ name: props.icon, size: 20, class: 'shrink-0 text-faint' }),
                 input({
                     id: props.id,
-                    class: 'grow text-ui-input',
+                    class: FIELD_INPUT,
                     ref: props.ref,
                     type: () => secret && !shown() ? 'password' : 'text',
                     name: props.name,
@@ -80,7 +89,7 @@ export default function TextField(props: {
                 secret
                     ? button({
                         type: 'button',
-                        class: 'flex shrink-0 cursor-pointer items-center opacity-60 transition-opacity hover:opacity-100',
+                        class: 'flex shrink-0 cursor-pointer items-center text-faint transition-colors hover:text-text',
                         'aria-label': () => locale.t(shown() ? 'common.hidePassword' : 'common.showPassword'),
                         'aria-pressed': () => shown(),
                         'aria-controls': props.id,

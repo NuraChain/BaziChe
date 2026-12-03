@@ -3,13 +3,9 @@ import { componentScope, type Child } from 'azerothjs';
 import { div, h1, main } from './tags.ts';
 
 /**
- * A whole screen in a daisyUI theme, for a page outside the app's frame (the onboarding): the theme's
- * ground with a faint wash of its primary from above, a bar for a control in the top corner, and one
- * centred column for the content, between the phone's safe areas.
- *
- * The theme is set here with `data-theme`, so everything inside takes daisyUI's colours and the rest
- * of the app keeps its own. Whatever has the keyboard is outlined in the theme's primary; a daisyUI
- * field is outlined round its box, so it takes primary there and not on the input inside.
+ * A whole screen for a page outside the app's frame (the onboarding): the app's ground with a faint
+ * wash of its primary blue from above, a bar for a control in the top corner, and one centred column
+ * for the content, between the phone's safe areas.
  */
 export default function Screen(props: {
     /** The screen's name, for a screen reader: the page's one `<h1>`, not drawn. */
@@ -20,15 +16,10 @@ export default function Screen(props: {
 })
 {
     return componentScope(() =>
-        div({
-            'data-theme': 'night',
-            class: [
-                'flex min-h-dvh flex-col bg-base-100 text-base-content',
-                '[&_:focus-visible:not(input)]:outline-2! [&_:focus-visible:not(input)]:outline-offset-2! [&_:focus-visible:not(input)]:outline-primary!',
-                '[&_.daisy-input:focus-within]:outline-primary! [&_.daisy-input:focus-within]:border-base-content/20!',
-                'bg-[radial-gradient(60rem_28rem_at_50%_-8rem,color-mix(in_oklab,var(--color-primary)_20%,transparent),transparent_70%)]'
-            ]
-        },
+        div([
+            'flex min-h-dvh flex-col bg-void text-text',
+            'bg-[radial-gradient(60rem_28rem_at_50%_-8rem,color-mix(in_oklab,var(--accent-fill)_20%,transparent),transparent_70%)]'
+        ],
         div([
             'flex justify-end rtl:justify-start pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]',
             'pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]'

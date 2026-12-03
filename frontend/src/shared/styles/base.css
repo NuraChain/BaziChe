@@ -352,6 +352,69 @@
     }
 }
 
+/*
+ * A silver light running round the rim of the one action a screen leads to (the onboarding's Start),
+ * with a soft blur of itself behind: what daisyUI's `aura aura-silver` drew, kept when daisyUI went.
+ * The ring is the padding round its one child, which brings its own background; the corners follow a
+ * control's (`--aura-radius`). The angle is a registered property so the gradient can turn.
+ */
+@property --aura-angle
+{
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes aura
+{
+    to
+    {
+        --aura-angle: 360deg;
+    }
+}
+
+@utility aura-silver
+{
+    --aura-padding: 0.125rem;
+    position: relative;
+    display: block;
+    padding: var(--aura-padding);
+    border-radius: calc(var(--aura-padding) + var(--aura-radius, var(--radius-control)));
+    background-image: repeating-conic-gradient(from var(--aura-angle), oklch(30% 0 0), oklch(90% 0 0), oklch(60% 0 0), oklch(90% 0 0), oklch(50% 0 0), oklch(30% 0 0) 50%);
+    animation: aura 6s linear infinite;
+
+    @media (prefers-reduced-motion: reduce)
+    {
+        animation-duration: 24s;
+    }
+
+    &::before,
+    &::after
+    {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        background-image: inherit;
+        animation: inherit;
+        opacity: 0.7;
+        filter: blur(0.25rem);
+    }
+
+    &::after
+    {
+        opacity: 0.3;
+        filter: blur(1rem);
+    }
+
+    & > *
+    {
+        position: relative;
+        z-index: 1;
+    }
+}
+
 @utility panel-surface
 {
     background-color: var(--field);

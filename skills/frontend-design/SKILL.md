@@ -37,8 +37,8 @@ Every piece in `shared/ui/`, what it is for and the keys it takes, is in
 | "Are you sure?" | `ConfirmSheet`, `destructive` when it deletes |
 
 The onboarding and any other full screen outside the shell is built from the screen pieces (`Screen`,
-`Card`, `Action`, `TextField`, `Alert`, `Modal`), which draw in daisyUI's `night` theme. Those and the
-app pieces are never mixed on one screen.
+`Card`, `Action`, `TextField`, `Alert`, `Modal`), drawn in the app's tokens with Tailwind like the rest.
+Those and the app pieces are never mixed on one screen.
 
 ## Colour
 

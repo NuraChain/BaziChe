@@ -302,27 +302,10 @@ export function legalMoves(state: BackgammonState, seat: number): BackgammonActi
     return turns(sideOf(state, seat), state.dice).map((hops) => ({ kind: 'move', seat, hops }));
 }
 
+/** What a seat that ran out of time does: drops a double it was offered, otherwise the first legal play. */
 export function autoplay(state: BackgammonState, seat: number): BackgammonAction | null
 {
-    if (state.winner !== null)
-    {
-        return null;
-    }
+    const moves = legalMoves(state, seat);
 
-    if (state.phase === 'opening')
-    {
-        return state.thrown[seat] === UNTHROWN ? { kind: 'roll', seat } : null;
-    }
-
-    if (state.phase === 'double')
-    {
-        return seat === 1 - state.turn ? { kind: 'drop', seat } : null;
-    }
-
-    if (seat !== state.turn)
-    {
-        return null;
-    }
-
-    return state.phase === 'roll' ? { kind: 'roll', seat } : (legalMoves(state, seat)[0] ?? null);
+    return (state.phase === 'double' ? moves.find((move) => move.kind === 'drop') : moves[0]) ?? null;
 }

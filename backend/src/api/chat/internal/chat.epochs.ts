@@ -1,4 +1,4 @@
-import { BadRequestError, ForbiddenError, NotFoundError } from '@azerothjs/http';
+import { BadRequestError, ForbiddenError } from '@azerothjs/http';
 import { webcrypto } from 'node:crypto';
 import { In, IsNull, type DataSource } from 'typeorm';
 
@@ -337,21 +337,6 @@ export function createEpochService(db: DataSource)
             {
                 await runner.release();
             }
-        },
-
-        /** The epoch a message claims to be sealed under, or nothing if it was never minted. */
-        async has(conversationId: string, epoch: number): Promise<boolean>
-        {
-            const rows = await db.query(
-                'select 1 as ok from conversation_epochs where conversation_id = $1 and epoch = $2',
-                [conversationId, epoch]
-            );
-
-            if (firstRow<{ ok: number }>(rows) === null)
-            {
-                throw new NotFoundError('That epoch does not exist in this conversation.');
-            }
-            return true;
         }
     };
 }

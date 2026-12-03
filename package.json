@@ -34,7 +34,6 @@
     },
     "devDependencies": {
         "@azerothjs/cli": "2.1.0",
-        "daisyui": "^5.8.3",
         "playwright": "^1.65.1"
     }
 }

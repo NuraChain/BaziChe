@@ -2,75 +2,75 @@
   <title id="title">BaziChe</title>
   <defs>
     <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="265" y1="113" x2="294" y2="197">
-      <stop offset="0" stop-color="#e8edff"/>
-      <stop offset="0.42" stop-color="#eceefb"/>
-      <stop offset="0.75" stop-color="#eeeffc"/>
-      <stop offset="1" stop-color="#f0f0fb"/>
+      <stop offset="0" stop-color="#eaf0fd"/>
+      <stop offset="0.42" stop-color="#ecf1fb"/>
+      <stop offset="0.75" stop-color="#eef2fc"/>
+      <stop offset="1" stop-color="#f0f3fb"/>
     </linearGradient>
     <linearGradient id="neck" gradientUnits="userSpaceOnUse" x1="314" y1="140" x2="301" y2="192">
-      <stop offset="0" stop-color="#d2e1fb"/>
-      <stop offset="0.22" stop-color="#91ade7"/>
-      <stop offset="0.65" stop-color="#81a4eb"/>
-      <stop offset="1" stop-color="#9cb9eb"/>
+      <stop offset="0" stop-color="#d2dffb"/>
+      <stop offset="0.22" stop-color="#91ace7"/>
+      <stop offset="0.65" stop-color="#81a2eb"/>
+      <stop offset="1" stop-color="#9cb5eb"/>
     </linearGradient>
     <linearGradient id="neck-glint" gradientUnits="userSpaceOnUse" x1="309" y1="141" x2="309" y2="177">
-      <stop offset="0" stop-color="#ecf9ff" stop-opacity="0.9"/>
-      <stop offset="0.38" stop-color="#c9e6fc" stop-opacity="0.86"/>
-      <stop offset="1" stop-color="#b3cfe9" stop-opacity="0.33"/>
+      <stop offset="0" stop-color="#eef3fd" stop-opacity="0.9"/>
+      <stop offset="0.38" stop-color="#cbdafa" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#b3c4e9" stop-opacity="0.33"/>
     </linearGradient>
     <linearGradient id="cheek" gradientUnits="userSpaceOnUse" x1="279" y1="143" x2="278" y2="170">
-      <stop offset="0" stop-color="#e1e8ff"/>
-      <stop offset="0.28" stop-color="#cbd9ef"/>
+      <stop offset="0" stop-color="#e4ebfc"/>
+      <stop offset="0.28" stop-color="#cbd6ef"/>
       <stop offset="0.6" stop-color="#a2b7e6"/>
-      <stop offset="1" stop-color="#779ce3"/>
+      <stop offset="1" stop-color="#7799e3"/>
     </linearGradient>
     <linearGradient id="throat" gradientUnits="userSpaceOnUse" x1="290" y1="154" x2="283" y2="172">
       <stop offset="0" stop-color="#344978"/>
-      <stop offset="0.4" stop-color="#617ab4"/>
-      <stop offset="1" stop-color="#b5ccf3"/>
+      <stop offset="0.4" stop-color="#617bb4"/>
+      <stop offset="1" stop-color="#b5c8f3"/>
     </linearGradient>
     <linearGradient id="ear" gradientUnits="userSpaceOnUse" x1="267" y1="114" x2="277" y2="123">
-      <stop offset="0" stop-color="#b9d0f4"/>
-      <stop offset="1" stop-color="#8b9dce"/>
+      <stop offset="0" stop-color="#b9cbf4"/>
+      <stop offset="1" stop-color="#8ba0ce"/>
     </linearGradient>
     <linearGradient id="ear-inner" gradientUnits="userSpaceOnUse" x1="286" y1="110" x2="285" y2="121">
-      <stop offset="0" stop-color="#c9daf8"/>
-      <stop offset="1" stop-color="#8fa6dc"/>
+      <stop offset="0" stop-color="#c9d8f8"/>
+      <stop offset="1" stop-color="#8fa7dc"/>
     </linearGradient>
     <linearGradient id="mane" gradientUnits="userSpaceOnUse" x1="325" y1="120" x2="327" y2="174">
-      <stop offset="0" stop-color="#19b7ed"/>
-      <stop offset="0.23" stop-color="#0acbf8"/>
-      <stop offset="0.5" stop-color="#00d3f7"/>
-      <stop offset="0.63" stop-color="#05adfb"/>
-      <stop offset="0.86" stop-color="#0796f5"/>
-      <stop offset="1" stop-color="#167fc9"/>
+      <stop offset="0" stop-color="#1c5cea"/>
+      <stop offset="0.23" stop-color="#185aea"/>
+      <stop offset="0.5" stop-color="#1555e2"/>
+      <stop offset="0.63" stop-color="#1659ea"/>
+      <stop offset="0.86" stop-color="#1557e7"/>
+      <stop offset="1" stop-color="#164ec9"/>
     </linearGradient>
     <linearGradient id="mane-shadow" gradientUnits="userSpaceOnUse" x1="296" y1="113" x2="322.5" y2="129.5">
-      <stop offset="0" stop-color="#164a9b"/>
-      <stop offset="0.48" stop-color="#0754ac"/>
-      <stop offset="0.83" stop-color="#003a90"/>
-      <stop offset="1" stop-color="#0864a8"/>
+      <stop offset="0" stop-color="#16409b"/>
+      <stop offset="0.48" stop-color="#0f3ea4"/>
+      <stop offset="0.83" stop-color="#0c3284"/>
+      <stop offset="1" stop-color="#0f3da1"/>
     </linearGradient>
     <linearGradient id="crest" gradientUnits="userSpaceOnUse" x1="296" y1="113" x2="329" y2="129">
-      <stop offset="0" stop-color="#2b84be"/>
-      <stop offset="0.44" stop-color="#34c3f3"/>
-      <stop offset="0.8" stop-color="#18bbec"/>
-      <stop offset="1" stop-color="#0888c0"/>
+      <stop offset="0" stop-color="#2b59be"/>
+      <stop offset="0.44" stop-color="#3a72ed"/>
+      <stop offset="0.8" stop-color="#1a5bea"/>
+      <stop offset="1" stop-color="#1145b7"/>
     </linearGradient>
     <linearGradient id="orbit-under" gradientUnits="userSpaceOnUse" x1="292" y1="211.5" x2="298" y2="227.5">
-      <stop offset="0" stop-color="#1269bb"/>
-      <stop offset="0.23" stop-color="#108fda"/>
-      <stop offset="0.45" stop-color="#006bbb"/>
-      <stop offset="0.79" stop-color="#074e9f"/>
-      <stop offset="1" stop-color="#113b83"/>
+      <stop offset="0" stop-color="#1247bb"/>
+      <stop offset="0.23" stop-color="#1451d6"/>
+      <stop offset="0.45" stop-color="#1040ab"/>
+      <stop offset="0.79" stop-color="#0e3998"/>
+      <stop offset="1" stop-color="#113583"/>
     </linearGradient>
     <linearGradient id="orbit" gradientUnits="userSpaceOnUse" x1="231" y1="217" x2="361" y2="151">
-      <stop offset="0" stop-color="#00c9ed"/>
-      <stop offset="0.21" stop-color="#00dcfa"/>
-      <stop offset="0.48" stop-color="#00dcf8"/>
-      <stop offset="0.71" stop-color="#04c9f6"/>
-      <stop offset="0.88" stop-color="#0598f4"/>
-      <stop offset="1" stop-color="#056ed5"/>
+      <stop offset="0" stop-color="#1452d9"/>
+      <stop offset="0.21" stop-color="#1556e5"/>
+      <stop offset="0.48" stop-color="#1555e3"/>
+      <stop offset="0.71" stop-color="#1556e5"/>
+      <stop offset="0.88" stop-color="#1556e4"/>
+      <stop offset="1" stop-color="#124bc8"/>
     </linearGradient>
     <clipPath id="horse-profile"><path d="M 287.4,106.8
   C 283.0,110.0 279.5,114.6 278.0,121.3
@@ -103,14 +103,14 @@
   C 327.6,163.0 326.4,150.9 322.3,141.8
   L 324.0,143.0 C 317.9,130.9 306.0,121.7 296.7,117.7 Q 295.0,117.0 294.4,115.2 Z"/></clipPath>
     <linearGradient id="word-white" gradientUnits="userSpaceOnUse" x1="190" y1="244" x2="190" y2="296">
-      <stop offset="0" stop-color="#f8fbfb"/>
-      <stop offset="0.55" stop-color="#fafcfd"/>
+      <stop offset="0" stop-color="#f8f9fb"/>
+      <stop offset="0.55" stop-color="#fafbfd"/>
       <stop offset="1" stop-color="#f8f9fc"/>
     </linearGradient>
     <linearGradient id="word-cyan" gradientUnits="userSpaceOnUse" x1="370" y1="243" x2="370" y2="296">
-      <stop offset="0" stop-color="#04d2f5"/>
-      <stop offset="0.5" stop-color="#02d4f8"/>
-      <stop offset="1" stop-color="#03cef6"/>
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="0.5" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#2563eb"/>
     </linearGradient>
   </defs>
   <!-- The horse is drawn a third larger than the wordmark beside it, grown up from the foot of its orbit. -->
@@ -131,9 +131,9 @@
       <path fill="url(#mane-shadow)" d="M294,112 C304.4,113.8 314.8,119.8 321.6,127.4 C310.5,123.5 305.8,121.8 301.0,120.6 L294,119 Z"/>
       <path fill="url(#crest)" d="M294,111 C308.5,112.5 323,119.0 330.5,130.0 Q325.5,126.0 321.5,126.0 C313.8,119.4 304.9,115.8 295.7,114.1 Z"/>
       <g fill="none" stroke-linecap="round">
-        <path stroke="#0a74cf" stroke-opacity="0.45" stroke-width="0.9" d="M310.4,123.4 C320.6,130.8 327.8,141.4 330.6,154.6"/>
-        <path stroke="#0a74cf" stroke-opacity="0.35" stroke-width="0.7" d="M303.8,121.0 C313.6,127.6 320.0,137.6 323.4,148.0"/>
-        <path stroke="#9ef3ff" stroke-opacity="0.6" stroke-width="0.8" d="M318.6,125.6 C328.4,133.0 334.6,142.4 337.2,151.4"/>
+        <path stroke="#124bc7" stroke-opacity="0.45" stroke-width="0.9" d="M310.4,123.4 C320.6,130.8 327.8,141.4 330.6,154.6"/>
+        <path stroke="#124bc7" stroke-opacity="0.35" stroke-width="0.7" d="M303.8,121.0 C313.6,127.6 320.0,137.6 323.4,148.0"/>
+        <path stroke="#a6bff7" stroke-opacity="0.6" stroke-width="0.8" d="M318.6,125.6 C328.4,133.0 334.6,142.4 337.2,151.4"/>
       </g>
     </g>
     <path fill="url(#face)" d="M 287.4,106.8
@@ -167,11 +167,11 @@
     </g>
     <path fill="url(#ear-inner)" d="M286.8,110.0 C284.2,112.8 282.4,116.6 281.8,120.6 C284.4,119.7 286.9,119.8 289.2,120.6 C288.7,116.8 287.9,113.2 286.8,110.0 Z"/>
     <path fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round" d="M268.6,129.2 C266.4,131.2 264.4,133.2 263.2,136.0"/>
-    <path fill="#0a1020" d="M266.5,141.8 C267.4,137.8 269.8,135.1 275.3,134.6 C274.2,138.7 271.4,141.3 266.5,141.8 Z"/>
+    <path fill="#0a1120" d="M266.5,141.8 C267.4,137.8 269.8,135.1 275.3,134.6 C274.2,138.7 271.4,141.3 266.5,141.8 Z"/>
     <circle fill="#ffffff" fill-opacity="0.92" cx="271.9" cy="137.0" r="0.85"/>
-    <path fill="none" stroke="#a9bbe8" stroke-width="0.8" stroke-linecap="round" d="M265.8,134.4 Q270.4,131.6 276.0,132.2"/>
-    <path fill="#7f97cf" d="M249.0,156.6 C249.4,154.6 250.8,153.3 252.7,153.1 C252.2,154.9 250.9,156.2 249.0,156.6 Z"/>
-    <path fill="none" stroke="#8aa1d9" stroke-width="0.75" stroke-linecap="round" d="M245.9,163.0 Q249.4,163.6 252.4,162.0"/>
+    <path fill="none" stroke="#a9bde8" stroke-width="0.8" stroke-linecap="round" d="M265.8,134.4 Q270.4,131.6 276.0,132.2"/>
+    <path fill="#7f98cf" d="M249.0,156.6 C249.4,154.6 250.8,153.3 252.7,153.1 C252.2,154.9 250.9,156.2 249.0,156.6 Z"/>
+    <path fill="none" stroke="#8aa3d9" stroke-width="0.75" stroke-linecap="round" d="M245.9,163.0 Q249.4,163.6 252.4,162.0"/>
     <path fill="url(#orbit)" d="M 346.0,141.8
   C 351.9,139.6 357.8,140.1 361.7,143.3
   C 367.4,147.7 365.0,157.4 358.7,166.9
@@ -186,9 +186,9 @@
   C 350.5,142.3 348.4,141.9 346.0,141.8 Z"/>
     <g fill="none" stroke-linecap="round">
       <path stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" d="M354.6,141.4 C359.8,141.4 363.6,144.8 363.2,150.4"/>
-      <path stroke="#b8f6ff" stroke-opacity="0.55" stroke-width="1.1" d="M233.6,211.0 C231.8,215.8 232.6,221.4 237.0,224.4"/>
+      <path stroke="#bed0f9" stroke-opacity="0.55" stroke-width="1.1" d="M233.6,211.0 C231.8,215.8 232.6,221.4 237.0,224.4"/>
     </g>
-    <g fill="#bff4ff">
+    <g fill="#c4d5fa">
       <path d="M350.5,117.0 Q350.5,122.0 355.5,122.0 Q350.5,122.0 350.5,127.0 Q350.5,122.0 345.5,122.0 Q350.5,122.0 350.5,117.0 Z"/>
       <path fill-opacity="0.8" d="M237.0,172.4 Q237.0,175.6 240.2,175.6 Q237.0,175.6 237.0,178.8 Q237.0,175.6 233.8,175.6 Q237.0,175.6 237.0,172.4 Z"/>
       <circle fill-opacity="0.7" cx="358.6" cy="130.6" r="0.9"/>

@@ -14,12 +14,6 @@ export {
     achievementTier,
     avatarInput,
     avatarResult,
-    chainCall,
-    chainFace,
-    chainPerson,
-    chainProfile,
-    chainProfileState,
-    chainPublish,
     earnedAchievement,
     handleInput,
     handleResult,
@@ -29,9 +23,6 @@ export {
     personRecord,
     playerRecord,
     profileInput,
-    profileSponsorAsk,
-    profileSponsored,
-    profileSponsorInput,
     progress,
     publicPerson
 } from './profile.schema.ts';
@@ -41,18 +32,12 @@ export {
     type AchievementRarity,
     type AchievementSummary,
     type AchievementTier,
-    type ChainCall,
-    type ChainFace,
-    type ChainPerson,
     type ChainPort,
-    type ChainProfile,
-    type ChainProfileState,
     type EarnedAchievement,
     type MatchHistory,
     type MatchHistoryEntry,
     type PersonRecord,
     type PlayerRecord,
-    type ProfileSponsorAsk,
     type Progress,
     type PublicPerson
 } from './profile.types.ts';
@@ -84,15 +69,6 @@ export {
     avatarUrl,
     sniffAvatar
 } from './profile.avatar.ts';
-export {
-    callsFor,
-    LENS_ABI,
-    type ProfileFields,
-    RECORD_KEY,
-    RECORD_MAX_BYTES,
-    recordValue,
-    REGISTRY_ABI
-} from './profile.chain.ts';
 export {
     candidatesFor,
     checkHandle,

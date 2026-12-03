@@ -108,9 +108,6 @@ export function loadServerConfig()
              */
             rpcUrl: optional('NURA_RPC_URL'),
 
-            profileRegistry: optional('NURA_PROFILE_ADDRESS'),
-            profileLens: optional('NURA_PROFILE_LENS_ADDRESS'),
-
             vaultAddress: optional('NURA_VAULT_ADDRESS'),
             refereeKey: optional('NURA_REFEREE_KEY', { secret: true }),
 
@@ -132,13 +129,6 @@ export function loadServerConfig()
             looksAddress: optional('NURA_LOOKS_ADDRESS'),
             achievementsAddress: optional('NURA_ACHIEVEMENTS_ADDRESS'),
             minterKey: optional('NURA_MINTER_KEY', { secret: true }),
-
-            /**
-             * The key of a wallet of its own that pays the gas of a write to somebody's Nura Profile
-             * when their wallet holds none, through the forwarder the profile proxy trusts. Never
-             * the referee's or the minter's. Nothing is paid for while it is empty.
-             */
-            sponsorKey: optional('NURA_SPONSOR_KEY', { secret: true }),
 
             /** The explorer's Etherscan-compatible api, where a wallet's NFT transfers are read. */
             explorerApi: optional('NURA_EXPLORER_API'),

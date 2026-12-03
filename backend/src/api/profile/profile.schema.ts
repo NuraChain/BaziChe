@@ -1,4 +1,4 @@
-import { enumOf, object, number, record, array, boolean, union, literal } from '@azerothjs/schema';
+import { enumOf, object, number, record, array, literal } from '@azerothjs/schema';
 import { RARITY_IDS } from './achievements/achievements.rarity.ts';
 import { string, localizedText } from '../../core/lib/wire.ts';
 import { nftMark } from '../nfts/nfts.contract.ts';
@@ -169,68 +169,6 @@ export const avatarInput = object({ data: string({ nonempty: true, max: 87_384 }
 export const avatarResult = object({ url: string() });
 
 export const handleResult = object({ handle: string() });
-
-export const chainProfile = object({
-    id: string(),
-    owner: string(),
-    username: string(),
-    displayName: string(),
-    bio: string(),
-    avatar: string(),
-    cover: string(),
-    location: string(),
-    jobTitle: string(),
-    company: string(),
-    record: string(),
-    updatedAt: string()
-});
-
-export const chainProfileState = object({
-    configured: boolean(),
-    registry: string(),
-    chainId: string(),
-    record: string(),
-    profile: chainProfile.optional()
-});
-
-export const chainFace = object({
-    username: string(),
-    displayName: string(),
-    bio: string(),
-    avatar: string()
-});
-
-export const chainPerson = object({
-    configured: boolean(),
-    profile: chainFace.optional()
-});
-
-export const chainCall = object({
-    to: string(),
-    data: string(),
-    kind: enumOf(['create', 'fields'])
-});
-
-export const chainPublish = object({ calls: array(chainCall) });
-
-/**
- * Whether the server pays the gas of the profile's next write: no while it pays for nothing
- * (`off`), while the reader's wallet can pay (`pays`), past the day's limits (`limit`) or for a
- * write heavier than it pays for (`heavy`); yes with the request to sign, the gas it names and when
- * it stops being good.
- */
-export const profileSponsorAsk = union([
-    object({ sponsored: literal(false), why: enumOf(['off', 'pays', 'limit', 'heavy']) }),
-    object({ sponsored: literal(true), typedData: string(), gas: string(), deadline: number() })
-]);
-
-export const profileSponsorInput = object({
-    gas: string({ min: 1, max: 10 }),
-    deadline: number({ int: true }),
-    signature: string({ min: 132, max: 132 })
-});
-
-export const profileSponsored = object({ hash: string() });
 
 /**
  * A profile as somebody who is not signed in sees it: the face and when they joined, and nothing a

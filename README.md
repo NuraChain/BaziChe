@@ -189,9 +189,8 @@ command, never from the file.
 | `DATABASE_URL`, `SESSION_SECRET`, `PUBLIC_ORIGIN` | the database, the secret that signs sessions, the address people use |
 | `HOST`, `PORT`, `API_RATE_MAX`, `DATABASE_POOL_MAX` | where it listens, requests a minute from one address, the database pool |
 | `ADMIN_WALLET_ADDRESS` | the wallet that opens `/admin` as its owner, who may name co-owners there |
-| `NURA_CHAIN_ID`, `NURA_RPC_URL`, `NURA_PROFILE_ADDRESS`, `NURA_PROFILE_LENS_ADDRESS`, `NURA_EXPLORER_API` | NuraChain: smart-contract wallets, on-chain profiles and NFTs |
+| `NURA_CHAIN_ID`, `NURA_RPC_URL`, `NURA_EXPLORER_API` | NuraChain: smart-contract wallets and NFTs (profiles live on the server only) |
 | `NURA_VAULT_ADDRESS`, `NURA_SHOP_ADDRESS`, `NURA_TIPS_ADDRESS`, `NURA_MARKETS_ADDRESS`, `NURA_REFEREE_KEY` | paid tables, the shop, donations and markets |
-| `NURA_SPONSOR_KEY` | a wallet of its own that pays the gas of a profile write for somebody whose wallet holds none; fund it with a little NURA, and empty, nobody's is paid for |
 | `METRICS_TOKEN` | Prometheus metrics at `/api/metrics`; empty, off |
 
 The example's NuraChain values are the public NuraChain deployment: a fresh `.env` reads on-chain

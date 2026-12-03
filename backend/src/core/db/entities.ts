@@ -12,7 +12,7 @@ import { Market, MarketDisclosure, MarketPosition } from '../../api/markets/inde
 import { Match, MatchAction, MatchPlayer, PlayerStats } from '../../api/matches/index.ts';
 import { MinterChange, NftToken } from '../../api/nfts/index.ts';
 import { Notification, PushSubscription } from '../../api/notifications/index.ts';
-import { Achievement, Avatar, ProfileSponsorship, UserAchievement } from '../../api/profile/index.ts';
+import { Achievement, Avatar, UserAchievement } from '../../api/profile/index.ts';
 import { Discrepancy } from '../../api/reconcile/index.ts';
 import { EquippedItem, OwnedItem, ShopCollection, ShopItem, ShopOrder } from '../../api/shop/index.ts';
 import { SupportMessage, SupportTicket } from '../../api/support/index.ts';
@@ -29,7 +29,7 @@ import { Escrow, EscrowSeat, PaidAccount, StakeConsent } from '../../api/vault/i
  */
 export const entities: Function[] = [
     Game, GameRule, Achievement,
-    User, Avatar, Wallet, Session, SiweNonce, Device, ProfileSponsorship,
+    User, Avatar, Wallet, Session, SiweNonce, Device,
     Friendship, FriendRequest, Block, Mute, Report, SupportTicket, SupportMessage,
     Conversation, ConversationMember, VoiceNote, ChatFile, Message, VoicePlay, ConversationPin, ConversationEpoch, EpochKey, EpochArchive,
     RecoveryVault, RecoveryNonce,

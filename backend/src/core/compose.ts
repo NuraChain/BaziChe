@@ -30,7 +30,6 @@ import type { AiError } from '../engines/ai/runtime.ts';
 import type { MarketsChain } from './chain/markets.ts';
 import type { NftChain } from './chain/minting.ts';
 import type { ShopChain } from './chain/shop.ts';
-import type { ProfileSponsor } from './chain/sponsor.ts';
 import type { TipsChain } from './chain/tips.ts';
 import type { Vault } from './chain/vault.ts';
 import { createBells } from './compose/bells.ts';
@@ -109,7 +108,7 @@ export interface Services extends Ports
     pulse(): Promise<Pulse>;
 }
 
-export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteListener, presence?: PresenceReader, note?: Note, vault?: Vault, ops?: OpsReader, shopChain?: ShopChain, tipsChain?: TipsChain, marketsChain?: MarketsChain, nftChain?: NftChain, sponsorChain?: ProfileSponsor, aiFigures?: () => AiFigures): Services
+export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteListener, presence?: PresenceReader, note?: Note, vault?: Vault, ops?: OpsReader, shopChain?: ShopChain, tipsChain?: TipsChain, marketsChain?: MarketsChain, nftChain?: NftChain, aiFigures?: () => AiFigures): Services
 {
     const here = (userIds: readonly string[]) => presence?.present(userIds) ?? new Set(userIds);
 
@@ -183,7 +182,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         admin: createAdminPort({ ableTo, accounts, table, courtesy, walkAway, live, recall, notify, ringProfile, match, party, vaults, reconciler, looksShop, ops, presence, db, notices, aiFigures, ai, shownOwners, forecasts, minting, pushMatch, nudgeTurn, finished, stakes, stuckMatches, owners }),
 
-        chain: createChainPort({ config, identity, social, achieve, db, sponsorChain }),
+        chain: createChainPort({ config, identity }),
 
         wallet: createWalletPort({ rpcUrl: config.rpcUrl, chainId: config.chainId }),
 

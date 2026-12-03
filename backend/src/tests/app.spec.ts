@@ -101,8 +101,7 @@ describe('a profile for somebody signed out', () =>
                     asked.push(handle);
                     return Promise.resolve(null);
                 }
-            },
-            chain: { configured: false, person: () => Promise.resolve(null) }
+            }
         } as unknown as Ports
     });
 
@@ -112,7 +111,6 @@ describe('a profile for somebody signed out', () =>
 
         expect(response.status).toBe(200);
         expect(await response.json()).toEqual(SARA);
-        expect(await (await call(app(), '/api/public/people/sara.k/face')).json()).toEqual({ configured: false });
     });
 
     it('answers a minor, a suspended account and a handle nobody holds alike, and asks nothing else about them', async () =>
@@ -224,7 +222,7 @@ describe('a chain that cannot be reached', () =>
         return { lines, log };
     };
 
-    const asking = (person: () => Promise<unknown>, log: Parameters<typeof buildApp>[0]['log']) => buildApp({
+    const asking = (nfts: () => Promise<unknown>, log: Parameters<typeof buildApp>[0]['log']) => buildApp({
         db: fakeDb({ initialized: true }),
         config,
         log,
@@ -232,14 +230,14 @@ describe('a chain that cannot be reached', () =>
             identity: {
                 principal: () => Promise.resolve({ userId: 'somebody', handle: 'somebody', isMinor: false, sessionId: 'a-session' })
             },
-            chain: { configured: true, registry: '', chainId: '1020', person }
+            chain: { nfts }
         } as unknown as Ports
     });
 
     it('is answered as that, in a sentence, and written down as a warning and not as a fault of ours', async () =>
     {
         const { lines, log } = heard();
-        const response = await call(asking(() => reached(Promise.reject(new Unanswered('the explorer answered 502'))), log), '/api/chain/people/dana.w');
+        const response = await call(asking(() => reached(Promise.reject(new Unanswered('the explorer answered 502'))), log), '/api/chain/nfts');
 
         expect(response.status).toBe(503);
         expect(await response.json()).toEqual({ error: { code: 'chain-unreachable', message: 'We could not reach the network. Try again in a moment.' } });
@@ -277,7 +275,7 @@ describe('a chain that cannot be reached', () =>
     it('is not what a fault of our own is answered as, or written down as', async () =>
     {
         const { lines, log } = heard();
-        const response = await call(asking(() => Promise.reject(new TypeError('held.slice is not a function')), log), '/api/chain/people/dana.w');
+        const response = await call(asking(() => Promise.reject(new TypeError('held.slice is not a function')), log), '/api/chain/nfts');
 
         expect(response.status).toBe(500);
         expect(await response.json()).toMatchObject({ error: { code: 'internal' } });

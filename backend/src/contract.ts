@@ -67,7 +67,7 @@ export type { Notice, Notification, NotificationKind } from './api/notifications
 
 // api/profile
 export { checkHandle, handleFromAddress, normalizeHandle } from './api/profile/profile.contract.ts';
-export type { AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, ChainCall, ChainFace, ChainPerson, ChainProfile, ChainProfileState, EarnedAchievement, HandleRefusal, MatchHistory, MatchHistoryEntry, PersonRecord, PlayerRecord, ProfileSponsorAsk, Progress } from './api/profile/profile.contract.ts';
+export type { AchievementFamily, AchievementLadder, AchievementRarity, AchievementSummary, AchievementTier, EarnedAchievement, HandleRefusal, MatchHistory, MatchHistoryEntry, PersonRecord, PlayerRecord, Progress } from './api/profile/profile.contract.ts';
 
 // api/reconcile
 export { CHECK_LISTS, CHECKS_PAGE } from './api/reconcile/reconcile.contract.ts';

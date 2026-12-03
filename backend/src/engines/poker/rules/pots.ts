@@ -33,36 +33,10 @@ export function uncalled(put: readonly number[], folded: readonly boolean[]): Re
     return amount > 0 ? { seat: top, amount } : null;
 }
 
+/** The pots at showdown, when nobody can bet again: `standing` with every seat as good as all in. */
 export function layers(put: readonly number[], folded: readonly boolean[])
 {
-    const contenders = put.map((_, seat) => seat).filter((seat) => !folded[seat]);
-    const levels = [...new Set(contenders.map((seat) => put[seat]))].filter((level) => level > 0).sort((a, b) => a - b);
-    const pots: Pot[] = [];
-    let previous = 0;
-
-    for (const level of levels)
-    {
-        const amount = put.reduce((sum, chips) => sum + Math.max(0, Math.min(chips, level) - previous), 0);
-
-        pots.push({ amount, eligible: contenders.filter((seat) => put[seat] >= level) });
-        previous = level;
-    }
-
-    const dead = put.reduce((sum, chips) => sum + Math.max(0, chips - previous), 0);
-
-    if (dead > 0)
-    {
-        if (pots.length === 0)
-        {
-            pots.push({ amount: dead, eligible: contenders });
-        }
-        else
-        {
-            pots[pots.length - 1].amount += dead;
-        }
-    }
-
-    return pots;
+    return standing(put, folded, put.map(() => true));
 }
 
 export function leftOf(button: number, seats: number): (seat: number) => number

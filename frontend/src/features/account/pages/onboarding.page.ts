@@ -32,7 +32,7 @@ const whyOf = (value: unknown) => (typeof value === 'string' && Object.hasOwn(WH
 
 /** A name short enough for a seat plate at the table, and long enough to be told apart. */
 export const NAME_LEAST = 3;
-export const NAME_MOST = 16;
+export const NAME_MOST = 20;
 
 /** A face on the disc's blue, filling its square: what the avatars show, and the picture the new profile keeps. */
 const pictureSrc = (face: Face) => `/faces/picture/${ face }.webp`;

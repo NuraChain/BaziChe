@@ -80,7 +80,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'वॉलेट कनेक्ट करें',
     'wallet.connectTo': '{name} से कनेक्ट करें',
     'wallet.getApp': '{name} पाएं',
-    'browserWallet.privateKey': 'निजी कुंजी',
     'browserWallet.error.notAKey': 'यह किसी वॉलेट की निजी कुंजी नहीं है।',
     'browserWallet.settingsLead': 'इस वॉलेट की कुंजी सिर्फ़ इसी ब्राउज़र में है। सुरक्षित रखने या दूसरे डिवाइस पर ले जाने के लिए इसे फ़ाइल में एक्सपोर्ट करें।',
     'browserWallet.export': 'वॉलेट एक्सपोर्ट करें',

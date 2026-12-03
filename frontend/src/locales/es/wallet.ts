@@ -80,7 +80,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'Conectar billetera',
     'wallet.connectTo': 'Conectar con {name}',
     'wallet.getApp': 'Obtener {name}',
-    'browserWallet.privateKey': 'Clave privada',
     'browserWallet.error.notAKey': 'Eso no es la clave privada de una billetera.',
     'browserWallet.settingsLead': 'La clave de esta billetera solo está en este navegador. Expórtala a un archivo para guardarla o llevarla a otro dispositivo.',
     'browserWallet.export': 'Exportar billetera',

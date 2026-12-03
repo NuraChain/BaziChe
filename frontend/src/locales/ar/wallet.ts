@@ -80,7 +80,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'ربط المحفظة',
     'wallet.connectTo': 'الاتصال بـ {name}',
     'wallet.getApp': 'احصل على {name}',
-    'browserWallet.privateKey': 'المفتاح الخاص',
     'browserWallet.error.notAKey': 'هذا ليس مفتاحًا خاصًا لمحفظة.',
     'browserWallet.settingsLead': 'مفتاح هذه المحفظة موجود في هذا المتصفح فقط. صدّره إلى ملف لتحفظه بأمان أو لتنقله إلى جهاز آخر.',
     'browserWallet.export': 'تصدير المحفظة',

@@ -80,7 +80,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'Cüzdan bağla',
     'wallet.connectTo': '{name} ile bağlan',
     'wallet.getApp': '{name} edin',
-    'browserWallet.privateKey': 'Özel anahtar',
     'browserWallet.error.notAKey': 'Bu bir cüzdanın özel anahtarı değil.',
     'browserWallet.settingsLead': 'Bu cüzdanın anahtarı yalnızca bu tarayıcıda. Güvende tutmak ya da başka bir cihaza taşımak için bir dosyaya aktar.',
     'browserWallet.export': 'Cüzdanı dışa aktar',

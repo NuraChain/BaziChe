@@ -80,7 +80,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'Подключить кошелёк',
     'wallet.connectTo': 'Подключить {name}',
     'wallet.getApp': 'Установить {name}',
-    'browserWallet.privateKey': 'Закрытый ключ',
     'browserWallet.error.notAKey': 'Это не закрытый ключ кошелька.',
     'browserWallet.settingsLead': 'Ключ этого кошелька хранится только в этом браузере. Экспортируйте его в файл, чтобы не потерять или перенести на другое устройство.',
     'browserWallet.export': 'Экспортировать кошелёк',

@@ -1,5 +1,6 @@
 import { componentScope, createMemo, createSignal, onMount, Show } from 'azerothjs';
 
+import type { Account } from '../../../shared/api/api.ts';
 import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import { openWalletFile, privateKeyOf, WalletFileError, walletFileAddress, walletFileText } from '../../wallet/lib/browser-wallet.ts';
 import { announcedWallets, discoverWallets, NURA_RDNS, shortAddress, type AnnouncedWallet, type WalletFailure } from '../../wallet/lib/wallet.ts';
@@ -54,7 +55,7 @@ const WAYS: { id: Way; label: MessageKey; icon: IconName }[] = [
  * too. `site` is where to get one this browser does not have; Nura Wallet's lists every platform.
  */
 const APPS = [
-    { rdns: NURA_RDNS, name: 'Nura Wallet', site: 'https://nurachain.net' },
+    { rdns: NURA_RDNS, name: 'Nura Wallet', site: NURA_CHAIN.site },
     { rdns: 'io.metamask', name: 'MetaMask', site: 'https://metamask.io/download/' },
     { rdns: 'com.trustwallet.app', name: 'Trust Wallet', site: 'https://trustwallet.com/download' }
 ] as const;
@@ -93,9 +94,12 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
         const [refusal, setRefusal] = createSignal<MessageKey | null>(null);
         const [way, setWay] = createSignal<Way>('file');
         const [key, setKey] = createSignal('');
-        const [keyRefusal, setKeyRefusal] = createSignal<MessageKey | null>(null);
+        const [words, setWords] = createSignal<string[]>(Array.from({ length: PHRASE_WORDS }, () => ''));
         const [present, setPresent] = createSignal<AnnouncedWallet[]>([]);
         const [reaching, setReaching] = createSignal('');
+        const chosen = createMemo(() => address() !== '');
+        const failure = createMemo(() => wallet.failure());
+        const refused = () => { const said = refusal(); return said === null ? '' : locale.t(said); };
 
         // The wallet apps in this browser announce themselves (EIP-6963), some a moment after the page asks.
         onMount(() =>
@@ -106,17 +110,11 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
         });
 
         /** The app announced under `rdns`, or a variant of it (MetaMask Flask is `io.metamask.flask`). */
-        const found = (rdns: string) => present().find((one) => one.rdns === rdns || one.rdns.startsWith(`${ rdns }.`));
-        const [words, setWords] = createSignal<string[]>(Array.from({ length: PHRASE_WORDS }, () => ''));
-        const [phraseRefusal, setPhraseRefusal] = createSignal<MessageKey | null>(null);
-        const chosen = createMemo(() => address() !== '');
-        const failure = createMemo(() => wallet.failure());
+        const installed = (rdns: string) => present().find((one) => one.rdns === rdns || one.rdns.startsWith(`${ rdns }.`));
 
-        /** Signs this browser in with the key either way found, and goes on into the app. */
-        const signIn = async (secret: string) =>
+        /** Goes on into the app as the account a way back in just established, if it did. */
+        const land = (established: Account | null) =>
         {
-            const established = await wallet.connectInBrowser(secret);
-
             if (established !== null)
             {
                 account.adoptWallet(established);
@@ -124,7 +122,11 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
             }
         };
 
-        const recall = async () =>
+        /**
+         * Runs one way back in, one at a time: `work` answers with why it refused, or null once it has
+         * signed in; anything it throws is said as unknown.
+         */
+        const attempt = async (work: () => Promise<MessageKey | null>) =>
         {
             if (busy())
             {
@@ -132,23 +134,15 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
             }
 
             setBusy.set(true);
-            setPhraseRefusal.set(null);
+            setRefusal.set(null);
 
             try
             {
-                const secret = await phraseKey(words());
-
-                if (secret === null)
-                {
-                    setPhraseRefusal.set('browserWallet.error.notAPhrase');
-                    return;
-                }
-
-                await signIn(secret);
+                setRefusal.set(await work());
             }
             catch
             {
-                setPhraseRefusal.set('wallet.error.unknown');
+                setRefusal.set('wallet.error.unknown');
             }
             finally
             {
@@ -156,42 +150,50 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
             }
         };
 
-        const enterKey = async () =>
+        /** Signs this browser in with a key a way found, or says `notIt` when it found none. */
+        const signIn = async (secret: string | null, notIt: MessageKey) =>
         {
-            if (busy())
-            {
-                return;
-            }
-
-            const secret = privateKeyOf(key());
-
             if (secret === null)
             {
-                setKeyRefusal.set('browserWallet.error.notAKey');
+                return notIt;
+            }
+
+            land(await wallet.connectInBrowser(secret));
+            return null;
+        };
+
+        const recall = () => attempt(async () => signIn(await phraseKey(words()), 'browserWallet.error.notAPhrase'));
+
+        const enterKey = () => attempt(() => signIn(privateKeyOf(key()), 'browserWallet.error.notAKey'));
+
+        const open = async () =>
+        {
+            if (!chosen() || password() === '')
+            {
                 return;
             }
 
-            setBusy.set(true);
-            setKeyRefusal.set(null);
-
-            try
+            await attempt(async () =>
             {
-                await signIn(secret);
-            }
-            catch
-            {
-                setKeyRefusal.set('wallet.error.unknown');
-            }
-            finally
-            {
-                setBusy.set(false);
-            }
+                try
+                {
+                    return await signIn(await openWalletFile(text(), password()), 'browserWallet.error.notAFile');
+                }
+                catch (error)
+                {
+                    if (error instanceof WalletFileError)
+                    {
+                        return error.why === 'wrong-password' ? 'browserWallet.error.wrongPassword' : 'browserWallet.error.notAFile';
+                    }
+                    throw error;
+                }
+            });
         };
 
         /** Signs in through a wallet app, or opens the page to get it when this browser has none. */
         const reach = async (app: typeof APPS[number]) =>
         {
-            const there = found(app.rdns);
+            const there = installed(app.rdns);
 
             if (there === undefined)
             {
@@ -210,44 +212,12 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
             try
             {
                 wallet.adopt(there.provider);
-                const established = await wallet.connect();
-
-                if (established !== null)
-                {
-                    account.adoptWallet(established);
-                    props.navigate('/app');
-                }
+                land(await wallet.connect());
             }
             finally
             {
                 setBusy.set(false);
                 setReaching.set('');
-            }
-        };
-
-        const open = async () =>
-        {
-            if (!chosen() || password() === '' || busy())
-            {
-                return;
-            }
-
-            setBusy.set(true);
-            setRefusal.set(null);
-
-            try
-            {
-                await signIn(await openWalletFile(text(), password()));
-            }
-            catch (error)
-            {
-                setRefusal.set(error instanceof WalletFileError
-                    ? error.why === 'wrong-password' ? 'browserWallet.error.wrongPassword' : 'browserWallet.error.notAFile'
-                    : 'wallet.error.unknown');
-            }
-            finally
-            {
-                setBusy.set(false);
             }
         };
 
@@ -260,18 +230,29 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
             const read = file.size > FILE_MOST
                 ? ''
                 : await file.arrayBuffer().then((data) => walletFileText(new Uint8Array(data))).catch(() => '');
-            const found = walletFileAddress(read);
+            const whose = walletFileAddress(read);
 
-            if (found === null)
+            if (whose === null)
             {
                 setRefusal.set('browserWallet.error.notAFile');
                 return;
             }
 
             setText.set(read);
-            setAddress.set(found);
+            setAddress.set(whose);
             await open();
         };
+
+        /** The button under the phrase and the key, the one that loads what was typed. */
+        const go = (load: () => Promise<void>) => Action({
+            look: 'primary',
+            size: 'lg',
+            block: true,
+            icon: 'key',
+            get busy() { return busy(); },
+            onClick: () => void load(),
+            children: () => locale.t('browserWallet.phraseGo')
+        });
 
         return Modal({
             get title() { return locale.t('wallet.choose'); },
@@ -286,7 +267,11 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
                         get label() { return locale.t('wallet.loadWays'); },
                         get items() { return WAYS.map((one) => ({ id: one.id, label: locale.t(one.label), icon: one.icon })); },
                         get value() { return way(); },
-                        onChange: (id) => setWay.set(WAYS.find((one) => one.id === id)?.id ?? 'file')
+                        onChange: (id) =>
+                        {
+                            setWay.set(id as Way);
+                            setRefusal.set(null);
+                        }
                     }),
 
                     Show({
@@ -299,28 +284,20 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
                                     type: 'password',
                                     quietLabel: true,
                                     icon: 'key',
-                                    get label() { return locale.t('browserWallet.privateKey'); },
-                                    get placeholder() { return locale.t('browserWallet.privateKey'); },
-                                    get error() { const said = keyRefusal(); return said === null ? '' : locale.t(said); },
+                                    get label() { return locale.t('wallet.loadKey'); },
+                                    get placeholder() { return locale.t('wallet.loadKey'); },
+                                    get error() { return refused(); },
                                     get value() { return key(); },
                                     onInput: (value) =>
                                     {
                                         setKey.set(value);
-                                        setKeyRefusal.set(null);
+                                        setRefusal.set(null);
                                     },
                                     onEnter: () => void enterKey(),
                                     autocomplete: 'off',
                                     enterkeyhint: 'go'
                                 }),
-                                Action({
-                                    look: 'primary',
-                                    size: 'lg',
-                                    block: true,
-                                    icon: 'key',
-                                    get busy() { return busy(); },
-                                    onClick: () => void enterKey(),
-                                    children: () => locale.t('browserWallet.phraseGo')
-                                })
+                                go(enterKey)
                             ]
                         })
                     }),
@@ -337,7 +314,7 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
                                 get busy() { return reaching() === app.rdns; },
                                 get disabled() { return busy() && reaching() !== app.rdns; },
                                 onClick: () => void reach(app),
-                                children: () => found(app.rdns) === undefined
+                                children: () => installed(app.rdns) === undefined
                                     ? locale.t('wallet.getApp', { name: app.name })
                                     : locale.t('wallet.connectTo', { name: app.name })
                             }))
@@ -354,23 +331,15 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
                                     get legend() { return locale.t('browserWallet.phrase'); },
                                     wordLabel: (number) => locale.t('browserWallet.phraseWord', { number }),
                                     get words() { return words(); },
-                                    get error() { const said = phraseRefusal(); return said === null ? '' : locale.t(said); },
+                                    get error() { return refused(); },
                                     onChange: (next) =>
                                     {
                                         setWords.set(next);
-                                        setPhraseRefusal.set(null);
+                                        setRefusal.set(null);
                                     },
                                     onEnter: () => void recall()
                                 }),
-                                Action({
-                                    look: 'primary',
-                                    size: 'lg',
-                                    block: true,
-                                    icon: 'key',
-                                    get busy() { return busy(); },
-                                    onClick: () => void recall(),
-                                    children: () => locale.t('browserWallet.phraseGo')
-                                })
+                                go(recall)
                             ]
                         })
                     }),
@@ -386,7 +355,7 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
                                     icon: 'key',
                                     get label() { return locale.t('browserWallet.filePassword'); },
                                     get placeholder() { return locale.t('browserWallet.password'); },
-                                    get error() { const said = refusal(); return said === null ? '' : locale.t(said); },
+                                    get error() { return refused(); },
                                     get value() { return password(); },
                                     onInput: (value) =>
                                     {

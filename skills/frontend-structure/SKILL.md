@@ -87,7 +87,7 @@ export const supportAppRoutes: PageRoute[] = [
 ];
 ```
 
-- `<feature>Routes` are top-level (`/onboarding`, `/admin`); `<feature>AppRoutes` are children of `/app`.
+- `<feature>Routes` are top-level (`/`, `/admin`); `<feature>AppRoutes` are children of `/app`.
 - Every page is `lazy: chunk(() => import(...))`. A static import of a page puts it in the first chunk.
 - The router takes the first route that matches, so order matters: the `/app` catch-all `*rest` stays
   last in `app/routes.ts`, and a more specific path goes before a looser one inside a feature.

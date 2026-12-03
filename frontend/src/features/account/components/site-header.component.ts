@@ -65,7 +65,7 @@ export default function SiteHeader(props: { cta?: boolean })
                             variant: 'primary',
                             size: 'sm',
                             leading: 'wallet',
-                            to: '/onboarding',
+                            to: '/',
                             children: () => locale.t('nav.connect')
                         })
                     }),

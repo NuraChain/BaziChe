@@ -157,7 +157,7 @@ export const useSession = createStore((): SessionApi =>
     /**
      * Signed out HERE, before the network is asked and before the keyring is dropped, so anything
      * reading `signedIn()` while the rest finishes already sees the answer. The caller then LOADS
-     * `/onboarding` rather than navigating to it: every store in this tab holds the last person's
+     * `/` rather than navigating to it: every store in this tab holds the last person's
      * drafts, board, notifications and names in module memory, and a page load is the one reset
      * that cannot forget one of them.
      */

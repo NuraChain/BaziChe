@@ -227,7 +227,7 @@ describe('a wallet whose account goes while the page is open', () =>
             await wallet.say([OTHER]);
             await vi.waitFor(() => expect(replace).toHaveBeenCalled());
 
-            expect(replace).toHaveBeenCalledWith('/onboarding?next=%2Fapp%2Fchats&why=wallet');
+            expect(replace).toHaveBeenCalledWith('/?next=%2Fapp%2Fchats&why=wallet');
             expect(useSession().signedIn()).toBe(false);
         }
         finally

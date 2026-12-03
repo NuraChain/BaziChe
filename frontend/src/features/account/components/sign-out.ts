@@ -21,7 +21,7 @@ const onboardingFor = (next: string | null, why?: SignedOutWhy) =>
 
     const said = query.toString();
 
-    return said === '' ? '/onboarding' : `/onboarding?${ said }`;
+    return said === '' ? '/' : `/?${ said }`;
 };
 
 const here = () => `${ window.location.pathname }${ window.location.search }`;

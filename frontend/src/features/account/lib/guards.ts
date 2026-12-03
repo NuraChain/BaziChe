@@ -16,12 +16,10 @@ async function settled(): Promise<{ signedIn: () => boolean }>
     return session;
 }
 
-/**
- * `/` shows nothing of its own: a signed-in reader goes to Home, anybody else to the onboarding.
- */
-export async function enter(): Promise<GuardVerdict>
+/** `/onboarding` was the onboarding's address before `/` took it: old links still land there, their query kept. */
+export function toOnboarding(context: GuardContext): GuardVerdict
 {
-    return redirect((await settled()).signedIn() ? '/app' : '/onboarding');
+    return redirect({ pathname: '/', query: context.query });
 }
 
 const PERSON = /^\/app\/people\/([^/]+)\/?$/;
@@ -38,7 +36,7 @@ export async function requireSession(context: GuardContext): Promise<GuardVerdic
     const person = PERSON.exec(context.pathname);
 
     return person === null
-        ? redirect({ pathname: '/onboarding', query: { next: context.pathname } })
+        ? redirect({ pathname: '/', query: { next: context.pathname } })
         : redirect(`/people/${ person[1] }`);
 }
 

@@ -132,7 +132,7 @@ export default function SiteDrawer(props: {
                             size: 'lg',
                             leading: 'wallet',
                             block: true,
-                            to: '/onboarding',
+                            to: '/',
                             children: () => locale.t('nav.connect')
                         })
                     ),

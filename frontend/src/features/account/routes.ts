@@ -2,21 +2,21 @@ import type { PageRoute } from '@azerothjs/kit';
 
 import { chunk } from '../../shared/lib/chunks.ts';
 import { defineMeta } from '../../shared/lib/route-meta.ts';
-import { enter, requireAnonymous } from './lib/guards.ts';
+import { requireAnonymous, toOnboarding } from './lib/guards.ts';
 
-/** Where a reader without a session lands: the onboarding, which is also the way back into an account. */
+/** `/` is the onboarding, which is also the way back into an account; a signed-in reader goes on to Home. */
 export const accountRoutes: PageRoute[] = [
     {
         path: '/',
         lazy: chunk(() => import('./pages/onboarding.page.ts')),
         render: 'client',
-        guard: enter
+        guard: requireAnonymous
     },
     {
         path: '/onboarding',
         lazy: chunk(() => import('./pages/onboarding.page.ts')),
         render: 'client',
-        guard: requireAnonymous
+        guard: toOnboarding
     }
 ];
 

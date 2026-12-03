@@ -1,0 +1,115 @@
+{
+  "id": "snooker-10",
+  "variant": "opening",
+  "family": "snooker",
+  "table": "snooker",
+  "frame": "triangle-10",
+  "guides": [],
+  "kind": "example",
+  "ballDiameterPx": 25.24236,
+  "balls": [
+    {
+      "instance": "b00",
+      "asset": "white",
+      "u": 0.1606837,
+      "v": 0.5376352
+    },
+    {
+      "instance": "b01",
+      "asset": "yellow",
+      "u": 0.2065004,
+      "v": 0.6636313
+    },
+    {
+      "instance": "b02",
+      "asset": "green",
+      "u": 0.2065004,
+      "v": 0.3363687
+    },
+    {
+      "instance": "b03",
+      "asset": "brown",
+      "u": 0.2065004,
+      "v": 0.5
+    },
+    {
+      "instance": "b04",
+      "asset": "blue",
+      "u": 0.5,
+      "v": 0.5
+    },
+    {
+      "instance": "b05",
+      "asset": "pink",
+      "u": 0.75,
+      "v": 0.5
+    },
+    {
+      "instance": "b06",
+      "asset": "black",
+      "u": 0.9092183,
+      "v": 0.5
+    },
+    {
+      "instance": "b07",
+      "asset": "red",
+      "u": 0.7652837,
+      "v": 0.5
+    },
+    {
+      "instance": "b08",
+      "asset": "red",
+      "u": 0.7780229,
+      "v": 0.48529
+    },
+    {
+      "instance": "b09",
+      "asset": "red",
+      "u": 0.7780229,
+      "v": 0.51471
+    },
+    {
+      "instance": "b10",
+      "asset": "red",
+      "u": 0.7907622,
+      "v": 0.47058
+    },
+    {
+      "instance": "b11",
+      "asset": "red",
+      "u": 0.7907622,
+      "v": 0.5
+    },
+    {
+      "instance": "b12",
+      "asset": "red",
+      "u": 0.7907622,
+      "v": 0.52942
+    },
+    {
+      "instance": "b13",
+      "asset": "red",
+      "u": 0.8035014,
+      "v": 0.45587
+    },
+    {
+      "instance": "b14",
+      "asset": "red",
+      "u": 0.8035014,
+      "v": 0.48529
+    },
+    {
+      "instance": "b15",
+      "asset": "red",
+      "u": 0.8035014,
+      "v": 0.51471
+    },
+    {
+      "instance": "b16",
+      "asset": "red",
+      "u": 0.8035014,
+      "v": 0.54413
+    }
+  ],
+  "pins": []
+}

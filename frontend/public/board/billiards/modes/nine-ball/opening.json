@@ -1,0 +1,73 @@
+{
+  "id": "nine-ball",
+  "variant": "opening",
+  "family": "pool",
+  "table": "pool",
+  "frame": "diamond-9",
+  "guides": [],
+  "kind": "example",
+  "ballDiameterPx": 38.61,
+  "balls": [
+    {
+      "instance": "b00",
+      "asset": "white",
+      "u": 0.19,
+      "v": 0.51
+    },
+    {
+      "instance": "b01",
+      "asset": "pool-01",
+      "u": 0.7110289,
+      "v": 0.5
+    },
+    {
+      "instance": "b02",
+      "asset": "pool-06",
+      "u": 0.7305144,
+      "v": 0.4775
+    },
+    {
+      "instance": "b03",
+      "asset": "pool-04",
+      "u": 0.7305144,
+      "v": 0.5225
+    },
+    {
+      "instance": "b04",
+      "asset": "pool-08",
+      "u": 0.75,
+      "v": 0.455
+    },
+    {
+      "instance": "b05",
+      "asset": "pool-09",
+      "u": 0.75,
+      "v": 0.5
+    },
+    {
+      "instance": "b06",
+      "asset": "pool-03",
+      "u": 0.75,
+      "v": 0.545
+    },
+    {
+      "instance": "b07",
+      "asset": "pool-02",
+      "u": 0.7694856,
+      "v": 0.4775
+    },
+    {
+      "instance": "b08",
+      "asset": "pool-07",
+      "u": 0.7694856,
+      "v": 0.5225
+    },
+    {
+      "instance": "b09",
+      "asset": "pool-05",
+      "u": 0.7889711,
+      "v": 0.5
+    }
+  ],
+  "pins": []
+}

@@ -1,0 +1,33 @@
+{
+  "id": "balkline-47-1",
+  "variant": "opening",
+  "family": "carom",
+  "table": "carom",
+  "frame": null,
+  "guides": [
+    "cadre47"
+  ],
+  "kind": "example",
+  "ballDiameterPx": 37.15986,
+  "balls": [
+    {
+      "instance": "b00",
+      "asset": "carom-white",
+      "u": 0.25,
+      "v": 0.6285211
+    },
+    {
+      "instance": "b01",
+      "asset": "carom-yellow",
+      "u": 0.25,
+      "v": 0.5
+    },
+    {
+      "instance": "b02",
+      "asset": "carom-red",
+      "u": 0.75,
+      "v": 0.5
+    }
+  ],
+  "pins": []
+}

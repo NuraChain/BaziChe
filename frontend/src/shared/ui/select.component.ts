@@ -1,6 +1,7 @@
 import { Portal, createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
+import type { IconName } from '../icons/registry.ts';
 import { boxOf, place, viewportOf } from '../lib/anchor.ts';
 
 export interface SelectOption
@@ -16,11 +17,13 @@ let serial = 0;
 /**
  * How the select is drawn. `plain` follows the app's theme; `night` sits on the dark night screens
  * (the `night` colours in tokens.css), where the theme's surfaces would look out of place. `glass` has
- * no surface of its own and white ink, for a select laid inside a dark `LiquidGlass`.
+ * no surface of its own and white ink, for a select laid inside a dark `LiquidGlass`. `daisy` is drawn
+ * with daisyUI's `night` theme, for the pages built on it; its list opens in a portal, outside the page,
+ * so it names that theme itself.
  */
-export type SelectLook = 'plain' | 'night' | 'glass';
+export type SelectLook = 'plain' | 'night' | 'glass' | 'daisy';
 
-const LOOK: Record<SelectLook, { trigger: string; idle: string; open: string; chevron: string; chevronOpen: string; list: string; option: string; tick: string }> = {
+const LOOK: Record<SelectLook, { trigger: string; idle: string; open: string; chevron: string; chevronOpen: string; list: string; option: string; tick: string; theme?: string }> = {
     plain: {
         trigger: 'rounded-control bg-sunk text-text',
         idle: 'border-line hover:border-line-strong',
@@ -47,6 +50,17 @@ const LOOK: Record<SelectLook, { trigger: string; idle: string; open: string; ch
         option: 'rounded-[0.7rem] text-night-ink data-[active=true]:bg-white/8',
         tick: 'text-night-bright'
     },
+    daisy: {
+        theme: 'night',
+        trigger: 'rounded-field bg-base-100 text-base-content hover:bg-base-200',
+        idle: 'border-base-content/20 hover:border-base-content/40',
+        open: 'border-primary',
+        chevron: 'text-base-content/60',
+        chevronOpen: 'text-primary',
+        list: 'rounded-box border-base-content/10 bg-base-200 text-base-content shadow-xl',
+        option: 'rounded-field text-base-content data-[active=true]:bg-base-content/10',
+        tick: 'text-primary'
+    },
     glass: {
         trigger: [
             'rounded-full bg-transparent font-medium tracking-tight text-white',
@@ -68,6 +82,11 @@ export default function Select(props: {
     options: readonly SelectOption[];
     hint?: string;
     hideLabel?: boolean;
+    /**
+     * Shows only this icon on the trigger, square, in place of the chosen option's picture and name.
+     * The name is still read out, so a screen reader hears what is chosen.
+     */
+    icon?: IconName;
     disabled?: boolean;
     invalid?: boolean;
     describedBy?: string;
@@ -267,7 +286,8 @@ export default function Select(props: {
                     'aria-haspopup': 'listbox',
                     ref: (element: HTMLButtonElement) => trigger = element,
                     class: () => [
-                        'flex h-11 w-full min-w-0 cursor-pointer items-center gap-2 border px-3 text-start text-ui-md transition-[color,background-color,border-color,box-shadow,filter,scale] duration-150 disabled:cursor-not-allowed disabled:opacity-50',
+                        'flex h-11 min-w-0 cursor-pointer items-center gap-2 border text-start text-ui-md transition-[color,background-color,border-color,box-shadow,filter,scale] duration-150 disabled:cursor-not-allowed disabled:opacity-50',
+                        props.icon === undefined ? 'w-full px-3' : 'w-11 justify-center px-0',
                         look().trigger,
                         open()
                             ? look().open
@@ -283,7 +303,11 @@ export default function Select(props: {
                     onKeydown: onTrigger
                 },
                 Show({
-                    get when() { return chosen()?.image !== undefined; },
+                    get when() { return props.icon !== undefined; },
+                    children: () => Icon({ get name() { return props.icon as IconName; }, size: 24, class: 'shrink-0 stroke-1' })
+                }),
+                Show({
+                    get when() { return props.icon === undefined && chosen()?.image !== undefined; },
                     children: () => h('img',
                         {
                             alt: '',
@@ -296,22 +320,25 @@ export default function Select(props: {
                 }),
                 h('span',
                     {
-                        class: 'min-w-0 flex-1 truncate',
+                        class: () => props.icon === undefined ? 'min-w-0 flex-1 truncate' : 'sr-only',
                         dir: 'auto',
                         id: () => `${ id }-value`,
                         lang: () => chosen()?.lang
                     },
                     () => chosen()?.label ?? ''
                 ),
-                Icon({
-                    name: 'chevron-down',
-                    get size() { return 16; },
-                    get class()
-                    {
-                        return open()
-                            ? `shrink-0 rotate-180 transition-transform duration-150 ${ look().chevronOpen }`
-                            : `shrink-0 transition-transform duration-150 ${ look().chevron }`;
-                    }
+                Show({
+                    get when() { return props.icon === undefined; },
+                    children: () => Icon({
+                        name: 'chevron-down',
+                        get size() { return 16; },
+                        get class()
+                        {
+                            return open()
+                                ? `shrink-0 rotate-180 transition-transform duration-150 ${ look().chevronOpen }`
+                                : `shrink-0 transition-transform duration-150 ${ look().chevron }`;
+                        }
+                    })
                 })
             ),
             Show({
@@ -321,7 +348,7 @@ export default function Select(props: {
             Show({
                 get when() { return open(); },
                 children: () => Portal({
-                    children: () => h('div', { class: 'anchor-root fixed inset-0 z-(--z-anchor) pointer-events-none' },
+                    children: () => h('div', { class: 'anchor-root fixed inset-0 z-(--z-anchor) pointer-events-none', 'data-theme': () => look().theme },
                         h('ul',
                             {
                                 role: 'listbox',

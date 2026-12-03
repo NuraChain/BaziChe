@@ -5,7 +5,7 @@ import { LOCALES, LOCALE_LABEL, useLocale, type Locale } from '../i18n/locale.st
 
 const OPTIONS = LOCALES.map((name) => ({ value: name, label: LOCALE_LABEL[name], lang: name, image: `/flags/${ name }.svg` }));
 
-export default function LanguageSwitch(props: { class?: string; look?: SelectLook })
+export default function LanguageSwitch(props: { class?: string; look?: SelectLook; iconOnly?: boolean })
 {
     return componentScope(() =>
     {
@@ -22,6 +22,7 @@ export default function LanguageSwitch(props: { class?: string; look?: SelectLoo
         return Select({
             get class() { return props.class; },
             get look() { return props.look; },
+            get icon() { return props.iconOnly === true ? 'language' as const : undefined; },
             get label() { return locale.t('locale.label'); },
             hideLabel: true,
             get value() { return locale.locale(); },

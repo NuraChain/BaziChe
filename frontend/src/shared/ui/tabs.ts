@@ -4,6 +4,8 @@ import { dragScroll } from '../lib/drag-scroll.ts';
 import { revealIn, whenResized } from '../lib/reveal.ts';
 import { useDevice } from '../stores/device.store.ts';
 import { useLocale } from '../i18n/locale.store.ts';
+import Icon from '../icons/icon.component.ts';
+import type { IconName } from '../icons/registry.ts';
 import TabCount from './tab-count.ts';
 
 export interface TabItem
@@ -11,6 +13,8 @@ export interface TabItem
     id: string;
     label: string;
     count?: number;
+    /** In the `box` look, the tab is this icon alone, its label read out and shown on hover. */
+    icon?: IconName;
 }
 
 export default function Tabs(props: {
@@ -19,6 +23,11 @@ export default function Tabs(props: {
     label: string;
     onChange: (id: string) => void;
     class?: string;
+    /**
+     * `line`, the app's own, underlines the tab chosen; `box` sets the tabs side by side in a sunken
+     * box, the chosen one raised, for a few ways of doing one thing (the onboarding's sheets).
+     */
+    look?: 'line' | 'box';
 })
 {
     return componentScope(() =>
@@ -27,6 +36,7 @@ export default function Tabs(props: {
         const device = useDevice();
 
         let list: HTMLElement | null = null;
+        const boxed = props.look === 'box';
 
         /**
          * The selected tab is never off screen, whatever the strip has room for.
@@ -91,7 +101,7 @@ export default function Tabs(props: {
             {
                 role: 'tablist',
                 ref: (element: HTMLDivElement) => list = element,
-                class: () => [ 'flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]', props.class ?? '' ].filter(Boolean).join(' '),
+                class: () => [ boxed ? 'flex gap-1 rounded-control bg-sunk p-1' : 'flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]', props.class ?? '' ].filter(Boolean).join(' '),
                 'aria-label': () => props.label
             },
             For({
@@ -102,7 +112,15 @@ export default function Tabs(props: {
                         type: 'button',
                         role: 'tab',
                         'data-tab': () => item().id,
-                        class: () => [
+                        'aria-label': () => boxed && item().icon !== undefined ? item().label : undefined,
+                        title: () => boxed && item().icon !== undefined ? item().label : undefined,
+                        class: () => boxed
+                            ? [
+                                'flex h-11 min-w-0 grow cursor-pointer items-center justify-center gap-2 rounded-[calc(var(--radius-control)-2px)] text-ui-base font-semibold',
+                                'transition-colors duration-150',
+                                props.value === item().id ? 'bg-raised text-text shadow-1' : 'text-muted hover:bg-raised/50 hover:text-text'
+                            ].join(' ')
+                            : [
                             'relative flex h-11 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap px-3 text-ui-base font-semibold',
                             'transition-colors duration-150',
                             props.value === item().id ? 'text-text' : 'text-muted hover:text-text'
@@ -120,9 +138,9 @@ export default function Tabs(props: {
                             }
                         }
                     },
-                    () => item().label,
+                    () => boxed && item().icon !== undefined ? Icon({ name: item().icon!, size: 20 }) : item().label,
                     TabCount({ get count() { return item().count; } }),
-                    h('span',
+                    boxed ? null : h('span',
                         {
                             'aria-hidden': 'true',
                             class: () => [

@@ -16,12 +16,11 @@ let serial = 0;
 
 /**
  * How the select is drawn. `plain` follows the app's theme; `night` sits on the dark night screens
- * (the `night` colours in tokens.css), where the theme's surfaces would look out of place. `glass` has
- * no surface of its own and white ink, for a select laid inside a dark `LiquidGlass`. `daisy` is drawn
- * with daisyUI's `night` theme, for the pages built on it; its list opens in a portal, outside the page,
- * so it names that theme itself.
+ * (the `night` colours in tokens.css), where the theme's surfaces would look out of place. `daisy` is
+ * drawn with daisyUI's `night` theme, for the pages built on it; its list opens in a portal, outside the
+ * page, so it names that theme itself.
  */
-export type SelectLook = 'plain' | 'night' | 'glass' | 'daisy';
+export type SelectLook = 'plain' | 'night' | 'daisy';
 
 const LOOK: Record<SelectLook, { trigger: string; idle: string; open: string; chevron: string; chevronOpen: string; list: string; option: string; tick: string; theme?: string }> = {
     plain: {
@@ -60,19 +59,6 @@ const LOOK: Record<SelectLook, { trigger: string; idle: string; open: string; ch
         list: 'rounded-box border-base-content/10 bg-base-200 text-base-content shadow-xl',
         option: 'rounded-field text-base-content data-[active=true]:bg-base-content/10',
         tick: 'text-primary'
-    },
-    glass: {
-        trigger: [
-            'rounded-full bg-transparent font-medium tracking-tight text-white',
-            'hover:bg-white/[0.08] active:bg-white/[0.12]'
-        ].join(' '),
-        idle: 'border-transparent',
-        open: 'border-transparent bg-white/[0.08]',
-        chevron: 'text-neutral-400',
-        chevronOpen: 'text-white',
-        list: 'rounded-[1.25rem] border-white/10 bg-neutral-900/85 backdrop-blur-xl',
-        option: 'rounded-full text-white data-[active=true]:bg-white/[0.08]',
-        tick: 'text-white'
     }
 };
 

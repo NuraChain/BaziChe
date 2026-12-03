@@ -27,7 +27,7 @@ export const site = {
     'onboarding.namePlaceholder': 'Alex, Zoe',
     'onboarding.nameHint': 'You can change it later',
     'onboarding.nameShort': 'Use at least 3 characters.',
-    'onboarding.start': 'Start',
+    'onboarding.start': 'Start playing',
     'onboarding.load': 'I already have an account',
     'onboarding.failed': "Couldn't start. Check your connection and try again.",
 

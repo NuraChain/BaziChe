@@ -30,7 +30,7 @@ export const site: Pick<Dictionary, keyof typeof reference> = {
     'onboarding.namePlaceholder': 'Alex、Zoe',
     'onboarding.nameHint': '之后可以更改',
     'onboarding.nameShort': '至少输入 3 个字符。',
-    'onboarding.start': '开始',
+    'onboarding.start': '开始游戏',
     'onboarding.load': '我已有账号',
     'onboarding.failed': '无法开始。请检查网络连接后重试。',
 

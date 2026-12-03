@@ -30,7 +30,7 @@ export const site: Pick<Dictionary, keyof typeof reference> = {
     'onboarding.namePlaceholder': 'Alex, Zoe',
     'onboarding.nameHint': 'Daha sonra değiştirebilirsin',
     'onboarding.nameShort': 'En az 3 karakter kullan.',
-    'onboarding.start': 'Başla',
+    'onboarding.start': 'Oynamaya başla',
     'onboarding.load': 'Zaten hesabım var',
     'onboarding.failed': 'Başlatılamadı. Bağlantını kontrol edip tekrar dene.',
 

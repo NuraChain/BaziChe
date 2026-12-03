@@ -1,5 +1,19 @@
 @import 'tailwindcss';
 
+/*
+ * daisyUI, for the pages that ask for it with data-theme="night" (the onboarding). Only that theme is
+ * built and it is no page's default, so the app's own dark and light themes, its colours and its
+ * scrollbar stay as they are. Every daisyUI class carries the `daisy-` prefix, because `label`,
+ * `tooltip` and `input` already mean something here.
+ */
+@plugin 'daisyui'
+{
+    themes: night;
+    prefix: daisy-;
+    exclude: rootcolor, rootscrollgutter, rootscrolllock, scrollbar;
+    logs: false;
+}
+
 @import '@fontsource-variable/inter';
 
 @import '@fontsource-variable/vazirmatn';

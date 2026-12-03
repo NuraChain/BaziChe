@@ -1,0 +1,64 @@
+{
+  "id": "five-pins",
+  "variant": "opening",
+  "family": "carom",
+  "table": "carom",
+  "frame": null,
+  "guides": [
+    "five-pins"
+  ],
+  "kind": "example",
+  "ballDiameterPx": 37.15986,
+  "balls": [
+    {
+      "instance": "b00",
+      "asset": "carom-white",
+      "u": 0.22,
+      "v": 0.61
+    },
+    {
+      "instance": "b01",
+      "asset": "carom-yellow",
+      "u": 0.9647887,
+      "v": 0.5
+    },
+    {
+      "instance": "b02",
+      "asset": "carom-red",
+      "u": 0.75,
+      "v": 0.5
+    }
+  ],
+  "pins": [
+    {
+      "instance": "p0",
+      "asset": "pin-red",
+      "u": 0.5,
+      "v": 0.5
+    },
+    {
+      "instance": "p1",
+      "asset": "pin-white",
+      "u": 0.4767606,
+      "v": 0.5
+    },
+    {
+      "instance": "p2",
+      "asset": "pin-white",
+      "u": 0.5232394,
+      "v": 0.5
+    },
+    {
+      "instance": "p3",
+      "asset": "pin-white",
+      "u": 0.5,
+      "v": 0.4535211
+    },
+    {
+      "instance": "p4",
+      "asset": "pin-white",
+      "u": 0.5,
+      "v": 0.5464789
+    }
+  ]
+}

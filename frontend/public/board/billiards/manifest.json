@@ -1,0 +1,2266 @@
+{
+  "pack": "Baziche Billiards",
+  "version": "1.0.0",
+  "publicBase": "/board/billiards/",
+  "coordinates": {
+    "unit": "continuous pixels, origin top left",
+    "orientation": "head end on the left in landscape and at the top in portrait",
+    "wide": {
+      "width": 1920,
+      "height": 1080,
+      "playingRect": [
+        102,
+        111,
+        1716,
+        858
+      ]
+    },
+    "phone": {
+      "width": 1080,
+      "height": 1920,
+      "playingRect": [
+        111,
+        102,
+        858,
+        1716
+      ]
+    },
+    "openingPositions": "u and v in [0,1], measured from the top left of the landscape playing rectangle",
+    "toWide": "x = 102 + 1716*u; y = 111 + 858*v",
+    "wideToPhoneClockwise": "xPhone = 1080-y; yPhone = x",
+    "glTF": "metres, +Y up, cloth top at Y=0, +X points toward foot, +Z toward the landscape bottom rail",
+    "to3d": "x = (u-.5)*playingLengthM; z = (v-.5)*playingWidthM; y = ballDiameterMm/2000"
+  },
+  "tableProfiles": {
+    "pool": {
+      "playingLengthM": 2.54,
+      "playingWidthM": 1.27,
+      "ballDiameterMm": 57.15,
+      "ballDiameterWidePx": 38.61,
+      "pockets": [
+        {
+          "id": "head-top",
+          "centerWide": [
+            94.62,
+            103.62
+          ],
+          "centerPhone": [
+            976.38,
+            94.62
+          ],
+          "artWellRadiusPx": 41
+        },
+        {
+          "id": "side-top",
+          "centerWide": [
+            960.0,
+            90.5
+          ],
+          "centerPhone": [
+            989.5,
+            960.0
+          ],
+          "artWellRadiusPx": 41
+        },
+        {
+          "id": "foot-top",
+          "centerWide": [
+            1825.38,
+            103.62
+          ],
+          "centerPhone": [
+            976.38,
+            1825.38
+          ],
+          "artWellRadiusPx": 41
+        },
+        {
+          "id": "foot-bottom",
+          "centerWide": [
+            1825.38,
+            976.38
+          ],
+          "centerPhone": [
+            103.62,
+            1825.38
+          ],
+          "artWellRadiusPx": 41
+        },
+        {
+          "id": "side-bottom",
+          "centerWide": [
+            960.0,
+            989.5
+          ],
+          "centerPhone": [
+            90.5,
+            960.0
+          ],
+          "artWellRadiusPx": 41
+        },
+        {
+          "id": "head-bottom",
+          "centerWide": [
+            94.62,
+            976.38
+          ],
+          "centerPhone": [
+            103.62,
+            94.62
+          ],
+          "artWellRadiusPx": 41
+        }
+      ],
+      "cushionNosesWide": [
+        [
+          [
+            154.0,
+            111.0
+          ],
+          [
+            912.0,
+            111.0
+          ]
+        ],
+        [
+          [
+            1008.0,
+            111.0
+          ],
+          [
+            1766.0,
+            111.0
+          ]
+        ],
+        [
+          [
+            1766.0,
+            969.0
+          ],
+          [
+            1008.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            912.0,
+            969.0
+          ],
+          [
+            154.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            102.0,
+            163.0
+          ],
+          [
+            102.0,
+            917.0
+          ]
+        ],
+        [
+          [
+            1818.0,
+            917.0
+          ],
+          [
+            1818.0,
+            163.0
+          ]
+        ]
+      ],
+      "clothMarksWide": [
+        [
+          1389.0,
+          540.0
+        ],
+        [
+          531.0,
+          540.0
+        ]
+      ]
+    },
+    "blackball": {
+      "playingLengthM": 1.829,
+      "playingWidthM": 0.9145,
+      "ballDiameterMm": 50.8,
+      "ballDiameterWidePx": 47.66145,
+      "pockets": [
+        {
+          "id": "head-top",
+          "centerWide": [
+            94.26,
+            103.26
+          ],
+          "centerPhone": [
+            976.74,
+            94.26
+          ],
+          "artWellRadiusPx": 43
+        },
+        {
+          "id": "side-top",
+          "centerWide": [
+            960.0,
+            89.5
+          ],
+          "centerPhone": [
+            990.5,
+            960.0
+          ],
+          "artWellRadiusPx": 43
+        },
+        {
+          "id": "foot-top",
+          "centerWide": [
+            1825.74,
+            103.26
+          ],
+          "centerPhone": [
+            976.74,
+            1825.74
+          ],
+          "artWellRadiusPx": 43
+        },
+        {
+          "id": "foot-bottom",
+          "centerWide": [
+            1825.74,
+            976.74
+          ],
+          "centerPhone": [
+            103.26,
+            1825.74
+          ],
+          "artWellRadiusPx": 43
+        },
+        {
+          "id": "side-bottom",
+          "centerWide": [
+            960.0,
+            990.5
+          ],
+          "centerPhone": [
+            89.5,
+            960.0
+          ],
+          "artWellRadiusPx": 43
+        },
+        {
+          "id": "head-bottom",
+          "centerWide": [
+            94.26,
+            976.74
+          ],
+          "centerPhone": [
+            103.26,
+            94.26
+          ],
+          "artWellRadiusPx": 43
+        }
+      ],
+      "cushionNosesWide": [
+        [
+          [
+            158.0,
+            111.0
+          ],
+          [
+            909.0,
+            111.0
+          ]
+        ],
+        [
+          [
+            1011.0,
+            111.0
+          ],
+          [
+            1762.0,
+            111.0
+          ]
+        ],
+        [
+          [
+            1762.0,
+            969.0
+          ],
+          [
+            1011.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            909.0,
+            969.0
+          ],
+          [
+            158.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            102.0,
+            167.0
+          ],
+          [
+            102.0,
+            913.0
+          ]
+        ],
+        [
+          [
+            1818.0,
+            913.0
+          ],
+          [
+            1818.0,
+            167.0
+          ]
+        ]
+      ],
+      "clothMarksWide": [
+        [
+          1389.0,
+          540.0
+        ]
+      ]
+    },
+    "heyball": {
+      "playingLengthM": 2.54,
+      "playingWidthM": 1.27,
+      "ballDiameterMm": 57.15,
+      "ballDiameterWidePx": 38.61,
+      "pockets": [
+        {
+          "id": "head-top",
+          "centerWide": [
+            95.7,
+            104.7
+          ],
+          "centerPhone": [
+            975.3,
+            95.7
+          ],
+          "artWellRadiusPx": 35
+        },
+        {
+          "id": "side-top",
+          "centerWide": [
+            960.0,
+            93.5
+          ],
+          "centerPhone": [
+            986.5,
+            960.0
+          ],
+          "artWellRadiusPx": 35
+        },
+        {
+          "id": "foot-top",
+          "centerWide": [
+            1824.3,
+            104.7
+          ],
+          "centerPhone": [
+            975.3,
+            1824.3
+          ],
+          "artWellRadiusPx": 35
+        },
+        {
+          "id": "foot-bottom",
+          "centerWide": [
+            1824.3,
+            975.3
+          ],
+          "centerPhone": [
+            104.7,
+            1824.3
+          ],
+          "artWellRadiusPx": 35
+        },
+        {
+          "id": "side-bottom",
+          "centerWide": [
+            960.0,
+            986.5
+          ],
+          "centerPhone": [
+            93.5,
+            960.0
+          ],
+          "artWellRadiusPx": 35
+        },
+        {
+          "id": "head-bottom",
+          "centerWide": [
+            95.7,
+            975.3
+          ],
+          "centerPhone": [
+            104.7,
+            95.7
+          ],
+          "artWellRadiusPx": 35
+        }
+      ],
+      "cushionNosesWide": [
+        [
+          [
+            146.0,
+            111.0
+          ],
+          [
+            919.0,
+            111.0
+          ]
+        ],
+        [
+          [
+            1001.0,
+            111.0
+          ],
+          [
+            1774.0,
+            111.0
+          ]
+        ],
+        [
+          [
+            1774.0,
+            969.0
+          ],
+          [
+            1001.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            919.0,
+            969.0
+          ],
+          [
+            146.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            102.0,
+            155.0
+          ],
+          [
+            102.0,
+            925.0
+          ]
+        ],
+        [
+          [
+            1818.0,
+            925.0
+          ],
+          [
+            1818.0,
+            155.0
+          ]
+        ]
+      ],
+      "clothMarksWide": [
+        [
+          1389.0,
+          540.0
+        ],
+        [
+          531.0,
+          540.0
+        ]
+      ]
+    },
+    "snooker": {
+      "playingLengthM": 3.569,
+      "playingWidthM": 1.7845,
+      "ballDiameterMm": 52.5,
+      "ballDiameterWidePx": 25.24236,
+      "pockets": [
+        {
+          "id": "head-top",
+          "centerWide": [
+            96.78,
+            105.78
+          ],
+          "centerPhone": [
+            974.22,
+            96.78
+          ],
+          "artWellRadiusPx": 29
+        },
+        {
+          "id": "side-top",
+          "centerWide": [
+            960.0,
+            96.5
+          ],
+          "centerPhone": [
+            983.5,
+            960.0
+          ],
+          "artWellRadiusPx": 29
+        },
+        {
+          "id": "foot-top",
+          "centerWide": [
+            1823.22,
+            105.78
+          ],
+          "centerPhone": [
+            974.22,
+            1823.22
+          ],
+          "artWellRadiusPx": 29
+        },
+        {
+          "id": "foot-bottom",
+          "centerWide": [
+            1823.22,
+            974.22
+          ],
+          "centerPhone": [
+            105.78,
+            1823.22
+          ],
+          "artWellRadiusPx": 29
+        },
+        {
+          "id": "side-bottom",
+          "centerWide": [
+            960.0,
+            983.5
+          ],
+          "centerPhone": [
+            96.5,
+            960.0
+          ],
+          "artWellRadiusPx": 29
+        },
+        {
+          "id": "head-bottom",
+          "centerWide": [
+            96.78,
+            974.22
+          ],
+          "centerPhone": [
+            105.78,
+            96.78
+          ],
+          "artWellRadiusPx": 29
+        }
+      ],
+      "cushionNosesWide": [
+        [
+          [
+            139.0,
+            111.0
+          ],
+          [
+            926.0,
+            111.0
+          ]
+        ],
+        [
+          [
+            994.0,
+            111.0
+          ],
+          [
+            1781.0,
+            111.0
+          ]
+        ],
+        [
+          [
+            1781.0,
+            969.0
+          ],
+          [
+            994.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            926.0,
+            969.0
+          ],
+          [
+            139.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            102.0,
+            148.0
+          ],
+          [
+            102.0,
+            932.0
+          ]
+        ],
+        [
+          [
+            1818.0,
+            932.0
+          ],
+          [
+            1818.0,
+            148.0
+          ]
+        ]
+      ],
+      "clothMarksWide": [
+        [
+          456.355,
+          399.604
+        ],
+        [
+          456.355,
+          540.0
+        ],
+        [
+          456.355,
+          680.396
+        ],
+        [
+          960.0,
+          540.0
+        ],
+        [
+          1389.0,
+          540.0
+        ],
+        [
+          1662.219,
+          540.0
+        ]
+      ]
+    },
+    "carom": {
+      "playingLengthM": 2.84,
+      "playingWidthM": 1.42,
+      "ballDiameterMm": 61.5,
+      "ballDiameterWidePx": 37.15986,
+      "pockets": [],
+      "cushionNosesWide": [
+        [
+          [
+            102.0,
+            111.0
+          ],
+          [
+            1818.0,
+            111.0
+          ]
+        ],
+        [
+          [
+            1818.0,
+            111.0
+          ],
+          [
+            1818.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            1818.0,
+            969.0
+          ],
+          [
+            102.0,
+            969.0
+          ]
+        ],
+        [
+          [
+            102.0,
+            969.0
+          ],
+          [
+            102.0,
+            111.0
+          ]
+        ]
+      ],
+      "clothMarksWide": [
+        [
+          531.0,
+          540.0
+        ],
+        [
+          531.0,
+          429.729
+        ],
+        [
+          531.0,
+          650.271
+        ],
+        [
+          960.0,
+          540.0
+        ],
+        [
+          1389.0,
+          540.0
+        ]
+      ]
+    }
+  },
+  "ballAtlas": {
+    "width": 1280,
+    "height": 640,
+    "columns": 8,
+    "rows": 4,
+    "cellWidth": 160,
+    "cellHeight": 160,
+    "discDiameterInCellPx": 145.6,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "emptyCells": 6,
+    "labelOrientation": "upright in screen space",
+    "mapProjection": "1024x512 equirectangular; north v=0; front meridian u=.5; glTF +Z faces its front number"
+  },
+  "ballDesigns": {
+    "pool-01": {
+      "kind": "solid",
+      "color": "#e5ae18",
+      "number": 1,
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "modelNode": "pool-01",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-02": {
+      "kind": "solid",
+      "color": "#114ba1",
+      "number": 2,
+      "rect": [
+        160,
+        0,
+        160,
+        160
+      ],
+      "modelNode": "pool-02",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-03": {
+      "kind": "solid",
+      "color": "#bd2936",
+      "number": 3,
+      "rect": [
+        320,
+        0,
+        160,
+        160
+      ],
+      "modelNode": "pool-03",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-04": {
+      "kind": "solid",
+      "color": "#61348c",
+      "number": 4,
+      "rect": [
+        480,
+        0,
+        160,
+        160
+      ],
+      "modelNode": "pool-04",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-05": {
+      "kind": "solid",
+      "color": "#ec762b",
+      "number": 5,
+      "rect": [
+        640,
+        0,
+        160,
+        160
+      ],
+      "modelNode": "pool-05",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-06": {
+      "kind": "solid",
+      "color": "#116d54",
+      "number": 6,
+      "rect": [
+        800,
+        0,
+        160,
+        160
+      ],
+      "modelNode": "pool-06",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-07": {
+      "kind": "solid",
+      "color": "#742b31",
+      "number": 7,
+      "rect": [
+        960,
+        0,
+        160,
+        160
+      ],
+      "modelNode": "pool-07",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-08": {
+      "kind": "solid",
+      "color": "#1a202b",
+      "number": 8,
+      "rect": [
+        1120,
+        0,
+        160,
+        160
+      ],
+      "modelNode": "pool-08",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-09": {
+      "kind": "stripe",
+      "color": "#e5ae18",
+      "number": 9,
+      "rect": [
+        0,
+        160,
+        160,
+        160
+      ],
+      "modelNode": "pool-09",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-10": {
+      "kind": "stripe",
+      "color": "#114ba1",
+      "number": 10,
+      "rect": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "modelNode": "pool-10",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-11": {
+      "kind": "stripe",
+      "color": "#bd2936",
+      "number": 11,
+      "rect": [
+        320,
+        160,
+        160,
+        160
+      ],
+      "modelNode": "pool-11",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-12": {
+      "kind": "stripe",
+      "color": "#61348c",
+      "number": 12,
+      "rect": [
+        480,
+        160,
+        160,
+        160
+      ],
+      "modelNode": "pool-12",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-13": {
+      "kind": "stripe",
+      "color": "#ec762b",
+      "number": 13,
+      "rect": [
+        640,
+        160,
+        160,
+        160
+      ],
+      "modelNode": "pool-13",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-14": {
+      "kind": "stripe",
+      "color": "#116d54",
+      "number": 14,
+      "rect": [
+        800,
+        160,
+        160,
+        160
+      ],
+      "modelNode": "pool-14",
+      "catalogueDiameterM": 0.05715
+    },
+    "pool-15": {
+      "kind": "stripe",
+      "color": "#742b31",
+      "number": 15,
+      "rect": [
+        960,
+        160,
+        160,
+        160
+      ],
+      "modelNode": "pool-15",
+      "catalogueDiameterM": 0.05715
+    },
+    "white": {
+      "kind": "plain",
+      "color": "#f6f2de",
+      "number": null,
+      "rect": [
+        1120,
+        160,
+        160,
+        160
+      ],
+      "modelNode": "white",
+      "catalogueDiameterM": 0.05715
+    },
+    "yellow": {
+      "kind": "plain",
+      "color": "#e8b323",
+      "number": null,
+      "rect": [
+        0,
+        320,
+        160,
+        160
+      ],
+      "modelNode": "yellow",
+      "catalogueDiameterM": 0.05715
+    },
+    "red": {
+      "kind": "plain",
+      "color": "#bb263b",
+      "number": null,
+      "rect": [
+        160,
+        320,
+        160,
+        160
+      ],
+      "modelNode": "red",
+      "catalogueDiameterM": 0.05715
+    },
+    "green": {
+      "kind": "plain",
+      "color": "#176b50",
+      "number": null,
+      "rect": [
+        320,
+        320,
+        160,
+        160
+      ],
+      "modelNode": "green",
+      "catalogueDiameterM": 0.05715
+    },
+    "brown": {
+      "kind": "plain",
+      "color": "#875134",
+      "number": null,
+      "rect": [
+        480,
+        320,
+        160,
+        160
+      ],
+      "modelNode": "brown",
+      "catalogueDiameterM": 0.05715
+    },
+    "blue": {
+      "kind": "plain",
+      "color": "#1c60ae",
+      "number": null,
+      "rect": [
+        640,
+        320,
+        160,
+        160
+      ],
+      "modelNode": "blue",
+      "catalogueDiameterM": 0.05715
+    },
+    "pink": {
+      "kind": "plain",
+      "color": "#de7896",
+      "number": null,
+      "rect": [
+        800,
+        320,
+        160,
+        160
+      ],
+      "modelNode": "pink",
+      "catalogueDiameterM": 0.05715
+    },
+    "black": {
+      "kind": "plain",
+      "color": "#20212c",
+      "number": null,
+      "rect": [
+        960,
+        320,
+        160,
+        160
+      ],
+      "modelNode": "black",
+      "catalogueDiameterM": 0.05715
+    },
+    "carom-white": {
+      "kind": "spot",
+      "color": "#f6f2de",
+      "number": null,
+      "rect": [
+        1120,
+        320,
+        160,
+        160
+      ],
+      "modelNode": "carom-white",
+      "catalogueDiameterM": 0.05715
+    },
+    "carom-yellow": {
+      "kind": "spot",
+      "color": "#e8b323",
+      "number": null,
+      "rect": [
+        0,
+        480,
+        160,
+        160
+      ],
+      "modelNode": "carom-yellow",
+      "catalogueDiameterM": 0.05715
+    },
+    "carom-red": {
+      "kind": "carom-object",
+      "color": "#bb263b",
+      "number": null,
+      "rect": [
+        160,
+        480,
+        160,
+        160
+      ],
+      "modelNode": "carom-red",
+      "catalogueDiameterM": 0.05715
+    }
+  },
+  "rackFrames": {
+    "triangle-15": {
+      "width": 320,
+      "height": 256,
+      "apexBallPivotPx": [
+        90.63074,
+        128.0
+      ],
+      "referenceBallDiameterPx": 40,
+      "modelNode": "triangle-15",
+      "modelReferenceDiameterM": 0.05715
+    },
+    "triangle-10": {
+      "width": 320,
+      "height": 256,
+      "apexBallPivotPx": [
+        107.95125,
+        128.0
+      ],
+      "referenceBallDiameterPx": 40,
+      "modelNode": "triangle-10",
+      "modelReferenceDiameterM": 0.05715
+    },
+    "triangle-6": {
+      "width": 320,
+      "height": 256,
+      "apexBallPivotPx": [
+        125.27176,
+        128.0
+      ],
+      "referenceBallDiameterPx": 40,
+      "modelNode": "triangle-6",
+      "modelReferenceDiameterM": 0.05715
+    },
+    "diamond-9": {
+      "width": 320,
+      "height": 256,
+      "apexBallPivotPx": [
+        90.71797,
+        128.0
+      ],
+      "referenceBallDiameterPx": 40,
+      "modelNode": "diamond-9",
+      "modelReferenceDiameterM": 0.05715
+    }
+  },
+  "cues": {
+    "pool": {
+      "lengthM": 1.47,
+      "tipDiameterMm": 12.7,
+      "spriteSize": [
+        1024,
+        64
+      ],
+      "tipAnchorPx": [
+        11,
+        32
+      ],
+      "directionFromTip": "positive x"
+    },
+    "break": {
+      "lengthM": 1.47,
+      "tipDiameterMm": 13.3,
+      "spriteSize": [
+        1024,
+        64
+      ],
+      "tipAnchorPx": [
+        11,
+        32
+      ],
+      "directionFromTip": "positive x"
+    },
+    "snooker": {
+      "lengthM": 1.45,
+      "tipDiameterMm": 9.6,
+      "spriteSize": [
+        1024,
+        64
+      ],
+      "tipAnchorPx": [
+        11,
+        32
+      ],
+      "directionFromTip": "positive x"
+    },
+    "carom": {
+      "lengthM": 1.4,
+      "tipDiameterMm": 11.2,
+      "spriteSize": [
+        1024,
+        64
+      ],
+      "tipAnchorPx": [
+        11,
+        32
+      ],
+      "directionFromTip": "positive x"
+    }
+  },
+  "themes": {
+    "club": {
+      "nameFa": "باشگاه",
+      "edition": "free",
+      "start": {
+        "wide": {
+          "src": "/board/billiards/club/start-wide.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        "phone": {
+          "src": "/board/billiards/club/start-phone.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        "equipment": {
+          "src": "/board/billiards/club/start-equipment.webp",
+          "width": 991,
+          "height": 440
+        }
+      },
+      "tables": {
+        "pool": {
+          "wide": "/board/billiards/club/tables/pool-wide.webp",
+          "phone": "/board/billiards/club/tables/pool-phone.webp"
+        },
+        "blackball": {
+          "wide": "/board/billiards/club/tables/blackball-wide.webp",
+          "phone": "/board/billiards/club/tables/blackball-phone.webp"
+        },
+        "heyball": {
+          "wide": "/board/billiards/club/tables/heyball-wide.webp",
+          "phone": "/board/billiards/club/tables/heyball-phone.webp"
+        },
+        "snooker": {
+          "wide": "/board/billiards/club/tables/snooker-wide.webp",
+          "phone": "/board/billiards/club/tables/snooker-phone.webp"
+        },
+        "carom": {
+          "wide": "/board/billiards/club/tables/carom-wide.webp",
+          "phone": "/board/billiards/club/tables/carom-phone.webp"
+        }
+      },
+      "sprites": {
+        "pool-01": "/board/billiards/club/balls/pool-01.png",
+        "pool-02": "/board/billiards/club/balls/pool-02.png",
+        "pool-03": "/board/billiards/club/balls/pool-03.png",
+        "pool-04": "/board/billiards/club/balls/pool-04.png",
+        "pool-05": "/board/billiards/club/balls/pool-05.png",
+        "pool-06": "/board/billiards/club/balls/pool-06.png",
+        "pool-07": "/board/billiards/club/balls/pool-07.png",
+        "pool-08": "/board/billiards/club/balls/pool-08.png",
+        "pool-09": "/board/billiards/club/balls/pool-09.png",
+        "pool-10": "/board/billiards/club/balls/pool-10.png",
+        "pool-11": "/board/billiards/club/balls/pool-11.png",
+        "pool-12": "/board/billiards/club/balls/pool-12.png",
+        "pool-13": "/board/billiards/club/balls/pool-13.png",
+        "pool-14": "/board/billiards/club/balls/pool-14.png",
+        "pool-15": "/board/billiards/club/balls/pool-15.png",
+        "white": "/board/billiards/club/balls/white.png",
+        "yellow": "/board/billiards/club/balls/yellow.png",
+        "red": "/board/billiards/club/balls/red.png",
+        "green": "/board/billiards/club/balls/green.png",
+        "brown": "/board/billiards/club/balls/brown.png",
+        "blue": "/board/billiards/club/balls/blue.png",
+        "pink": "/board/billiards/club/balls/pink.png",
+        "black": "/board/billiards/club/balls/black.png",
+        "carom-white": "/board/billiards/club/balls/carom-white.png",
+        "carom-yellow": "/board/billiards/club/balls/carom-yellow.png",
+        "carom-red": "/board/billiards/club/balls/carom-red.png"
+      },
+      "atlas": "/board/billiards/club/balls-atlas.png",
+      "sphereMaps": {
+        "pool-01": "/board/billiards/club/maps/pool-01.png",
+        "pool-02": "/board/billiards/club/maps/pool-02.png",
+        "pool-03": "/board/billiards/club/maps/pool-03.png",
+        "pool-04": "/board/billiards/club/maps/pool-04.png",
+        "pool-05": "/board/billiards/club/maps/pool-05.png",
+        "pool-06": "/board/billiards/club/maps/pool-06.png",
+        "pool-07": "/board/billiards/club/maps/pool-07.png",
+        "pool-08": "/board/billiards/club/maps/pool-08.png",
+        "pool-09": "/board/billiards/club/maps/pool-09.png",
+        "pool-10": "/board/billiards/club/maps/pool-10.png",
+        "pool-11": "/board/billiards/club/maps/pool-11.png",
+        "pool-12": "/board/billiards/club/maps/pool-12.png",
+        "pool-13": "/board/billiards/club/maps/pool-13.png",
+        "pool-14": "/board/billiards/club/maps/pool-14.png",
+        "pool-15": "/board/billiards/club/maps/pool-15.png",
+        "white": "/board/billiards/club/maps/white.png",
+        "yellow": "/board/billiards/club/maps/yellow.png",
+        "red": "/board/billiards/club/maps/red.png",
+        "green": "/board/billiards/club/maps/green.png",
+        "brown": "/board/billiards/club/maps/brown.png",
+        "blue": "/board/billiards/club/maps/blue.png",
+        "pink": "/board/billiards/club/maps/pink.png",
+        "black": "/board/billiards/club/maps/black.png",
+        "carom-white": "/board/billiards/club/maps/carom-white.png",
+        "carom-yellow": "/board/billiards/club/maps/carom-yellow.png",
+        "carom-red": "/board/billiards/club/maps/carom-red.png"
+      },
+      "equipment": {
+        "chalk": "/board/billiards/club/equipment/chalk.svg",
+        "cross-rest": "/board/billiards/club/equipment/cross-rest.svg",
+        "cue-break": "/board/billiards/club/equipment/cue-break.svg",
+        "cue-carom": "/board/billiards/club/equipment/cue-carom.svg",
+        "cue-pool": "/board/billiards/club/equipment/cue-pool.svg",
+        "cue-snooker": "/board/billiards/club/equipment/cue-snooker.svg",
+        "diamond-9": "/board/billiards/club/equipment/diamond-9.svg",
+        "triangle-10": "/board/billiards/club/equipment/triangle-10.svg",
+        "triangle-15": "/board/billiards/club/equipment/triangle-15.svg",
+        "triangle-6": "/board/billiards/club/equipment/triangle-6.svg"
+      },
+      "models": {
+        "accessories": "/board/billiards/club/models/accessories.glb",
+        "ball-set": "/board/billiards/club/models/ball-set.glb",
+        "cue-break": "/board/billiards/club/models/cue-break.glb",
+        "cue-carom": "/board/billiards/club/models/cue-carom.glb",
+        "cue-pool": "/board/billiards/club/models/cue-pool.glb",
+        "cue-snooker": "/board/billiards/club/models/cue-snooker.glb",
+        "table-blackball": "/board/billiards/club/models/table-blackball.glb",
+        "table-carom": "/board/billiards/club/models/table-carom.glb",
+        "table-heyball": "/board/billiards/club/models/table-heyball.glb",
+        "table-pool": "/board/billiards/club/models/table-pool.glb",
+        "table-snooker": "/board/billiards/club/models/table-snooker.glb"
+      },
+      "previews": {
+        "eight-ball": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/eight-ball-wide.webp",
+            "phone": "/board/billiards/club/previews/eight-ball-phone.webp"
+          }
+        },
+        "nine-ball": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/nine-ball-wide.webp",
+            "phone": "/board/billiards/club/previews/nine-ball-phone.webp"
+          }
+        },
+        "ten-ball": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/ten-ball-wide.webp",
+            "phone": "/board/billiards/club/previews/ten-ball-phone.webp"
+          }
+        },
+        "straight-pool": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/straight-pool-wide.webp",
+            "phone": "/board/billiards/club/previews/straight-pool-phone.webp"
+          },
+          "continuation-14": {
+            "wide": "/board/billiards/club/previews/straight-pool-continuation-14-wide.webp",
+            "phone": "/board/billiards/club/previews/straight-pool-continuation-14-phone.webp"
+          }
+        },
+        "one-pocket": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/one-pocket-wide.webp",
+            "phone": "/board/billiards/club/previews/one-pocket-phone.webp"
+          }
+        },
+        "bank-pool": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/bank-pool-wide.webp",
+            "phone": "/board/billiards/club/previews/bank-pool-phone.webp"
+          },
+          "full-rack": {
+            "wide": "/board/billiards/club/previews/bank-pool-full-rack-wide.webp",
+            "phone": "/board/billiards/club/previews/bank-pool-full-rack-phone.webp"
+          }
+        },
+        "rotation": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/rotation-wide.webp",
+            "phone": "/board/billiards/club/previews/rotation-phone.webp"
+          }
+        },
+        "cutthroat": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/cutthroat-wide.webp",
+            "phone": "/board/billiards/club/previews/cutthroat-phone.webp"
+          }
+        },
+        "blackball": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/blackball-wide.webp",
+            "phone": "/board/billiards/club/previews/blackball-phone.webp"
+          }
+        },
+        "heyball": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/heyball-wide.webp",
+            "phone": "/board/billiards/club/previews/heyball-phone.webp"
+          }
+        },
+        "snooker-15": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/snooker-15-wide.webp",
+            "phone": "/board/billiards/club/previews/snooker-15-phone.webp"
+          }
+        },
+        "snooker-6": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/snooker-6-wide.webp",
+            "phone": "/board/billiards/club/previews/snooker-6-phone.webp"
+          }
+        },
+        "snooker-10": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/snooker-10-wide.webp",
+            "phone": "/board/billiards/club/previews/snooker-10-phone.webp"
+          }
+        },
+        "snooker-shoot-out": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/snooker-shoot-out-wide.webp",
+            "phone": "/board/billiards/club/previews/snooker-shoot-out-phone.webp"
+          }
+        },
+        "straight-rail": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/straight-rail-wide.webp",
+            "phone": "/board/billiards/club/previews/straight-rail-phone.webp"
+          }
+        },
+        "one-cushion": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/one-cushion-wide.webp",
+            "phone": "/board/billiards/club/previews/one-cushion-phone.webp"
+          }
+        },
+        "three-cushion": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/three-cushion-wide.webp",
+            "phone": "/board/billiards/club/previews/three-cushion-phone.webp"
+          }
+        },
+        "balkline-47-1": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/balkline-47-1-wide.webp",
+            "phone": "/board/billiards/club/previews/balkline-47-1-phone.webp"
+          }
+        },
+        "balkline-47-2": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/balkline-47-2-wide.webp",
+            "phone": "/board/billiards/club/previews/balkline-47-2-phone.webp"
+          }
+        },
+        "balkline-71-2": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/balkline-71-2-wide.webp",
+            "phone": "/board/billiards/club/previews/balkline-71-2-phone.webp"
+          }
+        },
+        "five-pins": {
+          "opening": {
+            "wide": "/board/billiards/club/previews/five-pins-wide.webp",
+            "phone": "/board/billiards/club/previews/five-pins-phone.webp"
+          }
+        }
+      }
+    },
+    "zarrin": {
+      "nameFa": "زرین",
+      "edition": "premium",
+      "start": {
+        "wide": {
+          "src": "/board/billiards/zarrin/start-wide.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        "phone": {
+          "src": "/board/billiards/zarrin/start-phone.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        "equipment": {
+          "src": "/board/billiards/zarrin/start-equipment.webp",
+          "width": 991,
+          "height": 440
+        }
+      },
+      "tables": {
+        "pool": {
+          "wide": "/board/billiards/zarrin/tables/pool-wide.webp",
+          "phone": "/board/billiards/zarrin/tables/pool-phone.webp"
+        },
+        "blackball": {
+          "wide": "/board/billiards/zarrin/tables/blackball-wide.webp",
+          "phone": "/board/billiards/zarrin/tables/blackball-phone.webp"
+        },
+        "heyball": {
+          "wide": "/board/billiards/zarrin/tables/heyball-wide.webp",
+          "phone": "/board/billiards/zarrin/tables/heyball-phone.webp"
+        },
+        "snooker": {
+          "wide": "/board/billiards/zarrin/tables/snooker-wide.webp",
+          "phone": "/board/billiards/zarrin/tables/snooker-phone.webp"
+        },
+        "carom": {
+          "wide": "/board/billiards/zarrin/tables/carom-wide.webp",
+          "phone": "/board/billiards/zarrin/tables/carom-phone.webp"
+        }
+      },
+      "sprites": {
+        "pool-01": "/board/billiards/zarrin/balls/pool-01.png",
+        "pool-02": "/board/billiards/zarrin/balls/pool-02.png",
+        "pool-03": "/board/billiards/zarrin/balls/pool-03.png",
+        "pool-04": "/board/billiards/zarrin/balls/pool-04.png",
+        "pool-05": "/board/billiards/zarrin/balls/pool-05.png",
+        "pool-06": "/board/billiards/zarrin/balls/pool-06.png",
+        "pool-07": "/board/billiards/zarrin/balls/pool-07.png",
+        "pool-08": "/board/billiards/zarrin/balls/pool-08.png",
+        "pool-09": "/board/billiards/zarrin/balls/pool-09.png",
+        "pool-10": "/board/billiards/zarrin/balls/pool-10.png",
+        "pool-11": "/board/billiards/zarrin/balls/pool-11.png",
+        "pool-12": "/board/billiards/zarrin/balls/pool-12.png",
+        "pool-13": "/board/billiards/zarrin/balls/pool-13.png",
+        "pool-14": "/board/billiards/zarrin/balls/pool-14.png",
+        "pool-15": "/board/billiards/zarrin/balls/pool-15.png",
+        "white": "/board/billiards/zarrin/balls/white.png",
+        "yellow": "/board/billiards/zarrin/balls/yellow.png",
+        "red": "/board/billiards/zarrin/balls/red.png",
+        "green": "/board/billiards/zarrin/balls/green.png",
+        "brown": "/board/billiards/zarrin/balls/brown.png",
+        "blue": "/board/billiards/zarrin/balls/blue.png",
+        "pink": "/board/billiards/zarrin/balls/pink.png",
+        "black": "/board/billiards/zarrin/balls/black.png",
+        "carom-white": "/board/billiards/zarrin/balls/carom-white.png",
+        "carom-yellow": "/board/billiards/zarrin/balls/carom-yellow.png",
+        "carom-red": "/board/billiards/zarrin/balls/carom-red.png"
+      },
+      "atlas": "/board/billiards/zarrin/balls-atlas.png",
+      "sphereMaps": {
+        "pool-01": "/board/billiards/zarrin/maps/pool-01.png",
+        "pool-02": "/board/billiards/zarrin/maps/pool-02.png",
+        "pool-03": "/board/billiards/zarrin/maps/pool-03.png",
+        "pool-04": "/board/billiards/zarrin/maps/pool-04.png",
+        "pool-05": "/board/billiards/zarrin/maps/pool-05.png",
+        "pool-06": "/board/billiards/zarrin/maps/pool-06.png",
+        "pool-07": "/board/billiards/zarrin/maps/pool-07.png",
+        "pool-08": "/board/billiards/zarrin/maps/pool-08.png",
+        "pool-09": "/board/billiards/zarrin/maps/pool-09.png",
+        "pool-10": "/board/billiards/zarrin/maps/pool-10.png",
+        "pool-11": "/board/billiards/zarrin/maps/pool-11.png",
+        "pool-12": "/board/billiards/zarrin/maps/pool-12.png",
+        "pool-13": "/board/billiards/zarrin/maps/pool-13.png",
+        "pool-14": "/board/billiards/zarrin/maps/pool-14.png",
+        "pool-15": "/board/billiards/zarrin/maps/pool-15.png",
+        "white": "/board/billiards/zarrin/maps/white.png",
+        "yellow": "/board/billiards/zarrin/maps/yellow.png",
+        "red": "/board/billiards/zarrin/maps/red.png",
+        "green": "/board/billiards/zarrin/maps/green.png",
+        "brown": "/board/billiards/zarrin/maps/brown.png",
+        "blue": "/board/billiards/zarrin/maps/blue.png",
+        "pink": "/board/billiards/zarrin/maps/pink.png",
+        "black": "/board/billiards/zarrin/maps/black.png",
+        "carom-white": "/board/billiards/zarrin/maps/carom-white.png",
+        "carom-yellow": "/board/billiards/zarrin/maps/carom-yellow.png",
+        "carom-red": "/board/billiards/zarrin/maps/carom-red.png"
+      },
+      "equipment": {
+        "chalk": "/board/billiards/zarrin/equipment/chalk.svg",
+        "cross-rest": "/board/billiards/zarrin/equipment/cross-rest.svg",
+        "cue-break": "/board/billiards/zarrin/equipment/cue-break.svg",
+        "cue-carom": "/board/billiards/zarrin/equipment/cue-carom.svg",
+        "cue-pool": "/board/billiards/zarrin/equipment/cue-pool.svg",
+        "cue-snooker": "/board/billiards/zarrin/equipment/cue-snooker.svg",
+        "diamond-9": "/board/billiards/zarrin/equipment/diamond-9.svg",
+        "triangle-10": "/board/billiards/zarrin/equipment/triangle-10.svg",
+        "triangle-15": "/board/billiards/zarrin/equipment/triangle-15.svg",
+        "triangle-6": "/board/billiards/zarrin/equipment/triangle-6.svg"
+      },
+      "models": {
+        "accessories": "/board/billiards/zarrin/models/accessories.glb",
+        "ball-set": "/board/billiards/zarrin/models/ball-set.glb",
+        "cue-break": "/board/billiards/zarrin/models/cue-break.glb",
+        "cue-carom": "/board/billiards/zarrin/models/cue-carom.glb",
+        "cue-pool": "/board/billiards/zarrin/models/cue-pool.glb",
+        "cue-snooker": "/board/billiards/zarrin/models/cue-snooker.glb",
+        "table-blackball": "/board/billiards/zarrin/models/table-blackball.glb",
+        "table-carom": "/board/billiards/zarrin/models/table-carom.glb",
+        "table-heyball": "/board/billiards/zarrin/models/table-heyball.glb",
+        "table-pool": "/board/billiards/zarrin/models/table-pool.glb",
+        "table-snooker": "/board/billiards/zarrin/models/table-snooker.glb"
+      },
+      "previews": {
+        "eight-ball": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/eight-ball-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/eight-ball-phone.webp"
+          }
+        },
+        "nine-ball": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/nine-ball-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/nine-ball-phone.webp"
+          }
+        },
+        "ten-ball": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/ten-ball-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/ten-ball-phone.webp"
+          }
+        },
+        "straight-pool": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/straight-pool-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/straight-pool-phone.webp"
+          },
+          "continuation-14": {
+            "wide": "/board/billiards/zarrin/previews/straight-pool-continuation-14-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/straight-pool-continuation-14-phone.webp"
+          }
+        },
+        "one-pocket": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/one-pocket-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/one-pocket-phone.webp"
+          }
+        },
+        "bank-pool": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/bank-pool-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/bank-pool-phone.webp"
+          },
+          "full-rack": {
+            "wide": "/board/billiards/zarrin/previews/bank-pool-full-rack-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/bank-pool-full-rack-phone.webp"
+          }
+        },
+        "rotation": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/rotation-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/rotation-phone.webp"
+          }
+        },
+        "cutthroat": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/cutthroat-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/cutthroat-phone.webp"
+          }
+        },
+        "blackball": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/blackball-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/blackball-phone.webp"
+          }
+        },
+        "heyball": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/heyball-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/heyball-phone.webp"
+          }
+        },
+        "snooker-15": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/snooker-15-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/snooker-15-phone.webp"
+          }
+        },
+        "snooker-6": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/snooker-6-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/snooker-6-phone.webp"
+          }
+        },
+        "snooker-10": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/snooker-10-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/snooker-10-phone.webp"
+          }
+        },
+        "snooker-shoot-out": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/snooker-shoot-out-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/snooker-shoot-out-phone.webp"
+          }
+        },
+        "straight-rail": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/straight-rail-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/straight-rail-phone.webp"
+          }
+        },
+        "one-cushion": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/one-cushion-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/one-cushion-phone.webp"
+          }
+        },
+        "three-cushion": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/three-cushion-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/three-cushion-phone.webp"
+          }
+        },
+        "balkline-47-1": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/balkline-47-1-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/balkline-47-1-phone.webp"
+          }
+        },
+        "balkline-47-2": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/balkline-47-2-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/balkline-47-2-phone.webp"
+          }
+        },
+        "balkline-71-2": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/balkline-71-2-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/balkline-71-2-phone.webp"
+          }
+        },
+        "five-pins": {
+          "opening": {
+            "wide": "/board/billiards/zarrin/previews/five-pins-wide.webp",
+            "phone": "/board/billiards/zarrin/previews/five-pins-phone.webp"
+          }
+        }
+      }
+    }
+  },
+  "modes": {
+    "eight-ball": {
+      "labelFa": "ایت‌بال",
+      "labelEn": "8-Ball",
+      "family": "pool",
+      "table": "pool",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/eight-ball/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/eight-ball/setup-wide.svg",
+        "phone": "/board/billiards/modes/eight-ball/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/eight-ball/opening.json"
+      }
+    },
+    "nine-ball": {
+      "labelFa": "ناین‌بال",
+      "labelEn": "9-Ball",
+      "family": "pool",
+      "table": "pool",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/nine-ball/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/nine-ball/setup-wide.svg",
+        "phone": "/board/billiards/modes/nine-ball/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/nine-ball/opening.json"
+      }
+    },
+    "ten-ball": {
+      "labelFa": "تن‌بال",
+      "labelEn": "10-Ball",
+      "family": "pool",
+      "table": "pool",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/ten-ball/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/ten-ball/setup-wide.svg",
+        "phone": "/board/billiards/modes/ten-ball/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/ten-ball/opening.json"
+      }
+    },
+    "straight-pool": {
+      "labelFa": "استریت پول",
+      "labelEn": "14.1 Continuous",
+      "family": "pool",
+      "table": "pool",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/straight-pool/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/straight-pool/setup-wide.svg",
+        "phone": "/board/billiards/modes/straight-pool/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/straight-pool/opening.json",
+        "continuation-14": "/board/billiards/modes/straight-pool/continuation-14.json"
+      }
+    },
+    "one-pocket": {
+      "labelFa": "تک‌پاکت",
+      "labelEn": "One Pocket",
+      "family": "pool",
+      "table": "pool",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/one-pocket/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/one-pocket/setup-wide.svg",
+        "phone": "/board/billiards/modes/one-pocket/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/one-pocket/opening.json"
+      }
+    },
+    "bank-pool": {
+      "labelFa": "بانک پول",
+      "labelEn": "Bank Pool",
+      "family": "pool",
+      "table": "pool",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/bank-pool/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/bank-pool/setup-wide.svg",
+        "phone": "/board/billiards/modes/bank-pool/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/bank-pool/opening.json",
+        "full-rack": "/board/billiards/modes/bank-pool/full-rack.json"
+      }
+    },
+    "rotation": {
+      "labelFa": "روتیشن ۶۱",
+      "labelEn": "Rotation",
+      "family": "pool",
+      "table": "pool",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/rotation/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/rotation/setup-wide.svg",
+        "phone": "/board/billiards/modes/rotation/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/rotation/opening.json"
+      }
+    },
+    "cutthroat": {
+      "labelFa": "کات‌تروت سه‌نفره",
+      "labelEn": "Cutthroat",
+      "family": "pool",
+      "table": "pool",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/cutthroat/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/cutthroat/setup-wide.svg",
+        "phone": "/board/billiards/modes/cutthroat/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/cutthroat/opening.json"
+      }
+    },
+    "blackball": {
+      "labelFa": "بلک‌بال انگلیسی",
+      "labelEn": "Blackball",
+      "family": "pool",
+      "table": "blackball",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/blackball/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/blackball/setup-wide.svg",
+        "phone": "/board/billiards/modes/blackball/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/blackball/opening.json"
+      }
+    },
+    "heyball": {
+      "labelFa": "هشت‌توپ چینی",
+      "labelEn": "Heyball",
+      "family": "pool",
+      "table": "heyball",
+      "cue": "pool",
+      "badge": "/board/billiards/modes/heyball/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/heyball/setup-wide.svg",
+        "phone": "/board/billiards/modes/heyball/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/heyball/opening.json"
+      }
+    },
+    "snooker-15": {
+      "labelFa": "اسنوکر ۱۵ قرمز",
+      "labelEn": "15-Red Snooker",
+      "family": "snooker",
+      "table": "snooker",
+      "cue": "snooker",
+      "badge": "/board/billiards/modes/snooker-15/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/snooker-15/setup-wide.svg",
+        "phone": "/board/billiards/modes/snooker-15/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/snooker-15/opening.json"
+      }
+    },
+    "snooker-6": {
+      "labelFa": "اسنوکر ۶ قرمز",
+      "labelEn": "Six Reds",
+      "family": "snooker",
+      "table": "snooker",
+      "cue": "snooker",
+      "badge": "/board/billiards/modes/snooker-6/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/snooker-6/setup-wide.svg",
+        "phone": "/board/billiards/modes/snooker-6/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/snooker-6/opening.json"
+      }
+    },
+    "snooker-10": {
+      "labelFa": "اسنوکر ۱۰ قرمز باشگاهی",
+      "labelEn": "10-Red Club",
+      "family": "snooker",
+      "table": "snooker",
+      "cue": "snooker",
+      "badge": "/board/billiards/modes/snooker-10/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/snooker-10/setup-wide.svg",
+        "phone": "/board/billiards/modes/snooker-10/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/snooker-10/opening.json"
+      }
+    },
+    "snooker-shoot-out": {
+      "labelFa": "اسنوکر شوت‌آوت",
+      "labelEn": "Snooker Shoot Out",
+      "family": "snooker",
+      "table": "snooker",
+      "cue": "snooker",
+      "badge": "/board/billiards/modes/snooker-shoot-out/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/snooker-shoot-out/setup-wide.svg",
+        "phone": "/board/billiards/modes/snooker-shoot-out/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/snooker-shoot-out/opening.json"
+      }
+    },
+    "straight-rail": {
+      "labelFa": "کاروم آزاد",
+      "labelEn": "Straight Rail",
+      "family": "carom",
+      "table": "carom",
+      "cue": "carom",
+      "badge": "/board/billiards/modes/straight-rail/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/straight-rail/setup-wide.svg",
+        "phone": "/board/billiards/modes/straight-rail/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/straight-rail/opening.json"
+      }
+    },
+    "one-cushion": {
+      "labelFa": "تک‌باند",
+      "labelEn": "One-Cushion",
+      "family": "carom",
+      "table": "carom",
+      "cue": "carom",
+      "badge": "/board/billiards/modes/one-cushion/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/one-cushion/setup-wide.svg",
+        "phone": "/board/billiards/modes/one-cushion/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/one-cushion/opening.json"
+      }
+    },
+    "three-cushion": {
+      "labelFa": "سه‌باند",
+      "labelEn": "Three-Cushion",
+      "family": "carom",
+      "table": "carom",
+      "cue": "carom",
+      "badge": "/board/billiards/modes/three-cushion/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/three-cushion/setup-wide.svg",
+        "phone": "/board/billiards/modes/three-cushion/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/three-cushion/opening.json"
+      }
+    },
+    "balkline-47-1": {
+      "labelFa": "کادر ۴۷/۱",
+      "labelEn": "Balkline 47/1",
+      "family": "carom",
+      "table": "carom",
+      "cue": "carom",
+      "badge": "/board/billiards/modes/balkline-47-1/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/balkline-47-1/setup-wide.svg",
+        "phone": "/board/billiards/modes/balkline-47-1/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/balkline-47-1/opening.json"
+      }
+    },
+    "balkline-47-2": {
+      "labelFa": "کادر ۴۷/۲",
+      "labelEn": "Balkline 47/2",
+      "family": "carom",
+      "table": "carom",
+      "cue": "carom",
+      "badge": "/board/billiards/modes/balkline-47-2/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/balkline-47-2/setup-wide.svg",
+        "phone": "/board/billiards/modes/balkline-47-2/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/balkline-47-2/opening.json"
+      }
+    },
+    "balkline-71-2": {
+      "labelFa": "کادر ۷۱/۲",
+      "labelEn": "Balkline 71/2",
+      "family": "carom",
+      "table": "carom",
+      "cue": "carom",
+      "badge": "/board/billiards/modes/balkline-71-2/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/balkline-71-2/setup-wide.svg",
+        "phone": "/board/billiards/modes/balkline-71-2/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/balkline-71-2/opening.json"
+      }
+    },
+    "five-pins": {
+      "labelFa": "پنج‌پین ایتالیایی",
+      "labelEn": "Five-Pins",
+      "family": "carom",
+      "table": "carom",
+      "cue": "carom",
+      "badge": "/board/billiards/modes/five-pins/badge.svg",
+      "ghost": {
+        "wide": "/board/billiards/modes/five-pins/setup-wide.svg",
+        "phone": "/board/billiards/modes/five-pins/setup-phone.svg"
+      },
+      "layouts": {
+        "opening": "/board/billiards/modes/five-pins/opening.json"
+      }
+    }
+  },
+  "guides": {
+    "cadre47": {
+      "wide": "/board/billiards/guides/cadre47-wide.svg",
+      "phone": "/board/billiards/guides/cadre47-phone.svg",
+      "model": "/board/billiards/guides/cadre47.glb"
+    },
+    "cadre71": {
+      "wide": "/board/billiards/guides/cadre71-wide.svg",
+      "phone": "/board/billiards/guides/cadre71-phone.svg",
+      "model": "/board/billiards/guides/cadre71.glb"
+    },
+    "free-corners": {
+      "wide": "/board/billiards/guides/free-corners-wide.svg",
+      "phone": "/board/billiards/guides/free-corners-phone.svg",
+      "model": "/board/billiards/guides/free-corners.glb"
+    },
+    "five-pins": {
+      "wide": "/board/billiards/guides/five-pins-wide.svg",
+      "phone": "/board/billiards/guides/five-pins-phone.svg",
+      "model": "/board/billiards/guides/five-pins.glb"
+    },
+    "fourteen-rack": {
+      "wide": "/board/billiards/guides/fourteen-rack-wide.svg",
+      "phone": "/board/billiards/guides/fourteen-rack-phone.svg",
+      "model": "/board/billiards/guides/fourteen-rack.glb"
+    },
+    "target-pockets": {
+      "wide": "/board/billiards/guides/target-pockets-wide.svg",
+      "phone": "/board/billiards/guides/target-pockets-phone.svg",
+      "model": "/board/billiards/guides/target-pockets.glb"
+    }
+  },
+  "ui": {
+    "aim-line": "/board/billiards/ui/aim-line.svg",
+    "ball-in-hand": "/board/billiards/ui/ball-in-hand.svg",
+    "ball-shadow": "/board/billiards/ui/ball-shadow.png",
+    "chalk-tip": "/board/billiards/ui/chalk-tip.svg",
+    "cushion-contact": "/board/billiards/ui/cushion-contact.svg",
+    "ghost-ball": "/board/billiards/ui/ghost-ball.svg",
+    "pin-red": "/board/billiards/ui/pin-red.svg",
+    "pin-white": "/board/billiards/ui/pin-white.svg",
+    "pocket-call": "/board/billiards/ui/pocket-call.svg",
+    "power-cursor": "/board/billiards/ui/power-cursor.svg",
+    "power-track": "/board/billiards/ui/power-track.svg",
+    "shot-clock": "/board/billiards/ui/shot-clock.svg",
+    "spin-pad": "/board/billiards/ui/spin-pad.svg",
+    "spin-point": "/board/billiards/ui/spin-point.svg",
+    "turn-marker": "/board/billiards/ui/turn-marker.svg"
+  },
+  "start": {
+    "emblem": "/board/billiards/start/emblem.svg",
+    "wordmark": "/board/billiards/start/wordmark.svg",
+    "iconSvg": "/board/billiards/start/game-icon.svg",
+    "iconPng": "/board/billiards/start/game-icon-512.png",
+    "coverSafeAreas": {
+      "unit": "fractional [left,top,width,height] of the cover",
+      "wide": [
+        0.07,
+        0.64,
+        0.27,
+        0.18
+      ],
+      "phone": [
+        0.15,
+        0.77,
+        0.7,
+        0.14
+      ]
+    }
+  },
+  "effects": {
+    "cue-strike": {
+      "src": "/board/billiards/fx/cue-strike.png",
+      "still": "/board/billiards/fx/cue-strike-still.png",
+      "stillFrame": 4,
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "fps": 30,
+      "durationMs": 400,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "orientation": "strike travels toward +x"
+    },
+    "ball-contact": {
+      "src": "/board/billiards/fx/ball-contact.png",
+      "still": "/board/billiards/fx/ball-contact-still.png",
+      "stillFrame": 4,
+      "frames": 10,
+      "columns": 5,
+      "rows": 2,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "fps": 30,
+      "durationMs": 333,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "orientation": "radial"
+    },
+    "cushion-hit": {
+      "src": "/board/billiards/fx/cushion-hit.png",
+      "still": "/board/billiards/fx/cushion-hit-still.png",
+      "stillFrame": 5,
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "fps": 30,
+      "durationMs": 400,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "orientation": "cushion horizontal; rebound toward -y"
+    },
+    "pot": {
+      "src": "/board/billiards/fx/pot.png",
+      "still": "/board/billiards/fx/pot-still.png",
+      "stillFrame": 6,
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 24,
+      "durationMs": 667,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "orientation": "radial inward"
+    },
+    "break": {
+      "src": "/board/billiards/fx/break.png",
+      "still": "/board/billiards/fx/break-still.png",
+      "stillFrame": 7,
+      "frames": 18,
+      "columns": 6,
+      "rows": 3,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 30,
+      "durationMs": 600,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "orientation": "radial outward"
+    },
+    "carom-point": {
+      "src": "/board/billiards/fx/carom-point.png",
+      "still": "/board/billiards/fx/carom-point-still.png",
+      "stillFrame": 8,
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 24,
+      "durationMs": 667,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "orientation": "radial"
+    },
+    "turn": {
+      "src": "/board/billiards/fx/turn.png",
+      "still": "/board/billiards/fx/turn-still.png",
+      "stillFrame": 3,
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "fps": 16,
+      "durationMs": 1000,
+      "loop": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "orientation": "clockwise"
+    },
+    "frame-win": {
+      "src": "/board/billiards/fx/frame-win.png",
+      "still": "/board/billiards/fx/frame-win-still.png",
+      "stillFrame": 9,
+      "frames": 20,
+      "columns": 5,
+      "rows": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 24,
+      "durationMs": 833,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "orientation": "radial"
+    }
+  }
+}

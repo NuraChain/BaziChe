@@ -1,0 +1,109 @@
+{
+  "id": "blackball",
+  "variant": "opening",
+  "family": "pool",
+  "table": "blackball",
+  "frame": "triangle-15",
+  "guides": [],
+  "kind": "example",
+  "ballDiameterPx": 47.66145,
+  "balls": [
+    {
+      "instance": "b00",
+      "asset": "white",
+      "u": 0.19,
+      "v": 0.51
+    },
+    {
+      "instance": "b01",
+      "asset": "yellow",
+      "u": 0.7018927,
+      "v": 0.5
+    },
+    {
+      "instance": "b02",
+      "asset": "red",
+      "u": 0.7259464,
+      "v": 0.4722253
+    },
+    {
+      "instance": "b03",
+      "asset": "yellow",
+      "u": 0.7259464,
+      "v": 0.5277747
+    },
+    {
+      "instance": "b04",
+      "asset": "yellow",
+      "u": 0.75,
+      "v": 0.4444505
+    },
+    {
+      "instance": "b05",
+      "asset": "black",
+      "u": 0.75,
+      "v": 0.5
+    },
+    {
+      "instance": "b06",
+      "asset": "red",
+      "u": 0.75,
+      "v": 0.5555495
+    },
+    {
+      "instance": "b07",
+      "asset": "red",
+      "u": 0.7740536,
+      "v": 0.4166758
+    },
+    {
+      "instance": "b08",
+      "asset": "yellow",
+      "u": 0.7740536,
+      "v": 0.4722253
+    },
+    {
+      "instance": "b09",
+      "asset": "red",
+      "u": 0.7740536,
+      "v": 0.5277747
+    },
+    {
+      "instance": "b10",
+      "asset": "yellow",
+      "u": 0.7740536,
+      "v": 0.5833242
+    },
+    {
+      "instance": "b11",
+      "asset": "yellow",
+      "u": 0.7981073,
+      "v": 0.388901
+    },
+    {
+      "instance": "b12",
+      "asset": "red",
+      "u": 0.7981073,
+      "v": 0.4444505
+    },
+    {
+      "instance": "b13",
+      "asset": "red",
+      "u": 0.7981073,
+      "v": 0.5
+    },
+    {
+      "instance": "b14",
+      "asset": "yellow",
+      "u": 0.7981073,
+      "v": 0.5555495
+    },
+    {
+      "instance": "b15",
+      "asset": "red",
+      "u": 0.7981073,
+      "v": 0.611099
+    }
+  ],
+  "pins": []
+}

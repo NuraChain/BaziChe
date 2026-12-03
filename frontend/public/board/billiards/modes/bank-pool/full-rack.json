@@ -1,0 +1,109 @@
+{
+  "id": "bank-pool",
+  "variant": "full-rack",
+  "family": "pool",
+  "table": "pool",
+  "frame": "triangle-15",
+  "guides": [],
+  "kind": "example",
+  "ballDiameterPx": 38.61,
+  "balls": [
+    {
+      "instance": "b00",
+      "asset": "white",
+      "u": 0.19,
+      "v": 0.51
+    },
+    {
+      "instance": "b01",
+      "asset": "pool-06",
+      "u": 0.75,
+      "v": 0.5
+    },
+    {
+      "instance": "b02",
+      "asset": "pool-01",
+      "u": 0.7694856,
+      "v": 0.4775
+    },
+    {
+      "instance": "b03",
+      "asset": "pool-04",
+      "u": 0.7694856,
+      "v": 0.5225
+    },
+    {
+      "instance": "b04",
+      "asset": "pool-09",
+      "u": 0.7889711,
+      "v": 0.455
+    },
+    {
+      "instance": "b05",
+      "asset": "pool-08",
+      "u": 0.7889711,
+      "v": 0.5
+    },
+    {
+      "instance": "b06",
+      "asset": "pool-02",
+      "u": 0.7889711,
+      "v": 0.545
+    },
+    {
+      "instance": "b07",
+      "asset": "pool-10",
+      "u": 0.8084567,
+      "v": 0.4325
+    },
+    {
+      "instance": "b08",
+      "asset": "pool-12",
+      "u": 0.8084567,
+      "v": 0.4775
+    },
+    {
+      "instance": "b09",
+      "asset": "pool-11",
+      "u": 0.8084567,
+      "v": 0.5225
+    },
+    {
+      "instance": "b10",
+      "asset": "pool-07",
+      "u": 0.8084567,
+      "v": 0.5675
+    },
+    {
+      "instance": "b11",
+      "asset": "pool-03",
+      "u": 0.8279423,
+      "v": 0.41
+    },
+    {
+      "instance": "b12",
+      "asset": "pool-15",
+      "u": 0.8279423,
+      "v": 0.455
+    },
+    {
+      "instance": "b13",
+      "asset": "pool-05",
+      "u": 0.8279423,
+      "v": 0.5
+    },
+    {
+      "instance": "b14",
+      "asset": "pool-13",
+      "u": 0.8279423,
+      "v": 0.545
+    },
+    {
+      "instance": "b15",
+      "asset": "pool-14",
+      "u": 0.8279423,
+      "v": 0.59
+    }
+  ],
+  "pins": []
+}

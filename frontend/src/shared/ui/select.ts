@@ -51,8 +51,8 @@ const LOOK: Record<SelectLook, { trigger: string; idle: string; open: string; ch
     },
     daisy: {
         theme: 'night',
-        trigger: 'rounded-field bg-base-100 text-base-content hover:bg-base-200',
-        idle: 'border-base-content/20 hover:border-base-content/40',
+        trigger: 'rounded-field bg-base-100 text-base-content hover:bg-base-200 hover:text-primary',
+        idle: 'border-base-content/20 hover:border-primary',
         open: 'border-primary',
         chevron: 'text-base-content/60',
         chevronOpen: 'text-primary',

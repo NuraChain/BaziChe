@@ -1,7 +1,5 @@
 import { componentScope, createMemo, createSignal, onMount, Show, useHead, useNavigate, useQuery, type MountNode } from 'azerothjs';
 
-import type { Account } from '../../../shared/api/api.ts';
-
 import '../../../shared/icons/all.ts';
 import { shrinkPicture } from '../../../shared/lib/picture.ts';
 import Action from '../../../shared/ui/action.ts';
@@ -40,17 +38,6 @@ export const NAME_MOST = 16;
 const pictureSrc = (face: Face) => `/faces/picture/${ face }.webp`;
 
 /**
- * Whether an account was set up before: it has a picture, or a name other than the short address the
- * server gives a wallet the first time it signs in (`0x1234…abcd`). One made here always has both.
- */
-export const setUp = (account: Account) =>
-{
-    const address = account.address ?? '';
-
-    return account.avatar !== undefined || account.displayName !== `${ address.slice(0, 6) }…${ address.slice(-4) }`;
-};
-
-/**
  * Where somebody who is not signed in lands: a face, a name, and they are in.
  *
  * Start makes a browser wallet (the key this browser keeps, `lib/browser-wallet.ts`) and writes the name
@@ -59,8 +46,8 @@ export const setUp = (account: Account) =>
  *
  * One browser is one account. The key is kept until the browser's data is cleared, signing out
  * included, so a browser that already holds one never makes another: Start signs that account back
- * in, leaving its name and picture as they were. Only an account the key made but never set up (the
- * page was left before its profile was written) is given the name and face chosen here.
+ * in and gives it the name and face chosen here, so somebody who signed out and comes back through
+ * this page leaves it as what they just picked. Load account is the way back in without renaming.
  *
  * The page does not sign that account in by itself as it opens: a sign-out lands here, and it has
  * to stay signed out until the person presses Start.
@@ -143,20 +130,6 @@ export default function OnboardingPage()
 
         useHead({ title: () => `${ locale.t('onboarding.title') } · ${ locale.t('brand.name') }` });
 
-        /** The account this browser's key holds, signed back in and on to the app, if it was set up before. */
-        const resumed = (established: Account) =>
-        {
-            account.adoptWallet(established);
-
-            if (!setUp(established))
-            {
-                return false;
-            }
-
-            onward();
-            return true;
-        };
-
         onMount(() => wallet.start());
 
         const start = async (event: Event) =>
@@ -189,10 +162,7 @@ export default function OnboardingPage()
                     return;
                 }
 
-                if (resumed(established))
-                {
-                    return;
-                }
+                account.adoptWallet(established);
 
                 const chosen = face();
                 const mine = own();

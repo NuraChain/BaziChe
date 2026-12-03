@@ -1,6 +1,6 @@
-import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
+import { orNotFound } from '../../core/http/found.ts';
 import { ack } from '../../core/lib/wire.ts';
 import type { MatchPort } from '../matches/matches.contract.ts';
 import { answerInput } from '../calls/calls.contract.ts';
@@ -64,14 +64,7 @@ export function friendsRoutes(ports: { match: MatchPort; social: SocialPort }, s
              * then rejected.
              */
             person: routes.get('/people/:handle', { output: personView }, async (context) =>
-            {
-                const view = await ports.social.view(context.principal.userId, context.params.handle);
-                if (view === null)
-                {
-                    throw new NotFoundError('No account with that name.');
-                }
-                return view;
-            }),
+                orNotFound(await ports.social.view(context.principal.userId, context.params.handle), 'No account with that name.')),
 
             /**
              * What somebody has played and what they have earned.
@@ -81,28 +74,10 @@ export function friendsRoutes(ports: { match: MatchPort; social: SocialPort }, s
              * individual games is NOT here - that is `/matches/history`, and it is a person's own.
              */
             record: routes.get('/people/:handle/record', { output: personRecord }, async (context) =>
-            {
-                const found = await ports.match.record(context.params.handle);
-
-                if (found === null)
-                {
-                    throw new NotFoundError('No account with that name.');
-                }
-
-                return found;
-            }),
+                orNotFound(await ports.match.record(context.params.handle), 'No account with that name.')),
 
             ladder: routes.get('/people/:handle/achievements/:family', { output: achievementLadder, query: ladderQuery }, async (context) =>
-            {
-                const found = await ports.match.ladder(context.params.handle, context.query.game ?? null, context.params.family);
-
-                if (found === null)
-                {
-                    throw new NotFoundError('No such achievements.');
-                }
-
-                return found;
-            }),
+                orNotFound(await ports.match.ladder(context.params.handle, context.query.game ?? null, context.params.family), 'No such achievements.')),
 
             request: routes.post('/requests', { input: personRef, output: requestResult },
                 (context) => ports.social.sendRequest(context.principal.userId, context.input.id)),

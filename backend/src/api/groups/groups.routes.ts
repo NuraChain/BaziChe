@@ -1,6 +1,6 @@
-import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
+import { orNotFound } from '../../core/http/found.ts';
 import { ack, cursorQuery } from '../../core/lib/wire.ts';
 import { personRef } from '../friends/friends.contract.ts';
 import {
@@ -55,14 +55,7 @@ export function groupsRoutes(ports: { group: GroupPort }, session: SessionGuard)
                 (context) => ports.group.create(context.principal.userId, context.input)),
 
             view: routes.get('/:slug', { output: groupSummary }, async (context) =>
-            {
-                const group = await ports.group.view(context.principal.userId, context.params.slug);
-                if (group === null)
-                {
-                    throw new NotFoundError('No group there.');
-                }
-                return group;
-            }),
+                orNotFound(await ports.group.view(context.principal.userId, context.params.slug), 'No group there.')),
 
             edit: routes.post('/:slug', { input: groupEditInput, output: groupSummary },
                 (context) => ports.group.edit(context.principal.userId, context.params.slug, context.input)),
@@ -115,44 +108,16 @@ export function groupsRoutes(ports: { group: GroupPort }, session: SessionGuard)
 
             /** The group's log, and a page that is not there to anybody it is not for. */
             log: routes.get('/:slug/log', { output: groupLog, query: cursorQuery }, async (context) =>
-            {
-                const log = await ports.group.log(context.principal.userId, context.params.slug, context.query.cursor);
-                if (log === null)
-                {
-                    throw new NotFoundError('No group there.');
-                }
-                return log;
-            }),
+                orNotFound(await ports.group.log(context.principal.userId, context.params.slug, context.query.cursor), 'No group there.')),
 
             banned: routes.get('/:slug/banned', { output: groupBanned }, async (context) =>
-            {
-                const kept = await ports.group.banned(context.principal.userId, context.params.slug);
-                if (kept === null)
-                {
-                    throw new NotFoundError('No group there.');
-                }
-                return kept;
-            }),
+                orNotFound(await ports.group.banned(context.principal.userId, context.params.slug), 'No group there.')),
 
             addable: routes.get('/:slug/addable', { output: groupAddable }, async (context) =>
-            {
-                const offered = await ports.group.addable(context.principal.userId, context.params.slug);
-                if (offered === null)
-                {
-                    throw new NotFoundError('No group there.');
-                }
-                return offered;
-            }),
+                orNotFound(await ports.group.addable(context.principal.userId, context.params.slug), 'No group there.')),
 
             links: routes.get('/:slug/links', { output: groupLinks }, async (context) =>
-            {
-                const links = await ports.group.links(context.principal.userId, context.params.slug);
-                if (links === null)
-                {
-                    throw new NotFoundError('No group there.');
-                }
-                return links;
-            }),
+                orNotFound(await ports.group.links(context.principal.userId, context.params.slug), 'No group there.')),
 
             makeLink: routes.post('/:slug/links', { input: groupLinkInput, output: groupLinks },
                 (context) => ports.group.makeLink(context.principal.userId, context.params.slug, context.input)),
@@ -162,14 +127,7 @@ export function groupsRoutes(ports: { group: GroupPort }, session: SessionGuard)
 
             /** Who waits to be let in, and a page that is not there to anybody who may not answer. */
             requests: routes.get('/:slug/requests', { output: groupRequests }, async (context) =>
-            {
-                const waiting = await ports.group.requests(context.principal.userId, context.params.slug);
-                if (waiting === null)
-                {
-                    throw new NotFoundError('No group there.');
-                }
-                return waiting;
-            }),
+                orNotFound(await ports.group.requests(context.principal.userId, context.params.slug), 'No group there.')),
 
             answer: routes.post('/:slug/requests/answer', { input: groupAnswerInput, output: groupSummary },
                 (context) => ports.group.answer(context.principal.userId, context.params.slug, context.input)),
@@ -179,24 +137,10 @@ export function groupsRoutes(ports: { group: GroupPort }, session: SessionGuard)
 
             /** The reports about lines in its room the reader may work, and a page that is not there to anybody else. */
             reports: routes.get('/:slug/reports', { output: groupReports, query: groupReportsQuery }, async (context) =>
-            {
-                const found = await ports.group.reports(context.principal.userId, context.params.slug, context.query);
-                if (found === null)
-                {
-                    throw new NotFoundError('No group there.');
-                }
-                return found;
-            }),
+                orNotFound(await ports.group.reports(context.principal.userId, context.params.slug, context.query), 'No group there.')),
 
             closeReport: routes.post('/:slug/reports/:id/close', { input: groupReportCloseInput, output: groupReport }, async (context) =>
-            {
-                const closed = await ports.group.closeReport(context.principal.userId, context.params.slug, context.params.id, context.input.outcome);
-                if (closed === null)
-                {
-                    throw new NotFoundError('No report there.');
-                }
-                return closed;
-            })
+                orNotFound(await ports.group.closeReport(context.principal.userId, context.params.slug, context.params.id, context.input.outcome), 'No report there.'))
         })),
 
         /**

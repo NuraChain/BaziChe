@@ -1,6 +1,6 @@
-import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
+import { orNotFound } from '../../core/http/found.ts';
 import { sinceQuery } from '../../core/lib/wire.ts';
 import { matchHistory } from '../profile/profile.contract.ts';
 import {
@@ -39,54 +39,22 @@ export function matchesRoutes(ports: { match: MatchPort }, session: SessionGuard
                 ports.match.history(context.principal.userId, context.query.cursor ?? null)),
 
             view: routes.get('/:id', { output: matchView }, async (context) =>
-            {
-                const found = await ports.match.view(context.principal.userId, context.params.id);
-
-                if (found === null)
-                {
-                    throw new NotFoundError('No game there.');
-                }
-
-                return found;
-            }),
+                orNotFound(await ports.match.view(context.principal.userId, context.params.id), 'No game there.')),
 
             since: routes.get('/:id/since', { query: sinceQuery, output: matchDelta }, async (context) =>
             {
                 const rev = Number.parseInt(context.query.rev ?? '0', 10);
-                const found = await ports.match.since(context.principal.userId, context.params.id, Number.isFinite(rev) ? rev : 0);
-
-                if (found === null)
-                {
-                    throw new NotFoundError('No game there.');
-                }
-
-                return found;
+                return orNotFound(await ports.match.since(context.principal.userId, context.params.id, Number.isFinite(rev) ? rev : 0), 'No game there.');
             }),
 
             watch: routes.get('/:id/watch', { query: sinceQuery, output: matchWatch }, async (context) =>
             {
                 const asked = context.query.rev ?? '';
-                const found = await ports.match.watch(context.principal.userId, context.params.id, /^\d{1,15}$/.test(asked) ? Number(asked) : null);
-
-                if (found === null)
-                {
-                    throw new NotFoundError('No game to watch there.');
-                }
-
-                return found;
+                return orNotFound(await ports.match.watch(context.principal.userId, context.params.id, /^\d{1,15}$/.test(asked) ? Number(asked) : null), 'No game to watch there.');
             }),
 
             proof: routes.get('/:id/proof', { output: matchProof }, async (context) =>
-            {
-                const found = await ports.match.proof(context.principal.userId, context.params.id);
-
-                if (found === null)
-                {
-                    throw new NotFoundError('No game there.');
-                }
-
-                return found;
-            }),
+                orNotFound(await ports.match.proof(context.principal.userId, context.params.id), 'No game there.')),
 
             play: routes.post('/:id/play', { input: matchPlayInput, output: matchAck },
                 (context) => ports.match.play(context.principal.userId, context.params.id, context.input)),

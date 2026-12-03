@@ -1,6 +1,6 @@
-import { NotFoundError } from '@azerothjs/http';
 import { feature } from '@azerothjs/http/api';
 import type { SessionGuard } from '../../core/http/auth.ts';
+import { orNotFound } from '../../core/http/found.ts';
 import { ack } from '../../core/lib/wire.ts';
 import type { MatchPort } from '../matches/matches.contract.ts';
 import { watchableTables } from '../matches/matches.contract.ts';
@@ -50,14 +50,7 @@ export function tablesRoutes(ports: { match: MatchPort; party: PartyPort; table:
             quickStake: routes.post('/quick/stake', { input: quickStakeInput, output: stakeTerms }, (context) => ports.table.quickStake(context.principal.userId, context.input.game, context.input.stake)),
 
             linked: routes.get('/:id/invite/:token', { output: tableSummary }, async (context) =>
-            {
-                const table = await ports.table.view(context.principal.userId, context.params.id, context.params.token);
-                if (table === null)
-                {
-                    throw new NotFoundError('No table there.');
-                }
-                return table;
-            }),
+                orNotFound(await ports.table.view(context.principal.userId, context.params.id, context.params.token), 'No table there.')),
 
             claimLinked: routes.post('/:id/invite/:token/seat', { output: seatResult }, async (context) =>
             {
@@ -67,24 +60,10 @@ export function tablesRoutes(ports: { match: MatchPort; party: PartyPort; table:
 
             /** Resolves the short code somebody pasted into a chat. */
             byCode: routes.get('/code/:code', { output: tableSummary }, async (context) =>
-            {
-                const table = await ports.table.byCode(context.principal.userId, context.params.code);
-                if (table === null)
-                {
-                    throw new NotFoundError('No table there.');
-                }
-                return table;
-            }),
+                orNotFound(await ports.table.byCode(context.principal.userId, context.params.code), 'No table there.')),
 
             view: routes.get('/:id', { output: tableSummary }, async (context) =>
-            {
-                const table = await ports.table.view(context.principal.userId, context.params.id);
-                if (table === null)
-                {
-                    throw new NotFoundError('No table there.');
-                }
-                return table;
-            }),
+                orNotFound(await ports.table.view(context.principal.userId, context.params.id), 'No table there.')),
 
             /**
              * Sits down.

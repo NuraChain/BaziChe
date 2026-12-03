@@ -1,8 +1,8 @@
 import { HttpError } from '@azerothjs/http';
 import type { DataSource, EntityManager } from 'typeorm';
-import { getAddress, toHex, type Address, type Hex } from 'viem';
+import { getAddress, type Address, type Hex } from 'viem';
 
-import { tipIdOf, type TipCall, type TipsChain } from '../../core/chain/tips.ts';
+import { tipIdOf, type TipsChain } from '../../core/chain/tips.ts';
 import { Donation } from './entities/donation.entity.ts';
 import { DonationsOff } from './entities/donations-off.entity.ts';
 import { MatchPlayer } from '../matches/index.ts';
@@ -11,6 +11,7 @@ import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.t
 import type { DonationPaying, DonationPlayers, DonationView, Donations, DonationsState } from './donations.types.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/reconcile.contract.ts';
 import { donationVerdict, type DonationAfter, type Given } from '../reconcile/index.ts';
+import { wireCall } from '../vault/index.ts';
 import { eligibilityOf, WEI_PER_NURA, type Eligibility, type Standing } from '../vault/vault.contract.ts';
 import { LEAST_NURA, MOST_NURA, PRESETS_NURA, type DonateMay, type DonationState } from './donations.policy.ts';
 import { DONATE_REFUSALS, type DonateRefusal } from './donations.refusals.ts';
@@ -135,15 +136,6 @@ const asDonation = (row: DonationRow, side: 'given' | 'received'): DonationView 
     ...(row.failure === null ? {} : { failure: row.failure }),
     at: new Date(row.created_at).toISOString(),
     ...(row.confirmed_at === null ? {} : { confirmedAt: new Date(row.confirmed_at).toISOString() })
-});
-
-const wireOf = (from: Address, call: TipCall) => ({
-    from,
-    to: call.to,
-    data: call.data,
-    value: toHex(call.value),
-    chainId: call.chainId,
-    ...(call.gasPrice === null ? {} : { gasPrice: toHex(call.gasPrice) })
 });
 
 const secondsOf = (deadline: Date) => BigInt(Math.floor(new Date(deadline).getTime() / 1000));
@@ -542,7 +534,7 @@ export function createDonationService(
 
                 hooks.changed([me]);
 
-                return { donation: asDonation(placed.row, 'given'), call: wireOf(giver, asked.call) };
+                return { donation: asDonation(placed.row, 'given'), call: wireCall(giver, asked.call) };
             }
             catch (error)
             {

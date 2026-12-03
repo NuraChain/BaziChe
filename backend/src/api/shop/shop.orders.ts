@@ -1,7 +1,7 @@
 import { In, type DataSource, type EntityManager } from 'typeorm';
-import { getAddress, toHex, zeroAddress, type Address, type Hex } from 'viem';
+import { getAddress, zeroAddress, type Address, type Hex } from 'viem';
 
-import { itemOf, orderIdOf, type Quote, type ShopAsked, type ShopCall, type ShopChain } from '../../core/chain/shop.ts';
+import { itemOf, orderIdOf, type Quote, type ShopAsked, type ShopChain } from '../../core/chain/shop.ts';
 import { Friendship } from '../friends/index.ts';
 import { EquippedItem } from './entities/equipped-item.entity.ts';
 import { OwnedItem } from './entities/owned-item.entity.ts';
@@ -13,6 +13,7 @@ import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.t
 import type { ShopOrderView, ShopPaying, ShopPurchase, ShopState } from './shop.types.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding } from '../reconcile/reconcile.contract.ts';
 import { orderVerdict, type OrderAfter, type Sold } from '../reconcile/index.ts';
+import { wireCall } from '../vault/index.ts';
 import { FEATURED_FIRST, SHOP_COLLECTIONS, bundleOf, bundlePriceFor, isItemId } from './shop.catalogue.ts';
 import type { OrderState, ShopItemStatus, ShopMay } from './shop.policy.ts';
 import { shopRefusal } from './shop.service.ts';
@@ -146,15 +147,6 @@ const quoteOf = (row: OrderRow): Quote => ({
     // The contract's quote keeps a referrer slot; nobody is credited from a sale any more.
     referrer: zeroAddress,
     deadline: BigInt(Math.floor(new Date(row.deadline).getTime() / 1000))
-});
-
-const wireOf = (from: Address, call: ShopCall) => ({
-    from,
-    to: call.to,
-    data: call.data,
-    value: toHex(call.value),
-    chainId: call.chainId,
-    ...(call.gasPrice === null ? {} : { gasPrice: toHex(call.gasPrice) })
 });
 
 const notOpen = () => shopRefusal('shop-off', 'The shop is not open here.');
@@ -690,7 +682,7 @@ export function createOrderService(db: DataSource, shop: ShopChain, hooks: Order
 
         hooks.changed([me]);
 
-        return { order: asOrder(placed.row), call: wireOf(buyer, asked.call) };
+        return { order: asOrder(placed.row), call: wireCall(buyer, asked.call) };
     };
 
     return {
@@ -739,8 +731,6 @@ export function createOrderService(db: DataSource, shop: ShopChain, hooks: Order
 
             return { address, wallet: (await shop.balanceOf(address)).toString() };
         },
-
-        order: async (me: string, item: string, recipient: string | undefined) => await orderAs(me, await mustBuy(me), item, recipient),
 
         /** What Buy does: the free buyer's own look given at once, anybody else's purchase an order to pay. */
         async purchase(me: string, item: string, recipient: string | undefined): Promise<ShopPurchase>

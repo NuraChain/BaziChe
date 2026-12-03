@@ -1,8 +1,8 @@
 import { HttpError } from '@azerothjs/http';
 import type { DataSource, EntityManager } from 'typeorm';
-import { getAddress, toHex, type Address, type Hex } from 'viem';
+import { getAddress, type Address, type Hex } from 'viem';
 
-import { marketIdOf, termsHashOf, type MarketOnChain, type MarketsCall, type MarketsChain, type Terms, type Ticket } from '../../core/chain/markets.ts';
+import { marketIdOf, termsHashOf, type MarketOnChain, type MarketsChain, type Terms, type Ticket } from '../../core/chain/markets.ts';
 import { MarketDisclosure } from './entities/market-disclosure.entity.ts';
 import { MarketPosition } from './entities/market-position.entity.ts';
 import { Market } from './entities/market.entity.ts';
@@ -11,11 +11,11 @@ import { Match } from '../matches/index.ts';
 import { Table } from '../tables/index.ts';
 import { cursorOf, keyOf, keysetAfter, olderThan } from '../../core/lib/keyset.ts';
 import type { MarketChoice, MarketLook, MarketPaying, MarketPositions, MarketPositionView, MarketsState } from './markets.types.ts';
-import type { WalletCall } from '../../core/lib/wire.ts';
 import type { Engine } from '../../engines/shared/engine.ts';
 import { voidedOf } from '../matches/index.ts';
 import { audited, AUDIT_PAGE, nothing, RECENT, type AuditAsk, type Finding, type Words } from '../reconcile/reconcile.contract.ts';
 import { claimVerdict, marketVerdict, positionVerdict, type Given, type MarketAfter, type PositionAfter } from '../reconcile/index.ts';
+import { wireCall } from '../vault/index.ts';
 import { eligibilityOf, WEI_PER_NURA, weiOf, type Eligibility, type Standing } from '../vault/vault.contract.ts';
 import { hasSystemSeat } from '../system/system.contract.ts';
 import { choicesOf, verdictOf } from './markets.outcomes.ts';
@@ -303,15 +303,6 @@ const ticketOf = (terms: Terms, position: { id: string; address: string; outcome
     outcome: position.outcome,
     amount: BigInt(position.amount),
     deadline: secondsOf(position.deadline)
-});
-
-const wireOf = (from: Address, call: MarketsCall): WalletCall => ({
-    from,
-    to: call.to,
-    data: call.data,
-    value: toHex(call.value),
-    chainId: call.chainId,
-    ...(call.gasPrice === null ? {} : { gasPrice: toHex(call.gasPrice) })
 });
 
 /** Each market's stakes the chain holds, by outcome, in wei. */
@@ -1515,7 +1506,7 @@ export function createMarketService(
 
                 ring(null, [me]);
 
-                return { position: (await positionsAs([placed.row]))[0], call: wireOf(bettor, asked.call) };
+                return { position: (await positionsAs([placed.row]))[0], call: wireCall(bettor, asked.call) };
             }
             catch (error)
             {
@@ -1637,7 +1628,7 @@ export function createMarketService(
                 throw claimRefusalOf(asked.error);
             }
 
-            return wireOf(from, asked.call);
+            return wireCall(from, asked.call);
         },
 
         /** The claim the reader's wallet sent: what it paid is read off its receipt, never taken from here. */

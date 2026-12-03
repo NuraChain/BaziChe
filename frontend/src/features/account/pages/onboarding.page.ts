@@ -34,8 +34,8 @@ const whyOf = (value: unknown) => (typeof value === 'string' && Object.hasOwn(WH
 export const NAME_LEAST = 3;
 export const NAME_MOST = 20;
 
-/** A face on the disc's blue, filling its square: what the avatars show, and the picture the new profile keeps. */
-const pictureSrc = (face: Face) => `/faces/picture/${ face }.webp`;
+/** A starter face in its square: what the avatars show, and the picture the new profile keeps. */
+const pictureSrc = (face: Face) => `/faces/${ face }.webp`;
 
 /**
  * Where somebody who is not signed in lands: a face, a name, and they are in.

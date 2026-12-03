@@ -1,7 +1,7 @@
 import { componentScope, onMount, type Child } from 'azerothjs';
 
 import Icon from '../icons/icon.component.ts';
-import { button, dialog, div, h2 } from './tags.ts';
+import { button, dialog, div, h2, span } from './tags.ts';
 import { ICON_BUTTON_SIZE } from './variants.ts';
 
 let made = 0;
@@ -17,6 +17,8 @@ let made = 0;
  */
 export default function Modal(props: {
     title: string;
+    /** Where in the modal the reader is (the tab open), said after the title in a quieter tone. */
+    aside?: string;
     closeLabel: string;
     onClose: () => void;
     locked?: boolean;
@@ -76,7 +78,9 @@ export default function Modal(props: {
             'transition-[opacity,scale] duration-(--duration-sheet) ease-reveal starting:scale-95 starting:opacity-0 motion-reduce:transition-none'
         ],
             div('flex items-center justify-between gap-3',
-                h2({ id: titleId, class: 'm-0 text-ui-lg font-semibold' }, () => props.title),
+                h2({ id: titleId, class: 'm-0 flex min-w-0 flex-wrap items-baseline gap-x-2 text-ui-lg font-semibold' },
+                    span({}, () => props.title),
+                    span({ class: 'text-ui-base font-normal text-muted', hidden: () => (props.aside ?? '') === '' }, () => props.aside ?? '')),
                 button({
                     type: 'button',
                     // A step up from the box, the app's raised surface, and one more on hover: a tone, never a hole.

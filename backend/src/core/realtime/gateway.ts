@@ -136,7 +136,6 @@ export function attachRealtime(server: Server, deps: GatewayDeps): () => void
                 userId: '',
                 handle: '',
                 sessionId: '',
-                state: 'online',
                 pending: true
             };
 

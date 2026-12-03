@@ -103,7 +103,6 @@ export interface Connection
     userId: string;
     handle: string;
     sessionId: string;
-    state: PresenceState;
 }
 
 interface Queued
@@ -793,8 +792,6 @@ export function createHub(deps: HubDeps): Hub
 
     let flushing: Promise<void> = Promise.resolve();
 
-    const later = new Set<ReturnType<typeof setTimeout>>();
-
     let told: { text: string; pulse: Pulse } | null = null;
     let pulseDue = false;
     let pulseAsking = false;
@@ -956,7 +953,6 @@ export function createHub(deps: HubDeps): Hub
             socket.userId = principal.userId;
             socket.handle = principal.handle;
             socket.sessionId = principal.sessionId;
-            socket.state = 'online';
 
             const sockets = byUser.get(principal.userId) ?? new Set<Held>();
 
@@ -1348,7 +1344,6 @@ export function createHub(deps: HubDeps): Hub
         setState(connection, state)
         {
             const socket = held(connection);
-            socket.state = state;
             markOnline(socket.userId, state);
             announce(socket.userId);
         },
@@ -1519,12 +1514,6 @@ export function createHub(deps: HubDeps): Hub
                 clearTimeout(timer);
                 timer = null;
             }
-
-            for (const ring of later)
-            {
-                clearTimeout(ring);
-            }
-            later.clear();
 
             if (pulseTimer !== null)
             {

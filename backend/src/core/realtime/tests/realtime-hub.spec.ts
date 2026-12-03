@@ -203,8 +203,7 @@ async function connect(userId: string, sessionId = `s-${ userId }`): Promise<{ c
         wire,
         userId,
         handle: userId,
-        sessionId,
-        state: 'online'
+        sessionId
     };
     world.alive.add(sessionId);
 

@@ -58,6 +58,18 @@ export class WalletFileError extends Error
 
 const isSecret = (value: unknown): value is string => typeof value === 'string' && SECRET_SHAPE.test(value) && secp256k1.utils.isValidSecretKey(bytesOf(value));
 
+/**
+ * A private key as a wallet app exports it, made into the shape this browser keeps: with or without
+ * its `0x`, in either case, with the spaces a copy brings. Null when it is not a key a wallet could hold.
+ */
+export function privateKeyOf(typed: string)
+{
+    const bare = typed.replace(/\s+/gu, '').toLowerCase().replace(/^0x/u, '');
+    const secret = `0x${ bare }`;
+
+    return isSecret(secret) ? secret : null;
+}
+
 export function browserAddress(secret: string)
 {
     const point = secp256k1.getPublicKey(bytesOf(secret), false);

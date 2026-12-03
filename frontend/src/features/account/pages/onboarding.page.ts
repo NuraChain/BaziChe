@@ -264,6 +264,7 @@ export default function OnboardingPage()
                                 }),
                                 Action({
                                     look: 'ghost',
+                                    size: 'lg',
                                     block: true,
                                     get disabled() { return busy(); },
                                     onClick: openDialog,

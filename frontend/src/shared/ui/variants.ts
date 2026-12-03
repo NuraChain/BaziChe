@@ -184,3 +184,18 @@ export const MEDAL = [
 ].join(' ');
 
 export const CHAT_WELL = '[background:radial-gradient(circle_at_1px_1px,color-mix(in_oklab,var(--line)_70%,transparent)_1px,transparent_1.5px)_0_0/22px_22px,linear-gradient(to_bottom,var(--sunk),color-mix(in_oklab,var(--sunk)_70%,var(--void)))]';
+
+/** The box a screen's field is typed in (`TextField`, `PhraseField`): a well, ringed as a whole when its input has the keyboard. */
+export const FIELD_BOX = [
+    'flex w-full cursor-text items-center rounded-control border bg-sunk text-text',
+    'transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent'
+].join(' ');
+
+/** The input inside a `FIELD_BOX`, which draws the ring the input would otherwise draw on itself. */
+export const FIELD_INPUT = 'h-full min-w-0 grow bg-transparent text-ui-input text-text outline-none placeholder:text-faint';
+
+/** A `FIELD_BOX`'s edge: red while what is in it is wrong. */
+export const FIELD_EDGE: Record<'right' | 'wrong', string> = {
+    right: 'border-line hover:border-line-strong',
+    wrong: 'border-danger'
+};

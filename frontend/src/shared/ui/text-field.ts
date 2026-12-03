@@ -5,15 +5,7 @@ import type { IconName } from '../icons/registry.ts';
 import { useLocale } from '../i18n/locale.store.ts';
 import Alert from './alert.ts';
 import { button, div, input, label, p } from './tags.ts';
-
-/** The box a field is typed in: a well, ringed as a whole when its input has the keyboard. */
-export const FIELD_BOX = [
-    'flex w-full cursor-text items-center rounded-control border bg-sunk text-text',
-    'transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent'
-].join(' ');
-
-/** The input inside a `FIELD_BOX`, which draws the ring the input would otherwise draw on itself. */
-export const FIELD_INPUT = 'h-full min-w-0 grow bg-transparent text-ui-input text-text outline-none placeholder:text-faint';
+import { FIELD_BOX, FIELD_EDGE, FIELD_INPUT } from './variants.ts';
 
 /**
  * A line of text to type, in a large field: its label with a short hint beside it, an icon inside
@@ -58,7 +50,7 @@ export default function TextField(props: {
             div(['flex flex-wrap items-baseline gap-x-2', props.quietLabel === true && 'sr-only'],
                 label({ class: 'text-ui-base font-semibold', for: props.id }, () => props.label),
                 props.hint === undefined ? null : p({ id: hintId, class: 'm-0 text-ui-xs text-muted' }, () => props.hint ?? '')),
-            label([FIELD_BOX, 'h-12 gap-2 px-3', () => wrong() ? 'border-danger' : 'border-line hover:border-line-strong'],
+            label([FIELD_BOX, 'h-12 gap-2 px-3', () => FIELD_EDGE[wrong() ? 'wrong' : 'right']],
                 props.icon === undefined ? null : Icon({ name: props.icon, size: 20, class: 'shrink-0 text-faint' }),
                 input({
                     id: props.id,

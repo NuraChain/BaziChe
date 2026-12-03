@@ -2,7 +2,7 @@ import { componentScope } from 'azerothjs';
 
 import Alert from './alert.ts';
 import { div, fieldset, input, label, legend, span } from './tags.ts';
-import { FIELD_BOX, FIELD_INPUT } from './text-field.ts';
+import { FIELD_BOX, FIELD_EDGE, FIELD_INPUT } from './variants.ts';
 
 /**
  * A recovery phrase to type: one numbered box a word, two to a row so the longest word on the list fits a phone, in the screens' field.
@@ -60,7 +60,7 @@ export default function PhraseField(props: {
         return fieldset('m-0 flex w-full min-w-0 flex-col gap-1.5 border-0 p-0',
             legend('mb-1.5 p-0 text-ui-base font-semibold', () => props.legend),
             div({ class: 'grid grid-cols-2 gap-2', dir: 'ltr' },
-                props.words.map((_, at) => label([FIELD_BOX, 'h-10 gap-1.5 px-2.5 coarse:h-11', () => wrong() ? 'border-danger' : 'border-line hover:border-line-strong'],
+                props.words.map((_, at) => label([FIELD_BOX, 'h-10 gap-1.5 px-2.5 coarse:h-11', () => FIELD_EDGE[wrong() ? 'wrong' : 'right']],
                     span({ class: 'w-4 shrink-0 text-end text-ui-xs tabular-nums text-faint', 'aria-hidden': 'true' }, String(at + 1)),
                     input({
                         id: `${ props.id }-${ at + 1 }`,

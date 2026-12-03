@@ -1,0 +1,1278 @@
+{
+  "pack": "Baziche Ocho",
+  "version": "1.0.0",
+  "publicBase": "/board/ocho/",
+  "card": {
+    "width": 204,
+    "height": 288,
+    "transparentCorners": true
+  },
+  "atlas": {
+    "width": 2652,
+    "height": 1440,
+    "cellWidth": 204,
+    "cellHeight": 288,
+    "columns": 13,
+    "rows": 5,
+    "origin": "top-left",
+    "order": "row-major",
+    "gutter": 0,
+    "emptyCells": 7
+  },
+  "colors": {
+    "red": {
+      "shape": "diamond",
+      "fa": "قرمز"
+    },
+    "yellow": {
+      "shape": "sun",
+      "fa": "زرد"
+    },
+    "green": {
+      "shape": "leaf",
+      "fa": "سبز"
+    },
+    "blue": {
+      "shape": "waves",
+      "fa": "آبی"
+    }
+  },
+  "faces": [
+    {
+      "id": "red-0",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۰",
+      "optional": false,
+      "column": 0,
+      "row": 0,
+      "rect": [
+        0,
+        0,
+        204,
+        288
+      ],
+      "number": 0
+    },
+    {
+      "id": "red-1",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۱",
+      "optional": false,
+      "column": 1,
+      "row": 0,
+      "rect": [
+        204,
+        0,
+        204,
+        288
+      ],
+      "number": 1
+    },
+    {
+      "id": "red-2",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۲",
+      "optional": false,
+      "column": 2,
+      "row": 0,
+      "rect": [
+        408,
+        0,
+        204,
+        288
+      ],
+      "number": 2
+    },
+    {
+      "id": "red-3",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۳",
+      "optional": false,
+      "column": 3,
+      "row": 0,
+      "rect": [
+        612,
+        0,
+        204,
+        288
+      ],
+      "number": 3
+    },
+    {
+      "id": "red-4",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۴",
+      "optional": false,
+      "column": 4,
+      "row": 0,
+      "rect": [
+        816,
+        0,
+        204,
+        288
+      ],
+      "number": 4
+    },
+    {
+      "id": "red-5",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۵",
+      "optional": false,
+      "column": 5,
+      "row": 0,
+      "rect": [
+        1020,
+        0,
+        204,
+        288
+      ],
+      "number": 5
+    },
+    {
+      "id": "red-6",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۶",
+      "optional": false,
+      "column": 6,
+      "row": 0,
+      "rect": [
+        1224,
+        0,
+        204,
+        288
+      ],
+      "number": 6
+    },
+    {
+      "id": "red-7",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۷",
+      "optional": false,
+      "column": 7,
+      "row": 0,
+      "rect": [
+        1428,
+        0,
+        204,
+        288
+      ],
+      "number": 7
+    },
+    {
+      "id": "red-8",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۸",
+      "optional": false,
+      "column": 8,
+      "row": 0,
+      "rect": [
+        1632,
+        0,
+        204,
+        288
+      ],
+      "number": 8
+    },
+    {
+      "id": "red-9",
+      "color": "red",
+      "kind": "number",
+      "labelFa": "۹",
+      "optional": false,
+      "column": 9,
+      "row": 0,
+      "rect": [
+        1836,
+        0,
+        204,
+        288
+      ],
+      "number": 9
+    },
+    {
+      "id": "red-skip",
+      "color": "red",
+      "kind": "skip",
+      "labelFa": "رد نوبت",
+      "optional": false,
+      "column": 10,
+      "row": 0,
+      "rect": [
+        2040,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "red-reverse",
+      "color": "red",
+      "kind": "reverse",
+      "labelFa": "برگشت جهت",
+      "optional": false,
+      "column": 11,
+      "row": 0,
+      "rect": [
+        2244,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "red-draw-two",
+      "color": "red",
+      "kind": "draw-two",
+      "labelFa": "دو کارت بردار",
+      "optional": false,
+      "column": 12,
+      "row": 0,
+      "rect": [
+        2448,
+        0,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "yellow-0",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۰",
+      "optional": false,
+      "column": 0,
+      "row": 1,
+      "rect": [
+        0,
+        288,
+        204,
+        288
+      ],
+      "number": 0
+    },
+    {
+      "id": "yellow-1",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۱",
+      "optional": false,
+      "column": 1,
+      "row": 1,
+      "rect": [
+        204,
+        288,
+        204,
+        288
+      ],
+      "number": 1
+    },
+    {
+      "id": "yellow-2",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۲",
+      "optional": false,
+      "column": 2,
+      "row": 1,
+      "rect": [
+        408,
+        288,
+        204,
+        288
+      ],
+      "number": 2
+    },
+    {
+      "id": "yellow-3",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۳",
+      "optional": false,
+      "column": 3,
+      "row": 1,
+      "rect": [
+        612,
+        288,
+        204,
+        288
+      ],
+      "number": 3
+    },
+    {
+      "id": "yellow-4",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۴",
+      "optional": false,
+      "column": 4,
+      "row": 1,
+      "rect": [
+        816,
+        288,
+        204,
+        288
+      ],
+      "number": 4
+    },
+    {
+      "id": "yellow-5",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۵",
+      "optional": false,
+      "column": 5,
+      "row": 1,
+      "rect": [
+        1020,
+        288,
+        204,
+        288
+      ],
+      "number": 5
+    },
+    {
+      "id": "yellow-6",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۶",
+      "optional": false,
+      "column": 6,
+      "row": 1,
+      "rect": [
+        1224,
+        288,
+        204,
+        288
+      ],
+      "number": 6
+    },
+    {
+      "id": "yellow-7",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۷",
+      "optional": false,
+      "column": 7,
+      "row": 1,
+      "rect": [
+        1428,
+        288,
+        204,
+        288
+      ],
+      "number": 7
+    },
+    {
+      "id": "yellow-8",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۸",
+      "optional": false,
+      "column": 8,
+      "row": 1,
+      "rect": [
+        1632,
+        288,
+        204,
+        288
+      ],
+      "number": 8
+    },
+    {
+      "id": "yellow-9",
+      "color": "yellow",
+      "kind": "number",
+      "labelFa": "۹",
+      "optional": false,
+      "column": 9,
+      "row": 1,
+      "rect": [
+        1836,
+        288,
+        204,
+        288
+      ],
+      "number": 9
+    },
+    {
+      "id": "yellow-skip",
+      "color": "yellow",
+      "kind": "skip",
+      "labelFa": "رد نوبت",
+      "optional": false,
+      "column": 10,
+      "row": 1,
+      "rect": [
+        2040,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "yellow-reverse",
+      "color": "yellow",
+      "kind": "reverse",
+      "labelFa": "برگشت جهت",
+      "optional": false,
+      "column": 11,
+      "row": 1,
+      "rect": [
+        2244,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "yellow-draw-two",
+      "color": "yellow",
+      "kind": "draw-two",
+      "labelFa": "دو کارت بردار",
+      "optional": false,
+      "column": 12,
+      "row": 1,
+      "rect": [
+        2448,
+        288,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "green-0",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۰",
+      "optional": false,
+      "column": 0,
+      "row": 2,
+      "rect": [
+        0,
+        576,
+        204,
+        288
+      ],
+      "number": 0
+    },
+    {
+      "id": "green-1",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۱",
+      "optional": false,
+      "column": 1,
+      "row": 2,
+      "rect": [
+        204,
+        576,
+        204,
+        288
+      ],
+      "number": 1
+    },
+    {
+      "id": "green-2",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۲",
+      "optional": false,
+      "column": 2,
+      "row": 2,
+      "rect": [
+        408,
+        576,
+        204,
+        288
+      ],
+      "number": 2
+    },
+    {
+      "id": "green-3",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۳",
+      "optional": false,
+      "column": 3,
+      "row": 2,
+      "rect": [
+        612,
+        576,
+        204,
+        288
+      ],
+      "number": 3
+    },
+    {
+      "id": "green-4",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۴",
+      "optional": false,
+      "column": 4,
+      "row": 2,
+      "rect": [
+        816,
+        576,
+        204,
+        288
+      ],
+      "number": 4
+    },
+    {
+      "id": "green-5",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۵",
+      "optional": false,
+      "column": 5,
+      "row": 2,
+      "rect": [
+        1020,
+        576,
+        204,
+        288
+      ],
+      "number": 5
+    },
+    {
+      "id": "green-6",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۶",
+      "optional": false,
+      "column": 6,
+      "row": 2,
+      "rect": [
+        1224,
+        576,
+        204,
+        288
+      ],
+      "number": 6
+    },
+    {
+      "id": "green-7",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۷",
+      "optional": false,
+      "column": 7,
+      "row": 2,
+      "rect": [
+        1428,
+        576,
+        204,
+        288
+      ],
+      "number": 7
+    },
+    {
+      "id": "green-8",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۸",
+      "optional": false,
+      "column": 8,
+      "row": 2,
+      "rect": [
+        1632,
+        576,
+        204,
+        288
+      ],
+      "number": 8
+    },
+    {
+      "id": "green-9",
+      "color": "green",
+      "kind": "number",
+      "labelFa": "۹",
+      "optional": false,
+      "column": 9,
+      "row": 2,
+      "rect": [
+        1836,
+        576,
+        204,
+        288
+      ],
+      "number": 9
+    },
+    {
+      "id": "green-skip",
+      "color": "green",
+      "kind": "skip",
+      "labelFa": "رد نوبت",
+      "optional": false,
+      "column": 10,
+      "row": 2,
+      "rect": [
+        2040,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "green-reverse",
+      "color": "green",
+      "kind": "reverse",
+      "labelFa": "برگشت جهت",
+      "optional": false,
+      "column": 11,
+      "row": 2,
+      "rect": [
+        2244,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "green-draw-two",
+      "color": "green",
+      "kind": "draw-two",
+      "labelFa": "دو کارت بردار",
+      "optional": false,
+      "column": 12,
+      "row": 2,
+      "rect": [
+        2448,
+        576,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "blue-0",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۰",
+      "optional": false,
+      "column": 0,
+      "row": 3,
+      "rect": [
+        0,
+        864,
+        204,
+        288
+      ],
+      "number": 0
+    },
+    {
+      "id": "blue-1",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۱",
+      "optional": false,
+      "column": 1,
+      "row": 3,
+      "rect": [
+        204,
+        864,
+        204,
+        288
+      ],
+      "number": 1
+    },
+    {
+      "id": "blue-2",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۲",
+      "optional": false,
+      "column": 2,
+      "row": 3,
+      "rect": [
+        408,
+        864,
+        204,
+        288
+      ],
+      "number": 2
+    },
+    {
+      "id": "blue-3",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۳",
+      "optional": false,
+      "column": 3,
+      "row": 3,
+      "rect": [
+        612,
+        864,
+        204,
+        288
+      ],
+      "number": 3
+    },
+    {
+      "id": "blue-4",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۴",
+      "optional": false,
+      "column": 4,
+      "row": 3,
+      "rect": [
+        816,
+        864,
+        204,
+        288
+      ],
+      "number": 4
+    },
+    {
+      "id": "blue-5",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۵",
+      "optional": false,
+      "column": 5,
+      "row": 3,
+      "rect": [
+        1020,
+        864,
+        204,
+        288
+      ],
+      "number": 5
+    },
+    {
+      "id": "blue-6",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۶",
+      "optional": false,
+      "column": 6,
+      "row": 3,
+      "rect": [
+        1224,
+        864,
+        204,
+        288
+      ],
+      "number": 6
+    },
+    {
+      "id": "blue-7",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۷",
+      "optional": false,
+      "column": 7,
+      "row": 3,
+      "rect": [
+        1428,
+        864,
+        204,
+        288
+      ],
+      "number": 7
+    },
+    {
+      "id": "blue-8",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۸",
+      "optional": false,
+      "column": 8,
+      "row": 3,
+      "rect": [
+        1632,
+        864,
+        204,
+        288
+      ],
+      "number": 8
+    },
+    {
+      "id": "blue-9",
+      "color": "blue",
+      "kind": "number",
+      "labelFa": "۹",
+      "optional": false,
+      "column": 9,
+      "row": 3,
+      "rect": [
+        1836,
+        864,
+        204,
+        288
+      ],
+      "number": 9
+    },
+    {
+      "id": "blue-skip",
+      "color": "blue",
+      "kind": "skip",
+      "labelFa": "رد نوبت",
+      "optional": false,
+      "column": 10,
+      "row": 3,
+      "rect": [
+        2040,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "blue-reverse",
+      "color": "blue",
+      "kind": "reverse",
+      "labelFa": "برگشت جهت",
+      "optional": false,
+      "column": 11,
+      "row": 3,
+      "rect": [
+        2244,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "blue-draw-two",
+      "color": "blue",
+      "kind": "draw-two",
+      "labelFa": "دو کارت بردار",
+      "optional": false,
+      "column": 12,
+      "row": 3,
+      "rect": [
+        2448,
+        864,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "wild",
+      "color": null,
+      "kind": "wild",
+      "labelFa": "انتخاب رنگ",
+      "optional": false,
+      "column": 0,
+      "row": 4,
+      "rect": [
+        0,
+        1152,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "wild-draw-four",
+      "color": null,
+      "kind": "wild-draw-four",
+      "labelFa": "انتخاب رنگ و چهار کارت",
+      "optional": false,
+      "column": 1,
+      "row": 4,
+      "rect": [
+        204,
+        1152,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "red-flare",
+      "color": "red",
+      "kind": "flare",
+      "labelFa": "شعله",
+      "optional": true,
+      "column": 2,
+      "row": 4,
+      "rect": [
+        408,
+        1152,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "yellow-hourglass",
+      "color": "yellow",
+      "kind": "hourglass",
+      "labelFa": "ساعت شنی",
+      "optional": true,
+      "column": 3,
+      "row": 4,
+      "rect": [
+        612,
+        1152,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "green-bloom",
+      "color": "green",
+      "kind": "bloom",
+      "labelFa": "شکوفه",
+      "optional": true,
+      "column": 4,
+      "row": 4,
+      "rect": [
+        816,
+        1152,
+        204,
+        288
+      ]
+    },
+    {
+      "id": "blue-tide",
+      "color": "blue",
+      "kind": "tide",
+      "labelFa": "موج",
+      "optional": true,
+      "column": 5,
+      "row": 4,
+      "rect": [
+        1020,
+        1152,
+        204,
+        288
+      ]
+    }
+  ],
+  "themes": {
+    "classic": {
+      "labelFa": "پایه",
+      "edition": "starter",
+      "back": "/board/ocho/classic/card-back.svg",
+      "atlasSvg": "/board/ocho/classic/deck.svg",
+      "atlasPng": "/board/ocho/classic/deck.png",
+      "cards": {
+        "red-0": "/board/ocho/classic/cards/red-0.svg",
+        "red-1": "/board/ocho/classic/cards/red-1.svg",
+        "red-2": "/board/ocho/classic/cards/red-2.svg",
+        "red-3": "/board/ocho/classic/cards/red-3.svg",
+        "red-4": "/board/ocho/classic/cards/red-4.svg",
+        "red-5": "/board/ocho/classic/cards/red-5.svg",
+        "red-6": "/board/ocho/classic/cards/red-6.svg",
+        "red-7": "/board/ocho/classic/cards/red-7.svg",
+        "red-8": "/board/ocho/classic/cards/red-8.svg",
+        "red-9": "/board/ocho/classic/cards/red-9.svg",
+        "red-skip": "/board/ocho/classic/cards/red-skip.svg",
+        "red-reverse": "/board/ocho/classic/cards/red-reverse.svg",
+        "red-draw-two": "/board/ocho/classic/cards/red-draw-two.svg",
+        "yellow-0": "/board/ocho/classic/cards/yellow-0.svg",
+        "yellow-1": "/board/ocho/classic/cards/yellow-1.svg",
+        "yellow-2": "/board/ocho/classic/cards/yellow-2.svg",
+        "yellow-3": "/board/ocho/classic/cards/yellow-3.svg",
+        "yellow-4": "/board/ocho/classic/cards/yellow-4.svg",
+        "yellow-5": "/board/ocho/classic/cards/yellow-5.svg",
+        "yellow-6": "/board/ocho/classic/cards/yellow-6.svg",
+        "yellow-7": "/board/ocho/classic/cards/yellow-7.svg",
+        "yellow-8": "/board/ocho/classic/cards/yellow-8.svg",
+        "yellow-9": "/board/ocho/classic/cards/yellow-9.svg",
+        "yellow-skip": "/board/ocho/classic/cards/yellow-skip.svg",
+        "yellow-reverse": "/board/ocho/classic/cards/yellow-reverse.svg",
+        "yellow-draw-two": "/board/ocho/classic/cards/yellow-draw-two.svg",
+        "green-0": "/board/ocho/classic/cards/green-0.svg",
+        "green-1": "/board/ocho/classic/cards/green-1.svg",
+        "green-2": "/board/ocho/classic/cards/green-2.svg",
+        "green-3": "/board/ocho/classic/cards/green-3.svg",
+        "green-4": "/board/ocho/classic/cards/green-4.svg",
+        "green-5": "/board/ocho/classic/cards/green-5.svg",
+        "green-6": "/board/ocho/classic/cards/green-6.svg",
+        "green-7": "/board/ocho/classic/cards/green-7.svg",
+        "green-8": "/board/ocho/classic/cards/green-8.svg",
+        "green-9": "/board/ocho/classic/cards/green-9.svg",
+        "green-skip": "/board/ocho/classic/cards/green-skip.svg",
+        "green-reverse": "/board/ocho/classic/cards/green-reverse.svg",
+        "green-draw-two": "/board/ocho/classic/cards/green-draw-two.svg",
+        "blue-0": "/board/ocho/classic/cards/blue-0.svg",
+        "blue-1": "/board/ocho/classic/cards/blue-1.svg",
+        "blue-2": "/board/ocho/classic/cards/blue-2.svg",
+        "blue-3": "/board/ocho/classic/cards/blue-3.svg",
+        "blue-4": "/board/ocho/classic/cards/blue-4.svg",
+        "blue-5": "/board/ocho/classic/cards/blue-5.svg",
+        "blue-6": "/board/ocho/classic/cards/blue-6.svg",
+        "blue-7": "/board/ocho/classic/cards/blue-7.svg",
+        "blue-8": "/board/ocho/classic/cards/blue-8.svg",
+        "blue-9": "/board/ocho/classic/cards/blue-9.svg",
+        "blue-skip": "/board/ocho/classic/cards/blue-skip.svg",
+        "blue-reverse": "/board/ocho/classic/cards/blue-reverse.svg",
+        "blue-draw-two": "/board/ocho/classic/cards/blue-draw-two.svg",
+        "wild": "/board/ocho/classic/cards/wild.svg",
+        "wild-draw-four": "/board/ocho/classic/cards/wild-draw-four.svg",
+        "red-flare": "/board/ocho/classic/cards/red-flare.svg",
+        "yellow-hourglass": "/board/ocho/classic/cards/yellow-hourglass.svg",
+        "green-bloom": "/board/ocho/classic/cards/green-bloom.svg",
+        "blue-tide": "/board/ocho/classic/cards/blue-tide.svg"
+      },
+      "table": {
+        "wide": {
+          "src": "/board/ocho/classic/table-wide.webp",
+          "width": 1600,
+          "height": 1000
+        },
+        "tall": {
+          "src": "/board/ocho/classic/table-tall.webp",
+          "width": 1000,
+          "height": 1200
+        }
+      },
+      "start": {
+        "wide": {
+          "src": "/board/ocho/classic/start-wide.webp",
+          "width": 1600,
+          "height": 1000
+        },
+        "phone": {
+          "src": "/board/ocho/classic/start-phone.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        "fan": {
+          "src": "/board/ocho/classic/start-fan.webp",
+          "width": 1247,
+          "height": 964
+        }
+      }
+    },
+    "minakari": {
+      "labelFa": "میناکاری",
+      "edition": "premium",
+      "back": "/board/ocho/minakari/card-back.svg",
+      "atlasSvg": "/board/ocho/minakari/deck.svg",
+      "atlasPng": "/board/ocho/minakari/deck.png",
+      "cards": {
+        "red-0": "/board/ocho/minakari/cards/red-0.svg",
+        "red-1": "/board/ocho/minakari/cards/red-1.svg",
+        "red-2": "/board/ocho/minakari/cards/red-2.svg",
+        "red-3": "/board/ocho/minakari/cards/red-3.svg",
+        "red-4": "/board/ocho/minakari/cards/red-4.svg",
+        "red-5": "/board/ocho/minakari/cards/red-5.svg",
+        "red-6": "/board/ocho/minakari/cards/red-6.svg",
+        "red-7": "/board/ocho/minakari/cards/red-7.svg",
+        "red-8": "/board/ocho/minakari/cards/red-8.svg",
+        "red-9": "/board/ocho/minakari/cards/red-9.svg",
+        "red-skip": "/board/ocho/minakari/cards/red-skip.svg",
+        "red-reverse": "/board/ocho/minakari/cards/red-reverse.svg",
+        "red-draw-two": "/board/ocho/minakari/cards/red-draw-two.svg",
+        "yellow-0": "/board/ocho/minakari/cards/yellow-0.svg",
+        "yellow-1": "/board/ocho/minakari/cards/yellow-1.svg",
+        "yellow-2": "/board/ocho/minakari/cards/yellow-2.svg",
+        "yellow-3": "/board/ocho/minakari/cards/yellow-3.svg",
+        "yellow-4": "/board/ocho/minakari/cards/yellow-4.svg",
+        "yellow-5": "/board/ocho/minakari/cards/yellow-5.svg",
+        "yellow-6": "/board/ocho/minakari/cards/yellow-6.svg",
+        "yellow-7": "/board/ocho/minakari/cards/yellow-7.svg",
+        "yellow-8": "/board/ocho/minakari/cards/yellow-8.svg",
+        "yellow-9": "/board/ocho/minakari/cards/yellow-9.svg",
+        "yellow-skip": "/board/ocho/minakari/cards/yellow-skip.svg",
+        "yellow-reverse": "/board/ocho/minakari/cards/yellow-reverse.svg",
+        "yellow-draw-two": "/board/ocho/minakari/cards/yellow-draw-two.svg",
+        "green-0": "/board/ocho/minakari/cards/green-0.svg",
+        "green-1": "/board/ocho/minakari/cards/green-1.svg",
+        "green-2": "/board/ocho/minakari/cards/green-2.svg",
+        "green-3": "/board/ocho/minakari/cards/green-3.svg",
+        "green-4": "/board/ocho/minakari/cards/green-4.svg",
+        "green-5": "/board/ocho/minakari/cards/green-5.svg",
+        "green-6": "/board/ocho/minakari/cards/green-6.svg",
+        "green-7": "/board/ocho/minakari/cards/green-7.svg",
+        "green-8": "/board/ocho/minakari/cards/green-8.svg",
+        "green-9": "/board/ocho/minakari/cards/green-9.svg",
+        "green-skip": "/board/ocho/minakari/cards/green-skip.svg",
+        "green-reverse": "/board/ocho/minakari/cards/green-reverse.svg",
+        "green-draw-two": "/board/ocho/minakari/cards/green-draw-two.svg",
+        "blue-0": "/board/ocho/minakari/cards/blue-0.svg",
+        "blue-1": "/board/ocho/minakari/cards/blue-1.svg",
+        "blue-2": "/board/ocho/minakari/cards/blue-2.svg",
+        "blue-3": "/board/ocho/minakari/cards/blue-3.svg",
+        "blue-4": "/board/ocho/minakari/cards/blue-4.svg",
+        "blue-5": "/board/ocho/minakari/cards/blue-5.svg",
+        "blue-6": "/board/ocho/minakari/cards/blue-6.svg",
+        "blue-7": "/board/ocho/minakari/cards/blue-7.svg",
+        "blue-8": "/board/ocho/minakari/cards/blue-8.svg",
+        "blue-9": "/board/ocho/minakari/cards/blue-9.svg",
+        "blue-skip": "/board/ocho/minakari/cards/blue-skip.svg",
+        "blue-reverse": "/board/ocho/minakari/cards/blue-reverse.svg",
+        "blue-draw-two": "/board/ocho/minakari/cards/blue-draw-two.svg",
+        "wild": "/board/ocho/minakari/cards/wild.svg",
+        "wild-draw-four": "/board/ocho/minakari/cards/wild-draw-four.svg",
+        "red-flare": "/board/ocho/minakari/cards/red-flare.svg",
+        "yellow-hourglass": "/board/ocho/minakari/cards/yellow-hourglass.svg",
+        "green-bloom": "/board/ocho/minakari/cards/green-bloom.svg",
+        "blue-tide": "/board/ocho/minakari/cards/blue-tide.svg"
+      },
+      "table": {
+        "wide": {
+          "src": "/board/ocho/minakari/table-wide.webp",
+          "width": 1600,
+          "height": 1000
+        },
+        "tall": {
+          "src": "/board/ocho/minakari/table-tall.webp",
+          "width": 1000,
+          "height": 1200
+        }
+      },
+      "start": {
+        "wide": {
+          "src": "/board/ocho/minakari/start-wide.webp",
+          "width": 1600,
+          "height": 1000
+        },
+        "phone": {
+          "src": "/board/ocho/minakari/start-phone.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        "fan": {
+          "src": "/board/ocho/minakari/start-fan.webp",
+          "width": 1247,
+          "height": 964
+        }
+      }
+    }
+  },
+  "start": {
+    "emblem": "/board/ocho/start/emblem.svg",
+    "wordmark": "/board/ocho/start/wordmark.svg",
+    "iconSvg": "/board/ocho/start/game-icon.svg",
+    "iconPng": "/board/ocho/start/game-icon-512.png",
+    "coverSafeAreas": {
+      "unit": "fractional [x,y,width,height] from top left",
+      "wide": [
+        0.08,
+        0.6,
+        0.27,
+        0.21
+      ],
+      "phone": [
+        0.16,
+        0.78,
+        0.68,
+        0.12
+      ]
+    }
+  },
+  "ui": {
+    "card-playable": "/board/ocho/ui/card-playable.svg",
+    "card-selected": "/board/ocho/ui/card-selected.svg",
+    "color-blue": "/board/ocho/ui/color-blue.svg",
+    "color-green": "/board/ocho/ui/color-green.svg",
+    "color-red": "/board/ocho/ui/color-red.svg",
+    "color-wheel": "/board/ocho/ui/color-wheel.svg",
+    "color-yellow": "/board/ocho/ui/color-yellow.svg",
+    "discard-slot": "/board/ocho/ui/discard-slot.svg",
+    "draw-slot": "/board/ocho/ui/draw-slot.svg",
+    "seat-active": "/board/ocho/ui/seat-active.svg",
+    "seat-idle": "/board/ocho/ui/seat-idle.svg",
+    "turn-clockwise": "/board/ocho/ui/turn-clockwise.svg",
+    "turn-counterclockwise": "/board/ocho/ui/turn-counterclockwise.svg"
+  },
+  "effects": {
+    "card-land": {
+      "src": "/board/ocho/fx/card-land.png",
+      "still": "/board/ocho/fx/card-land-still.png",
+      "stillFrame": 4,
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "fps": 30,
+      "durationMs": 400,
+      "loop": false,
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "turn-sweep": {
+      "src": "/board/ocho/fx/turn-sweep.png",
+      "still": "/board/ocho/fx/turn-sweep-still.png",
+      "stillFrame": 3,
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "fps": 16,
+      "durationMs": 1000,
+      "loop": true,
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "wild-prism": {
+      "src": "/board/ocho/fx/wild-prism.png",
+      "still": "/board/ocho/fx/wild-prism-still.png",
+      "stillFrame": 7,
+      "frames": 16,
+      "columns": 4,
+      "rows": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 24,
+      "durationMs": 667,
+      "loop": false,
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "gold-bloom": {
+      "src": "/board/ocho/fx/gold-bloom.png",
+      "still": "/board/ocho/fx/gold-bloom-still.png",
+      "stillFrame": 8,
+      "frames": 18,
+      "columns": 6,
+      "rows": 3,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 24,
+      "durationMs": 750,
+      "loop": false,
+      "order": "row-major",
+      "origin": "top-left",
+      "blend": "source-over",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "colorWheel": {
+    "orderClockwiseFromTop": [
+      "red",
+      "yellow",
+      "green",
+      "blue"
+    ],
+    "sectorCentersDegreesFromTop": [
+      0,
+      90,
+      180,
+      270
+    ]
+  }
+}

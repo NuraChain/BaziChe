@@ -198,6 +198,9 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
         const requested = createMemo(() => tab() === 'requests' && !folded());
         const roomed = createMemo(() => !channelled() && !called() && !contacted() && !requested());
         const grouping = createMemo(() => tab() === 'groups' && !folded());
+        /** The Groups tab with nothing in it, where starting a group is the empty list's own action rather than a button above it. */
+        const groupless = createMemo(() => grouping() && (nothingYet() || nothingHere()));
+        const makeGroup = () => openGroupForm(navigate);
         /** Adding a friend and finding people, which the Friends page held before Chats took in its tabs. */
         const reach = () => [
             Button({
@@ -282,13 +285,13 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                     class: () => [ pane() ? 'min-h-0 flex-1 overflow-y-auto px-2 pb-3' : '', roomed() ? '' : 'hidden' ].filter(Boolean).join(' ')
                 },
                 Show({
-                    get when() { return grouping(); },
+                    get when() { return grouping() && !groupless(); },
                     children: () => Button({
                         variant: 'outline',
                         size: 'sm',
                         leading: 'add',
                         class: 'mb-3',
-                        onClick: () => openGroupForm(navigate),
+                        onClick: makeGroup,
                         children: () => locale.t('groups.create')
                     })
                 }),
@@ -392,8 +395,9 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                                 icon: 'chats',
                                 get title() { return locale.t('chats.empty'); },
                                 get lead() { return locale.t('chats.emptyLead'); },
-                                get action() { return locale.t('friends.discover'); },
-                                to: '/app/discover',
+                                get action() { return locale.t(groupless() ? 'groups.create' : 'friends.discover'); },
+                                get to() { return groupless() ? undefined : '/app/discover'; },
+                                get onAction() { return groupless() ? makeGroup : undefined; },
                                 class: 'py-10'
                             })
                         }),
@@ -413,9 +417,9 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                             children: () => EmptyState({
                                 icon: 'chats',
                                 get title() { return locale.t('chats.emptyFiltered'); },
-                                get action() { return locale.t('chats.showAll'); },
-                                wayBack: true,
-                                get onAction() { return showEveryChat; },
+                                get action() { return locale.t(groupless() ? 'groups.create' : 'chats.showAll'); },
+                                get wayBack() { return !groupless(); },
+                                get onAction() { return groupless() ? makeGroup : showEveryChat; },
                                 class: 'py-10'
                             })
                         })

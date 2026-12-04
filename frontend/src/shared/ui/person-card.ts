@@ -93,10 +93,11 @@ export default function PersonCard(props: {
                     variant: 'primary',
                     size: 'sm',
                     block: true,
-                    leading: 'friend-add',
                     class: 'mt-auto',
+                    // The card already says who: the button only says what. A screen reader still hears "Add friend".
+                    get label() { return locale.t('person.add'); },
                     onClick: () => props.onAdd(),
-                    children: () => locale.t('person.add')
+                    children: () => locale.t('friends.suggestion.add')
                 })
             })
         );

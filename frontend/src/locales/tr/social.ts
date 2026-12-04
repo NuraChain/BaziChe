@@ -9,6 +9,7 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.nobody': 'Kullanıcı adı ya da ismi şuna benzeyen kimse yok: “{query}”.',
     'friends.add.found': 'Bulunan kişiler',
     'friends.tab.suggestions': 'Öneriler',
+    'friends.suggestion.add': 'Ekle',
     'friends.suggestion.pass': 'Öneriyi gizle',
     'friends.empty.all': 'Henüz arkadaşın yok. Herkes buradan başlar.',
     'friends.empty.allLead': 'Birkaç masa oyna — keyif aldığın insanlar Öneriler’de görünür.',

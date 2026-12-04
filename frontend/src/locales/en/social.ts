@@ -6,6 +6,7 @@ export const social = {
     'friends.add.nobody': 'Nobody has a handle or a name like “{query}”.',
     'friends.add.found': 'People found',
     'friends.tab.suggestions': 'Suggestions',
+    'friends.suggestion.add': 'Add',
     'friends.suggestion.pass': 'Hide suggestion',
     'friends.empty.all': 'No friends yet. Everyone starts here.',
     'friends.empty.allLead': 'Play a few tables — the people you enjoy will show up in Suggestions.',

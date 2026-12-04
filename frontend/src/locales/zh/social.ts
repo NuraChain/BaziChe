@@ -9,6 +9,7 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.nobody': '没有人的用户名或名字像“{query}”。',
     'friends.add.found': '找到的玩家',
     'friends.tab.suggestions': '推荐',
+    'friends.suggestion.add': '添加',
     'friends.suggestion.pass': '隐藏推荐',
     'friends.empty.all': '还没有好友。每个人都是从这里开始的。',
     'friends.empty.allLead': '多玩几桌，你喜欢的玩家会出现在推荐里。',

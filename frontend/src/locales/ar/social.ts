@@ -9,6 +9,7 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.nobody': 'لا أحد لديه اسم مستخدم أو اسم مثل «{query}».',
     'friends.add.found': 'أشخاص وُجدوا',
     'friends.tab.suggestions': 'اقتراحات',
+    'friends.suggestion.add': 'إضافة',
     'friends.suggestion.pass': 'إخفاء الاقتراح',
     'friends.empty.all': 'لا أصدقاء بعد. الجميع يبدأ من هنا.',
     'friends.empty.allLead': 'العب بضع طاولات — ومن تستمتع باللعب معهم سيظهرون في الاقتراحات.',

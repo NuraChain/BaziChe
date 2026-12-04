@@ -3,7 +3,7 @@ import { componentScope, type Child } from 'azerothjs';
 import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
 import Spinner from './spinner.ts';
-import { a, button, div, img, input, span, svg, use } from './tags.ts';
+import { a, button, div, img, input, span } from './tags.ts';
 import { BUTTON_VARIANT } from './variants.ts';
 
 const LOOK = {
@@ -43,8 +43,6 @@ export default function Action(props: {
     icon?: IconName;
     /** A small picture leading the words in place of `icon` while it has one: an app's own logo. */
     picture?: string;
-    /** A mark from `public/brand-marks.svg` leading the words in place of `icon`: a store or system a link leads to. */
-    mark?: string;
     pick?: { accept: string; onFile: (file: File) => void };
     onClick?: () => void;
     href?: string;
@@ -70,10 +68,7 @@ export default function Action(props: {
             span('group-aria-busy/action:invisible inline-flex min-w-0 items-center gap-2',
                 () => (props.picture ?? '') !== ''
                     ? img({ src: props.picture, alt: '', width: 20, height: 20, class: 'size-5 shrink-0 rounded-sm object-contain', draggable: 'false' })
-                    : props.mark !== undefined
-                        ? svg({ viewBox: '0 0 24 24', width: '20', height: '20', fill: 'currentColor', class: 'shrink-0', 'aria-hidden': 'true' },
-                            use({ href: `/brand-marks.svg#${ props.mark }` }))
-                        : props.icon === undefined ? null : Icon({ name: props.icon, size: 20 }),
+                    : props.icon === undefined ? null : Icon({ name: props.icon, size: 20 }),
                 props.children),
             span({ class: 'absolute inset-0 grid place-items-center', hidden: () => !busy() }, Spinner({ size: 20 }))
         ];

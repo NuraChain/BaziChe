@@ -47,7 +47,6 @@ export default function SealNotice(props: { stop: SendBlock | null })
         const locale = useLocale();
         const devices = useDevices();
         const enrolment = useEnrolment();
-        const clear = createMemo(() => props.stop === null);
         const shown = createMemo(() => props.stop !== null && props.stop.reason !== 'pending' ? props.stop : null);
         const keyless = createMemo(() =>
         {
@@ -57,13 +56,6 @@ export default function SealNotice(props: { stop: SendBlock | null })
         const plain = createMemo(() => keyless() ? null : shown());
 
         return [
-            Show({
-                get when() { return clear(); },
-                children: () => h('p', { class: 'flex items-start gap-2 px-3 py-1.5 text-ui-xs text-faint' },
-                    Icon({ name: 'lock', get size() { return 14; }, class: 'mt-0.5 shrink-0' }),
-                    h('span', {}, () => locale.t('seal.sealed'))
-                )
-            }),
             Show({
                 get when() { return keyless(); },
                 children: () => h('div', { class: '@container rounded-tile border border-line bg-field', 'data-keyless': true },

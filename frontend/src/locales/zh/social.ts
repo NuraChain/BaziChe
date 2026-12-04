@@ -889,7 +889,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'seal.tampered': '{who} 的设备有问题。其中一台与旁边公布的证明不符，所以无法确定它属于谁。这里的内容不会加密发送给其中任何一台。',
     'seal.tamperedMine': '你的设备有问题。其中一台与旁边公布的证明不符。打开你的设备列表，退出任何你不认识的设备。',
 
-    'seal.sealed': '只有此对话中的设备能读取在这里输入的内容。此服务器负责存储，但无法打开它。',
     'chat.sealedOnly': '这条消息无法加密，所以没有发送。',
 
     'locked.unknownSender': '已锁定。这条消息由一台此对话中无人担保的设备签名，所以无法确定是谁写的。',

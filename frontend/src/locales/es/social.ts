@@ -889,7 +889,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'seal.tampered': 'Algo va mal con los dispositivos de {who}. Uno no coincidía con la prueba publicada junto a él, así que no hay forma de saber de quién es. Aquí no se cifra nada para ninguno de ellos.',
     'seal.tamperedMine': 'Algo va mal con tus dispositivos. Uno no coincidía con la prueba publicada junto a él. Abre tus dispositivos y cierra la sesión de cualquiera que no reconozcas.',
 
-    'seal.sealed': 'Solo los dispositivos de esta conversación pueden leer lo que se escribe aquí. Este servidor lo guarda y no puede abrirlo.',
     'chat.sealedOnly': 'No se ha podido cifrar, así que no se ha enviado.',
 
     'locked.unknownSender': 'Bloqueado. Lo firmó un dispositivo que nadie de esta conversación respalda, así que no hay forma de saber quién lo escribió.',

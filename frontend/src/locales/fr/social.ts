@@ -889,7 +889,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'seal.tampered': 'Il y a un problème avec les appareils de {who}. L’un d’eux ne correspondait pas à la preuve publiée à côté : impossible de savoir à qui il appartient. Rien ici n’est scellé vers aucun d’eux.',
     'seal.tamperedMine': 'Il y a un problème avec tes appareils. L’un d’eux ne correspondait pas à la preuve publiée à côté. Ouvre tes appareils et déconnecte tout ce que tu ne reconnais pas.',
 
-    'seal.sealed': 'Seuls les appareils de cette conversation peuvent lire ce qui est écrit ici. Ce serveur le stocke sans pouvoir l’ouvrir.',
     'chat.sealedOnly': 'Impossible de le sceller : il n’a pas été envoyé.',
 
     'locked.unknownSender': 'Verrouillé. Ce message a été signé par un appareil dont personne dans cette conversation ne se porte garant : impossible de savoir qui l’a écrit.',

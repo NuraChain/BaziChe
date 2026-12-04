@@ -890,7 +890,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'seal.tampered': 'Bir kişinin cihazlarında sorun var: {who}. Biri yanında yayımlanan kanıtla eşleşmedi, kime ait olduğunu bilmenin yolu yok. Buradaki hiçbir şey onlardan herhangi birine şifrelenmiyor.',
     'seal.tamperedMine': 'Cihazlarında bir sorun var. Biri yanında yayımlanan kanıtla eşleşmedi. Cihazlarını aç ve tanımadığın her şeyden çıkış yap.',
 
-    'seal.sealed': 'Burada yazılanı yalnızca bu sohbetteki cihazlar okuyabilir. Bu sunucu onu saklar ama açamaz.',
     'chat.sealedOnly': 'Şifrelenemedi, bu yüzden gönderilmedi.',
 
     'locked.unknownSender': 'Kilitli. Bu, sohbetteki kimsenin kefil olmadığı bir cihazla imzalandı, kimin yazdığını bilmenin yolu yok.',

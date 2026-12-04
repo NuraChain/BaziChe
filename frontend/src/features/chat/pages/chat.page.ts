@@ -1218,18 +1218,6 @@ export default function ChatPage()
                                             class: 'mt-auto flex w-full flex-col pb-[calc(var(--chat-foot,0px)+0.75rem)] pt-[calc(var(--chat-head,0px)+1rem)]'
                                         },
                                         Show({
-                                            get when()
-                                            {
-                                                return !chat.hasEarlier() && stop() === null && !seal.loading() && messages().length > 0;
-                                            },
-                                            children: () => h('div',
-                                                {
-                                                    class: 'mx-auto mb-2 max-w-md rounded-tile border border-line bg-field/80'
-                                                },
-                                                SealNotice({ get stop() { return null; } })
-                                            )
-                                        }),
-                                        Show({
                                             get when() { return chat.hasEarlier(); },
                                             children: () => LoadMore({
                                                 get label() { return locale.t('chat.earlier'); },
@@ -1404,16 +1392,7 @@ export default function ChatPage()
                                                                     ? 'chat.emptyQuiet'
                                                                     : stop() === null ? 'chat.empty' : 'chat.emptyShut'
                                                             )
-                                                        ),
-                                                        Show({
-                                                            get when() { return stop() === null && !seal.loading(); },
-                                                            children: () => h('div',
-                                                                {
-                                                                    class: 'mt-1 max-w-md rounded-tile border border-line bg-field/80 text-start'
-                                                                },
-                                                                SealNotice({ get stop() { return null; } })
-                                                            )
-                                                        })
+                                                        )
                                                     )
                                                 })
                                             ]

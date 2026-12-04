@@ -119,7 +119,6 @@ export default function GameCard(props: {
                                 variant: 'primary',
                                 size: 'md',
                                 block: true,
-                                icon: 'forward',
                                 get to() { return href(); },
                                 get label() { return locale.t('games.playGame', { game: name() }); },
                                 children: () => locale.t('games.play')

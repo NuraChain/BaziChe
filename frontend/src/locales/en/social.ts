@@ -60,6 +60,8 @@ export const social = {
     'report.category.inappropriate': 'Inappropriate content',
     'report.category.other': 'Something else',
     'report.alsoBlock': 'Block them as well',
+    'report.details': 'More details',
+    'report.detailsPlaceholder': 'Anything that helps us understand what happened.',
     'report.toGroup': 'Also tell the admins of {group}',
     'report.toGroupHint': 'They see this message and who it’s about, never who reported it.',
     'report.submit': 'Send report',

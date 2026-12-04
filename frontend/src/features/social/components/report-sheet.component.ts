@@ -12,6 +12,8 @@ import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import Button from '../../../shared/ui/button.ts';
+import Field from '../../../shared/ui/field.ts';
+import TextArea from '../../../shared/ui/text-area.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
 import Toggle from '../../../shared/ui/switch.ts';
 
@@ -42,6 +44,8 @@ export default function ReportSheet(props: OverlayProps & {
         const [alsoBlock, setAlsoBlock] = createSignal(false);
         const [toGroup, setToGroup] = createSignal(true);
         const [sending, setSending] = createSignal(false);
+        /** What the reporter adds in their own words; optional, and sent only when it says something. */
+        const [details, setDetails] = createSignal('');
         /** The group whose room the line shown is in, whose staff the report can go to as well (MS-D40). */
         const crew = createMemo(() => (() =>
         {
@@ -89,7 +93,12 @@ export default function ReportSheet(props: OverlayProps & {
 
             try
             {
-                await social.report(props.personId, category(), props.disclose === undefined || !grouped() || !toGroup() ? props.disclose : { ...props.disclose, group: true });
+                await social.report(
+                    props.personId,
+                    category(),
+                    props.disclose === undefined || !grouped() || !toGroup() ? props.disclose : { ...props.disclose, group: true },
+                    details()
+                );
             }
             catch
             {
@@ -173,6 +182,18 @@ export default function ReportSheet(props: OverlayProps & {
                     }),
                     h('p', { class: 'ps-1 text-ui-xs text-muted' }, () => locale.t('report.toGroupHint'))
                 )
+            }),
+            Field({
+                id: 'report-details',
+                get label() { return locale.t('report.details'); },
+                optional: true,
+                children: () => TextArea({
+                    id: 'report-details',
+                    get value() { return details(); },
+                    get placeholder() { return locale.t('report.detailsPlaceholder'); },
+                    get maxlength() { return 1000; },
+                    onInput: (value) => setDetails.set(value)
+                })
             }),
             Toggle({
                 get checked() { return alsoBlock(); },

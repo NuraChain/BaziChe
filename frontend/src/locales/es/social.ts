@@ -63,6 +63,8 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'report.category.inappropriate': 'Contenido inapropiado',
     'report.category.other': 'Otra cosa',
     'report.alsoBlock': 'Bloquearlo también',
+    'report.details': 'Más detalles',
+    'report.detailsPlaceholder': 'Cualquier cosa que nos ayude a entender lo que pasó.',
     'report.toGroup': 'Avisar también a los admins de {group}',
     'report.toGroupHint': 'Verán este mensaje y sobre quién es, nunca quién lo denunció.',
     'report.submit': 'Enviar denuncia',

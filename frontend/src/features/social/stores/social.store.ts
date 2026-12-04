@@ -63,7 +63,7 @@ export interface SocialApi
 
         /** Also to the staff of the group whose room the line is in. */
         group?: true;
-    }): Promise<string>;
+    }, details?: string): Promise<string>;
 
     /**
      * Asks for a list this page needs.
@@ -472,12 +472,14 @@ export const useSocial = createStore((): SocialApi =>
          * show - and the franking key is what lets it tell a real message from a typed-out
          * accusation. Reporting a person without attaching one stays a legitimate thing to do.
          */
-        async report(id, category, disclose)
+        async report(id, category, disclose, details)
         {
+            const said = details?.trim() ?? '';
             const filedReport = await client.social.report({
                 input: {
                     id,
                     category,
+                    ...(said === '' ? {} : { details: said }),
                     ...(disclose === undefined ? {} : {
                         conversationId: disclose.conversationId,
                         messageId: disclose.messageId,

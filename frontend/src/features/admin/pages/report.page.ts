@@ -285,6 +285,28 @@ export default function ReportPage()
                                     side: 'by'
                                 })
                             ),
+                            // What the reporter wrote in their own words, read before the line they showed.
+                            Show({
+                                get when() { return shown().details !== undefined; },
+                                children: () => Panel({
+                                    pad: 'md',
+                                    stack: 'sm',
+                                    labelledBy: 'report-details',
+                                    children: () => [
+                                        h('h2', { id: 'report-details', class: 'text-ui-md font-semibold text-text' },
+                                            () => locale.t('admin.report.details')
+                                        ),
+                                        h('p',
+                                            {
+                                                dir: 'auto',
+                                                class: 'whitespace-pre-wrap text-ui-sm text-text [overflow-wrap:anywhere]',
+                                                'data-details': true
+                                            },
+                                            () => shown().details ?? ''
+                                        )
+                                    ]
+                                })
+                            }),
                             Panel({
                                 pad: 'md',
                                 stack: 'sm',

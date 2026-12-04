@@ -344,6 +344,7 @@ export const admin: Pick<Dictionary, keyof typeof reference> = {
     'admin.report.filed': 'Enviada {when}',
     'admin.report.about': 'Sobre',
     'admin.report.by': 'Enviada por',
+    'admin.report.details': 'Nas palavras dele',
     'admin.report.message': 'O que foi dito',
     'admin.report.messageLead': 'A única mensagem que quem denunciou escolheu mostrar. O servidor conferiu com o que passou por ele no envio, então essas são as palavras que foram ditas.',
     'admin.report.voiceLead': 'A única mensagem de voz que quem denunciou escolheu mostrar, guardada com a denúncia. O servidor conferiu com o que passou por ele no envio, então foi isto que se disse.',

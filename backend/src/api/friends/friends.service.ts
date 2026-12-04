@@ -667,7 +667,8 @@ export function createSocialService(db: DataSource)
             againstId: string,
             category: ReportCategory,
             disclosure: { messageId: string; text: string; frankingKey: string; voiceId?: string; fileId?: string } | null = null,
-            groupId: string | null = null
+            groupId: string | null = null,
+            details: string | null = null
         ): Promise<string>
         {
             if (me === againstId)
@@ -686,7 +687,8 @@ export function createSocialService(db: DataSource)
                     disclosedKey: disclosure?.frankingKey ?? null,
                     disclosedAt: disclosure === null ? null : new Date(),
                     voiceId: disclosure?.voiceId ?? null,
-                    fileId: disclosure?.fileId ?? null
+                    fileId: disclosure?.fileId ?? null,
+                    details
                 });
                 const id = made.identifiers[0].id as string;
 

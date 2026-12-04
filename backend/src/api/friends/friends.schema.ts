@@ -128,7 +128,10 @@ export const reportInput = object({
     frankingKey: string().optional(),
 
     /** Also to the staff of the group whose room the line is in (MS-D40). Only with the line shown. */
-    group: literal(true).optional()
+    group: literal(true).optional(),
+
+    /** The reporter's own words, optional, for what the category does not say. */
+    details: string({ max: 1000 }).optional()
 });
 
 export const reportResult = object({ id: string() });

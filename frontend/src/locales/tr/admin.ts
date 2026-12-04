@@ -331,6 +331,7 @@ export const admin: Pick<Dictionary, keyof typeof reference> = {
     'admin.report.filed': 'Gönderildi: {when}',
     'admin.report.about': 'Şikâyet edilen',
     'admin.report.by': 'Şikâyet eden',
+    'admin.report.details': 'Kendi sözleriyle',
     'admin.report.message': 'Ne dediler',
     'admin.report.messageLead': 'Şikâyet edenin göstermeyi seçtiği tek mesaj. Sunucu onu gönderildiği sırada geçen içerikle karşılaştırdı, yani söylenen sözler tam olarak bunlar.',
     'admin.report.voiceLead': 'Şikâyet edenin göstermeyi seçtiği tek sesli mesaj, şikâyetle birlikte saklanıyor. Sunucu onu gönderildiği sırada geçen içerikle karşılaştırdı, yani söylenen tam olarak bu.',

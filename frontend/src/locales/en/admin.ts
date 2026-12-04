@@ -328,6 +328,7 @@ export const admin = {
     'admin.report.filed': 'Filed {when}',
     'admin.report.about': 'About',
     'admin.report.by': 'Filed by',
+    'admin.report.details': 'In their words',
     'admin.report.message': 'What they said',
     'admin.report.messageLead': 'The one message the reporter chose to show. The server checked it against what passed through when it was sent, so these are the words that were said.',
     'admin.report.voiceLead': 'The one voice message the reporter chose to show, kept with the report. The server checked it against what passed through when it was sent, so this is what was said.',

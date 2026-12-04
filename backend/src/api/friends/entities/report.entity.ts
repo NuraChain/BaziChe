@@ -76,6 +76,10 @@ export class Report
     @Column({ name: 'file_id', type: 'uuid', nullable: true })
     fileId!: string | null;
 
+    /** What the reporter wrote in their own words, if anything: what a category alone cannot say. */
+    @Column({ type: 'text', nullable: true })
+    details!: string | null;
+
     @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
     createdAt!: Date;
 

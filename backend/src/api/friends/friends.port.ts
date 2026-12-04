@@ -403,11 +403,13 @@ export function createSocialPort({ social, seenBy, tell, retract, live, courtesy
         {
             const againstId = await mustResolve(handle);
             const kind = category as Parameters<typeof social.report>[2];
+            const details = disclosure?.details?.trim() ?? '';
+            const said = details === '' ? null : details;
 
             if (disclosure?.conversationId === undefined || disclosure.messageId === undefined
                 || disclosure.text === undefined || disclosure.frankingKey === undefined)
             {
-                return social.report(me, againstId, kind);
+                return social.report(me, againstId, kind, null, null, said);
             }
 
             await chat.mustBeMember(me, disclosure.conversationId);
@@ -457,7 +459,7 @@ export function createSocialPort({ social, seenBy, tell, retract, live, courtesy
                 frankingKey: disclosure.frankingKey,
                 ...(row.kind === 'voice' && row.voice_id !== null ? { voiceId: row.voice_id } : {}),
                 ...(row.kind === 'file' && row.file_id !== null ? { fileId: row.file_id } : {})
-            }, groupId);
+            }, groupId, said);
 
             if (groupId !== null)
             {

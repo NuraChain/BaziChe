@@ -130,10 +130,18 @@ export function createReportsService(db: DataSource, owners: () => readonly stri
 
             const row = await reports(db.manager)
                 .addSelect('r.disclosed', 'message')
+                .addSelect('r.details', 'details')
                 .where('r.id = :id', { id })
-                .getRawOne<ReportRow & { message: string | null }>() ?? null;
+                .getRawOne<ReportRow & { message: string | null; details: string | null }>() ?? null;
 
-            return row === null ? null : { row, report: { ...wire(row), ...(row.message === null ? {} : { message: row.message }) } };
+            return row === null ? null : {
+                row,
+                report: {
+                    ...wire(row),
+                    ...(row.message === null ? {} : { message: row.message }),
+                    ...(row.details === null ? {} : { details: row.details })
+                }
+            };
         },
 
         /** The file of the voice message a report disclosed, which the report keeps whatever became of the message. */

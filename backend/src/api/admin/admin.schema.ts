@@ -218,6 +218,8 @@ export const adminReports = object({ rows: array(adminReportRow), cursor: string
 export const adminReport = object({
     ...adminReportFields,
     message: string().optional(),
+    /** What the reporter wrote in their own words, when they wrote anything. */
+    details: string().optional(),
     together: array(object({ id: string(), game: string(), at: string(), live: boolean(), by: string().optional(), about: string().optional() })),
     history: array(staffLogRow)
 });

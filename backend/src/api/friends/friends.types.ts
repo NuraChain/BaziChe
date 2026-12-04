@@ -56,6 +56,7 @@ export interface SocialPort
         text?: string;
         frankingKey?: string;
         group?: true;
+        details?: string;
     }): Promise<string>;
     reports(me: string): Promise<{ id: string; against: string; category: string; status: string; at: string }[]>;
 

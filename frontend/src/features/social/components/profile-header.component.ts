@@ -308,7 +308,7 @@ export default function ProfileHeader(props: {
                             ),
                             Show({
                                 get when() { return (props.bio ?? '') !== ''; },
-                                children: () => h('p', { class: 'mt-2 max-w-[56ch] text-ui-md text-text', dir: 'auto' },
+                                children: () => h('p', { class: 'mt-2 max-w-[56ch] text-ui-md text-text rtl:text-right', dir: 'auto' },
                                     () => props.bio ?? ''
                                 )
                             }),

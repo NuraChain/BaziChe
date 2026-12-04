@@ -325,7 +325,7 @@ export default function SettingsPage()
                                                 get loading() { return leaving(); },
                                                 class: 'w-full @2xl:w-auto',
                                                 onClick: () => void leave(),
-                                                children: () => locale.t('settings.account.disconnect')
+                                                children: () => locale.t('settings.account.delete')
                                             })
                                         )
                                     ]

@@ -94,6 +94,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'settings.account.yours': 'Hesabın',
     'settings.account.address': 'Hesap adresi',
+    'settings.account.delete': 'Hesabı sil',
     'settings.account.disconnect': 'Bağlantıyı kes',
     'settings.account.disconnectAsk': 'Bu cihazdan bağlantı kesilsin mi?',
     'settings.account.disconnectAskLead': 'Burada oturumun kapanacak. Hesabın olduğu gibi kalır ve istediğin zaman yeniden bağlanabilirsin.',

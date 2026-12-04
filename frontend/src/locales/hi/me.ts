@@ -94,6 +94,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'settings.account.yours': 'आपका खाता',
     'settings.account.address': 'खाते का पता',
+    'settings.account.delete': 'खाता हटाएँ',
     'settings.account.disconnect': 'डिस्कनेक्ट करो',
     'settings.account.disconnectAsk': 'इस डिवाइस से डिस्कनेक्ट करें?',
     'settings.account.disconnectAskLead': 'यहाँ से आप साइन आउट हो जाएँगे। आपका खाता जैसा है वैसा ही रहेगा, और आप जब चाहें फिर से जुड़ सकते हैं।',

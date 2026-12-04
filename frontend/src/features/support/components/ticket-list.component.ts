@@ -48,7 +48,11 @@ export default function TicketList(props: { staff: boolean; base: string })
 
         return h('section', { class: 'flex min-w-0 flex-col gap-5' },
             h('header', { class: 'flex flex-wrap items-center justify-between gap-3' },
-                h('h1', { class: 'title text-ui-2xl text-text' }, () => locale.t('support.title')),
+                // A player's support page is named by the bar above it; the staff's list keeps its heading.
+                Show({
+                    get when() { return props.staff; },
+                    children: () => h('h1', { class: 'title text-ui-2xl text-text' }, () => locale.t('support.title'))
+                }),
                 Show({
                     get when() { return !props.staff && !writing(); },
                     children: () => Button({

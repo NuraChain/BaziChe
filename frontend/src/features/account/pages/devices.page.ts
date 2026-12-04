@@ -3,7 +3,6 @@ import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azer
 import DeviceRow from '../components/device-row.component.ts';
 import KeyNotice from '../components/key-notice.component.ts';
 import Page from '../../../shared/ui/page.ts';
-import PageHeader from '../../../shared/ui/page-header.ts';
 import RecoveryPanel from '../components/recovery-panel.component.ts';
 import Button from '../../../shared/ui/button.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
@@ -66,10 +65,8 @@ export default function DevicesPage()
             get label() { return locale.t('devices.title'); },
             onRefresh: () => void devices.refresh(),
             children: () => [
-                PageHeader({
-                    get title() { return locale.t('devices.title'); },
-                    get lead() { return locale.t('devices.lead'); }
-                }),
+                // No heading of its own: the bar above names the page. The line on what a device is stays.
+                h('p', { class: 'mb-6 max-w-[40rem] text-ui-md text-muted' }, () => locale.t('devices.lead')),
                 h('div', { class: 'flex flex-col gap-6' },
                     Show({
                         get when() { return unknown(); },

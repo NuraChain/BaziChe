@@ -8,10 +8,11 @@ import { useLocale } from '../i18n/locale.store.ts';
  * A page's heading, with what it is about under it and its actions beside it. `inline` keeps the
  * actions on the heading's line at every width, for one small control (a search that opens) that
  * should never drop under the heading on a phone. `onClose` puts a Close on the heading's own line, for a
- * page that is left the way a sheet is, with no bar over it. `quiet` keeps the heading for screen readers only,
+ * page that is left the way a sheet is, with no bar over it; `corner` sets small icons there too, across from the
+ * heading. `quiet` keeps the heading for screen readers only,
  * where the bar over the page already says it.
  */
-export default function PageHeader(props: { title: string; lead?: string; eyebrow?: string; actions?: Child; flush?: boolean; inline?: boolean; onClose?: () => void; quiet?: boolean })
+export default function PageHeader(props: { title: string; lead?: string; eyebrow?: string; actions?: Child; flush?: boolean; inline?: boolean; onClose?: () => void; corner?: Child; quiet?: boolean })
 {
     return componentScope(() =>
     {
@@ -38,17 +39,22 @@ export default function PageHeader(props: { title: string; lead?: string; eyebro
                     children: () => h('p', { class: 'label -mb-1 text-ui-xs text-faint' }, () => eyebrow())
                 }),
                 Show({
-                    get when() { return props.onClose !== undefined; },
+                    get when() { return props.onClose !== undefined || props.corner !== undefined; },
                     fallback: () => h('h1', { class: () => heading() }, () => props.title),
                     children: () => h('div', { class: 'flex items-center justify-between gap-3' },
                         h('h1', { class: 'title min-w-0 text-ui-3xl' }, () => props.title),
-                        IconButton({
-                            icon: 'close',
-                            get label() { return locale.t('common.close'); },
-                            variant: 'ghost',
-                            class: '-me-2',
-                            get onClick() { return props.onClose; }
-                        })
+                        h('div', { class: '-me-2 flex shrink-0 items-center gap-1' },
+                            () => props.corner,
+                            Show({
+                                get when() { return props.onClose !== undefined; },
+                                children: () => IconButton({
+                                    icon: 'close',
+                                    get label() { return locale.t('common.close'); },
+                                    variant: 'ghost',
+                                    get onClick() { return props.onClose; }
+                                })
+                            })
+                        )
                     )
                 }),
                 Show({

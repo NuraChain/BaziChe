@@ -6,6 +6,7 @@ import Page from '../../../shared/ui/page.ts';
 import PageHeader from '../../../shared/ui/page-header.ts';
 import LookCard from '../components/look-card.component.ts';
 import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
 import FilterBar from '../../../shared/ui/filter-bar.ts';
 import SectionHeading from '../../../shared/ui/section-heading.ts';
@@ -98,6 +99,16 @@ export default function ShopPage()
                 PageHeader({
                     get title() { return locale.t('shop.title'); },
                     get lead() { return locale.t('shop.lead'); },
+                    // The fitting room is a door beside the heading, an icon alone.
+                    get corner()
+                    {
+                        return IconButton({
+                            icon: 'palette',
+                            get label() { return locale.t('shop.lab.door'); },
+                            variant: 'ghost',
+                            to: '/app/shop/lab'
+                        });
+                    },
                     get actions()
                     {
                         return h('div', { class: 'flex flex-wrap items-center gap-2' },
@@ -125,12 +136,6 @@ export default function ShopPage()
                                 () => locale.t('shop.getNura'),
                                 Icon({ name: 'forward', get size() { return 14; }, class: 'icon-flip' })
                             ),
-                            Button({
-                                variant: 'outline',
-                                leading: 'palette',
-                                to: '/app/shop/lab',
-                                children: () => locale.t('shop.lab.door')
-                            }),
                             Button({
                                 variant: 'outline',
                                 leading: 'sparkles',

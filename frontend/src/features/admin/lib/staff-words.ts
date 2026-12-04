@@ -11,7 +11,6 @@ import type { LocaleApi } from '../../../shared/i18n/locale.store.ts';
 import { handleParts } from '../../social/lib/handle-parts.ts';
 import { nuraOf } from '../../wallet/lib/nura.ts';
 import { collectionName, itemName } from '../../shop/lib/shop.ts';
-import { shortAddress } from '../../wallet/lib/wallet.ts';
 
 export type LogRow = StaffLog['rows'][number];
 
@@ -274,11 +273,6 @@ const said = (row: LogRow, locale: LocaleApi) =>
         const collection = SHOP_COLLECTIONS.find((one) => one === row.details.to);
 
         return locale.t('admin.log.line.shop.feature', { ...slots, collection: collection === undefined ? row.details.to ?? '' : collectionName(collection, locale) });
-    }
-
-    if (row.kind === 'minter-grant' || row.kind === 'minter-revoke')
-    {
-        return locale.t(row.kind === 'minter-grant' ? 'admin.log.line.minter.grant' : 'admin.log.line.minter.revoke', { ...slots, minter: shortAddress(row.details.minter ?? '') });
     }
 
     if (row.kind === 'season')

@@ -32,8 +32,6 @@ const MARKS: Record<ActionKind, { icon: IconName; tone: string }> = {
     'shop-grant': { icon: 'gift', tone: 'bg-live/15 text-live' },
     'shop-revoke': { icon: 'gift', tone: 'bg-danger/15 text-danger' },
     'shop-refund': { icon: 'coins', tone: 'bg-gold/15 text-gold' },
-    'minter-grant': { icon: 'key', tone: 'bg-accent/15 text-accent' },
-    'minter-revoke': { icon: 'key', tone: 'bg-danger/15 text-danger' },
     season: { icon: 'trophy', tone: 'bg-accent/15 text-accent' },
     rate: { icon: 'coins', tone: 'bg-gold/15 text-gold' },
     'system-players': { icon: 'games', tone: 'bg-raised text-muted' }

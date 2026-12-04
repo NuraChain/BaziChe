@@ -1096,10 +1096,6 @@ export const admin: Pick<Dictionary, keyof typeof reference> = {
     'admin.log.line.seasonNamed': '{staff}, sezon {number}’i başlattı: {name}.',
     'admin.refused.staff-season-running': 'Zaten süren bir sezon var.',
 
-    'admin.log.kind.minter-grant': 'Minter rolü verildi',
-    'admin.log.kind.minter-revoke': 'Minter rolü alındı',
-    'admin.log.line.minter.grant': '{staff}, {minter} adresine NFT minter rolünü verdi.',
-    'admin.log.line.minter.revoke': '{staff}, {minter} adresinden NFT minter rolünü aldı.',
     'admin.refused.staff-system-game': 'Böyle bir oyun yok.',
     'admin.refused.staff-system-settings': 'Bekleme 5 ile 120 saniye, havuz 1 ile 200 oyuncu arasındadır.',
     'admin.section.system': 'Sistem oyuncuları',

@@ -58,8 +58,6 @@ const KIND_WORDS: Record<ActionKind | 'all', MessageKey> = {
     'shop-grant': 'admin.log.kind.shop-grant',
     'shop-revoke': 'admin.log.kind.shop-revoke',
     'shop-refund': 'admin.log.kind.shop-refund',
-    'minter-grant': 'admin.log.kind.minter-grant',
-    'minter-revoke': 'admin.log.kind.minter-revoke',
     season: 'admin.log.kind.season',
     rate: 'admin.log.kind.rate',
     support: 'support.title',

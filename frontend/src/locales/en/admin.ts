@@ -1093,10 +1093,6 @@ export const admin = {
     'admin.log.line.seasonNamed': '{staff} started season {number}: {name}.',
     'admin.refused.staff-season-running': 'A season is already running.',
 
-    'admin.log.kind.minter-grant': 'Minter granted',
-    'admin.log.kind.minter-revoke': 'Minter revoked',
-    'admin.log.line.minter.grant': '{staff} gave {minter} the NFT minter role.',
-    'admin.log.line.minter.revoke': '{staff} took the NFT minter role from {minter}.',
     'admin.refused.staff-system-game': 'There is no such game.',
     'admin.refused.staff-system-settings': 'The wait is 5 to 120 seconds and the pool 1 to 200 players.',
     'admin.section.system': 'System players',

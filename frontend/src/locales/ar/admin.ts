@@ -1184,10 +1184,6 @@ export const admin: Pick<Dictionary, keyof typeof reference> = {
     'admin.log.line.seasonNamed': 'بدأ {staff} الموسم {number}: {name}.',
     'admin.refused.staff-season-running': 'هناك موسم جارٍ بالفعل.',
 
-    'admin.log.kind.minter-grant': 'منح دور السكّ',
-    'admin.log.kind.minter-revoke': 'سحب دور السكّ',
-    'admin.log.line.minter.grant': 'منح {staff} دور سكّ NFT إلى {minter}.',
-    'admin.log.line.minter.revoke': 'سحب {staff} دور سكّ NFT من {minter}.',
     'admin.refused.staff-system-game': 'لا توجد لعبة كهذه.',
     'admin.refused.staff-system-settings': 'الانتظار من 5 إلى 120 ثانية والعدد من 1 إلى 200 لاعب.',
     'admin.section.system': 'لاعبو النظام',

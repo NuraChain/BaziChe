@@ -27,7 +27,8 @@ export default function GamesPage()
         const counted = createMemo(() => catalogue.counted());
         const building = createMemo(() => !catalogue.loading() && catalogue.games.some((game) => catalogue.status(game.id) !== 'disabled' && !catalogue.playable(game.id)));
         const pausing = createMemo(() => !catalogue.loading() && catalogue.games.some((game) => catalogue.status(game.id) === 'disabled'));
-        const lead = createMemo(() => [locale.t('games.lead'), building() ? locale.t('games.leadSoon') : '', pausing() ? locale.t('games.leadPaused') : ''].filter((part) => part !== '').join(' '));
+        /** Only a word on games still being built or paused: the page needs no line of its own under its title. */
+        const lead = createMemo(() => [building() ? locale.t('games.leadSoon') : '', pausing() ? locale.t('games.leadPaused') : ''].filter((part) => part !== '').join(' '));
 
         return Page({
             get label() { return locale.t('app.nav.games'); },
@@ -35,7 +36,7 @@ export default function GamesPage()
             children: () => [
                 PageHeader({
                     get title() { return locale.t('app.nav.games'); },
-                    get lead() { return lead(); },
+                    get lead() { return lead() === '' ? undefined : lead(); },
                     get actions()
                     {
                         return h('p', { class: 'flex flex-wrap items-center gap-x-3 gap-y-1 text-ui-sm text-muted' },

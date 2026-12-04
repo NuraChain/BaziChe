@@ -23,7 +23,6 @@ export const play = {
     'games.live.tablesLabel': { one: 'table open', other: 'tables open' },
     'home.friends.title': 'Friends online',
 
-    'games.lead': 'Pick a game and sit down.',
     'games.leadSoon': 'The ones still being built say so on the card.',
     'games.leadPaused': 'A game that is paused says so on its card.',
     'games.filter.all': 'All',

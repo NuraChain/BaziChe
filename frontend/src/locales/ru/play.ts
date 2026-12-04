@@ -26,7 +26,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'games.live.tablesLabel': { one: 'стол открыт', few: 'стола открыто', many: 'столов открыто', other: 'стола открыто' },
     'home.friends.title': 'Друзья в сети',
 
-    'games.lead': 'Выбери игру и садись за стол.',
     'games.leadSoon': 'Те, что ещё в разработке, отмечены на карточке.',
     'games.leadPaused': 'Если игра на паузе, это видно на её карточке.',
     'games.filter.all': 'Все',

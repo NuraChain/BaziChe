@@ -2,6 +2,7 @@ import { useHead, useNavigate, onMount, createMemo, h, Show, For, componentScope
 
 import Page from '../../../shared/ui/page.ts';
 import PageHeader from '../../../shared/ui/page-header.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import GameGrid from '../../games/components/game-grid.component.ts';
 import GroupCard from '../../groups/components/group-card.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
@@ -17,6 +18,7 @@ import { usePresence } from '../stores/presence.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 import { attempt } from '../../../shared/lib/attempt.ts';
 import { openGroupForm } from '../../groups/lib/group-form.ts';
+import { leave, useShell } from '../../../shared/stores/shell.store.ts';
 
 export default function DiscoverPage()
 {
@@ -27,7 +29,10 @@ export default function DiscoverPage()
         const presence = usePresence();
         const groups_ = useGroups();
         const catalogue = useCatalogue();
-        const { navigate } = useNavigate();
+        const { navigate, back, replace } = useNavigate();
+        const shell = useShell();
+        // Discover is reached from Chats, so closing it goes back there when there is no page to go back to.
+        const close = () => leave({ back, replace }, shell.depth(), '/app/chats');
 
         useHead({ title: () => locale.t('app.nav.discover') });
         onMount(() => {
@@ -57,7 +62,14 @@ export default function DiscoverPage()
             },
             children: () => [
                 PageHeader({
-                    get title() { return locale.t('app.nav.discover'); }
+                    get title() { return locale.t('app.nav.discover'); },
+                    actions: IconButton({
+                        icon: 'close',
+                        get label() { return locale.t('common.close'); },
+                        variant: 'outline',
+                        get onClick() { return close; }
+                    }),
+                    inline: true
                 }),
                 h('div', { class: 'flex flex-col gap-8' },
                     h('section', {},

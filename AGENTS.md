@@ -40,8 +40,7 @@ monolith in `backend/src`: features in `api/<module>/`, game rules in `engines/`
 ### Skills
 
 Each skill is a folder in `skills/` with a `SKILL.md`. This table and the skills say the same
-(`backend/src/tests/agents-skills.spec.ts` fails when they don't); `skills/PROMPT.md` is the prompt that
-rewrites the backend ones when the backend changes.
+(`backend/src/tests/agents-skills.spec.ts` fails when they don't).
 
 | Skill | Path | Use when |
 |---|---|---|

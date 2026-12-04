@@ -6,8 +6,8 @@ import Input from './input.ts';
  * A search that waits as an icon beside a heading and opens into a field when pressed: for a page whose
  * list is searched now and then, where a field always open would push the list down.
  *
- * It is the field itself, narrowed to its icon, so opening it is the field growing, not one control
- * swapped for another. It stays open while it holds words, and closes when it is left empty or Escape
+ * It is the field itself, narrowed to its icon, so opening it is the field widening in one step, not one
+ * control swapped for another. It stays open while it holds words, and closes when it is left empty or Escape
  * clears it. `onOpen` hears it open and close, for a heading that makes room for it by putting other
  * controls away.
  */
@@ -45,7 +45,9 @@ export default function SearchToggle(props: {
                 role: 'search',
                 ref: (element: HTMLDivElement) => frame = element,
                 class: () => [
-                    'relative max-w-full shrink-0 transition-[width] duration-200 ease-ui',
+                    // No width transition: the buttons beside it step aside at once, so a field that then grew over
+                    // 200ms left a gap and filled it in a second step, and the heading jumped twice.
+                    'relative max-w-full shrink-0',
                     open() ? 'w-60' : 'w-12',
                     props.class ?? ''
                 ].filter(Boolean).join(' '),

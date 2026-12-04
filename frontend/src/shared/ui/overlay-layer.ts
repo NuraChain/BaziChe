@@ -186,13 +186,21 @@ export default function OverlayLayer(props: { entry: OverlayEntry })
                         h('span', { class: 'h-1.5 w-10 rounded-full bg-line-strong', 'aria-hidden': 'true' })
                     )
                 }),
+                /*
+                 * A flex column, so a sheet whose root is `min-h-0 flex-col` is held to the panel's
+                 * height and its own inner list scrolls under a pinned header. As a plain block the
+                 * root grew to its full length, the inner list never overflowed, and its
+                 * `overscroll-contain` swallowed the wheel and the swipe, so the rules sheet did not
+                 * scroll at all. A root without `min-h-0` keeps its content height and this body
+                 * scrolls it as before.
+                 */
                 h('div',
                     {
                         'data-body': true,
                         ref: (element: HTMLDivElement) => body = element,
                         class: () => kind === 'full'
                             ? 'flex min-block-0 flex-1 flex-col overflow-hidden'
-                            : 'overflow-y-auto overscroll-contain [touch-action:pan-y] min-block-0'
+                            : 'flex min-block-0 flex-col overflow-y-auto overscroll-contain [touch-action:pan-y]'
                     },
                     Dynamic({ component: () => asDynamic(props.entry.component), get props() { return props.entry.props; } })
                 )

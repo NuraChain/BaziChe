@@ -1,4 +1,4 @@
-import { untrack, useHead, useParams, createMemo, onMount, Show, h, For, componentScope } from 'azerothjs';
+import { untrack, useHead, useParams, createMemo, onMount, Show, h, componentScope } from 'azerothjs';
 
 import Page from '../../../shared/ui/page.ts';
 import GameHero from '../components/game-hero.component.ts';
@@ -9,10 +9,7 @@ import WatchableList from '../components/watchable-list.component.ts';
 import Button from '../../../shared/ui/button.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
-import SectionHeading from '../../../shared/ui/section-heading.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import type { GameId } from '../../../shared/data/games.ts';
-import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLobby } from '../stores/lobby.store.ts';
@@ -21,13 +18,6 @@ import { useShell } from '../../../shared/stores/shell.store.ts';
 import { findGame } from '../lib/find-game.ts';
 import { openRules } from '../lib/rules-sheet.ts';
 
-const RULE_CARDS: Record<GameId, MessageKey[]> = {
-    hokm: ['game.rules.hokm.1', 'game.rules.hokm.2', 'game.rules.hokm.3'],
-    poker: ['game.rules.poker.1', 'game.rules.poker.2', 'game.rules.poker.3'],
-    backgammon: ['game.rules.backgammon.1', 'game.rules.backgammon.2', 'game.rules.backgammon.3'],
-    ludo: ['game.rules.ludo.1', 'game.rules.ludo.2', 'game.rules.ludo.3', 'game.rules.ludo.4'],
-    chess: ['game.rules.chess.1', 'game.rules.chess.2', 'game.rules.chess.3']
-};
 
 export default function GamePage()
 {
@@ -68,11 +58,6 @@ export default function GamePage()
             const gameNow = game();
             return gameNow === null ? null : catalogue.rules(gameNow.id);
         });
-        const ruleKeys = createMemo(() =>
-        {
-            const gameNow = game();
-            return gameNow === null ? [] : RULE_CARDS[gameNow.id];
-        });
         const finding = createMemo(() =>
         {
             const gameNow = game();
@@ -112,27 +97,6 @@ export default function GamePage()
                     GameHero({ get game() { return game()!; }, get onQuickPlay() { return quickPlay; } }),
                     h('div', { class: 'grid gap-6 @4xl:grid-cols-[minmax(0,1fr)_22rem]' },
                         h('div', { class: 'flex min-w-0 flex-col gap-6' },
-                            h('section', { 'aria-labelledby': 'game-about' },
-                                SectionHeading({ id: 'game-about', get title() { return locale.t('game.about'); } }),
-                                h('ol', { class: 'flex flex-col gap-2' },
-                                    For({
-                                        get each() { return ruleKeys(); },
-                                        key: (key) => key,
-                                        children: (key, index) => h('li',
-                                            {
-                                                class: 'flex items-start gap-3 rounded-tile border border-line bg-field p-3 text-ui-base leading-snug text-text'
-                                            },
-                                            h('span',
-                                                {
-                                                    class: 'tally flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-ui-sm font-bold text-accent'
-                                                },
-                                                () => locale.n(index() + 1)
-                                            ),
-                                            h('span', { class: 'pt-1' }, () => locale.t(key()))
-                                        )
-                                    })
-                                )
-                            ),
                             LazyGameLooks({ get game() { return game()!.id; } }),
                             WatchableList({ get game() { return game()!.id; } }),
                             Leaderboard({ get game() { return game()!.id; }, seeAll: true })

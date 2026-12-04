@@ -11,6 +11,7 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.tab.all': '全部',
     'friends.tab.online': '在线',
     'friends.tab.suggestions': '推荐',
+    'friends.suggestion.pass': '隐藏推荐',
     'friends.empty.all': '还没有好友。每个人都是从这里开始的。',
     'friends.empty.allLead': '多玩几桌，你喜欢的玩家会出现在推荐里。',
     'friends.empty.online': '现在没有人在线。',

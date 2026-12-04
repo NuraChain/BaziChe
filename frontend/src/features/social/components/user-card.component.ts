@@ -9,9 +9,11 @@ import { usePresence } from '../stores/presence.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 import Avatar from '../../../shared/ui/avatar.ts';
 import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import { PANEL_TONE } from '../../../shared/ui/variants.ts';
 
-export default function UserCard(props: { person: Person; onAdd: (id: string) => void })
+/** With `onPass`, the card carries a close button in its corner that hands the person back to say they are not wanted here. */
+export default function UserCard(props: { person: Person; onAdd: (id: string) => void; onPass?: (id: string) => void })
 {
     return componentScope(() =>
     {
@@ -34,8 +36,18 @@ export default function UserCard(props: { person: Person; onAdd: (id: string) =>
 
         return h('article',
             {
-                class: () => `flex h-full flex-col items-center gap-2 rounded-panel p-4 text-center ${ PANEL_TONE.field }`
+                class: () => `relative flex h-full flex-col items-center gap-2 rounded-panel p-4 text-center ${ PANEL_TONE.field }`
             },
+            Show({
+                get when() { return props.onPass !== undefined; },
+                children: () => IconButton({
+                    icon: 'close',
+                    get label() { return locale.t('friends.suggestion.pass'); },
+                    size: 'xs',
+                    class: 'absolute end-1 top-1 text-muted',
+                    onClick: () => props.onPass?.(props.person.id)
+                })
+            }),
             h('button',
                 {
                     type: 'button',

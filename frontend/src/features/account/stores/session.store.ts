@@ -10,6 +10,7 @@ import { forgetSigners } from '../../../shared/crypto/sealing.ts';
 import { forgetArchive } from '../../chat/services/chat.source.ts';
 import { forgetWallets } from '../../wallet/lib/wallet.ts';
 import { forgetSearchTerms } from '../../social/lib/search-terms.ts';
+import { forgetPassedOver } from '../../social/lib/passed-over.ts';
 import { useRealtime } from '../../../shared/api/realtime.store.ts';
 import { useSettings } from './settings.store.ts';
 
@@ -51,6 +52,7 @@ const dropWhatWasShown = () =>
 {
     forgetArchive();
     forgetSearchTerms();
+    forgetPassedOver();
     useSettings().update({ voiceLevels: {} });
     forgetSigners();
 

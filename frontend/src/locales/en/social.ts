@@ -8,6 +8,7 @@ export const social = {
     'friends.tab.all': 'All',
     'friends.tab.online': 'Online',
     'friends.tab.suggestions': 'Suggestions',
+    'friends.suggestion.pass': 'Hide suggestion',
     'friends.empty.all': 'No friends yet. Everyone starts here.',
     'friends.empty.allLead': 'Play a few tables — the people you enjoy will show up in Suggestions.',
     'friends.empty.online': 'Nobody’s online right now.',

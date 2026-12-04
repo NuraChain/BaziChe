@@ -11,6 +11,7 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.tab.all': 'Tous',
     'friends.tab.online': 'En ligne',
     'friends.tab.suggestions': 'Suggestions',
+    'friends.suggestion.pass': 'Masquer la suggestion',
     'friends.empty.all': 'Pas encore d’amis. Tout le monde commence ici.',
     'friends.empty.allLead': 'Joue quelques tables — les gens que tu apprécies apparaîtront dans Suggestions.',
     'friends.empty.online': 'Personne n’est en ligne pour le moment.',

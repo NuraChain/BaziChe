@@ -4,6 +4,7 @@ import Rail from '../../../shared/ui/rail.ts';
 import SectionHeading from '../../../shared/ui/section-heading.ts';
 import UserCard from './user-card.component.ts';
 import { attempt } from '../../../shared/lib/attempt.ts';
+import { passOver, recallPassedOver } from '../lib/passed-over.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 
@@ -52,8 +53,8 @@ export default function SuggestionStrip(props: { class?: string } = {})
     {
         const locale = useLocale();
         const social = useSocial();
-        /** The people whose cards have left this strip, kept out until the suggestions are read again without them. */
-        const [gone, setGone] = createSignal<ReadonlySet<string>>(new Set());
+        /** The people whose cards have left this strip: closed ones for good, asked ones until the suggestions are read again without them. */
+        const [gone, setGone] = createSignal<ReadonlySet<string>>(new Set(recallPassedOver()));
         const people = createMemo(() => social.reading('suggestions') === 'read'
             ? social.suggestions().filter((person) => !gone().has(person.id))
             : []);
@@ -93,6 +94,18 @@ export default function SuggestionStrip(props: { class?: string } = {})
             }
         };
 
+        const pass = async (id: string) =>
+        {
+            const card = cards.get(id);
+
+            if (card !== undefined)
+            {
+                await leave(card);
+            }
+            passOver(id);
+            hide(id, true);
+        };
+
         onMount(() => social.want('suggestions'));
 
         return Show({
@@ -113,7 +126,8 @@ export default function SuggestionStrip(props: { class?: string } = {})
                             },
                             UserCard({
                                 get person() { return person(); },
-                                onAdd: (id) => void add(id)
+                                onAdd: (id) => void add(id),
+                                onPass: (id) => void pass(id)
                             })
                         )
                     })

@@ -1,7 +1,6 @@
 import { untrack, useHead, useRoute, createMemo, onMount, createSignal, createEffect, h, For, Show, componentScope } from 'azerothjs';
 
 import Page from '../../../shared/ui/page.ts';
-import PageHeader from '../../../shared/ui/page-header.ts';
 import FriendRow from '../../social/components/friend-row.component.ts';
 import LanguageSwitch from '../../../shared/ui/language-switch.ts';
 import ThemePicker from '../../../shared/ui/theme-picker.ts';
@@ -208,10 +207,7 @@ export default function SettingsPage()
         return Page({
             get label() { return locale.t('settings.title'); },
             children: () => [
-                PageHeader({
-                    get title() { return locale.t('settings.title'); },
-                    get lead() { return locale.t('settings.lead'); }
-                }),
+                // No heading of its own: the bar above names the page.
                 h('div', { class: '@container' },
                     h('div',
                         {

@@ -82,7 +82,6 @@ export const me = {
     'me.settings': 'Settings',
 
     'settings.title': 'Settings',
-    'settings.lead': 'Your account, who can reach you, and how this device behaves.',
     'settings.sections': 'Settings sections',
     'settings.account': 'Account',
     'settings.safety': 'Privacy & safety',

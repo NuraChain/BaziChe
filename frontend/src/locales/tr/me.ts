@@ -85,7 +85,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.settings': 'Ayarlar',
 
     'settings.title': 'Ayarlar',
-    'settings.lead': 'Hesabın, sana kimlerin ulaşabileceği ve bu cihazın nasıl davrandığı.',
     'settings.sections': 'Ayar bölümleri',
     'settings.account': 'Hesap',
     'settings.safety': 'Gizlilik ve güvenlik',

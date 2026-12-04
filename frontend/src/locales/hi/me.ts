@@ -85,7 +85,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.settings': 'सेटिंग्स',
 
     'settings.title': 'सेटिंग्स',
-    'settings.lead': 'तुम्हारा अकाउंट, तुम तक कौन पहुँच सकता है, और यह डिवाइस कैसे चलता है।',
     'settings.sections': 'सेटिंग्स के हिस्से',
     'settings.account': 'अकाउंट',
     'settings.safety': 'प्राइवेसी और सुरक्षा',

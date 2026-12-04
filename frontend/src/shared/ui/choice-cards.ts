@@ -14,8 +14,8 @@ export interface ChoiceCard
     picture?: string;
     /** An icon, for a card with no picture of its own (an "every one" choice). */
     icon?: IconName;
-    /** A number worn in the card's corner, such as how many are earned in that game. */
-    count?: number;
+    /** Worn in the card's corner: a number, such as how many are earned in that game, or a range already written out. */
+    count?: number | string;
 }
 
 /**
@@ -81,7 +81,7 @@ export default function ChoiceCards(props: {
                                     'tally absolute end-1.5 top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-ui-2xs font-bold',
                                     props.value === item().id ? 'bg-accent/25 text-text' : 'bg-raised text-muted'
                                 ].join(' '),
-                                () => locale.n(item().count!)
+                                () => { const count = item().count!; return typeof count === 'number' ? locale.n(count) : count; }
                             )
                         })
                     )

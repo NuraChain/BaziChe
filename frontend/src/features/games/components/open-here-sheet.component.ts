@@ -1,7 +1,9 @@
-import { useNavigate, createSignal, createMemo, h, For, Show, componentScope } from 'azerothjs';
+import { useNavigate, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import Button from '../../../shared/ui/button.ts';
+import ChoiceCards from '../../../shared/ui/choice-cards.ts';
 import Segmented from '../../../shared/ui/segmented.ts';
+import { gameIcon } from './art.ts';
 import { openTable } from '../lib/open-table.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
@@ -124,36 +126,20 @@ export default function OpenHereSheet(props: OverlayProps & { conversationId: st
             );
         };
 
-        return h('div', { class: 'flex flex-col gap-5 p-5' },
+        return h('div', { class: 'flex flex-col gap-5 p-5 [--page-pad:1.25rem]' },
             SheetHeader({
                 get title() { return locale.t('openHere.title'); },
                 onClose: () => props.close(false)
             }),
             h('fieldset', { class: 'flex flex-col gap-2' },
                 h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('openHere.game')),
-                h('ul', { class: 'grid grid-cols-2 gap-2' },
-                    For({
-                        get each() { return playable(); },
-                        key: (entry) => entry.id,
-                        children: (entry) => h('li', {},
-                            h('button',
-                                {
-                                    type: 'button',
-                                    class: () => [
-                                        'flex w-full items-center gap-2 rounded-tile border px-3 py-3 text-start text-ui-base coarse:py-4',
-                                        entry().id === game()
-                                            ? 'border-accent bg-accent/10 text-text'
-                                            : 'border-line bg-field text-muted'
-                                    ].join(' '),
-                                    'aria-pressed': () => entry().id === game(),
-                                    onClick: () => setGame.set(entry().id)
-                                },
-                                h('span', { class: 'min-w-0 truncate' }, () => locale.t(entry().nameKey)),
-                                h('span', { class: 'tally shrink-0 text-ui-2xs text-faint' }, () => playersOf(entry()))
-                            )
-                        )
-                    })
-                )
+                // The games as cards in a sliding row, each with its own icon and how many play it.
+                ChoiceCards({
+                    get label() { return locale.t('openHere.game'); },
+                    get items() { return playable().map((entry) => ({ id: entry.id, label: locale.t(entry.nameKey), picture: gameIcon(entry.id), count: playersOf(entry) })); },
+                    get value() { return game(); },
+                    onChange: (id) => setGame.set(id as GameId)
+                })
             ),
             Show({
                 get when() { return choosable(); },

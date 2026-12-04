@@ -161,7 +161,7 @@ export default function TicketList(props: { staff: boolean; base: string })
                                     class: 'flex flex-col gap-2 rounded-tile border border-line bg-field p-4 transition-colors duration-150 hover:border-line-strong',
                                     children: () => [
                                         h('span', { class: 'flex items-start justify-between gap-3' },
-                                            h('strong', { class: 'min-w-0 flex-1 break-words text-ui-md text-text', dir: 'auto' },
+                                            h('strong', { class: 'min-w-0 flex-1 break-words text-ui-md text-text rtl:text-right', dir: 'auto' },
                                                 () => row().subject
                                             ),
                                             Badge({

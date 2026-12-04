@@ -8,6 +8,7 @@ import ProfileHeader from '../components/profile-header.component.ts';
 import PicturePreview from '../components/picture-preview.component.ts';
 import Badge from '../../../shared/ui/badge.ts';
 import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
 import Skeleton from '../../../shared/ui/skeleton.ts';
@@ -222,27 +223,13 @@ export default function PersonPage()
                                     Show({
                                         get when() { return relation() !== 'blocked'; },
                                         children: () => h('span', { class: 'contents' },
-                                            Button({
-                                                variant: 'primary',
-                                                leading: 'play',
-                                                block: true,
-                                                class: 'col-span-2',
-                                                get onClick() { return play; },
-                                                children: () => locale.t('person.play')
-                                            }),
-                                            Button({
-                                                variant: 'secondary',
-                                                leading: 'chats',
-                                                block: true,
-                                                get onClick() { return message; },
-                                                children: () => locale.t('person.message')
-                                            }),
                                             Show({
                                                 get when() { return relation() === 'none'; },
                                                 children: () => Button({
                                                     variant: 'outline',
                                                     leading: 'friend-add',
                                                     block: true,
+                                                    class: 'grow basis-36 whitespace-nowrap @2xl:basis-auto',
                                                     onClick: () => void attempt(social.add(them().id), locale.t('person.added')),
                                                     children: () => locale.t('person.add')
                                                 })
@@ -253,6 +240,7 @@ export default function PersonPage()
                                                     variant: 'outline',
                                                     leading: 'clock',
                                                     block: true,
+                                                    class: 'grow basis-36 whitespace-nowrap @2xl:basis-auto',
                                                     onClick: () => void attempt(social.withdraw(them().id)),
                                                     children: () => locale.t('person.withdraw')
                                                 })
@@ -263,6 +251,7 @@ export default function PersonPage()
                                                     variant: 'outline',
                                                     leading: 'friend-check',
                                                     block: true,
+                                                    class: 'grow basis-36 whitespace-nowrap @2xl:basis-auto',
                                                     onClick: () => void attempt(social.accept(asked())),
                                                     children: () => locale.t('person.accept')
                                                 })
@@ -273,23 +262,48 @@ export default function PersonPage()
                                                     variant: 'outline',
                                                     leading: 'friend-check',
                                                     block: true,
+                                                    class: 'grow basis-36 whitespace-nowrap @2xl:basis-auto',
                                                     disabled: true,
                                                     children: () => locale.t('person.friends')
                                                 })
                                             })
                                         )
+                                    })
+                                );
+                            },
+                            // Play, Message and More sit in the cover's corner, as the icons do on your own profile.
+                            get corner()
+                            {
+                                return h('span', { class: 'contents' },
+                                    Show({
+                                        get when() { return relation() !== 'blocked'; },
+                                        children: () => h('span', { class: 'contents' },
+                                            IconButton({
+                                                icon: 'play',
+                                                get label() { return locale.t('person.play'); },
+                                                variant: 'bare',
+                                                size: 'xs',
+                                                get onClick() { return play; }
+                                            }),
+                                            IconButton({
+                                                icon: 'chats',
+                                                get label() { return locale.t('person.message'); },
+                                                variant: 'bare',
+                                                size: 'xs',
+                                                get onClick() { return message; }
+                                            })
+                                        )
                                     }),
-                                    Button({
-                                        variant: 'ghost',
-                                        leading: 'more',
-                                        block: true,
-                                        class: 'col-span-2',
+                                    IconButton({
+                                        icon: 'more',
+                                        get label() { return locale.t('actions.title'); },
+                                        variant: 'bare',
+                                        size: 'xs',
                                         onClick: () => overlay.open(
                                             PersonActions,
                                             { personId: them().id },
                                             { label: locale.t('actions.title') }
-                                        ),
-                                        children: () => locale.t('actions.title')
+                                        )
                                     })
                                 );
                             }

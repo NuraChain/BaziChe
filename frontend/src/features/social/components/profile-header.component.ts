@@ -427,7 +427,9 @@ export default function ProfileHeader(props: {
                     ),
                     Show({
                         get when() { return props.actions !== undefined; },
-                        children: () => h('div', { class: 'grid grid-cols-2 gap-2 @2xl:flex @2xl:w-56 @2xl:flex-col' },
+                        // A wrapping row, not two fixed columns: two buttons share a line only when both
+                        // labels fit, so "Cancel request" and its longer translations never break in two.
+                        children: () => h('div', { class: 'flex flex-wrap gap-2 @2xl:w-56 @2xl:flex-col @2xl:flex-nowrap' },
                             () => props.actions
                         )
                     })

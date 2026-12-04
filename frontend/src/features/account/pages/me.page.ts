@@ -38,6 +38,7 @@ export default function MePage()
 
         const PARTS: Record<string, RecordPart[]> = {
             achievements: ['achievements'],
+            collection: [],
             games: ['record', 'history']
         };
 
@@ -146,15 +147,17 @@ export default function MePage()
                             }
                         })
                     ),
+                    // Mounted on every tab, Collection's included: it holds the record open, and the
+                    // header's level and counts read from it, so they would empty out without it.
+                    PersonRecord({
+                        get handle() { return user()!.handle; },
+                        history: true,
+                        mine: true,
+                        get show() { return PARTS[tab()]; }
+                    }),
                     Show({
-                        get when() { return tab() !== 'collection'; },
-                        fallback: () => LazyCollection(),
-                        children: () => PersonRecord({
-                            get handle() { return user()!.handle; },
-                            history: true,
-                            mine: true,
-                            get show() { return PARTS[tab()]; }
-                        })
+                        get when() { return tab() === 'collection'; },
+                        children: () => LazyCollection()
                     })
                 )
             })

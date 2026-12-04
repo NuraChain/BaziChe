@@ -1,4 +1,4 @@
-import { createMemo, createSignal, h, Show, componentScope } from 'azerothjs';
+import { createEffect, createMemo, createSignal, h, Show, componentScope, untrack } from 'azerothjs';
 
 import Input from './input.ts';
 
@@ -8,7 +8,8 @@ import Input from './input.ts';
  *
  * It is the field itself, narrowed to its icon, so opening it is the field growing, not one control
  * swapped for another. It stays open while it holds words, and closes when it is left empty or Escape
- * clears it.
+ * clears it. `onOpen` hears it open and close, for a heading that makes room for it by putting other
+ * controls away.
  */
 export default function SearchToggle(props: {
     value: string;
@@ -16,6 +17,7 @@ export default function SearchToggle(props: {
     placeholder: string;
     label: string;
     class?: string;
+    onOpen?: (open: boolean) => void;
 })
 {
     return componentScope(() =>
@@ -23,6 +25,12 @@ export default function SearchToggle(props: {
         let frame: HTMLDivElement | null = null;
         const [asked, setAsked] = createSignal(false);
         const open = createMemo(() => asked() || props.value !== '');
+        createEffect(() =>
+        {
+            const now = open();
+
+            untrack(() => props.onOpen?.(now));
+        });
         const field = () => frame?.querySelector('input') ?? null;
 
         const start = () =>

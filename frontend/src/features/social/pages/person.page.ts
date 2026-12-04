@@ -1,5 +1,5 @@
 import PersonRecord from '../components/person-record.component.ts';
-import { createResource, untrack, useHead, useNavigate, useParams, createEffect, createMemo, onMount, Show, h, componentScope } from 'azerothjs';
+import { createResource, untrack, useHead, useNavigate, useParams, createEffect, createMemo, createSignal, onMount, Show, h, componentScope } from 'azerothjs';
 
 import { ApiError, client } from '../../../shared/api/api.ts';
 import Page from '../../../shared/ui/page.ts';
@@ -9,6 +9,7 @@ import PicturePreview from '../components/picture-preview.component.ts';
 import Badge from '../../../shared/ui/badge.ts';
 import Button from '../../../shared/ui/button.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
+import Tabs from '../../../shared/ui/tabs.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
 import Skeleton from '../../../shared/ui/skeleton.ts';
@@ -97,6 +98,8 @@ export default function PersonPage()
         const minor = createMemo(() => person()?.isMinor === true);
         const blocked = createMemo(() => relation() === 'blocked');
         const held = createMemo(() => record.record());
+        const [tab, setTab] = createSignal<'record' | 'achievements'>('record');
+        const earned = createMemo(() => (held()?.achievements.scopes ?? []).reduce((total, one) => total + one.earned, 0));
         const stats = createMemo(() => { const heldNow = held(); return [
             { label: locale.t('profile.stat.games'), value: (heldNow?.games ?? []).reduce((sum, one) => sum + one.played, 0) },
             { label: locale.t('profile.stat.wins'), value: (heldNow?.games ?? []).reduce((sum, one) => sum + one.won, 0) },
@@ -313,10 +316,25 @@ export default function PersonPage()
                                 ]
                             })
                         }),
-                        PersonRecord({
-                            get handle() { return them().id; },
-                            show: ['record', 'achievements']
-                        })
+                        h('div', { class: 'flex flex-col gap-4' },
+                            Tabs({
+                                get label() { return name(); },
+                                get value() { return tab(); },
+                                onChange: (id) => setTab.set(id as 'record' | 'achievements'),
+                                get items()
+                                {
+                                    return [
+                                        { id: 'record', label: locale.t('record.title') },
+                                        { id: 'achievements', label: locale.t('achievements.title'), count: earned() }
+                                    ];
+                                }
+                            }),
+                            PersonRecord({
+                                get handle() { return them().id; },
+                                untitled: true,
+                                get show() { return [tab()]; }
+                            })
+                        )
                     )
                 })
             ]

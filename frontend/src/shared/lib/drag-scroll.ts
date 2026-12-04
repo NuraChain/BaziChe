@@ -80,6 +80,13 @@ export function dragScroll(scroller: HTMLElement): () => void
             return;
         }
 
+        // An item of the row being carried to another place (reorder-row.ts) moves, not the row.
+        if (scroller.dataset.reordering !== undefined)
+        {
+            drag = null;
+            return;
+        }
+
         const dx = event.clientX - drag.x;
 
         if (!drag.moved)

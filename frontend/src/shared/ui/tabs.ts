@@ -1,6 +1,9 @@
-import { untrack, createEffect, onMount, h, For, componentScope } from 'azerothjs';
+import { untrack, createEffect, createSignal, onMount, h, For, componentScope } from 'azerothjs';
 
 import { dragScroll } from '../lib/drag-scroll.ts';
+import { haptic } from '../lib/haptics.ts';
+import { moved } from '../lib/reorder.ts';
+import { reorderRow } from '../lib/reorder-row.ts';
 import { revealIn, whenResized } from '../lib/reveal.ts';
 import { useDevice } from '../stores/device.store.ts';
 import { useLocale } from '../i18n/locale.store.ts';
@@ -28,6 +31,12 @@ export default function Tabs(props: {
      * box, the chosen one raised, for a few ways of doing one thing (the onboarding's sheets).
      */
     look?: 'line' | 'box';
+    /**
+     * Lets the tabs be put in another order: held still a moment, a tab follows the finger or the mouse
+     * to its new place, and Ctrl or Cmd with an arrow moves the one that holds the keyboard. The page
+     * keeps the order it is given and passes it back in `items`.
+     */
+    onReorder?: (ids: string[]) => void;
 })
 {
     return componentScope(() =>
@@ -37,6 +46,11 @@ export default function Tabs(props: {
 
         let list: HTMLElement | null = null;
         const boxed = props.look === 'box';
+        const sortable = props.onReorder !== undefined;
+        /** The tab being carried to another place. */
+        const [carried, setCarried] = createSignal<string | null>(null);
+        const ids = () => props.items.map((item) => item.id);
+        const reorder = (order: string[]) => props.onReorder?.(order);
 
         /**
          * The selected tab is never off screen, whatever the strip has room for.
@@ -81,13 +95,45 @@ export default function Tabs(props: {
             }
             const undrag = dragScroll(list);
             const unwatch = whenResized(list, () => reveal(props.value, 'instant'));
+            const unorder = sortable
+                ? reorderRow(list, {
+                    selector: '[data-tab]',
+                    keyOf: (tab) => tab.dataset.tab ?? '',
+                    order: ids,
+                    onReorder: reorder,
+                    onLift: (id) =>
+                    {
+                        setCarried.set(id);
+                        if (id !== null)
+                        {
+                            haptic('tick');
+                        }
+                    },
+                    rtl: () => locale.dir() === 'rtl',
+                    still: () => device.reducedMotion()
+                })
+                : () => undefined;
 
             return () =>
             {
                 undrag();
                 unwatch();
+                unorder();
             };
         });
+        /** Ctrl or Cmd with an arrow carries the tab one place the way the page reads, the keyboard with it. */
+        const shift = (id: string, step: number) =>
+        {
+            const from = ids().indexOf(id);
+            const to = from + step;
+
+            if (from < 0 || to < 0 || to >= ids().length)
+            {
+                return;
+            }
+            reorder(moved(ids(), from, to));
+            requestAnimationFrame(() => list?.querySelector<HTMLElement>(`[data-tab='${ id }']`)?.focus());
+        };
         const move = (from: string, step: number) =>
         {
             const index = props.items.findIndex((item) => item.id === from);
@@ -123,8 +169,10 @@ export default function Tabs(props: {
                                 'flex h-11 cursor-pointer items-center text-ui-base font-semibold transition-colors duration-150',
                                 boxed
                                     ? `min-w-0 grow justify-center gap-2 rounded-[calc(var(--radius-control)-2px)] ${ props.value === item().id ? 'bg-raised text-text shadow-1' : 'text-muted hover:bg-raised/50 hover:text-text' }`
-                                    : `relative shrink-0 gap-1.5 whitespace-nowrap px-3 ${ props.value === item().id ? 'text-text' : 'text-muted hover:text-text' }`
-                            ].join(' '),
+                                    : `relative shrink-0 gap-1.5 whitespace-nowrap px-3 ${ props.value === item().id ? 'text-text' : 'text-muted hover:text-text' }`,
+                                sortable ? 'select-none [-webkit-touch-callout:none]' : '',
+                                carried() === item().id ? 'z-10 cursor-grabbing rounded-control bg-raised shadow-2' : ''
+                            ].filter(Boolean).join(' '),
                             'aria-selected': () => props.value === item().id,
                             tabindex: () => props.value === item().id ? 0 : -1,
                             onClick: () => props.onChange(item().id),
@@ -134,6 +182,12 @@ export default function Tabs(props: {
                                 {
                                     event.preventDefault();
                                     const forward = (event.key === 'ArrowRight') === (locale.dir() === 'ltr');
+
+                                    if (sortable && (event.ctrlKey || event.metaKey))
+                                    {
+                                        shift(item().id, forward ? 1 : -1);
+                                        return;
+                                    }
                                     move(item().id, forward ? 1 : -1);
                                 }
                             }

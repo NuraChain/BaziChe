@@ -14,6 +14,8 @@ export interface Settings
     sidebarOpen: boolean;
     tableSidebarOpen: boolean;
     chatListOpen: boolean;
+    /** The Chats tabs in the order the person dragged them into; empty is the app's own order. */
+    chatTabs: string[];
     recentEmoji: string[];
     voiceStartMuted: boolean;
     voiceAutoJoin: boolean;
@@ -72,6 +74,7 @@ export function defaultSettings(): Settings
         sidebarOpen: true,
         tableSidebarOpen: false,
         chatListOpen: true,
+        chatTabs: [],
         recentEmoji: [],
         voiceStartMuted: false,
         voiceAutoJoin: true,

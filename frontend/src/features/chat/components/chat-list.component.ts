@@ -36,6 +36,7 @@ import SuggestionStrip from '../../social/components/suggestion-strip.component.
 import GroupsToJoin from '../../groups/components/groups-to-join.component.ts';
 import { addFriend } from '../../social/lib/add-friend.ts';
 import { openGroupForm } from '../../groups/lib/group-form.ts';
+import { useSettings } from '../../account/stores/settings.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 
 /** The tabs a link can open the list on, as `/app/chats?tab=requests`. */
@@ -181,7 +182,8 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                 requestAnimationFrame(() => (rows === null ? undefined : flip(rows, tops, kit, device.reducedMotion())));
             }
         });
-        const items = createMemo(() => [
+        const settings = useSettings();
+        const tabs = createMemo(() => [
             { id: 'all', label: locale.t('chats.tab.all'), count: chat.totalUnread() },
             { id: 'direct', label: locale.t('chats.tab.direct') },
             { id: 'groups', label: locale.t('chats.tab.groups') },
@@ -191,6 +193,18 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
             { id: 'channels', label: locale.t('chats.tab.channels'), count: channels.unread() },
             { id: 'calls', label: locale.t('chats.tab.calls') }
         ]);
+        /**
+         * The tabs in the order the person dragged them into, kept in the settings: a tab the saved order
+         * does not name (one added since) goes at the end, and a name no tab has any more is dropped.
+         */
+        const items = createMemo(() =>
+        {
+            const saved = settings.settings().chatTabs;
+            const place = (id: string) => { const at = saved.indexOf(id); return at < 0 ? saved.length + TABS.indexOf(id) : at; };
+
+            return [...tabs()].sort((a, b) => place(a.id) - place(b.id));
+        });
+        const reorderTabs = (ids: string[]) => settings.update({ chatTabs: ids });
         /** The Channels tab draws the channels instead of the rooms, and Calls the calls; a folded list keeps the rooms. */
         const channelled = createMemo(() => tab() === 'channels' && !folded());
         const called = createMemo(() => tab() === 'calls' && !folded());
@@ -261,7 +275,8 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                         get value() { return tab(); },
                         get label() { return locale.t('app.nav.chats'); },
                         class: 'mb-2',
-                        get onChange() { return choose; }
+                        get onChange() { return choose; },
+                        onReorder: reorderTabs
                     })
                 )
             }),

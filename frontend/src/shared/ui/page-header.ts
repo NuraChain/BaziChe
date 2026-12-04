@@ -8,9 +8,10 @@ import { useLocale } from '../i18n/locale.store.ts';
  * A page's heading, with what it is about under it and its actions beside it. `inline` keeps the
  * actions on the heading's line at every width, for one small control (a search that opens) that
  * should never drop under the heading on a phone. `onClose` puts a Close on the heading's own line, for a
- * page that is left the way a sheet is, with no bar over it.
+ * page that is left the way a sheet is, with no bar over it. `quiet` keeps the heading for screen readers only,
+ * where the bar over the page already says it.
  */
-export default function PageHeader(props: { title: string; lead?: string; eyebrow?: string; actions?: Child; flush?: boolean; inline?: boolean; onClose?: () => void })
+export default function PageHeader(props: { title: string; lead?: string; eyebrow?: string; actions?: Child; flush?: boolean; inline?: boolean; onClose?: () => void; quiet?: boolean })
 {
     return componentScope(() =>
     {
@@ -21,6 +22,7 @@ export default function PageHeader(props: { title: string; lead?: string; eyebro
         const marked = createMemo(() => eyebrow() !== undefined);
         const led = createMemo(() => lead() !== undefined);
         const acting = createMemo(() => actions() !== undefined);
+        const heading = createMemo(() => props.quiet === true ? 'sr-only' : 'title text-ui-3xl');
 
         return h('header',
             {
@@ -37,7 +39,7 @@ export default function PageHeader(props: { title: string; lead?: string; eyebro
                 }),
                 Show({
                     get when() { return props.onClose !== undefined; },
-                    fallback: () => h('h1', { class: 'title text-ui-3xl' }, () => props.title),
+                    fallback: () => h('h1', { class: () => heading() }, () => props.title),
                     children: () => h('div', { class: 'flex items-center justify-between gap-3' },
                         h('h1', { class: 'title min-w-0 text-ui-3xl' }, () => props.title),
                         IconButton({

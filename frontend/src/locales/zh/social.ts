@@ -79,7 +79,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'report.status.actioned': '已处理',
     'report.empty': '你还没有举报过任何人。',
 
-    'discover.lead': '新的牌桌，新的面孔，还是这五款游戏。',
     'discover.people': '你可能认识的人',
     'discover.rooms': '值得加入的群组',
     'discover.trending': '大家都在玩',

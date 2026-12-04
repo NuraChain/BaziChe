@@ -79,7 +79,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'report.status.actioned': 'कार्रवाई हुई',
     'report.empty': 'तुमने अभी तक किसी की रिपोर्ट नहीं की है।',
 
-    'discover.lead': 'नई टेबल, नए लोग, वही पाँच गेम।',
     'discover.people': 'शायद तुम इन्हें जानते हो',
     'discover.rooms': 'जुड़ने लायक ग्रुप',
     'discover.trending': 'लोग कहाँ खेल रहे हैं',

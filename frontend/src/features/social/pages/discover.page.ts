@@ -57,8 +57,7 @@ export default function DiscoverPage()
             },
             children: () => [
                 PageHeader({
-                    get title() { return locale.t('app.nav.discover'); },
-                    get lead() { return locale.t('discover.lead'); }
+                    get title() { return locale.t('app.nav.discover'); }
                 }),
                 h('div', { class: 'flex flex-col gap-8' },
                     h('section', {},

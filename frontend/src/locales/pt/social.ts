@@ -79,7 +79,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'report.status.actioned': 'Providência tomada',
     'report.empty': 'Você não denunciou ninguém.',
 
-    'discover.lead': 'Mesas novas, gente nova, os mesmos cinco jogos.',
     'discover.people': 'Pessoas que você talvez conheça',
     'discover.rooms': 'Grupos que valem a pena',
     'discover.trending': 'Onde a galera está jogando',

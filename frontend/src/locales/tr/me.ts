@@ -144,7 +144,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'devices.title': 'Cihazlar',
     'devices.lead': 'Bu hesapla giriş yapmış tarayıcılar ve uygulamalar. Her biri kendi anahtarlarını tutar; birinden çıkış yapmak anahtarlarını yakar.',
-    'devices.enrol': 'Cüzdan bağla',
+    'devices.enrol': 'Hesap bağla',
     'devices.live': 'Giriş yapılmış',
     'devices.retired': 'Çıkış yapılmış',
     'devices.retiredLead': 'Bu anahtarlar yakıldı. Aynı makine geri dönebilir ama yeni bir cihaz olarak döner.',
@@ -185,7 +185,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.self.unsupported': 'Bu tarayıcı anahtar tutamıyor',
     'devices.self.unsupportedLead': 'Onları saklayacak güvenli bir yeri yok — gizli pencere ya da HTTPS olmadan sunulan bir sayfa. Geri kalan her şey çalışır; bu tarayıcı sadece cihaz olamaz.',
     'devices.self.absent': 'Bu tarayıcı henüz eklenmedi',
-    'devices.self.absentLead': 'Cüzdanını bağla, listeye katılsın. Anahtarları burada oluşturulur ve gizli yarısı buradan hiç çıkmaz.',
+    'devices.self.absentLead': 'Hesabını bağla, bu tarayıcı listeye katılsın. Anahtarları burada oluşturulur ve gizli yarısı buradan hiç çıkmaz.',
     'devices.self.ready': 'Bu tarayıcı hazır',
     'devices.self.readyLead': 'Kendi anahtarlarını tutuyor, yani mesajlarını okuyup gönderebilir.',
 

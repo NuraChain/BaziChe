@@ -141,7 +141,7 @@ export const me = {
 
     'devices.title': 'Devices',
     'devices.lead': 'The browsers and apps signed in to this account. Each one holds its own keys, and signing one out burns them.',
-    'devices.enrol': 'Connect wallet',
+    'devices.enrol': 'Connect account',
     'devices.live': 'Signed in',
     'devices.retired': 'Signed out',
     'devices.retiredLead': 'These keys are burned. The same machine can come back, but it comes back as a new device.',
@@ -182,7 +182,7 @@ export const me = {
     'devices.self.unsupported': 'This browser cannot hold keys',
     'devices.self.unsupportedLead': 'It has nowhere secure to keep them — a private window, or a page served without HTTPS. Everything else works; this browser just cannot be a device.',
     'devices.self.absent': 'This browser is not added yet',
-    'devices.self.absentLead': 'Connect your wallet and it joins the list. Its keys are made here and the private half never leaves.',
+    'devices.self.absentLead': 'Connect your account and this browser joins the list. Its keys are made here and the private half never leaves.',
     'devices.self.ready': 'This browser is set up',
     'devices.self.readyLead': 'It holds its own keys, so it can read and send your messages.',
 

@@ -144,7 +144,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'devices.title': 'Dispositivos',
     'devices.lead': 'Los navegadores y apps con sesión iniciada en esta cuenta. Cada uno guarda sus propias claves, y al cerrar su sesión se destruyen.',
-    'devices.enrol': 'Conectar billetera',
+    'devices.enrol': 'Conectar cuenta',
     'devices.live': 'Con sesión iniciada',
     'devices.retired': 'Sesión cerrada',
     'devices.retiredLead': 'Estas claves están destruidas. El mismo equipo puede volver, pero vuelve como un dispositivo nuevo.',
@@ -185,7 +185,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.self.unsupported': 'Este navegador no puede guardar claves',
     'devices.self.unsupportedLead': 'No tiene dónde guardarlas de forma segura — una ventana privada o una página servida sin HTTPS. Todo lo demás funciona; simplemente este navegador no puede ser un dispositivo.',
     'devices.self.absent': 'Este navegador aún no está añadido',
-    'devices.self.absentLead': 'Conecta tu billetera y se unirá a la lista. Sus claves se crean aquí y la parte privada nunca sale.',
+    'devices.self.absentLead': 'Conecta tu cuenta y este navegador se unirá a la lista. Sus claves se crean aquí y la parte privada nunca sale.',
     'devices.self.ready': 'Este navegador está configurado',
     'devices.self.readyLead': 'Tiene sus propias claves, así que puede leer y enviar tus mensajes.',
 

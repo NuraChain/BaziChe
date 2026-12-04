@@ -144,7 +144,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'devices.title': 'डिवाइस',
     'devices.lead': 'इस अकाउंट में साइन इन ब्राउज़र और ऐप। हर एक की अपनी चाबियाँ होती हैं, और किसी को साइन आउट करने से वे नष्ट हो जाती हैं।',
-    'devices.enrol': 'वॉलेट जोड़ो',
+    'devices.enrol': 'खाता जोड़ो',
     'devices.live': 'साइन इन',
     'devices.retired': 'साइन आउट',
     'devices.retiredLead': 'ये चाबियाँ नष्ट हो चुकी हैं। वही मशीन लौट सकती है, पर वह एक नए डिवाइस के रूप में लौटेगी।',
@@ -185,7 +185,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.self.unsupported': 'यह ब्राउज़र चाबियाँ नहीं रख सकता',
     'devices.self.unsupportedLead': 'इसके पास उन्हें रखने की कोई सुरक्षित जगह नहीं है — प्राइवेट विंडो, या बिना HTTPS के खुला पेज। बाक़ी सब चलता है; बस यह ब्राउज़र डिवाइस नहीं बन सकता।',
     'devices.self.absent': 'यह ब्राउज़र अभी जुड़ा नहीं है',
-    'devices.self.absentLead': 'अपना वॉलेट जोड़ो और यह सूची में आ जाएगा। इसकी चाबियाँ यहीं बनती हैं और प्राइवेट हिस्सा कभी बाहर नहीं जाता।',
+    'devices.self.absentLead': 'अपना खाता जोड़ो और यह ब्राउज़र सूची में आ जाएगा। इसकी चाबियाँ यहीं बनती हैं और प्राइवेट हिस्सा कभी बाहर नहीं जाता।',
     'devices.self.ready': 'यह ब्राउज़र सेट है',
     'devices.self.readyLead': 'इसके पास अपनी चाबियाँ हैं, इसलिए यह तुम्हारे मैसेज पढ़ और भेज सकता है।',
 

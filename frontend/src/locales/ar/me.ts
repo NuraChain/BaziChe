@@ -144,7 +144,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'devices.title': 'الأجهزة',
     'devices.lead': 'المتصفحات والتطبيقات المسجّل دخولها إلى هذا الحساب. كل منها يحمل مفاتيحه الخاصة، وتسجيل خروجه يحرقها.',
-    'devices.enrol': 'اربط المحفظة',
+    'devices.enrol': 'اربط الحساب',
     'devices.live': 'مسجّل الدخول',
     'devices.retired': 'مسجّل الخروج',
     'devices.retiredLead': 'هذه المفاتيح محروقة. يمكن للجهاز نفسه أن يعود، لكنه يعود جهازًا جديدًا.',
@@ -185,7 +185,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.self.unsupported': 'هذا المتصفح لا يستطيع حمل مفاتيح',
     'devices.self.unsupportedLead': 'لا مكان آمن فيه لحفظها — نافذة خاصة، أو صفحة تُقدَّم من دون HTTPS. كل شيء آخر يعمل؛ لكن هذا المتصفح لا يمكن أن يكون جهازًا.',
     'devices.self.absent': 'هذا المتصفح لم يُضف بعد',
-    'devices.self.absentLead': 'اربط محفظتك فينضم إلى القائمة. تُنشأ مفاتيحه هنا والنصف الخاص لا يغادر أبدًا.',
+    'devices.self.absentLead': 'اربط حسابك فينضم هذا المتصفح إلى القائمة. تُنشأ مفاتيحه هنا والنصف الخاص لا يغادر أبدًا.',
     'devices.self.ready': 'هذا المتصفح جاهز',
     'devices.self.readyLead': 'يحمل مفاتيحه الخاصة، فيستطيع قراءة رسائلك وإرسالها.',
 

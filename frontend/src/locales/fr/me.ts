@@ -144,7 +144,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'devices.title': 'Appareils',
     'devices.lead': 'Les navigateurs et applis connectés à ce compte. Chacun détient ses propres clés, et en déconnecter un les détruit.',
-    'devices.enrol': 'Connecter le portefeuille',
+    'devices.enrol': 'Connecter le compte',
     'devices.live': 'Connectés',
     'devices.retired': 'Déconnectés',
     'devices.retiredLead': 'Ces clés sont détruites. La même machine peut revenir, mais elle revient comme un nouvel appareil.',
@@ -185,7 +185,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.self.unsupported': 'Ce navigateur ne peut pas détenir de clés',
     'devices.self.unsupportedLead': 'Il n’a aucun endroit sûr où les garder — une fenêtre privée, ou une page servie sans HTTPS. Tout le reste fonctionne ; ce navigateur ne peut simplement pas être un appareil.',
     'devices.self.absent': 'Ce navigateur n’est pas encore ajouté',
-    'devices.self.absentLead': 'Connecte ton portefeuille et il rejoint la liste. Ses clés sont créées ici et la partie privée ne sort jamais.',
+    'devices.self.absentLead': 'Connecte ton compte et ce navigateur rejoint la liste. Ses clés sont créées ici et la partie privée ne sort jamais.',
     'devices.self.ready': 'Ce navigateur est configuré',
     'devices.self.readyLead': 'Il détient ses propres clés : il peut lire et envoyer tes messages.',
 

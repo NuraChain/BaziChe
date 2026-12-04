@@ -144,7 +144,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'devices.title': '设备',
     'devices.lead': '登录此账户的浏览器和应用。每一台都持有自己的密钥，退出登录会销毁它们。',
-    'devices.enrol': '连接钱包',
+    'devices.enrol': '连接账户',
     'devices.live': '已登录',
     'devices.retired': '已退出',
     'devices.retiredLead': '这些密钥已销毁。同一台设备可以再回来，但会作为一台新设备回来。',
@@ -185,7 +185,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.self.unsupported': '此浏览器无法持有密钥',
     'devices.self.unsupportedLead': '它没有安全的地方存放密钥，可能是隐私窗口，或者页面没有通过 HTTPS 提供。其他功能都正常，只是此浏览器不能成为一台设备。',
     'devices.self.absent': '此浏览器尚未添加',
-    'devices.self.absentLead': '连接你的钱包，它就会加入列表。它的密钥在这里生成，私钥部分永远不会离开。',
+    'devices.self.absentLead': '连接你的账户，这个浏览器就会加入列表。它的密钥在这里生成，私钥部分永远不会离开。',
     'devices.self.ready': '此浏览器已设置好',
     'devices.self.readyLead': '它持有自己的密钥，所以可以读取和发送你的消息。',
 

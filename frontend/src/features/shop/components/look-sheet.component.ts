@@ -237,33 +237,6 @@ export default function LookSheet(props: OverlayProps & { item: string })
                             const nameNow = name();
                             return giving() ? locale.t('shop.gift.title', { look: nameNow }) : nameNow;
                         }
-                    ),
-                    h('p', { class: 'mt-1 flex flex-wrap items-center gap-2 text-ui-sm text-muted' },
-                        h('img',
-                            {
-                                alt: '',
-                                width: '20',
-                                height: '20',
-                                decoding: 'async',
-                                class: 'h-5 w-5 shrink-0',
-                                src: () => `/sigils/${ collectionId() }.svg`,
-                                'data-sigil': () => collectionId()
-                            }
-                        ),
-                        h('span', {}, () => collection()),
-                        Show({
-                            get when() { return ranked(); },
-                            children: () => Badge({ get text() { return tierWord(); }, get tone() { return tierTone(); }, size: 'sm' })
-                        }),
-                        Show({
-                            get when() { return mythic(); },
-                            children: () => h('span',
-                                {
-                                    class: 'tier-mythic inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-ui-2xs font-bold leading-none'
-                                },
-                                () => tierWord()
-                            )
-                        })
                     )
                 ),
                 Show({
@@ -370,6 +343,33 @@ export default function LookSheet(props: OverlayProps & { item: string })
                             }
                         ),
                         h('div', { class: 'flex min-w-0 flex-col gap-4' },
+                            h('p', { class: 'flex flex-wrap items-center gap-2 text-ui-sm text-muted' },
+                                h('img',
+                                    {
+                                        alt: '',
+                                        width: '20',
+                                        height: '20',
+                                        decoding: 'async',
+                                        class: 'h-5 w-5 shrink-0',
+                                        src: () => `/sigils/${ collectionId() }.svg`,
+                                        'data-sigil': () => collectionId()
+                                    }
+                                ),
+                                h('span', {}, () => collection()),
+                                Show({
+                                    get when() { return ranked(); },
+                                    children: () => Badge({ get text() { return tierWord(); }, get tone() { return tierTone(); }, size: 'sm' })
+                                }),
+                                Show({
+                                    get when() { return mythic(); },
+                                    children: () => h('span',
+                                        {
+                                            class: 'tier-mythic inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-ui-2xs font-bold leading-none'
+                                        },
+                                        () => tierWord()
+                                    )
+                                })
+                            ),
                             Show({
                                 get when() { return !bundled(); },
                                 children: () => h('div', { class: 'flex flex-col gap-1.5' },

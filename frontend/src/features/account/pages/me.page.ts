@@ -7,10 +7,7 @@ import Tabs from '../../../shared/ui/tabs.ts';
 import ProfileSheet from '../components/profile-sheet.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
-import { COPY_CHIP } from '../../../shared/ui/variants.ts';
 import LazyCollection from '../../shop/components/lazy-collection.component.ts';
-import Icon from '../../../shared/icons/icon.component.ts';
-import { shortAddress } from '../../wallet/lib/wallet.ts';
 import { copyText } from '../../../shared/lib/clipboard.ts';
 import { sectionsFor } from '../../admin/lib/admin-sections.ts';
 
@@ -54,16 +51,6 @@ export default function MePage()
             void overlay.open(ProfileSheet, { only: 'picture' as const }, { label: locale.t('profile.pictureTitle') });
         };
 
-        const copyAddress = async () =>
-        {
-            const address = account.address();
-            if (address === null)
-            {
-                return;
-            }
-            await copyText(address, 'wallet.address.copied', { dedupe: 'wallet.address' });
-        };
-
         useHead({ title: () => locale.t('app.nav.profile') });
         const user = createMemo(() => account.user());
         const held = createMemo(() => record.record());
@@ -104,20 +91,6 @@ export default function MePage()
                         get pictureLabel() { return locale.t('profile.pictureChange'); },
                         get onPicture() { return editPicture; },
                         mine: true,
-                        get eyebrow()
-                        {
-                            return h('button',
-                                {
-                                    type: 'button',
-                                    class: () => COPY_CHIP,
-                                    'aria-label': () => locale.t('wallet.address.copy'),
-                                    onClick: () => void copyAddress()
-                                },
-                                Icon({ name: 'key', get size() { return 12; }, class: 'shrink-0 text-live' }),
-                                h('span', { class: 'tally' }, () => shortAddress(account.address() ?? '')),
-                                Icon({ name: 'copy', get size() { return 12; }, class: 'shrink-0 text-accent' })
-                            );
-                        },
                         get corner()
                         {
                             return h('span', { class: 'contents' },

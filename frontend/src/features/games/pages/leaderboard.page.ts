@@ -1,8 +1,10 @@
-import { useHead, createMemo, h, Show, For, componentScope } from 'azerothjs';
+import { useHead, useNavigate, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import Rail from '../../../shared/ui/rail.ts';
 import Page from '../../../shared/ui/page.ts';
 import PageHeader from '../../../shared/ui/page-header.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import { leave, useShell } from '../../../shared/stores/shell.store.ts';
 import GameIcon from '../components/game-icon.component.ts';
 import Leaderboard from '../components/leaderboard.component.ts';
 import Skeleton from '../../../shared/ui/skeleton.ts';
@@ -16,6 +18,9 @@ export default function LeaderboardPage()
     {
         const locale = useLocale();
         const catalogue = useCatalogue();
+        const { back, replace } = useNavigate();
+        const shell = useShell();
+        const close = () => leave({ back, replace }, shell.depth(), '/app/games');
 
         useHead({ title: () => locale.t('app.nav.leaderboard') });
 
@@ -32,6 +37,13 @@ export default function LeaderboardPage()
             children: () => h('div', { class: 'flex flex-col gap-6' },
                 PageHeader({
                     get title() { return locale.t('app.nav.leaderboard'); },
+                    actions: IconButton({
+                        icon: 'close',
+                        get label() { return locale.t('common.close'); },
+                        variant: 'ghost',
+                        get onClick() { return close; }
+                    }),
+                    inline: true,
                     flush: true
                 }),
                 Show({

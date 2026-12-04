@@ -228,7 +228,6 @@ export default function ProfileHeader(props: {
                             fallback: () => Avatar({
                                 get person() { return ({ ...props.person, displayName: title() }); },
                                 size: '2xl',
-                                get presence() { return props.presence; },
                                 class: 'ring-4 ring-field @xl:h-28 @xl:w-28'
                             }),
                             children: () => h('button',
@@ -241,7 +240,6 @@ export default function ProfileHeader(props: {
                                 Avatar({
                                     get person() { return ({ ...props.person, displayName: title() }); },
                                     size: '2xl',
-                                    get presence() { return props.presence; },
                                     class: 'ring-4 ring-field @xl:h-28 @xl:w-28'
                                 }),
                                 // A camera on the picture's edge says it can be changed; it is part of the one button, so there is one stop for the keyboard.
@@ -282,6 +280,14 @@ export default function ProfileHeader(props: {
                             }),
                             // The name and the handle it is reached by, side by side: the handle is copied to be shared, so it sits where the name is read.
                             h('div', { class: 'mt-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1' },
+                                // Online is a dot before the name, nothing when they are not; the word is for screen readers.
+                                Show({
+                                    get when() { return props.presence === 'online'; },
+                                    children: () => h('span', { class: 'flex shrink-0 items-center' },
+                                        h('span', { class: 'h-2 w-2 rounded-full bg-live shadow-[0_0_8px_var(--live)]', 'aria-hidden': 'true' }),
+                                        h('span', { class: 'sr-only' }, () => locale.t('common.online'))
+                                    )
+                                }),
                                 Show({
                                     get when() { return preview(); },
                                     fallback: () => h('h1', { id: 'profile-title', dir: 'auto', class: () => titleClass() },

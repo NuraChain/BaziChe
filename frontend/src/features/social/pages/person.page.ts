@@ -181,23 +181,6 @@ export default function PersonPage()
                             {
                                 return h('span', { class: 'contents' },
                                     Show({
-                                        get when()
-                                        {
-                                            const dotNow = dot();
-                                            return dotNow === 'online' || dotNow === 'away';
-                                        },
-                                        children: () => Badge({
-                                            dot: true,
-                                            get text()
-                                            {
-                                                return dot() === 'away'
-                                                    ? locale.t('common.away')
-                                                    : locale.t('common.online');
-                                            },
-                                            get tone() { return dot() === 'away' ? 'gold' : 'live'; }
-                                        })
-                                    }),
-                                    Show({
                                         get when() { return mutual() > 0; },
                                         children: () => Badge({
                                             dot: true,

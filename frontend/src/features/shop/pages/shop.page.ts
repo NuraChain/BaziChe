@@ -5,7 +5,6 @@ import FeatureOff from '../../wallet/components/feature-off.component.ts';
 import Page from '../../../shared/ui/page.ts';
 import PageHeader from '../../../shared/ui/page-header.ts';
 import LookCard from '../components/look-card.component.ts';
-import Button from '../../../shared/ui/button.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
 import FilterBar from '../../../shared/ui/filter-bar.ts';
@@ -135,13 +134,7 @@ export default function ShopPage()
                                 },
                                 () => locale.t('shop.getNura'),
                                 Icon({ name: 'forward', get size() { return 14; }, class: 'icon-flip' })
-                            ),
-                            Button({
-                                variant: 'outline',
-                                leading: 'sparkles',
-                                to: '/app/shop/collection',
-                                children: () => locale.t('shop.yours')
-                            })
+                            )
                         );
                     }
                 }),

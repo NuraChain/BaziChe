@@ -56,6 +56,7 @@ Each skill is a folder in `skills/` with a `SKILL.md`. This table and the skills
 | `frontend-page-standard` | `skills/frontend-page-standard/SKILL.md` | Use when building a page in frontend/src, reworking one, or judging whether one is finished: the standard the onboarding page (/) sets, the shape of the file, the column and its rhythm, the one primary action, how the page says what is wrong, and the screenshots that prove it. |
 | `frontend-structure` | `skills/frontend-structure/SKILL.md` | Use when adding, moving or deciding where a file goes in frontend/src, adding a route or a feature, or importing across folders: the app, features, shared and engine layers, what may import what, how a feature's routes reach the router, and the chunks the build keeps apart. |
 | `frontend-ui` | `skills/frontend-ui/SKILL.md` | Use when adding or changing anything the user sees in frontend/src: a page, a component, a class, a colour, a size, a motion or a layout. Styling is done with Tailwind classes in the .ts component, never in a .css file, and a piece more than one feature could use lives in shared/ui. |
+| `frontend-ui-design-audit` | `skills/frontend-ui-design-audit/SKILL.md` | Performs evidence-based, element-level UI design audits with Playwright browser measurements, matched Before/After screenshots, and a self-contained report.html. Use when asked to inspect, review, validate, propose, or fix UI consistency, spacing, padding, margins, dimensions, typography, alignment, responsive behavior, or component styling. |
 
 ## Frontend
 

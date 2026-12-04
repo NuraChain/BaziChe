@@ -238,7 +238,6 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
         return h('div', { class: 'flex flex-col gap-5 p-5', ref: (element: HTMLDivElement) => sheet = element },
             SheetHeader({
                 get title() { return locale.t(pictureOnly() ? 'profile.pictureTitle' : 'profile.title'); },
-                get lead() { return locale.t('profile.lead'); },
                 onClose: () => props.close(false)
             }),
             Show({
@@ -246,15 +245,15 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
                 children: () => Field({
                     id: 'profile-picture',
                     get label() { return locale.t('profile.picture'); },
-                    get hint() { return locale.t('profile.pictureHint'); },
+                    hideLabel: true,
                     get error()
                     {
                         const pictureRefusalNow = pictureRefusal();
                         return pictureRefusalNow === '' ? undefined : pictureRefusalNow;
                     },
-                    children: () => h('div', { class: 'flex items-center gap-4' },
+                    children: () => h('div', { class: 'flex items-center justify-center gap-4' },
                         Avatar({ get person() { return face(); }, size: 'xl' }),
-                        h('div', { class: 'flex flex-wrap gap-2' },
+                        h('div', { class: 'flex flex-col gap-2' },
                             h('input',
                                 {
                                     id: 'profile-picture',
@@ -274,6 +273,7 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
                             Button({
                                 variant: 'outline',
                                 size: 'sm',
+                                block: true,
                                 leading: 'edit',
                                 get disabled() { return busy(); },
                                 onClick: () => chooser?.click(),
@@ -282,8 +282,9 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
                             Show({
                                 get when() { return picture() !== '' || preview() !== ''; },
                                 children: () => Button({
-                                    variant: 'ghost',
+                                    variant: 'secondary',
                                     size: 'sm',
+                                    block: true,
                                     leading: 'trash',
                                     get disabled() { return busy(); },
                                     get onClick() { return remove; },
@@ -335,7 +336,7 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
                     Field({
                         id: 'profile-bio',
                         get label() { return locale.t('profile.bio'); },
-                        get hint() { return locale.plural('profile.bioLeft', BIO_MAX - bio().length); },
+                        get aside() { return locale.plural('profile.bioLeft', BIO_MAX - bio().length); },
                         get error() { return bioError(); },
                         children: () => TextArea({
                             id: 'profile-bio',
@@ -357,7 +358,7 @@ export default function ProfileSheet(props: OverlayProps & { only?: 'picture' })
             }),
             h('div', { class: 'flex justify-end gap-2' },
                 Button({
-                    variant: 'ghost',
+                    variant: 'secondary',
                     get disabled() { return busy(); },
                     onClick: () => props.close(false),
                     children: () => locale.t('common.cancel')

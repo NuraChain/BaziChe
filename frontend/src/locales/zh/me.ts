@@ -55,7 +55,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'history.against': '对手：{players}',
 
     'profile.title': '你的资料',
-    'profile.lead': '这是大家在牌桌上看到的你。随时都可以修改。',
     'profile.name': '显示名称',
     'profile.nameHint': '大家首先看到的名字，不必唯一。',
     'profile.handle': '用户名',
@@ -77,7 +76,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureOf': '{name} 的头像',
     'profile.pictureDownload': '下载',
     'profile.picture': '头像',
-    'profile.pictureHint': '把你选的图片裁成正方形，在各处显示在你的名字旁边。',
     'profile.pictureChoose': '选择图片',
     'profile.pictureRemove': '移除头像',
     'profile.pictureFailed': '无法读取这张图片。试试 PNG、JPEG 或 WebP 格式。',

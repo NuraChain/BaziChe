@@ -52,7 +52,6 @@ export const me = {
     'history.against': 'with {players}',
 
     'profile.title': 'Your profile',
-    'profile.lead': 'This is what people see at the table. Change it whenever you like.',
     'profile.name': 'Display name',
     'profile.nameHint': 'What people read first. It does not have to be unique.',
     'profile.handle': 'Handle',
@@ -74,7 +73,6 @@ export const me = {
     'profile.pictureOf': 'Picture of {name}',
     'profile.pictureDownload': 'Download',
     'profile.picture': 'Picture',
-    'profile.pictureHint': 'A square crop of what you choose, shown beside your name everywhere.',
     'profile.pictureChoose': 'Choose a picture',
     'profile.pictureRemove': 'Remove picture',
     'profile.pictureFailed': 'That picture could not be read. Try a PNG, JPEG or WebP image.',

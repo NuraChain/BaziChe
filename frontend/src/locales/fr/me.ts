@@ -55,7 +55,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'history.against': 'avec {players}',
 
     'profile.title': 'Ton profil',
-    'profile.lead': 'C’est ce que les autres voient à la table. Change-le quand tu veux.',
     'profile.name': 'Nom affiché',
     'profile.nameHint': 'Ce qu’on lit en premier. Il n’a pas besoin d’être unique.',
     'profile.handle': 'Pseudo',
@@ -77,7 +76,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureOf': 'Photo de {name}',
     'profile.pictureDownload': 'Télécharger',
     'profile.picture': 'Photo',
-    'profile.pictureHint': 'Un recadrage carré de ce que tu choisis, affiché partout à côté de ton nom.',
     'profile.pictureChoose': 'Choisir une photo',
     'profile.pictureRemove': 'Retirer la photo',
     'profile.pictureFailed': 'Impossible de lire cette image. Essaie une image PNG, JPEG ou WebP.',

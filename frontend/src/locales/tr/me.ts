@@ -55,7 +55,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'history.against': 'Rakipler: {players}',
 
     'profile.title': 'Profilin',
-    'profile.lead': 'Masada insanların gördüğü bu. İstediğin zaman değiştir.',
     'profile.name': 'Görünen ad',
     'profile.nameHint': 'İnsanların ilk okuduğu şey. Benzersiz olması gerekmez.',
     'profile.handle': 'Kullanıcı adı',
@@ -77,7 +76,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureOf': 'Resim: {name}',
     'profile.pictureDownload': 'İndir',
     'profile.picture': 'Resim',
-    'profile.pictureHint': 'Seçtiğin resmin kare bir kesiti, her yerde adının yanında görünür.',
     'profile.pictureChoose': 'Resim seç',
     'profile.pictureRemove': 'Resmi kaldır',
     'profile.pictureFailed': 'Bu resim okunamadı. PNG, JPEG ya da WebP bir resim dene.',

@@ -176,7 +176,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'recovery.failed': 'Olmadı. Birazdan tekrar dene.',
     'recovery.restored': { one: 'Geri yüklendi. Bir sohbet geri geldi.', other: 'Geri yüklendi. {count} sohbet geri geldi.' },
 
-    'devices.footnote': 'Cihaz kimliği, tuttuğu anahtarların parmak izidir; burada hesaplanır ve sunucuda yeniden kontrol edilir. Bizim tarafımızda hiçbir şey bir tane uyduramaz.',
 
     'devices.self.unsupported': 'Bu tarayıcı anahtar tutamıyor',
     'devices.self.unsupportedLead': 'Onları saklayacak güvenli bir yeri yok — gizli pencere ya da HTTPS olmadan sunulan bir sayfa. Geri kalan her şey çalışır; bu tarayıcı sadece cihaz olamaz.',

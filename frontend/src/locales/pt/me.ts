@@ -176,7 +176,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'recovery.failed': 'Não funcionou. Tente de novo daqui a pouco.',
     'recovery.restored': { one: 'Restaurado. Uma conversa voltou.', many: 'Restaurado. {count} conversas voltaram.', other: 'Restaurado. {count} conversas voltaram.' },
 
-    'devices.footnote': 'O id de um dispositivo é uma impressão digital das chaves que ele guarda, calculada aqui e conferida de novo no servidor. Nada do nosso lado consegue inventar um.',
 
     'devices.self.unsupported': 'Este navegador não consegue guardar chaves',
     'devices.self.unsupportedLead': 'Ele não tem um lugar seguro para guardá-las — uma janela anônima, ou uma página servida sem HTTPS. Todo o resto funciona; este navegador só não pode ser um dispositivo.',

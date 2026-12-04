@@ -173,7 +173,6 @@ export const me = {
     'recovery.failed': 'That did not work. Try again in a moment.',
     'recovery.restored': { one: 'Restored. One conversation came back.', other: 'Restored. {count} conversations came back.' },
 
-    'devices.footnote': 'A device id is a fingerprint of the keys it holds, worked out here and checked again on the server. Nothing on our side can invent one.',
 
     'devices.self.unsupported': 'This browser cannot hold keys',
     'devices.self.unsupportedLead': 'It has nowhere secure to keep them — a private window, or a page served without HTTPS. Everything else works; this browser just cannot be a device.',

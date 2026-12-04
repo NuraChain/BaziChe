@@ -166,8 +166,7 @@ export default function DevicesPage()
                                 })
                             )
                         )
-                    }),
-                    h('p', { class: 'text-ui-sm text-faint' }, () => locale.t('devices.footnote'))
+                    })
                 )
             ]
         });

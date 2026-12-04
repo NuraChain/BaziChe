@@ -176,7 +176,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'recovery.failed': '没有成功，请稍后重试。',
     'recovery.restored': { other: '已恢复，找回了 {count} 个对话。' },
 
-    'devices.footnote': '设备 ID 是其所持密钥的指纹，在这里算出，并在服务器上再次核验。我们这边无法伪造。',
 
     'devices.self.unsupported': '此浏览器无法持有密钥',
     'devices.self.unsupportedLead': '它没有安全的地方存放密钥，可能是隐私窗口，或者页面没有通过 HTTPS 提供。其他功能都正常，只是此浏览器不能成为一台设备。',

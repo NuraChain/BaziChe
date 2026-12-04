@@ -176,7 +176,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'recovery.failed': 'Ça n’a pas marché. Réessaie dans un instant.',
     'recovery.restored': { one: 'Restauré. {count} conversation est revenue.', many: 'Restauré. {count} conversations sont revenues.', other: 'Restauré. {count} conversations sont revenues.' },
 
-    'devices.footnote': 'L’identifiant d’un appareil est une empreinte des clés qu’il détient, calculée ici et revérifiée sur le serveur. Rien de notre côté ne peut en inventer un.',
 
     'devices.self.unsupported': 'Ce navigateur ne peut pas détenir de clés',
     'devices.self.unsupportedLead': 'Il n’a aucun endroit sûr où les garder — une fenêtre privée, ou une page servie sans HTTPS. Tout le reste fonctionne ; ce navigateur ne peut simplement pas être un appareil.',

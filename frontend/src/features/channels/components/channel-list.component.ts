@@ -43,12 +43,16 @@ export default function ChannelList(props: { pane?: boolean })
                 'data-channels': true,
                 class: () => props.pane === true ? 'flex flex-col gap-4 px-2 pb-3' : 'flex flex-col gap-4'
             },
-            Button({
-                variant: 'secondary',
-                leading: 'megaphone',
-                block: true,
-                get onClick() { return make; },
-                children: () => locale.t('channels.new')
+            // With no channel yet, making one is the empty list's own action; once there are some, it heads them.
+            Show({
+                get when() { return mine().length > 0; },
+                children: () => Button({
+                    variant: 'secondary',
+                    leading: 'megaphone',
+                    block: true,
+                    get onClick() { return make; },
+                    children: () => locale.t('channels.new')
+                })
             }),
             Switch({
                 fallback: () => h('ul', { class: 'flex flex-col gap-0.5', 'aria-label': () => locale.t('channels.mine') },
@@ -81,6 +85,8 @@ export default function ChannelList(props: { pane?: boolean })
                             icon: 'megaphone',
                             get title() { return locale.t('channels.empty'); },
                             get lead() { return locale.t('channels.emptyLead'); },
+                            get action() { return locale.t('channels.new'); },
+                            get onAction() { return make; },
                             class: 'py-6'
                         })
                     })

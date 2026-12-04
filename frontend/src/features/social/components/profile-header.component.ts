@@ -336,7 +336,7 @@ export default function ProfileHeader(props: {
                                                     );
                                                 },
                                                 side: 'bottom',
-                                                children: () => h('span', { class: 'text-ui-xl font-bold text-text' },
+                                                children: () => h('span', { class: 'text-ui-lg font-bold text-text' },
                                                     () => locale.t(
                                                         'level.title',
                                                         { level: locale.n(progress()!.level) }

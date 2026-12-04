@@ -1,0 +1,755 @@
+[
+  {
+    "page": "onboarding",
+    "route": "/",
+    "finalUrl": "http://127.0.0.1:3100/",
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "hasTouch": true,
+      "isMobile": true
+    },
+    "shots": [
+      "onboarding-mobile-1.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "form.flex.w-full.flex-col > div.flex.w-full.flex-col > div.flex.flex-wrap.items-baseline > label.text-ui-base.font-semibold",
+        "text": "اسمت چیه؟",
+        "w": 67.4,
+        "h": 21
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [
+      "ساخت بازیکن"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "44": 2,
+      "48": 2
+    },
+    "title": "ساخت بازیکن · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "onboarding",
+    "route": "/",
+    "finalUrl": "http://127.0.0.1:3100/",
+    "viewport": {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "hasTouch": true,
+      "isMobile": false
+    },
+    "shots": [
+      "onboarding-tablet-1.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "form.flex.w-full.flex-col > div.flex.w-full.flex-col > div.flex.flex-wrap.items-baseline > label.text-ui-base.font-semibold",
+        "text": "اسمت چیه؟",
+        "w": 67.4,
+        "h": 21
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [
+      "ساخت بازیکن"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "44": 2,
+      "48": 2
+    },
+    "title": "ساخت بازیکن · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "onboarding",
+    "route": "/",
+    "finalUrl": "http://127.0.0.1:3100/",
+    "viewport": {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "hasTouch": false,
+      "isMobile": false
+    },
+    "shots": [
+      "onboarding-desktop-1.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [
+      "ساخت بازیکن"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "40": 1,
+      "44": 1,
+      "48": 2
+    },
+    "title": "ساخت بازیکن · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "home",
+    "route": "/app",
+    "finalUrl": "http://127.0.0.1:3100/app",
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "hasTouch": true,
+      "isMobile": true
+    },
+    "shots": [
+      "home-mobile-1.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "div#app-shell > a.fixed.start-4.z-(--z-overlay)",
+        "text": "برو به محتوای اصلی",
+        "w": 1,
+        "h": 1
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "44": 3,
+      "58": 4
+    },
+    "title": "۲ · خانه · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "home",
+    "route": "/app",
+    "finalUrl": "http://127.0.0.1:3100/app",
+    "viewport": {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "hasTouch": true,
+      "isMobile": false
+    },
+    "shots": [
+      "home-tablet-1.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "div#app-shell > a.fixed.start-4.z-(--z-overlay)",
+        "text": "برو به محتوای اصلی",
+        "w": 1,
+        "h": 1
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "44": 14
+    },
+    "title": "۲ · خانه · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "home",
+    "route": "/app",
+    "finalUrl": "http://127.0.0.1:3100/app",
+    "viewport": {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "hasTouch": false,
+      "isMobile": false
+    },
+    "shots": [
+      "home-desktop-1.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "32": 2,
+      "44": 12,
+      "58": 1,
+      "60": 2
+    },
+    "title": "۲ · خانه · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "games",
+    "route": "/app/games",
+    "finalUrl": "http://127.0.0.1:3100/app/games",
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "hasTouch": true,
+      "isMobile": true
+    },
+    "shots": [
+      "games-mobile-1.png",
+      "games-mobile-2.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "div#app-shell > a.fixed.start-4.z-(--z-overlay)",
+        "text": "برو به محتوای اصلی",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "حکم",
+        "w": 143,
+        "h": 21.8
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "پوکر",
+        "w": 143,
+        "h": 21.8
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "تخته‌نرد",
+        "w": 143,
+        "h": 21.8
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "منچ",
+        "w": 143,
+        "h": 21.8
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "شطرنج",
+        "w": 143,
+        "h": 21.8
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [
+      "بازی‌ها"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "22": 5,
+      "44": 7,
+      "48": 2,
+      "58": 4,
+      "114": 5
+    },
+    "title": "۲ · بازی‌ها · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "games",
+    "route": "/app/games",
+    "finalUrl": "http://127.0.0.1:3100/app/games",
+    "viewport": {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "hasTouch": true,
+      "isMobile": false
+    },
+    "shots": [
+      "games-tablet-1.png",
+      "games-tablet-2.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "div#app-shell > a.fixed.start-4.z-(--z-overlay)",
+        "text": "برو به محتوای اصلی",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "حکم",
+        "w": 286,
+        "h": 21.8
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "پوکر",
+        "w": 286,
+        "h": 21.8
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "تخته‌نرد",
+        "w": 286,
+        "h": 21.8
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "منچ",
+        "w": 286,
+        "h": 21.8
+      },
+      {
+        "el": "li.@container.flex.min-w-0 > article.group.relative.flex > div.flex.flex-1.flex-col > a.title.truncate.text-ui-md",
+        "text": "شطرنج",
+        "w": 286,
+        "h": 21.8
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [
+      "بازی‌ها"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "22": 5,
+      "44": 19,
+      "48": 2,
+      "209": 5
+    },
+    "title": "۲ · بازی‌ها · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "games",
+    "route": "/app/games",
+    "finalUrl": "http://127.0.0.1:3100/app/games",
+    "viewport": {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "hasTouch": false,
+      "isMobile": false
+    },
+    "shots": [
+      "games-desktop-1.png",
+      "games-desktop-2.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [
+      "بازی‌ها"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "22": 5,
+      "32": 2,
+      "40": 5,
+      "44": 12,
+      "48": 2,
+      "58": 1,
+      "60": 2,
+      "271": 5
+    },
+    "title": "۲ · بازی‌ها · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "chats",
+    "route": "/app/chats",
+    "finalUrl": "http://127.0.0.1:3100/app/chats",
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "hasTouch": true,
+      "isMobile": true
+    },
+    "shots": [
+      "chats-mobile-1.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "div#app-shell > a.fixed.start-4.z-(--z-overlay)",
+        "text": "برو به محتوای اصلی",
+        "w": 1,
+        "h": 1
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [
+      "چت‌ها"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "32": 2,
+      "44": 12,
+      "48": 3,
+      "58": 4,
+      "64": 3,
+      "102": 2
+    },
+    "title": "۲ · چت‌ها · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "chats",
+    "route": "/app/chats",
+    "finalUrl": "http://127.0.0.1:3100/app/chats",
+    "viewport": {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "hasTouch": true,
+      "isMobile": false
+    },
+    "shots": [
+      "chats-tablet-1.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "div#app-shell > a.fixed.start-4.z-(--z-overlay)",
+        "text": "برو به محتوای اصلی",
+        "w": 1,
+        "h": 1
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [
+      "چت‌ها"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "32": 2,
+      "44": 24,
+      "48": 3,
+      "64": 3,
+      "102": 2
+    },
+    "title": "۲ · چت‌ها · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "chats",
+    "route": "/app/chats",
+    "finalUrl": "http://127.0.0.1:3100/app/chats",
+    "viewport": {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "hasTouch": false,
+      "isMobile": false
+    },
+    "shots": [
+      "chats-desktop-1.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [],
+    "lowContrast": [],
+    "h1": [
+      "چت‌ها"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "32": 6,
+      "40": 1,
+      "44": 18,
+      "58": 1,
+      "60": 1,
+      "64": 3,
+      "102": 2
+    },
+    "title": "۲ · چت‌ها · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "profile",
+    "route": "/app/me",
+    "finalUrl": "http://127.0.0.1:3100/app/me",
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "hasTouch": true,
+      "isMobile": true
+    },
+    "shots": [
+      "profile-mobile-1.png",
+      "profile-mobile-2.png",
+      "profile-mobile-3.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "div#app-shell > a.fixed.start-4.z-(--z-overlay)",
+        "text": "برو به محتوای اصلی",
+        "w": 1,
+        "h": 1
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingTop",
+        "value": "3px",
+        "text": "DW"
+      },
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingRight",
+        "value": "3px",
+        "text": "DW"
+      },
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingBottom",
+        "value": "3px",
+        "text": "DW"
+      },
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingLeft",
+        "value": "3px",
+        "text": "DW"
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Dana Whitfield"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "24": 1,
+      "32": 3,
+      "44": 5,
+      "58": 4,
+      "84": 13,
+      "94": 6,
+      "96": 1
+    },
+    "title": "۲ · پروفایل · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "profile",
+    "route": "/app/me",
+    "finalUrl": "http://127.0.0.1:3100/app/me",
+    "viewport": {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "hasTouch": true,
+      "isMobile": false
+    },
+    "shots": [
+      "profile-tablet-1.png",
+      "profile-tablet-2.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [
+      {
+        "el": "div#app-shell > a.fixed.start-4.z-(--z-overlay)",
+        "text": "برو به محتوای اصلی",
+        "w": 1,
+        "h": 1
+      }
+    ],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingTop",
+        "value": "3px",
+        "text": "DW"
+      },
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingRight",
+        "value": "3px",
+        "text": "DW"
+      },
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingBottom",
+        "value": "3px",
+        "text": "DW"
+      },
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingLeft",
+        "value": "3px",
+        "text": "DW"
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Dana Whitfield"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "24": 1,
+      "32": 3,
+      "44": 17,
+      "84": 13,
+      "94": 6,
+      "112": 1
+    },
+    "title": "۲ · پروفایل · بازیچه",
+    "dir": "rtl"
+  },
+  {
+    "page": "profile",
+    "route": "/app/me",
+    "finalUrl": "http://127.0.0.1:3100/app/me",
+    "viewport": {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "hasTouch": false,
+      "isMobile": false
+    },
+    "shots": [
+      "profile-desktop-1.png",
+      "profile-desktop-2.png"
+    ],
+    "errors": [],
+    "docOverflow": 0,
+    "overflow": [],
+    "smallTargets": [],
+    "unnamed": [],
+    "offScale": [],
+    "offGrid": [
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingTop",
+        "value": "3px",
+        "text": "DW"
+      },
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingRight",
+        "value": "3px",
+        "text": "DW"
+      },
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingBottom",
+        "value": "3px",
+        "text": "DW"
+      },
+      {
+        "el": "section.hero-surface.relative.overflow-hidden > div.relative.flex.flex-col > div.-mt-12.flex.items-end > span.relative.shrink-0.rounded-full",
+        "prop": "paddingLeft",
+        "value": "3px",
+        "text": "DW"
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Dana Whitfield"
+    ],
+    "inputsSmall": [],
+    "controlHeights": {
+      "1": 1,
+      "24": 1,
+      "32": 5,
+      "44": 15,
+      "58": 1,
+      "60": 2,
+      "84": 13,
+      "94": 6,
+      "112": 1
+    },
+    "title": "۲ · پروفایل · بازیچه",
+    "dir": "rtl"
+  }
+]

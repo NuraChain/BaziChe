@@ -1,0 +1,8 @@
+/* Proposed preview (F01): a game card's "Play" takes the secondary look, so the strip's button is the one primary in view. */
+article .action-primary
+{
+    background-image: none !important;
+    background-color: var(--raised) !important;
+    color: var(--text) !important;
+    box-shadow: none !important;
+}

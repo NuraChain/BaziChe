@@ -1,0 +1,709 @@
+{
+ "meta": {
+  "title": "Baziche · UI design audit (5 pages × mobile, tablet, desktop)",
+  "project": "Baziche frontend",
+  "generatedAt": "2026-12-04T13:56:55.523523",
+  "baseURL": "http://127.0.0.1:3100"
+ },
+ "summary": {
+  "overall": "Five pages audited at 390, 768 and 1440px in Persian (RTL), signed in as the development fixture dana.w. Automated checks found no horizontal overflow, no type size off the scale, no low-contrast text against opaque surfaces and no unnamed buttons. The problems are of hierarchy and structure: too many primary buttons on Games, four chat tabs out of reach in the desktop pane, small title links under a finger, an empty Home without a heading, and a ring that ignores reduced motion. 0 critical, 0 high, 5 medium, 3 low, 2 notes."
+ },
+ "scope": {
+  "routes": [
+   "/ (onboarding, signed out)",
+   "/app (home)",
+   "/app/games",
+   "/app/chats",
+   "/app/me (profile)"
+  ],
+  "viewports": [
+   "mobile 390×844 (touch)",
+   "tablet 768×1024 (touch)",
+   "desktop 1440×900"
+  ],
+  "states": [
+   "default",
+   "prefers-reduced-motion: reduce"
+  ],
+  "tools": [
+   "Playwright (cached Chromium build 1248, headless)",
+   "getComputedStyle / getBoundingClientRect probes"
+  ],
+  "language": "fa (RTL)",
+  "account": "dana.w (development fixture, Hardhat test key)",
+  "coverage": "5 of 5 requested pages at 3 of 3 viewports (15 views). Every view: first-viewport screenshot plus up to 3 scroll segments; automated checks over every visible element; manual visual review.",
+  "limitations": "Emulated touch, dark theme, Persian only, a development fixture account; see Not verified."
+ },
+ "captureManifest": "screenshots/capture-manifest.json",
+ "screenshots": [
+  {
+   "id": "U01-games-title-target",
+   "findingIds": [
+    "F03"
+   ],
+   "route": "/app/games",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/games-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "After unavailable: hit area is invisible",
+   "afterType": "unavailable",
+   "notes": "Card title links are 21.75px tall under a finger. A wider hit area has no visible rendering, so no honest after image exists."
+  },
+  {
+   "id": "U02-home-empty",
+   "findingIds": [
+    "F04"
+   ],
+   "route": "/app",
+   "state": "default",
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+   },
+   "viewportLabel": "desktop 1440×900",
+   "before": "baseline/home-desktop-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "After unavailable: structural/product decision",
+   "afterType": "unavailable",
+   "notes": "Home at desktop: the main region is empty and the page has no heading. The fix is a product decision (content or a redirect), so no preview was rendered."
+  },
+  {
+   "id": "U03-home-empty-mobile",
+   "findingIds": [
+    "F04"
+   ],
+   "route": "/app",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/home-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "After unavailable: structural/product decision",
+   "afterType": "unavailable",
+   "notes": "Home at 390px: brand and bell only; 44px of content in a 769.5px main."
+  },
+  {
+   "id": "U04-onboarding-aura",
+   "findingIds": [
+    "F05"
+   ],
+   "route": "/",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/onboarding-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "After unavailable: motion",
+   "afterType": "unavailable",
+   "notes": "The silver aura around the start button turns for ever, also under prefers-reduced-motion: reduce. Motion cannot be shown in a still."
+  },
+  {
+   "id": "U05-zero-counts",
+   "findingIds": [
+    "F06"
+   ],
+   "route": "/app/games",
+   "state": "default",
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+   },
+   "viewportLabel": "desktop 1440×900",
+   "before": "baseline/games-desktop-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "After unavailable: logic/copy change",
+   "afterType": "unavailable",
+   "notes": "Zero counts (Persian ۰) beside separator dots and in the seat badges read as bullets. A fix needs a wording/logic change."
+  },
+  {
+   "id": "U06-notify-strip",
+   "findingIds": [
+    "F07"
+   ],
+   "route": "/app/chats",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/chats-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "After unavailable: copy change",
+   "afterType": "unavailable",
+   "notes": "The notification strip is 74.5px tall, three lines of 13px text and a primary button, on every /app page until dismissed."
+  },
+  {
+   "id": "U07-copy-register",
+   "findingIds": [
+    "F08"
+   ],
+   "route": "/",
+   "state": "default",
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+   },
+   "viewportLabel": "desktop 1440×900",
+   "before": "baseline/onboarding-desktop-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "After unavailable: copy change",
+   "afterType": "unavailable",
+   "notes": "The name hint is in written Persian while the app speaks colloquially."
+  },
+  {
+   "id": "U08-avatar-ring",
+   "findingIds": [
+    "F09"
+   ],
+   "route": "/app/me",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/profile-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "No change proposed for this view",
+   "afterType": "unavailable",
+   "notes": "Avatar ring padding 3px: art, noted only."
+  },
+  {
+   "id": "U09-devtools-pill",
+   "findingIds": [
+    "F10"
+   ],
+   "route": "/app/me",
+   "state": "default",
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+   },
+   "viewportLabel": "desktop 1440×900",
+   "before": "baseline/profile-desktop-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "No change proposed for this view",
+   "afterType": "unavailable",
+   "notes": "The AzerothJS devtools pill (bottom right) is development-only and overlaps the account card."
+  },
+  {
+   "id": "C-onboarding-mobile",
+   "findingIds": [],
+   "route": "/",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/onboarding-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-onboarding-tablet",
+   "findingIds": [],
+   "route": "/",
+   "state": "default",
+   "viewport": {
+    "name": "tablet",
+    "width": 768,
+    "height": 1024
+   },
+   "viewportLabel": "tablet 768×1024",
+   "before": "baseline/onboarding-tablet-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-onboarding-desktop",
+   "findingIds": [],
+   "route": "/",
+   "state": "default",
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+   },
+   "viewportLabel": "desktop 1440×900",
+   "before": "baseline/onboarding-desktop-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-home-mobile",
+   "findingIds": [],
+   "route": "/app",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/home-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-home-tablet",
+   "findingIds": [],
+   "route": "/app",
+   "state": "default",
+   "viewport": {
+    "name": "tablet",
+    "width": 768,
+    "height": 1024
+   },
+   "viewportLabel": "tablet 768×1024",
+   "before": "baseline/home-tablet-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-home-desktop",
+   "findingIds": [],
+   "route": "/app",
+   "state": "default",
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+   },
+   "viewportLabel": "desktop 1440×900",
+   "before": "baseline/home-desktop-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-games-mobile",
+   "findingIds": [],
+   "route": "/app/games",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/games-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-games-tablet",
+   "findingIds": [],
+   "route": "/app/games",
+   "state": "default",
+   "viewport": {
+    "name": "tablet",
+    "width": 768,
+    "height": 1024
+   },
+   "viewportLabel": "tablet 768×1024",
+   "before": "baseline/games-tablet-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-games-desktop",
+   "findingIds": [],
+   "route": "/app/games",
+   "state": "default",
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+   },
+   "viewportLabel": "desktop 1440×900",
+   "before": "baseline/games-desktop-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-chats-mobile",
+   "findingIds": [],
+   "route": "/app/chats",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/chats-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-chats-tablet",
+   "findingIds": [],
+   "route": "/app/chats",
+   "state": "default",
+   "viewport": {
+    "name": "tablet",
+    "width": 768,
+    "height": 1024
+   },
+   "viewportLabel": "tablet 768×1024",
+   "before": "baseline/chats-tablet-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-chats-desktop",
+   "findingIds": [],
+   "route": "/app/chats",
+   "state": "default",
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+   },
+   "viewportLabel": "desktop 1440×900",
+   "before": "baseline/chats-desktop-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-profile-mobile",
+   "findingIds": [],
+   "route": "/app/me",
+   "state": "default",
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+   },
+   "viewportLabel": "mobile 390×844",
+   "before": "baseline/profile-mobile-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-profile-tablet",
+   "findingIds": [],
+   "route": "/app/me",
+   "state": "default",
+   "viewport": {
+    "name": "tablet",
+    "width": 768,
+    "height": 1024
+   },
+   "viewportLabel": "tablet 768×1024",
+   "before": "baseline/profile-tablet-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  },
+  {
+   "id": "C-profile-desktop",
+   "findingIds": [],
+   "route": "/app/me",
+   "state": "default",
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+   },
+   "viewportLabel": "desktop 1440×900",
+   "before": "baseline/profile-desktop-1.png",
+   "beforeLabel": "Baseline (Playwright)",
+   "after": null,
+   "afterLabel": "Coverage only",
+   "afterType": "unavailable",
+   "notes": "Coverage baseline (first viewport of the page)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "severity": "medium",
+   "category": "Components / hierarchy",
+   "route": "/app/games",
+   "viewport": "mobile 390×844, desktop 1440×900",
+   "state": "default",
+   "selector": "#app-main article .action-primary (5 instances) + notification strip button «روشن کن»",
+   "property": "Primary buttons in view",
+   "actual": "mobile: 5 primary-styled controls in the first viewport (strip «روشن کن» + 4× card «بازی کن», class action-primary, gradient 112deg rgb(37,99,235)→rgb(38,77,187), height 44px); desktop: 3 (strip + 2 cards); 7 on the page",
+   "expected": "At most one primary button in view",
+   "delta": "+4 (mobile), +2 (desktop)",
+   "source": "skills/frontend-design/SKILL.md, “Before it is done” #1",
+   "impact": "Every card shouts equally, so nothing reads as the next step; the grid becomes a wall of blue.",
+   "recommendation": "Give GameCard's play action Button variant 'secondary' (or make the whole card the link and drop the button). Keep one primary per view.",
+   "status": "open",
+   "screenshotId": "S01-games-mobile-primaries"
+  },
+  {
+   "id": "F02",
+   "severity": "medium",
+   "category": "Responsive / overflow",
+   "route": "/app/chats",
+   "viewport": "desktop 1440×900",
+   "state": "list pane open",
+   "selector": "#app-main [role=\"tablist\"] (Tabs, shared/ui/tabs.ts)",
+   "property": "Hidden tabs in the narrow chat pane",
+   "actual": "tablist width 327px, scrollWidth 621px; 8 tabs, 4 fully visible; «درخواست‌ها» cut at the pane edge; «میزها», «کانال‌ها», «تماس‌ها» out of view; scrollbar-width:none, no fade, no arrows",
+   "expected": "Every tab visible or reachable with a mouse (Rail gives sliding rows arrows on a fine pointer; Tabs does not)",
+   "delta": "294px of tabs off-screen",
+   "source": "Inferred convention: shared/ui/rail.ts arrows; skill §5 (clipped content)",
+   "impact": "A mouse user without a horizontal wheel cannot reach four of the eight tabs, and nothing says they exist.",
+   "recommendation": "In a pane this narrow let the tabs wrap (preview), or give Tabs the Rail arrows or an overflow menu.",
+   "status": "open",
+   "screenshotId": "S03-chats-desktop-tabs"
+  },
+  {
+   "id": "F03",
+   "severity": "medium",
+   "category": "Touch targets",
+   "route": "/app/games",
+   "viewport": "mobile 390×844, tablet 768×1024 (coarse)",
+   "state": "default",
+   "selector": "#app-main article a.title (5 instances)",
+   "property": "Touch target height",
+   "actual": "143×21.75px (mobile), 286×21.75px (tablet); ::before and ::after are none",
+   "expected": "≥44px under a finger (coarse)",
+   "delta": "−22.25px height",
+   "source": "skills/frontend-design/SKILL.md, “Sizes and touch” and checklist #4",
+   "impact": "The game name is a link a thumb easily misses or mistakes for the Play button below it.",
+   "recommendation": "Widen the hit area with an absolute before (coarse:before:-inset-y-3) or make the whole card one link.",
+   "status": "open",
+   "screenshotId": "U01-games-title-target"
+  },
+  {
+   "id": "F04",
+   "severity": "medium",
+   "category": "Structure / accessibility",
+   "route": "/app",
+   "viewport": "all",
+   "state": "default",
+   "selector": "#app-main (features/games/pages/home.page.ts)",
+   "property": "Empty page without a heading",
+   "actual": "No h1/h2/h3 at any size. Phone: brand and bell only, a 44px block in a 769.5px main. Tablet/desktop: main is empty (the header renders only when posture is phone).",
+   "expected": "One h1 per page (the other four pages have one); a page that holds content",
+   "delta": "0 headings; 0 content blocks at tablet/desktop",
+   "source": "Inferred: the other audited pages carry an h1 via PageHeader; WCAG 1.3.1 / 2.4.6 as reference",
+   "impact": "The first page after signing in looks broken on a tablet or a computer, and a screen reader finds no heading.",
+   "recommendation": "Decide what Home is for: give it content (continue a game, open tables, friends online), or send /app to /app/games outside the phone. At least a visually hidden h1.",
+   "status": "open — product decision",
+   "screenshotId": "U02-home-empty"
+  },
+  {
+   "id": "F05",
+   "severity": "medium",
+   "category": "Motion / accessibility",
+   "route": "/",
+   "viewport": "all",
+   "state": "prefers-reduced-motion: reduce",
+   "selector": ".aura-silver around «شروع بازی» (shared/styles/base.css @utility aura-silver)",
+   "property": "animation under reduced motion",
+   "actual": "animation: aura 6s linear infinite; computed animationName 'aura' in a reduce context; no reduce override",
+   "expected": "No looping decorative motion when reduced motion is asked for",
+   "delta": "Animation runs",
+   "source": "Skill §7 (respect reduced motion); the app's own reduce blocks in shared/styles/app.css",
+   "impact": "People who turn motion off still get a spinning ring at the most important button.",
+   "recommendation": "Inside the utility add @media (prefers-reduced-motion: reduce) { animation: none }.",
+   "status": "open",
+   "screenshotId": "U04-onboarding-aura"
+  },
+  {
+   "id": "F06",
+   "severity": "low",
+   "category": "Typography / legibility",
+   "route": "/app/games",
+   "viewport": "all",
+   "state": "no one playing",
+   "selector": "[data-counts] .tally, article .art-badge .tally",
+   "property": "Zero counts",
+   "actual": "Persian zero «۰» (a dot glyph) at 12–14px beside a 4×4px separator dot (span.h-1.w-1.rounded-full.bg-faint) and the live dot; seat badges show an icon and «۰»",
+   "expected": "Not specified",
+   "delta": "—",
+   "source": "Recommendation",
+   "impact": "The line reads «• نفر داره بازی می‌کنه • • میز باز»: the numbers look like bullets.",
+   "recommendation": "At zero say it in words («هنوز کسی بازی نمی‌کنه») and hide the zero seat badges.",
+   "status": "open",
+   "screenshotId": "U05-zero-counts"
+  },
+  {
+   "id": "F07",
+   "severity": "low",
+   "category": "Layout / hierarchy",
+   "route": "/app/* (notification strip)",
+   "viewport": "mobile 390×844",
+   "state": "notifications not asked yet",
+   "selector": "notify-ask strip (app/shell/notify-ask-strip.component.ts)",
+   "property": "Height and weight of the strip",
+   "actual": "74.5px tall (8.8% of the viewport), text 13px over 3 lines, a primary button",
+   "expected": "Not specified",
+   "delta": "—",
+   "source": "Recommendation",
+   "impact": "It pushes every page down and adds a second primary to pages that have their own (F01).",
+   "recommendation": "Shorter copy that fits two lines at 390px; consider the secondary look for «روشن کن».",
+   "status": "open",
+   "screenshotId": "U06-notify-strip"
+  },
+  {
+   "id": "F08",
+   "severity": "low",
+   "category": "Content",
+   "route": "/, /app/games",
+   "viewport": "all",
+   "state": "default",
+   "selector": "#ob-name-hint; game card descriptions",
+   "property": "Copy register",
+   "actual": "«بعداً می‌توانی عوضش کنی»; «خالِ حکم می‌تواند دست را برگرداند…» (written register)",
+   "expected": "The colloquial register the rest of the fa catalogue uses («می‌تونی», «نفر داره بازی می‌کنه»)",
+   "delta": "—",
+   "source": "Inferred from the fa catalogue",
+   "impact": "The voice changes between screens.",
+   "recommendation": "Rewrite these strings colloquially.",
+   "status": "open",
+   "screenshotId": "U07-copy-register"
+  },
+  {
+   "id": "F09",
+   "severity": "note",
+   "category": "Spacing",
+   "route": "/app/me",
+   "viewport": "all",
+   "state": "default",
+   "selector": "profile hero avatar ring span.relative.shrink-0.rounded-full",
+   "property": "padding",
+   "actual": "3px on all four sides",
+   "expected": "2px half-steps",
+   "delta": "+1px",
+   "source": "skills/frontend-design/SKILL.md, “The grid” (art exception)",
+   "impact": "None visible; part of a drawn ring.",
+   "recommendation": "Leave it, or add a comment saying what it was measured from.",
+   "status": "note",
+   "screenshotId": "U08-avatar-ring"
+  },
+  {
+   "id": "F10",
+   "severity": "note",
+   "category": "Environment",
+   "route": "all /app pages",
+   "viewport": "tablet, desktop",
+   "state": "development",
+   "selector": "AzerothJS devtools pill",
+   "property": "Overlap",
+   "actual": "The devtools pill sits over the sidebar account card and the rail's bottom item",
+   "expected": "Not shipped",
+   "delta": "—",
+   "source": "Development only",
+   "impact": "None in production.",
+   "recommendation": "None.",
+   "status": "excluded",
+   "screenshotId": "U09-devtools-pill"
+  }
+ ],
+ "sections": {
+  "tokens": [
+   "Type: every text size on the five pages is on the text-ui-* scale (11–38px); inputs are 16px.",
+   "Spacing: every padding, margin and gap measured is on the 2px half-step grid except the profile avatar ring (3px, art, F09).",
+   "Buttons: control heights cluster at 32px and 44px (coarse), as the variants define.",
+   "The primary look (action-primary) is used per card on Games instead of once per view (F01)."
+  ],
+  "responsive": [
+   "No horizontal overflow at 390, 768 or 1440px on any page.",
+   "Desktop chat pane: the tabs overflow a 327px pane with no affordance (F02).",
+   "Home has content only on a phone; tablet and desktop show an empty main (F04).",
+   "Tablet uses the rail posture correctly; the Games grid goes from 2 columns (390, 768) to 2 wide cards (1440)."
+  ],
+  "accessibility": [
+   "Touch targets: card title links 21.75px tall under a finger (F03). The skip link is 1×1 until focused, as intended.",
+   "Home has no heading (F04).",
+   "The aura ring runs under reduced motion (F05).",
+   "All buttons and links have an accessible name."
+  ],
+  "fixOrder": [
+   "F02: make every chat tab reachable on desktop (shared Tabs, so it fixes every narrow pane).",
+   "F01 and F07: one primary per view: secondary Play on the cards, a lighter strip.",
+   "F04: decide what Home is; add a heading either way.",
+   "F03: widen the card title's hit area (or make the card one link).",
+   "F05: stop the aura under reduced motion (one line in base.css).",
+   "F06 and F08: wording at zero and the copy register."
+  ],
+  "notVerified": [
+   "Real Android and iOS devices (emulated touch only); safe-area insets.",
+   "Light theme and the other nine languages; long names in every text slot.",
+   "Hover, focus-visible and pressed states were not captured.",
+   "Contrast is computed against the nearest opaque background; translucent layers and images are ignored.",
+   "Pages that scroll inside .page are captured one viewport at a time, not full-page.",
+   "Chromium build 1248 was used because the installed Playwright expects 1255, which is not installed.",
+   "Data is the development fixture dana.w. Desktop and tablet shots show the activity panel with a friend request from your own account (12313) and its photo; the report stays local."
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "cookies": [
+    {
+      "name": "nura.session",
+      "value": "f4CcFfxJ-n2kY1NKRFlQbOcZlXo1SeBYm7iVFfEs3Vs",
+      "domain": "127.0.0.1",
+      "path": "/",
+      "expires": 1798971580.180331,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:3100",
+      "localStorage": [
+        {
+          "name": "nura.keys-of",
+          "value": "7e6796d2-70b4-4fe2-8287-63ad34d36b91"
+        }
+      ]
+    }
+  ]
+}

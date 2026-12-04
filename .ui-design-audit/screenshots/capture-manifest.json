@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-04T10:25:35.118Z",
+  "tool": "Playwright",
+  "outputDirectory": ".",
+  "captures": [
+    {
+      "id": "S01-games-mobile-primaries",
+      "findingIds": [
+        "F01"
+      ],
+      "route": "/app/games",
+      "state": "signed in (dana.w), default",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "hasTouch": true,
+        "isMobile": true
+      },
+      "before": "S01-games-mobile-primaries-before.png",
+      "beforeLabel": "Before · baseline",
+      "after": "S01-games-mobile-primaries-after.png",
+      "afterLabel": "Proposed preview",
+      "beforeElement": "S01-games-mobile-primaries-before-element.png",
+      "afterElement": "S01-games-mobile-primaries-after-element.png",
+      "selector": "#app-main article",
+      "elementCaptureError": [],
+      "afterType": "proposed-preview",
+      "beforeUrl": "http://127.0.0.1:3100/app/games",
+      "afterUrl": "http://127.0.0.1:3100/app/games",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "notes": "CSS-only approximation of Button variant 'secondary' on the card's Play action."
+    },
+    {
+      "id": "S02-games-desktop-primaries",
+      "findingIds": [
+        "F01"
+      ],
+      "route": "/app/games",
+      "state": "signed in (dana.w), default",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "before": "S02-games-desktop-primaries-before.png",
+      "beforeLabel": "Before · baseline",
+      "after": "S02-games-desktop-primaries-after.png",
+      "afterLabel": "Proposed preview",
+      "beforeElement": null,
+      "afterElement": null,
+      "selector": null,
+      "elementCaptureError": [],
+      "afterType": "proposed-preview",
+      "beforeUrl": "http://127.0.0.1:3100/app/games",
+      "afterUrl": "http://127.0.0.1:3100/app/games",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "notes": ""
+    },
+    {
+      "id": "S03-chats-desktop-tabs",
+      "findingIds": [
+        "F02"
+      ],
+      "route": "/app/chats",
+      "state": "signed in (dana.w), list pane open",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "before": "S03-chats-desktop-tabs-before.png",
+      "beforeLabel": "Before · baseline",
+      "after": "S03-chats-desktop-tabs-after.png",
+      "afterLabel": "Proposed preview",
+      "beforeElement": "S03-chats-desktop-tabs-before-element.png",
+      "afterElement": "S03-chats-desktop-tabs-after-element.png",
+      "selector": "#app-main [role=\"tablist\"]",
+      "elementCaptureError": [],
+      "afterType": "proposed-preview",
+      "beforeUrl": "http://127.0.0.1:3100/app/chats",
+      "afterUrl": "http://127.0.0.1:3100/app/chats",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "notes": "CSS-only: flex-wrap on the tablist. A real fix may prefer an overflow menu; that is a design choice."
+    }
+  ],
+  "errors": []
+}

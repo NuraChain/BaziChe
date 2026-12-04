@@ -1,0 +1,37 @@
+{
+  "outputDir": "screenshots",
+  "defaults": { "timeoutMs": 45000, "settleMs": 1200, "fullPage": false, "locale": "fa-IR" },
+  "scenarios": [
+    {
+      "id": "S01-games-mobile-primaries",
+      "findingIds": ["F01"],
+      "route": "/app/games",
+      "state": "signed in (dana.w), default",
+      "viewport": { "name": "mobile", "width": 390, "height": 844, "hasTouch": true, "isMobile": true },
+      "selector": "#app-main article",
+      "before": { "baseURL": "http://127.0.0.1:3100", "storageState": "state.json", "label": "Before · baseline" },
+      "after": { "baseURL": "http://127.0.0.1:3100", "storageState": "state.json", "cssOverridesFile": "previews/f01-one-primary.css", "label": "Proposed preview", "afterType": "proposed-preview" },
+      "notes": "CSS-only approximation of Button variant 'secondary' on the card's Play action."
+    },
+    {
+      "id": "S02-games-desktop-primaries",
+      "findingIds": ["F01"],
+      "route": "/app/games",
+      "state": "signed in (dana.w), default",
+      "viewport": { "name": "desktop", "width": 1440, "height": 900 },
+      "before": { "baseURL": "http://127.0.0.1:3100", "storageState": "state.json", "label": "Before · baseline" },
+      "after": { "baseURL": "http://127.0.0.1:3100", "storageState": "state.json", "cssOverridesFile": "previews/f01-one-primary.css", "label": "Proposed preview", "afterType": "proposed-preview" }
+    },
+    {
+      "id": "S03-chats-desktop-tabs",
+      "findingIds": ["F02"],
+      "route": "/app/chats",
+      "state": "signed in (dana.w), list pane open",
+      "viewport": { "name": "desktop", "width": 1440, "height": 900 },
+      "selector": "#app-main [role=\"tablist\"]",
+      "before": { "baseURL": "http://127.0.0.1:3100", "storageState": "state.json", "label": "Before · baseline" },
+      "after": { "baseURL": "http://127.0.0.1:3100", "storageState": "state.json", "cssOverridesFile": "previews/f02-tabs-wrap.css", "label": "Proposed preview", "afterType": "proposed-preview" },
+      "notes": "CSS-only: flex-wrap on the tablist. A real fix may prefer an overflow menu; that is a design choice."
+    }
+  ]
+}

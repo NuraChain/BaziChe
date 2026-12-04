@@ -1,0 +1,7 @@
+/* Proposed preview (F02): the chat tabs wrap onto a second line in the narrow pane instead of hiding four tabs past its edge. */
+#app-main [role="tablist"]
+{
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    row-gap: 0.25rem;
+}

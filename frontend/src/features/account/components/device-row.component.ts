@@ -80,7 +80,7 @@ export default function DeviceRow(props: {
                         )
                     ),
                     h('p', { class: 'mt-1 text-ui-sm text-muted' }, () => locale.t(LEAD[props.state])),
-                    h('p', { class: 'mt-2 font-mono text-ui-2xs tally text-faint', dir: 'ltr' }, () => props.device.id)
+                    h('p', { class: 'mt-2 font-mono text-ui-2xs tally text-faint rtl:text-right', dir: 'ltr' }, () => props.device.id)
                 )
             ),
             h('div', { class: 'flex shrink-0 flex-wrap gap-2' },

@@ -9,7 +9,6 @@ import { useNotifications } from '../../features/notifications/stores/notificati
 import { useAccount } from '../../features/account/stores/account.store.ts';
 import { useSettings } from '../../features/account/stores/settings.store.ts';
 import { leave, useShell } from '../../shared/stores/shell.store.ts';
-import BuyNuraLink from '../../features/wallet/components/buy-nura-link.component.ts';
 import BrandMark from '../../shared/ui/brand-mark.ts';
 import { RAIL } from './nav-items.ts';
 import Avatar from '../../shared/ui/avatar.ts';
@@ -80,7 +79,7 @@ export default function TopBar()
         });
 
         // The bar is drawn only where it has a way back: a top-level page (Home, Games, Me…) carries its
-        // own heading, and the brand and Buy NURA over it were only a second header.
+        // own heading, and the brand over it was only a second header.
         return Show({ get when() { return parent() !== undefined; }, children: () => h('header',
             { class: 'app-chrome z-topbar safe-t sticky top-0 border-b border-line bg-void/85 backdrop-blur-md' },
             h('div', { class: 'flex h-[var(--topbar-h)] w-full items-center gap-1.5 px-3 sm:gap-2 sm:px-6' },
@@ -92,16 +91,6 @@ export default function TopBar()
                         variant: 'ghost',
                         flip: true,
                         onClick: () => toggle()
-                    })
-                }),
-                Show({
-                    get when() { return parent() !== undefined; },
-                    children: () => IconButton({
-                        icon: 'back',
-                        get label() { return locale.t('app.nav.back'); },
-                        variant: 'ghost',
-                        flip: true,
-                        get onClick() { return goBack; }
                     })
                 }),
                 Show({
@@ -157,7 +146,16 @@ export default function TopBar()
                         )
                     })
                 }),
-                BuyNuraLink(),
+                // The way back is a close button at the far end, where a sheet keeps its own.
+                Show({
+                    get when() { return parent() !== undefined; },
+                    children: () => IconButton({
+                        icon: 'close',
+                        get label() { return locale.t('common.close'); },
+                        variant: 'ghost',
+                        get onClick() { return goBack; }
+                    })
+                }),
                 Show({
                     get when() { return !phone(); },
                     children: () => h('span', { class: 'glow-cta me-1 hidden rounded-control lg:flex' },

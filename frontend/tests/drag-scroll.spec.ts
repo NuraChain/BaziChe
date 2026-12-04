@@ -17,7 +17,7 @@ const pointer = (type: string, x: number, pointerType = 'mouse') =>
 
 describe('dragging a strip with a mouse', () =>
 {
-    it('scrolls with the pointer once it has moved past a small threshold', () =>
+    it('scrolls with the pointer once it has moved past a small threshold', async () =>
     {
         const element = strip();
         dragScroll(element);
@@ -30,8 +30,30 @@ describe('dragging a strip with a mouse', () =>
         expect(element.scrollLeft).toBe(80);
         expect(element.dataset.dragging).toBe('true');
 
+        // Let go while still moving, it glides on with the row's snap held off, and settles once it stops.
         element.dispatchEvent(pointer('pointerup', 120));
+        expect(element.dataset.dragging).toBe('true');
+        for (let waited = 0; waited < 2000 && element.dataset.dragging !== undefined; waited += 20)
+        {
+            await new Promise((resolve) => setTimeout(resolve, 20));
+        }
         expect(element.dataset.dragging).toBeUndefined();
+        expect(element.scrollLeft).toBeGreaterThan(80);
+        element.remove();
+    });
+
+    it('stops where it was let go when the mouse was held still first', async () =>
+    {
+        const element = strip();
+        dragScroll(element);
+
+        element.dispatchEvent(pointer('pointerdown', 200));
+        element.dispatchEvent(pointer('pointermove', 120));
+        await new Promise((resolve) => setTimeout(resolve, 120));
+        element.dispatchEvent(pointer('pointerup', 120));
+
+        expect(element.dataset.dragging).toBeUndefined();
+        expect(element.scrollLeft).toBe(80);
         element.remove();
     });
 

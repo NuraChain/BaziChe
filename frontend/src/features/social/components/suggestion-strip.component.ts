@@ -29,6 +29,8 @@ export default function SuggestionStrip(props: { class?: string } = {})
                 SectionHeading({ get title() { return locale.t('friends.tab.suggestions'); }, id: 'chats-suggestions' }),
                 Rail({
                     get label() { return locale.t('friends.tab.suggestions'); },
+                    // Each swipe settles on a card, so a let-go row glides to the next one instead of stopping between two.
+                    inner: 'snap-mandatory',
                     children: () => For({
                         get each() { return people(); },
                         key: (person) => person.id,

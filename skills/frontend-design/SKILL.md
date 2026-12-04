@@ -38,7 +38,8 @@ Every piece in `shared/ui/`, what it is for and the keys it takes, is in
 
 The onboarding and any other full screen outside the shell is built from the screen pieces (`Screen`,
 `Card`, `Action`, `TextField`, `Alert`, `Modal`), drawn in the app's tokens with Tailwind like the rest.
-Those and the app pieces are never mixed on one screen.
+Those and the app pieces are never mixed on one screen. How a page is ordered, spaced and finished,
+measured off the onboarding, is `frontend-page-standard`.
 
 ## Colour
 

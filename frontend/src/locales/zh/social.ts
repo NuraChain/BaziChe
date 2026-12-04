@@ -823,7 +823,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.leaveLast': '你是这里的最后一个人，所以群组和群聊会随你一起消失。',
     'groups.ownerLeaving': '群组会交给在群里时间最长的人。',
 
-    'notifications.lead': '所有等你回应的事情。',
     'notifications.filter': '显示',
     'notifications.kind.all': '全部',
     'notifications.kind.invites': '邀请',

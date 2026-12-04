@@ -823,7 +823,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.leaveLast': 'Burada kalan son kişi sensin, grup ve sohbeti de seninle gider.',
     'groups.ownerLeaving': 'Grup, en uzun süredir burada olan kişiye geçer.',
 
-    'notifications.lead': 'Yanıt bekleyen her şey.',
     'notifications.filter': 'Göster',
     'notifications.kind.all': 'Tümü',
     'notifications.kind.invites': 'Davetler',

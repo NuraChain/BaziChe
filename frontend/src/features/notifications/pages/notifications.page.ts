@@ -2,7 +2,6 @@ import LoadMore from '../../../shared/ui/load-more.ts';
 import { useHead, useNavigate, createMemo, createSignal, onMount, createEffect, Show, h, For, componentScope } from 'azerothjs';
 
 import Page from '../../../shared/ui/page.ts';
-import PageHeader from '../../../shared/ui/page-header.ts';
 import NotificationRow from '../components/notification-row.component.ts';
 import Button from '../../../shared/ui/button.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
@@ -99,21 +98,18 @@ export default function NotificationsPage()
             get label() { return locale.t('app.nav.notifications'); },
             onRefresh: () => void notifications.refresh(),
             children: () => [
-                PageHeader({
-                    get title() { return locale.t('app.nav.notifications'); },
-                    get lead() { return locale.t('notifications.lead'); },
-                    get actions()
-                    {
-                        return unread()
-                            ? Button({
-                                variant: 'ghost',
-                                size: 'sm',
-                                leading: 'check-circle',
-                                onClick: () => void attempt(notifications.markAllRead()),
-                                children: () => locale.t('notifications.markAll')
-                            })
-                            : undefined;
-                    }
+                // No heading of its own: the bar above names the page. Marking all read stays, at the row's end.
+                Show({
+                    get when() { return unread(); },
+                    children: () => h('div', { class: 'mb-4 flex justify-end' },
+                        Button({
+                            variant: 'ghost',
+                            size: 'sm',
+                            leading: 'check-circle',
+                            onClick: () => void attempt(notifications.markAllRead()),
+                            children: () => locale.t('notifications.markAll')
+                        })
+                    )
                 }),
                 Show({
                     get when() { return filterable(); },

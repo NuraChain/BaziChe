@@ -820,7 +820,6 @@ export const social = {
     'groups.leaveLast': 'You are the last one here, so the group and its chat go with you.',
     'groups.ownerLeaving': 'The group passes to whoever has been here longest.',
 
-    'notifications.lead': 'Everything waiting for an answer.',
     'notifications.filter': 'Show',
     'notifications.kind.all': 'All',
     'notifications.kind.invites': 'Invitations',

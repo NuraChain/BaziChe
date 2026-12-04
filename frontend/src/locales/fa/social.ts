@@ -823,7 +823,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.leaveLast': 'تویی که آخرین نفر این‌جایی، پس گروه و چتش هم با تو می‌رن.',
     'groups.ownerLeaving': 'گروه می‌رسه به کسی که از همه قدیمی‌تره.',
 
-    'notifications.lead': 'هر چیزی که منتظر جوابه.',
     'notifications.filter': 'نمایش',
     'notifications.kind.all': 'همه',
     'notifications.kind.invites': 'دعوت‌ها',

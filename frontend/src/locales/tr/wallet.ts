@@ -74,6 +74,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadWays': 'Hesap nasıl yüklenir',
     'browserWallet.phrase': 'Kurtarma ifadesi',
     'browserWallet.phraseWord': '{number}. kelime',
+    'browserWallet.phraseLength': '{count} kelime',
     'browserWallet.phraseGo': 'Cüzdanı yükle',
     'browserWallet.error.notAPhrase': 'Bunlar bir cüzdanın 12 kelimesi değil.',
     'wallet.loadKey': 'Özel anahtar',

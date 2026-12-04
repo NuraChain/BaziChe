@@ -74,6 +74,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadWays': 'Cómo cargar la cuenta',
     'browserWallet.phrase': 'Frase de recuperación',
     'browserWallet.phraseWord': 'Palabra {number}',
+    'browserWallet.phraseLength': '{count} palabras',
     'browserWallet.phraseGo': 'Cargar billetera',
     'browserWallet.error.notAPhrase': 'Estas no son las 12 palabras de una billetera.',
     'wallet.loadKey': 'Clave privada',

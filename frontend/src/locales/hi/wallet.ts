@@ -74,6 +74,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadWays': 'खाता लोड करने का तरीका',
     'browserWallet.phrase': 'रिकवरी वाक्यांश',
     'browserWallet.phraseWord': 'शब्द {number}',
+    'browserWallet.phraseLength': '{count} शब्द',
     'browserWallet.phraseGo': 'वॉलेट लोड करें',
     'browserWallet.error.notAPhrase': 'ये किसी वॉलेट के 12 शब्द नहीं हैं।',
     'wallet.loadKey': 'निजी कुंजी',

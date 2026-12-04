@@ -349,7 +349,18 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
                                         setWords.set(next);
                                         setRefusal.set(null);
                                     },
-                                    onEnter: () => void recall()
+                                    onEnter: () => void recall(),
+                                    other: {
+                                        get label() { return locale.t('browserWallet.phraseLength', { count: words().length === 12 ? 24 : 12 }); },
+                                        // The other length keeps the words typed so far, as many as it has room for.
+                                        onSwitch: () =>
+                                        {
+                                            const many = words().length === 12 ? 24 : 12;
+
+                                            setWords.set(Array.from({ length: many }, (_, at) => words()[at] ?? ''));
+                                            setRefusal.set(null);
+                                        }
+                                    }
                                 }),
                                 go(recall)
                             ]

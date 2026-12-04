@@ -71,6 +71,7 @@ export const wallet = {
     'wallet.loadWays': 'How to load the account',
     'browserWallet.phrase': 'Recovery phrase',
     'browserWallet.phraseWord': 'Word {number}',
+    'browserWallet.phraseLength': '{count} words',
     'browserWallet.phraseGo': 'Load wallet',
     'browserWallet.error.notAPhrase': 'These are not the 12 words of a wallet.',
     'wallet.loadKey': 'Private key',

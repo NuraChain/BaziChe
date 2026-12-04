@@ -74,6 +74,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadWays': '加载账户的方式',
     'browserWallet.phrase': '助记词',
     'browserWallet.phraseWord': '第 {number} 个词',
+    'browserWallet.phraseLength': '{count} 个词',
     'browserWallet.phraseGo': '加载钱包',
     'browserWallet.error.notAPhrase': '这不是钱包的 12 个助记词。',
     'wallet.loadKey': '私钥',

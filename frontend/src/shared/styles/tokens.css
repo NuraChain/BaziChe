@@ -65,7 +65,8 @@
     --duration-toast: 220ms;
 
     --nav-h: 3.75rem;
-    --nav-room: calc(var(--nav-h) + 1rem + env(safe-area-inset-bottom, 0px));
+    /* What the island takes at the foot: its top gap, its height, and the larger of its own gap and the system bar, never both. */
+    --nav-room: calc(var(--nav-h) + 0.5rem + max(0.5rem, env(safe-area-inset-bottom, 0px)));
     --topbar-h: 3.75rem;
     --rail-w: 4.5rem;
     --sidebar-w: 15rem;

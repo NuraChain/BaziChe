@@ -335,7 +335,7 @@ export default function AdminShell(props: { children?: MountNode })
                 ),
                 h('nav',
                     {
-                        class: 'pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)] md:hidden',
+                        class: 'pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] md:hidden',
                         'data-tabs': true,
                         'aria-label': () => locale.t('admin.sections')
                     },

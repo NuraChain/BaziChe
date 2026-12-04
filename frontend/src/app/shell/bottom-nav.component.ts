@@ -46,7 +46,7 @@ export default function BottomNav()
         return h('nav',
             {
                 'data-island': true,
-                class: 'pointer-events-none absolute inset-x-0 bottom-0 z-nav px-3 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)]',
+                class: 'pointer-events-none absolute inset-x-0 bottom-0 z-nav px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]',
                 'aria-label': () => locale.t('app.nav.primary')
             },
             h('ul',

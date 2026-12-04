@@ -192,7 +192,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.collection.lead': 'اختر مظهرًا لكل مكان. الكلاسيكي موجود دائمًا.',
     'shop.collection.profile': 'الملف الشخصي',
     'shop.collection.everyTable': 'كل الطاولات',
-    'shop.collection.more': 'اعثر على المزيد',
     'shop.collection.gifts': 'الهدايا',
     'shop.collection.from': 'من {name}',
     'shop.collection.noGifts': 'لم يرسل لك أحد مظهرًا بعد.',

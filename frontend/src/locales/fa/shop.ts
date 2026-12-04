@@ -178,7 +178,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.collection.lead': 'واسه هر جا یه استایل انتخاب کن. کلاسیک همیشه هست.',
     'shop.collection.profile': 'پروفایل',
     'shop.collection.everyTable': 'همه‌ی میزها',
-    'shop.collection.more': 'بیشتر پیدا کن',
     'shop.collection.gifts': 'هدیه‌ها',
     'shop.collection.from': 'از طرف {name}',
     'shop.collection.noGifts': 'هنوز کسی واست استایل نفرستاده.',

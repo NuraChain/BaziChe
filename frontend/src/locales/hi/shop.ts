@@ -178,7 +178,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.collection.lead': 'हर जगह के लिए एक लुक चुनो। क्लासिक हमेशा मौजूद है।',
     'shop.collection.profile': 'प्रोफ़ाइल',
     'shop.collection.everyTable': 'हर मेज़',
-    'shop.collection.more': 'और खोजो',
     'shop.collection.gifts': 'तोहफ़े',
     'shop.collection.from': '{name} की तरफ़ से',
     'shop.collection.noGifts': 'अभी तक किसी ने तुम्हें लुक नहीं भेजा।',

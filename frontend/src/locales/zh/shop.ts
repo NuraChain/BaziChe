@@ -178,7 +178,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.collection.lead': '为每个位置选择一件外观。经典外观一直都在。',
     'shop.collection.profile': '个人资料',
     'shop.collection.everyTable': '所有牌桌',
-    'shop.collection.more': '查找更多',
     'shop.collection.gifts': '礼物',
     'shop.collection.from': '来自 {name}',
     'shop.collection.noGifts': '还没有人送你外观。',

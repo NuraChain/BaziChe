@@ -178,7 +178,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.collection.lead': 'Выбери оформление для каждого места. Классика всегда доступна.',
     'shop.collection.profile': 'Профиль',
     'shop.collection.everyTable': 'Все столы',
-    'shop.collection.more': 'Найти ещё',
     'shop.collection.gifts': 'Подарки',
     'shop.collection.from': 'От: {name}',
     'shop.collection.noGifts': 'Тебе пока ничего не дарили.',

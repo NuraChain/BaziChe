@@ -178,7 +178,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.collection.lead': 'Her yer için bir görünüm seç. Klasik her zaman orada.',
     'shop.collection.profile': 'Profil',
     'shop.collection.everyTable': 'Tüm masalar',
-    'shop.collection.more': 'Daha fazlasını bul',
     'shop.collection.gifts': 'Hediyeler',
     'shop.collection.from': 'Gönderen: {name}',
     'shop.collection.noGifts': 'Henüz kimse sana görünüm göndermedi.',

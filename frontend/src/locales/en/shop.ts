@@ -175,7 +175,6 @@ export const shop = {
     'shop.collection.lead': 'Choose a look for each place. Classic is always there.',
     'shop.collection.profile': 'Profile',
     'shop.collection.everyTable': 'Every table',
-    'shop.collection.more': 'Find more',
     'shop.collection.gifts': 'Gifts',
     'shop.collection.from': 'From {name}',
     'shop.collection.noGifts': 'Nobody has sent you a look yet.',

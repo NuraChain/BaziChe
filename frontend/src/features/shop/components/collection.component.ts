@@ -2,7 +2,6 @@ import { untrack, createMemo, onMount, createEffect, Show, h, For, componentScop
 
 import { CELEBRATION_SLOT, GAME_SLOTS, PROFILE_SLOTS, SHOP_SLOTS, type ShopSlot } from '../../../../../backend/src/contract.ts';
 import OrderRow from './order-row.component.ts';
-import Button from '../../../shared/ui/button.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
 import LoadMore from '../../../shared/ui/load-more.ts';
 import Panel from '../../../shared/ui/panel.ts';
@@ -208,21 +207,7 @@ export default function Collection()
                                                                 )
                                                             )
                                                         )
-                                                    }),
-                                                    h('li', { class: 'shrink-0' },
-                                                        Button({
-                                                            variant: 'ghost',
-                                                            size: 'sm',
-                                                            leading: 'sparkles',
-                                                            class: 'h-full whitespace-nowrap',
-                                                            get to()
-                                                            {
-                                                                const areaNow = area();
-                                                                return `/app/shop?for=${ areaNow.id === 'table' ? 'all' : areaNow.id }`;
-                                                            },
-                                                            children: () => locale.t('shop.collection.more')
-                                                        })
-                                                    )
+                                                    })
                                                 )
                                             )
                                         })

@@ -47,7 +47,8 @@ export default function FeatureOff(props: { feature: Feature; brief?: boolean; c
                 },
                 Icon({ get name() { return ICONS[props.feature]; }, get size() { return 18; } })
             ),
-            h('span', { class: 'flex min-w-0 flex-col gap-0.5' },
+            // self-center: a one-line notice sits level with its icon; a longer one is taller, so it starts at the top.
+            h('span', { class: 'flex min-w-0 flex-col gap-0.5 self-center' },
                 h('span', { class: 'text-ui-sm font-semibold text-text' }, () => title()),
                 Show({
                     get when() { return told(); },

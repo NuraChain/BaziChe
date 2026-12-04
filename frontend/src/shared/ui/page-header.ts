@@ -1,15 +1,20 @@
 import { createMemo, h, Show, componentScope } from 'azerothjs';
 import type { Child } from 'azerothjs';
 
+import IconButton from './icon-button.ts';
+import { useLocale } from '../i18n/locale.store.ts';
+
 /**
  * A page's heading, with what it is about under it and its actions beside it. `inline` keeps the
  * actions on the heading's line at every width, for one small control (a search that opens) that
- * should never drop under the heading on a phone.
+ * should never drop under the heading on a phone. `onClose` puts a Close on the heading's own line, for a
+ * page that is left the way a sheet is, with no bar over it.
  */
-export default function PageHeader(props: { title: string; lead?: string; eyebrow?: string; actions?: Child; flush?: boolean; inline?: boolean })
+export default function PageHeader(props: { title: string; lead?: string; eyebrow?: string; actions?: Child; flush?: boolean; inline?: boolean; onClose?: () => void })
 {
     return componentScope(() =>
     {
+        const locale = useLocale();
         const eyebrow = createMemo(() => props.eyebrow);
         const lead = createMemo(() => props.lead);
         const actions = createMemo(() => props.actions);
@@ -30,7 +35,20 @@ export default function PageHeader(props: { title: string; lead?: string; eyebro
                     get when() { return marked(); },
                     children: () => h('p', { class: 'label -mb-1 text-ui-xs text-faint' }, () => eyebrow())
                 }),
-                h('h1', { class: 'title text-ui-3xl' }, () => props.title),
+                Show({
+                    get when() { return props.onClose !== undefined; },
+                    fallback: () => h('h1', { class: 'title text-ui-3xl' }, () => props.title),
+                    children: () => h('div', { class: 'flex items-center justify-between gap-3' },
+                        h('h1', { class: 'title min-w-0 text-ui-3xl' }, () => props.title),
+                        IconButton({
+                            icon: 'close',
+                            get label() { return locale.t('common.close'); },
+                            variant: 'ghost',
+                            class: '-me-2',
+                            get onClick() { return props.onClose; }
+                        })
+                    )
+                }),
                 Show({
                     get when() { return led(); },
                     children: () => h('p', { class: 'max-w-[40rem] text-ui-md text-muted' }, () => lead())

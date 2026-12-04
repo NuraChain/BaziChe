@@ -83,16 +83,13 @@ export default function GameCard(props: {
             }),
             h('div',
                 { class: () => [ 'flex flex-1 flex-col gap-1', props.compact === true ? 'p-3' : 'p-3.5' ].join(' ') },
-                // How many sit at a table, beside the name; a name too long for both pushes it to the next line.
-                h('div', { class: 'flex min-w-0 flex-wrap items-baseline gap-x-2' },
-                    Link({
-                        get to() { return href(); },
-                        'data-inline': true,
-                        class: 'title min-w-0 truncate text-ui-md text-text hover:text-accent',
-                        children: () => name()
-                    }),
-                    SeatCount({ get game() { return props.game; }, class: 'shrink-0 text-ui-xs text-muted' })
-                ),
+                Link({
+                    get to() { return href(); },
+                    'data-inline': true,
+                    class: 'title truncate text-ui-md text-text hover:text-accent',
+                    children: () => name()
+                }),
+                SeatCount({ get game() { return props.game; }, class: 'text-ui-xs text-muted' }),
                 Show({
                     get when() { return props.detailed === true; },
                     children: () => h('p', { class: 'hidden text-ui-sm text-muted @[13rem]:line-clamp-2' },

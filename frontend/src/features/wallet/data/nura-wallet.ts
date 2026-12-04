@@ -16,19 +16,19 @@ export interface NuraWalletLink
     /** What the link fetches, when the platform alone does not say: an APK beside the store. */
     kind?: 'apk';
 
-    /** The mark of the store or system, where the app has one (a symbol in `public/brand-marks.svg`). */
-    mark?: 'app-store' | 'google-play' | 'windows';
+    /** The logo of the store or system, a file in public/images. */
+    logo: string;
 
     url: string;
 }
 
 export const NURA_WALLET_LINKS: readonly NuraWalletLink[] = [
-    { id: 'ios', platform: 'App Store', mark: 'app-store', url: 'https://apps.apple.com/us/app/nura-wallet/id6816536281' },
-    { id: 'android', platform: 'Google Play', mark: 'google-play', url: 'https://play.google.com/store/apps/details?id=wallet.nurachain.net' },
-    { id: 'apk', platform: 'Android', kind: 'apk', url: 'https://github.com/NuraChain/Wallet/releases/latest/download/Nura-Wallet-Android-universal.apk' },
-    { id: 'chrome', platform: 'Chrome', url: 'https://chromewebstore.google.com/detail/nura-wallet/bpcanahgbjafkgflkfbjejipmigakopg' },
-    { id: 'windows', platform: 'Windows', mark: 'windows', url: 'https://github.com/NuraChain/Wallet/releases/latest/download/Nura-Wallet-Windows-x64-setup.exe' },
-    { id: 'linux', platform: 'Linux', url: 'https://github.com/NuraChain/Wallet/releases/latest/download/Nura-Wallet-Linux-amd64.deb' }
+    { id: 'ios', platform: 'App Store', logo: '/images/app-store.svg', url: 'https://apps.apple.com/us/app/nura-wallet/id6816536281' },
+    { id: 'android', platform: 'Google Play', logo: '/images/google-play.svg', url: 'https://play.google.com/store/apps/details?id=wallet.nurachain.net' },
+    { id: 'apk', platform: 'Android', kind: 'apk', logo: '/images/android.svg', url: 'https://github.com/NuraChain/Wallet/releases/latest/download/Nura-Wallet-Android-universal.apk' },
+    { id: 'chrome', platform: 'Chrome', logo: '/images/chrome.svg', url: 'https://chromewebstore.google.com/detail/nura-wallet/bpcanahgbjafkgflkfbjejipmigakopg' },
+    { id: 'windows', platform: 'Windows', logo: '/images/windows11.svg', url: 'https://github.com/NuraChain/Wallet/releases/latest/download/Nura-Wallet-Windows-x64-setup.exe' },
+    { id: 'linux', platform: 'Linux', logo: '/images/linux.svg', url: 'https://github.com/NuraChain/Wallet/releases/latest/download/Nura-Wallet-Linux-amd64.deb' }
 ];
 
 /** Every build and architecture, for anybody whose platform is not one of the above. */

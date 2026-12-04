@@ -18,6 +18,7 @@ import Alert from '../../../shared/ui/alert.ts';
 import Modal from '../../../shared/ui/modal.ts';
 import PhraseField from '../../../shared/ui/phrase-field.ts';
 import Stack from '../../../shared/ui/stack.ts';
+import LinkCard from '../../../shared/ui/link-card.ts';
 import Tabs from '../../../shared/ui/tabs.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
 import TextField from '../../../shared/ui/text-field.ts';
@@ -312,13 +313,10 @@ export default function ConnectDialog(props: { close: () => void; navigate: (to:
                                 // Where to get Nura Wallet, one link a platform, then the one way to connect it.
                                 Stack({
                                     gap: 2,
-                                    columns: 2,
-                                    children: downloads().map((link) => Action({
-                                        look: 'ghost',
-                                        block: true,
-                                        icon: 'download',
-                                        mark: link.mark,
+                                    columns: 3,
+                                    children: downloads().map((link) => LinkCard({
                                         href: link.url,
+                                        picture: link.logo,
                                         children: () => link.kind === 'apk' ? locale.t('wallet.nuraApk', { platform: link.platform }) : link.platform
                                     }))
                                 }),

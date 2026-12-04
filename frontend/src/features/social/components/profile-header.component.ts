@@ -52,7 +52,7 @@ export default function ProfileHeader(props: {
         const progress = createMemo(() => props.progress ?? null);
         const title = createMemo(() => props.person.displayName === '' ? props.person.handle : props.person.displayName);
         const preview = createMemo(() => props.preview === true);
-        const titleClass = createMemo(() => [ 'title mt-2 truncate text-ui-2xl @xl:text-ui-3xl', props.person.displayName === '' ? 'sr-only' : '' ].filter(Boolean).join(' '));
+        const titleClass = createMemo(() => [ 'title min-w-0 truncate text-ui-2xl @xl:text-ui-3xl', props.person.displayName === '' ? 'sr-only' : '' ].filter(Boolean).join(' '));
         const through = createMemo(() => { const progressNow = progress(); return progressNow === null || progressNow.span <= 0
             ? 0
             : Math.min(100, Math.round((progressNow.into / progressNow.span) * 100)); });
@@ -272,29 +272,32 @@ export default function ProfileHeader(props: {
                                     () => props.eyebrow
                                 )
                             }),
-                            h('div', { class: 'flex items-center gap-2 pb-1 coarse:py-2.5' },
-                                AiBadge({ get ai() { return props.person.ai; } }),
-                                h('button',
-                                    {
-                                        type: 'button',
-                                        class: COPY_CHIP,
-                                        'aria-label': () => locale.t('profile.handleCopy'),
-                                        onClick: () => void copyText(`@${ props.person.handle }`, 'profile.handleCopied', { dedupe: 'profile.handle' })
-                                    },
-                                    Icon({ name: 'at', get size() { return 12; }, class: 'shrink-0 text-live' }),
-                                    h('span', { class: 'truncate', dir: 'ltr' }, () => props.person.handle),
-                                    Icon({ name: 'copy', get size() { return 12; }, class: 'shrink-0 text-accent' })
+                            // The name and the handle it is reached by, side by side: the handle is copied to be shared, so it sits where the name is read.
+                            h('div', { class: 'mt-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1' },
+                                Show({
+                                    get when() { return preview(); },
+                                    fallback: () => h('h1', { id: 'profile-title', dir: 'auto', class: () => titleClass() },
+                                        () => title()
+                                    ),
+                                    children: () => h('h2', { id: 'profile-title', dir: 'auto', class: () => titleClass() },
+                                        () => title()
+                                    )
+                                }),
+                                h('div', { class: 'flex min-w-0 items-center gap-2' },
+                                    AiBadge({ get ai() { return props.person.ai; } }),
+                                    h('button',
+                                        {
+                                            type: 'button',
+                                            class: COPY_CHIP,
+                                            'aria-label': () => locale.t('profile.handleCopy'),
+                                            onClick: () => void copyText(`@${ props.person.handle }`, 'profile.handleCopied', { dedupe: 'profile.handle' })
+                                        },
+                                        Icon({ name: 'at', get size() { return 12; }, class: 'shrink-0 text-live' }),
+                                        h('span', { class: 'truncate', dir: 'ltr' }, () => props.person.handle),
+                                        Icon({ name: 'copy', get size() { return 12; }, class: 'shrink-0 text-accent' })
+                                    )
                                 )
                             ),
-                            Show({
-                                get when() { return preview(); },
-                                fallback: () => h('h1', { id: 'profile-title', dir: 'auto', class: () => titleClass() },
-                                    () => title()
-                                ),
-                                children: () => h('h2', { id: 'profile-title', dir: 'auto', class: () => titleClass() },
-                                    () => title()
-                                )
-                            }),
                             Show({
                                 get when() { return (props.bio ?? '') !== ''; },
                                 children: () => h('p', { class: 'mt-2 max-w-[56ch] text-ui-md text-text', dir: 'auto' },

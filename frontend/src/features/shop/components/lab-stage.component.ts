@@ -25,18 +25,19 @@ export default function LabStage(props: { game: string; title: string; moments: 
                 () => props.children,
                 h('ul',
                     {
-                        class: 'flex flex-wrap gap-2 @lg:flex-col',
+                        // Two even columns, one at the side of a wide card: every press the same size, a long name wrapping.
+                        class: 'grid grid-cols-2 gap-2 @lg:grid-cols-1',
                         'aria-label': () => locale.t('shop.lab.momentsAt', { game: props.title })
                     },
                     For({
                         get each() { return [...props.moments]; },
                         key: (one) => one,
-                        children: (one) => h('li', { class: 'flex' },
+                        children: (one) => h('li', { class: 'flex min-w-0' },
                             Button({
                                 variant: 'outline',
                                 size: 'sm',
                                 leading: 'play',
-                                class: 'whitespace-nowrap @lg:w-full @lg:justify-start',
+                                class: 'h-full! min-h-11 w-full justify-start py-1.5 text-start leading-tight @lg:whitespace-nowrap',
                                 onClick: () => props.onPlay(one()),
                                 children: () => locale.t(`shop.lab.moment.${ one() }`)
                             })

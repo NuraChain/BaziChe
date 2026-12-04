@@ -90,7 +90,7 @@ export default function InviteSheet(props: OverlayProps & { tableId: string })
                 IconButton({
                     icon: 'close',
                     get label() { return locale.t('common.close'); },
-                    variant: 'ghost',
+                    variant: 'secondary',
                     onClick: () => props.close()
                 })
             ),

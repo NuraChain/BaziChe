@@ -329,7 +329,7 @@ export default function MarketSheet(props: OverlayProps & { match: string })
                 IconButton({
                     icon: 'close',
                     get label() { return locale.t('common.close'); },
-                    variant: 'ghost',
+                    variant: 'secondary',
                     onClick: () => props.close()
                 })
             ),

@@ -169,7 +169,7 @@ export default function DonateSheet(props: OverlayProps & { match: string; to: s
                 IconButton({
                     icon: 'close',
                     get label() { return locale.t('common.close'); },
-                    variant: 'ghost',
+                    variant: 'secondary',
                     onClick: () => props.close()
                 })
             ),

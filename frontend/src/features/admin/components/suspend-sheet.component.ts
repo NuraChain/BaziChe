@@ -159,7 +159,7 @@ export default function SuspendSheet(props: OverlayProps & { name: string; guest
                     children: () => locale.t('admin.suspend.confirm')
                 }),
                 Button({
-                    variant: 'ghost',
+                    variant: 'secondary',
                     block: true,
                     onClick: () => props.close(null),
                     children: () => locale.t('common.cancel')

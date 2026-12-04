@@ -51,7 +51,7 @@ export default function AchievementLadderSheet(props: OverlayProps & { handle: s
                 IconButton({
                     icon: 'close',
                     get label() { return locale.t('common.close'); },
-                    variant: 'ghost',
+                    variant: 'secondary',
                     onClick: () => props.close()
                 })
             ),

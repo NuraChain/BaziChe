@@ -81,7 +81,7 @@ export default function ReasonSheet(props: OverlayProps & {
                     children: () => props.confirm
                 }),
                 Button({
-                    variant: 'ghost',
+                    variant: 'secondary',
                     block: true,
                     onClick: () => props.close(null),
                     children: () => locale.t('common.cancel')

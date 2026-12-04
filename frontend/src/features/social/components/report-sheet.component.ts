@@ -134,7 +134,7 @@ export default function ReportSheet(props: OverlayProps & {
                 IconButton({
                     icon: 'close',
                     get label() { return locale.t('common.close'); },
-                    variant: 'ghost',
+                    variant: 'secondary',
                     onClick: () => props.close(false)
                 })
             ),
@@ -210,7 +210,7 @@ export default function ReportSheet(props: OverlayProps & {
                     children: () => locale.t('report.submit')
                 }),
                 Button({
-                    variant: 'ghost',
+                    variant: 'secondary',
                     block: true,
                     onClick: () => props.close(false),
                     children: () => locale.t('common.cancel')

@@ -135,7 +135,7 @@ export default function GiveLookSheet(props: OverlayProps & { name: string; owne
                     children: () => locale.t('admin.look.confirm')
                 }),
                 Button({
-                    variant: 'ghost',
+                    variant: 'secondary',
                     block: true,
                     onClick: () => props.close(null),
                     children: () => locale.t('common.cancel')

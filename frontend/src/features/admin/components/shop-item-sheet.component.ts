@@ -357,7 +357,7 @@ export default function ShopItemSheet(props: OverlayProps & { item: AdminShopIte
             h('div', { class: 'flex flex-col gap-2 sm:flex-row-reverse' },
                 Button({ variant: 'primary', block: true, get onClick() { return send; }, children: () => confirm() }),
                 Button({
-                    variant: 'ghost',
+                    variant: 'secondary',
                     block: true,
                     onClick: () => props.close(null),
                     children: () => locale.t('common.cancel')

@@ -100,7 +100,7 @@ export default function ForwardSheet(props: OverlayProps & { message: Message })
                 IconButton({
                     icon: 'close',
                     get label() { return locale.t('common.close'); },
-                    variant: 'ghost',
+                    variant: 'secondary',
                     onClick: () => props.close()
                 })
             ),

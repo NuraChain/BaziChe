@@ -279,7 +279,7 @@ export default function LookSheet(props: OverlayProps & { item: string })
                 IconButton({
                     icon: 'close',
                     get label() { return locale.t('common.close'); },
-                    variant: 'ghost',
+                    variant: 'secondary',
                     onClick: () => props.close()
                 })
             ),

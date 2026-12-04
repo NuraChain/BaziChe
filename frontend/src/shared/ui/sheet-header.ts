@@ -20,7 +20,7 @@ export default function SheetHeader(props: { title: string; lead?: string; onClo
             IconButton({
                 icon: 'close',
                 get label() { return locale.t('common.close'); },
-                variant: 'ghost',
+                variant: 'secondary',
                 onClick: () => props.onClose()
             })
         );

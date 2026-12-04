@@ -40,7 +40,7 @@ export default function ConfirmSheet(props: OverlayProps & {
                     children: () => props.confirm
                 }),
                 Button({
-                    variant: 'ghost',
+                    variant: 'secondary',
                     block: true,
                     get autofocus() { return props.destructive === true; },
                     onClick: () => props.close(false),

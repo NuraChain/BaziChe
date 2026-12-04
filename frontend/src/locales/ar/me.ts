@@ -4,8 +4,6 @@ import type { me as reference } from '../en/me.ts';
 export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.edit': 'تعديل الملف الشخصي',
     'me.share': 'شارك الملف الشخصي',
-    'me.looks': 'مجموعتك',
-    'me.looksLead': 'مظاهر لملفك الشخصي وطاولاتك',
 
     'list.separator': '، ',
     'record.title': 'السجل',
@@ -15,6 +13,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'me.tabs': 'أقسام الملف الشخصي',
     'me.tab.games': 'الألعاب',
     'me.tab.achievements': 'الإنجازات',
+    'me.tab.collection': 'المجموعة',
     'profile.stat.friends': 'الأصدقاء',
     'profile.stat.games': 'الألعاب',
     'profile.stat.wins': 'الانتصارات',

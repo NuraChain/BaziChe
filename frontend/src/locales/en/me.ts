@@ -1,8 +1,6 @@
 export const me = {
     'me.edit': 'Edit profile',
     'me.share': 'Share profile',
-    'me.looks': 'Your collection',
-    'me.looksLead': 'Looks for your profile and your tables',
 
     'list.separator': ', ',
     'record.title': 'Record',
@@ -12,6 +10,7 @@ export const me = {
     'me.tabs': 'Profile sections',
     'me.tab.games': 'Games',
     'me.tab.achievements': 'Achievements',
+    'me.tab.collection': 'Collection',
     'profile.stat.friends': 'Friends',
     'profile.stat.games': 'Games',
     'profile.stat.wins': 'Wins',

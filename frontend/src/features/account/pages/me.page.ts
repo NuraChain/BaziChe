@@ -8,8 +8,8 @@ import ProfileSheet from '../components/profile-sheet.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
 import { COPY_CHIP } from '../../../shared/ui/variants.ts';
-import ShopChip from '../../shop/components/shop-chip.component.ts';
 import { client } from '../../../shared/api/api.ts';
+import LazyCollection from '../../shop/components/lazy-collection.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
 import { copyText } from '../../../shared/lib/clipboard.ts';
@@ -22,7 +22,7 @@ import { useRecord } from '../../games/stores/record.store.ts';
 import { useSession } from '../stores/session.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 
-const TABS = ['achievements', 'games'];
+const TABS = ['achievements', 'collection', 'games'];
 
 export default function MePage()
 {
@@ -166,9 +166,6 @@ export default function MePage()
                             );
                         }
                     }),
-                    h('div', { class: 'hidden flex-wrap gap-3 has-[*]:flex' },
-                        ShopChip({ class: 'min-w-0 flex-[1_1_18rem]' })
-                    ),
                     h('div',
                         {
                             class: 'sticky top-[calc(var(--page-pad)*-1)] z-10 bleed bleed-pad -mb-2 bg-void/85 backdrop-blur-md backdrop-saturate-150'
@@ -181,16 +178,21 @@ export default function MePage()
                             {
                                 return [
                                     { id: 'achievements', label: locale.t('me.tab.achievements') },
+                                    { id: 'collection', label: locale.t('me.tab.collection') },
                                     { id: 'games', label: locale.t('me.tab.games') }
                                 ];
                             }
                         })
                     ),
-                    PersonRecord({
-                        get handle() { return user()!.handle; },
-                        history: true,
-                        mine: true,
-                        get show() { return PARTS[tab()]; }
+                    Show({
+                        get when() { return tab() !== 'collection'; },
+                        fallback: () => LazyCollection(),
+                        children: () => PersonRecord({
+                            get handle() { return user()!.handle; },
+                            history: true,
+                            mine: true,
+                            get show() { return PARTS[tab()]; }
+                        })
                     })
                 )
             })

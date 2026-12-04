@@ -403,7 +403,7 @@ export default function ProfileHeader(props: {
                                             ),
                                             h('dd',
                                                 {
-                                                    class: 'tally order-1 text-ui-2xl font-bold text-text transition-colors group-has-[a:hover]:text-accent'
+                                                    class: 'tally order-1 rtl:text-right text-ui-2xl font-bold text-text transition-colors group-has-[a:hover]:text-accent'
                                                 },
                                                 () => locale.n(stat().value),
                                                 Show({

@@ -6,6 +6,8 @@ export const app: Pick<Dictionary, keyof typeof reference> = {
     'support.new': 'Nouvelle demande',
     'support.subject': 'Objet',
     'support.message': 'Message',
+    'support.subjectHint': 'De quoi il s’agit, en une ligne',
+    'support.messageHint': 'Dis-nous ce qui s’est passé et quand. Plus tu en dis, plus vite on peut t’aider.',
     'support.submit': 'Envoyer la demande',
     'support.all': 'Toutes',
     'support.open': 'En attente de réponse',

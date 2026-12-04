@@ -6,6 +6,8 @@ export const app: Pick<Dictionary, keyof typeof reference> = {
     'support.new': '新建工单',
     'support.subject': '主题',
     'support.message': '消息',
+    'support.subjectHint': '用一句话说明是什么事',
+    'support.messageHint': '告诉我们发生了什么、什么时候发生的。说得越详细，我们就能越快帮你。',
     'support.submit': '提交工单',
     'support.all': '全部',
     'support.open': '等待客服回复',

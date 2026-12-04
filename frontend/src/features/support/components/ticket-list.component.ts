@@ -87,6 +87,7 @@ export default function TicketList(props: { staff: boolean; base: string })
                         id: 'support-subject',
                         get value() { return subject(); },
                         onInput: (s) => setSubject.set(s),
+                        get placeholder() { return locale.t('support.subjectHint'); },
                         get maxlength() { return SUBJECT_LIMIT; },
                         get disabled() { return sending(); }
                     }),
@@ -96,8 +97,10 @@ export default function TicketList(props: { staff: boolean; base: string })
                     h('textarea',
                         {
                             id: 'support-body',
-                            dir: 'auto',
-                            class: 'w-full rounded-control border border-line bg-sunk p-3 text-text',
+                            // Empty, the box (its placeholder and caret) follows the page; typed in, it follows the text.
+                            dir: () => body() === '' ? locale.dir() : 'auto',
+                            class: 'w-full rounded-control border border-line bg-sunk p-3 text-text placeholder:text-faint',
+                            placeholder: () => locale.t('support.messageHint'),
                             rows: () => 5,
                             maxlength: BODY_LIMIT,
                             value: () => body(),

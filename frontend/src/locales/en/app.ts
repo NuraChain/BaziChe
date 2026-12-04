@@ -3,6 +3,8 @@ export const app = {
     'support.new': 'New ticket',
     'support.subject': 'Subject',
     'support.message': 'Message',
+    'support.subjectHint': 'What it is about, in a line',
+    'support.messageHint': 'Tell us what happened and when. The more you say, the sooner we can help.',
     'support.submit': 'Submit ticket',
     'support.all': 'All',
     'support.open': 'Awaiting support',

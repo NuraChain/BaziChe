@@ -150,6 +150,8 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.unnamed': 'Appareil sans nom',
     'devices.thisOne': 'Celui-ci',
     'devices.revoke': 'Déconnecter',
+    'devices.revokeAsk': 'Déconnecter {name} ?',
+    'devices.revokeAskLead': 'Il ne pourra plus lire de nouveaux messages ni agir pour ce compte. Pour le réutiliser, il faudra se reconnecter depuis le début.',
     'devices.namePhone': 'Ce téléphone',
     'devices.nameDesktop': 'Ce navigateur',
     'devices.refused': 'Le portefeuille n’a pas signé : rien n’a été enregistré.',

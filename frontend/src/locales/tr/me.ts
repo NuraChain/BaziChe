@@ -150,6 +150,8 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.unnamed': 'Adsız cihaz',
     'devices.thisOne': 'Bu cihaz',
     'devices.revoke': 'Çıkış yap',
+    'devices.revokeAsk': '{name} oturumu kapatılsın mı?',
+    'devices.revokeAskLead': 'Artık yeni mesajları okuyamaz ve bu hesap adına işlem yapamaz. Yeniden kullanmak için baştan giriş yapması gerekir.',
     'devices.namePhone': 'Bu telefon',
     'devices.nameDesktop': 'Bu tarayıcı',
     'devices.refused': 'Cüzdan imzalamadı, hiçbir şey kaydedilmedi.',

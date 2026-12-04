@@ -147,6 +147,8 @@ export const me = {
     'devices.unnamed': 'Unnamed device',
     'devices.thisOne': 'This one',
     'devices.revoke': 'Sign out',
+    'devices.revokeAsk': 'Sign out {name}?',
+    'devices.revokeAskLead': 'It can no longer read new messages or act for this account. To use it again, it signs in from the start.',
     'devices.namePhone': 'This phone',
     'devices.nameDesktop': 'This browser',
     'devices.refused': 'The wallet did not sign, so nothing was recorded.',

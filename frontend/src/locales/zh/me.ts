@@ -150,6 +150,8 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.unnamed': '未命名设备',
     'devices.thisOne': '当前设备',
     'devices.revoke': '退出登录',
+    'devices.revokeAsk': '要让 {name} 退出登录吗？',
+    'devices.revokeAskLead': '它将无法再读取新消息，也无法代表此账户操作。要再次使用，需要从头登录。',
     'devices.namePhone': '这部手机',
     'devices.nameDesktop': '此浏览器',
     'devices.refused': '钱包没有签名，所以什么都没有记录。',

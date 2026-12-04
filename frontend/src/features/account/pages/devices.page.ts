@@ -4,6 +4,7 @@ import DeviceRow from '../components/device-row.component.ts';
 import KeyNotice from '../components/key-notice.component.ts';
 import Page from '../../../shared/ui/page.ts';
 import Button from '../../../shared/ui/button.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
 import SectionHeading from '../../../shared/ui/section-heading.ts';
@@ -13,6 +14,7 @@ import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useDevices } from '../stores/devices.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 
 export default function DevicesPage()
 {
@@ -38,6 +40,28 @@ export default function DevicesPage()
             }
         };
         const rows = createMemo(() => devices.devices());
+        const overlay = useOverlay();
+        /** Signing a device out cannot be taken back, so it is asked first, naming the device. */
+        const revoke = async (id: string) =>
+        {
+            const label = rows().find((one) => one.id === id)?.label ?? '';
+            const name = label === '' ? locale.t('devices.unnamed') : label;
+            const yes = await overlay.open(
+                ConfirmSheet,
+                {
+                    title: locale.t('devices.revokeAsk', { name }),
+                    lead: locale.t('devices.revokeAskLead'),
+                    confirm: locale.t('devices.revoke'),
+                    destructive: true
+                },
+                { label: locale.t('devices.revoke') }
+            ).closed === true;
+
+            if (yes)
+            {
+                await act(devices.revoke(id), 'devices.revoked');
+            }
+        };
         const live = createMemo(() => rows().filter((one) => !one.revoked));
         const retired = createMemo(() => rows().filter((one) => one.revoked));
         const listed = createMemo(() => live().length > 0);
@@ -135,7 +159,7 @@ export default function DevicesPage()
                                             get state() { return devices.stateOf(one()); },
                                             get current() { return one().id === devices.current(); },
                                             get busy() { return devices.busy(); },
-                                            onRevoke: (id) => void act(devices.revoke(id), 'devices.revoked')
+                                            onRevoke: (id) => void revoke(id)
                                         })
                                     )
                                 })
@@ -160,7 +184,7 @@ export default function DevicesPage()
                                             get state() { return devices.stateOf(one()); },
                                             get current() { return false; },
                                             get busy() { return devices.busy(); },
-                                            onRevoke: (id) => void act(devices.revoke(id), 'devices.revoked')
+                                            onRevoke: (id) => void revoke(id)
                                         })
                                     )
                                 })

@@ -150,6 +150,8 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.unnamed': 'Dispositivo sin nombre',
     'devices.thisOne': 'Este',
     'devices.revoke': 'Cerrar sesión',
+    'devices.revokeAsk': '¿Cerrar la sesión de {name}?',
+    'devices.revokeAskLead': 'Ya no podrá leer mensajes nuevos ni actuar por esta cuenta. Para usarlo otra vez, tendrá que iniciar sesión desde el principio.',
     'devices.namePhone': 'Este móvil',
     'devices.nameDesktop': 'Este navegador',
     'devices.refused': 'La billetera no ha firmado, así que no se ha registrado nada.',

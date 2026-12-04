@@ -150,6 +150,8 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'devices.unnamed': 'جهاز بلا اسم',
     'devices.thisOne': 'هذا الجهاز',
     'devices.revoke': 'تسجيل الخروج',
+    'devices.revokeAsk': 'تسجيل خروج {name}؟',
+    'devices.revokeAskLead': 'لن يتمكن بعد الآن من قراءة رسائل جديدة أو التصرف باسم هذا الحساب. لاستخدامه مجددًا عليه تسجيل الدخول من البداية.',
     'devices.namePhone': 'هذا الهاتف',
     'devices.nameDesktop': 'هذا المتصفح',
     'devices.refused': 'لم توقّع المحفظة، فلم يُسجَّل شيء.',

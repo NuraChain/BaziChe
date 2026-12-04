@@ -4,7 +4,8 @@ import { playerName } from '../../games/lib/player-name.ts';
 import LoadMore from '../../../shared/ui/load-more.ts';
 import AchievementFamilyCard from './achievement-family.component.ts';
 import AchievementTile from './achievement-tile.component.ts';
-import FilterBar from '../../../shared/ui/filter-bar.ts';
+import ChoiceCards from '../../../shared/ui/choice-cards.ts';
+import { gameIcon } from '../../games/components/art.ts';
 import type { GameId } from '../../../shared/data/games.ts';
 import type { AchievementFamily } from '../../../shared/api/api.ts';
 import RecordStrip from './record-strip.component.ts';
@@ -51,6 +52,7 @@ export default function PersonRecord(props: { handle: string; history?: boolean;
         const choices = createMemo(() => (summary()?.scopes ?? []).map((one) => ({
             id: one.game ?? 'all',
             label: one.game === undefined ? locale.t('achievements.everywhere') : locale.t(catalogue.byId(one.game as GameId).nameKey),
+            ...(one.game === undefined ? { icon: 'games' as const } : { picture: gameIcon(one.game as GameId) }),
             count: one.earned
         })));
         const picked = createMemo(() => choices().find((one) => one.id === address.text('scope'))?.id ?? 'all');
@@ -194,7 +196,7 @@ export default function PersonRecord(props: { handle: string; history?: boolean;
                         }),
                         Show({
                             get when() { return props.game === undefined; },
-                            children: () => FilterBar({
+                            children: () => ChoiceCards({
                                 get items() { return choices(); },
                                 get value() { return picked(); },
                                 get label() { return locale.t('achievements.scopes'); },

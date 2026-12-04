@@ -4,6 +4,7 @@ import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
 import Rail from './rail.ts';
 import { button, div, img, span } from './tags.ts';
+import { useLocale } from '../i18n/locale.store.ts';
 
 export interface ChoiceCard
 {
@@ -13,6 +14,8 @@ export interface ChoiceCard
     picture?: string;
     /** An icon, for a card with no picture of its own (an "every one" choice). */
     icon?: IconName;
+    /** A number worn in the card's corner, such as how many are earned in that game. */
+    count?: number;
 }
 
 /**
@@ -29,7 +32,10 @@ export default function ChoiceCards(props: {
 })
 {
     return componentScope(() =>
-        Rail({
+    {
+        const locale = useLocale();
+
+        return Rail({
             get label() { return props.label; },
             bleed: true,
             inner: 'snap-mandatory',
@@ -43,7 +49,7 @@ export default function ChoiceCards(props: {
                             type: 'button',
                             'aria-pressed': () => props.value === item().id,
                             class: () => [
-                                'flex w-24 cursor-pointer flex-col items-center gap-2 rounded-tile border px-2 py-3 text-center transition-colors duration-150 active:scale-[0.98]',
+                                'relative flex w-24 cursor-pointer flex-col items-center gap-2 rounded-tile border px-2 py-3 text-center transition-colors duration-150 active:scale-[0.98]',
                                 props.value === item().id
                                     ? 'border-accent/60 bg-accent/15 text-accent'
                                     : 'border-line bg-field text-muted hover:border-line-strong hover:text-text'
@@ -67,10 +73,20 @@ export default function ChoiceCards(props: {
                                 src: () => item().picture
                             })
                         }),
-                        span('w-full truncate text-ui-sm font-semibold', () => item().label)
+                        span('w-full truncate text-ui-sm font-semibold', () => item().label),
+                        Show({
+                            get when() { return item().count !== undefined; },
+                            children: () => span(
+                                () => [
+                                    'tally absolute end-1.5 top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-ui-2xs font-bold',
+                                    props.value === item().id ? 'bg-accent/25 text-text' : 'bg-raised text-muted'
+                                ].join(' '),
+                                () => locale.n(item().count!)
+                            )
+                        })
                     )
                 )
             })
-        })
-    );
+        });
+    });
 }

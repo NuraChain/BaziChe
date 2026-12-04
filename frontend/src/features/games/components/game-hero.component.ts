@@ -1,4 +1,4 @@
-import { createMemo, h, Show, For, componentScope } from 'azerothjs';
+import { createMemo, h, Show, componentScope } from 'azerothjs';
 
 import type { Game } from '../../../shared/data/games.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
@@ -33,40 +33,41 @@ export default function GameHero(props: { game: Game; onQuickPlay: () => void })
                 'data-game-color': () => props.game.id
             },
             h('div', { class: 'grid @3xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] @3xl:items-center' },
-                h('div', { class: 'p-3 pb-0 @3xl:order-2 @3xl:p-5' },
+                h('div', { class: 'relative p-3 pb-0 @3xl:order-2 @3xl:p-5' },
                     GameArt({
                         get game() { return props.game.id; },
                         priority: true,
                         class: 'rounded-panel border border-line shadow-2'
+                    }),
+                    LiveStats({
+                        get game() { return props.game.id; },
+                        only: 'players',
+                        class: 'absolute left-6 top-6 rounded-full border border-line bg-void/70 px-3 py-1.5 backdrop-blur-sm @3xl:left-8 @3xl:top-8'
+                    }),
+                    LiveStats({
+                        get game() { return props.game.id; },
+                        only: 'tables',
+                        class: 'absolute right-6 top-6 rounded-full border border-line bg-void/70 px-3 py-1.5 backdrop-blur-sm @3xl:right-8 @3xl:top-8'
                     })
                 ),
                 h('div', { class: 'flex min-w-0 flex-col gap-4 p-5 @xl:p-7' },
-                    h('div', { class: 'flex flex-wrap items-center gap-2' },
-                        Chip({
-                            get icon() { return props.game.category === 'cards' ? 'cards' : 'dice'; },
-                            children: () => locale.t(props.game.categoryKey)
-                        }),
-                        Chip({ icon: 'people', children: () => SeatCount({ get game() { return props.game; } }) }),
-                        Show({
-                            get when() { return rules().partners === 'required'; },
-                            children: () => Chip({ icon: 'versus', children: () => locale.t('games.partners.required') })
-                        }),
-                        Show({
-                            get when() { return pairable(); },
-                            children: () => Chip({ icon: 'versus', children: () => locale.t('games.partners.optional') })
-                        }),
-                        Show({
-                            get when() { return rules().stakes === 'play-money'; },
-                            children: () => Chip({ icon: 'coins', tone: 'accent', children: () => locale.t('games.stakes.playMoney') })
-                        })
-                    ),
                     h('div', {},
-                        h('h1', { id: 'game-title', class: 'title text-ui-3xl @xl:text-ui-4xl' }, () => name()),
+                        h('div', { class: 'flex flex-wrap items-center justify-between gap-x-3 gap-y-2' },
+                            h('h1', { id: 'game-title', class: 'title text-ui-3xl @xl:text-ui-4xl' }, () => name()),
+                            Chip({ icon: 'people', children: () => SeatCount({ get game() { return props.game; } }) }),
+                            Show({
+                                get when() { return pairable(); },
+                                children: () => Chip({ icon: 'versus', children: () => locale.t('games.partners.optional') })
+                            }),
+                            Show({
+                                get when() { return rules().stakes === 'play-money'; },
+                                children: () => Chip({ icon: 'coins', tone: 'accent', children: () => locale.t('games.stakes.playMoney') })
+                            })
+                        ),
                         h('p', { class: 'mt-2 max-w-[48ch] text-ui-md text-muted' },
                             () => locale.t(props.game.blurbKey)
                         )
                     ),
-                    LiveStats({ get game() { return props.game.id; } }),
                     h('span', { class: 'sr-only', role: 'status' }, () => finding() ? locale.t('quickMatch.busy') : ''),
                     Show({
                         get when() { return known(); },
@@ -110,29 +111,7 @@ export default function GameHero(props: { game: Game; onQuickPlay: () => void })
                                 })
                             )
                         })
-                    }),
-                    h('ul', { class: 'flex flex-wrap gap-2', 'aria-label': () => locale.t('game.modes') },
-                        For({
-                            get each() { return [...rules().modes]; },
-                            key: (mode) => mode,
-                            children: (mode) => h('li',
-                                {
-                                    class: 'flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-void/40 px-3 py-1.5 text-ui-xs text-muted'
-                                },
-                                Icon({
-                                    get name() { return mode() === 'live' ? 'zap' : 'clock'; },
-                                    get size() { return 13; },
-                                    get class() { return mode() === 'live' ? 'text-live' : ''; }
-                                }),
-                                h('span', { class: 'font-semibold text-text' },
-                                    () => locale.t(mode() === 'live' ? 'games.mode.live' : 'games.mode.turns')
-                                ),
-                                h('span', { class: 'hidden @xl:inline @3xl:hidden @6xl:inline' },
-                                    () => locale.t(mode() === 'live' ? 'games.mode.liveHint' : 'games.mode.turnsHint')
-                                )
-                            )
-                        })
-                    )
+                    })
                 )
             )
         );

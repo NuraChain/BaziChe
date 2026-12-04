@@ -38,7 +38,7 @@ const flush = async () =>
     }
 };
 
-const music = (over: Partial<{ url: string; volume: number; ducked: boolean; hidden: boolean }> = {}) => ({ url: BEDS.ludo, volume: 0.4, ducked: false, hidden: false, ...over });
+const music = (over: Partial<{ url: string; volume: number; ducked: boolean; hidden: boolean }> = {}) => ({ url: BEDS.ludo, volume: 0.3, ducked: false, hidden: false, ...over });
 
 const seen = (state: 'visible' | 'hidden') =>
 {

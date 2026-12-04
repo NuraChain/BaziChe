@@ -68,7 +68,7 @@ export function defaultSettings(): Settings
         animalSounds: true,
         background: !savingData(),
         backgroundKind: 'music',
-        backgroundVolume: 0.4,
+        backgroundVolume: 0.3,
         haptics: true,
         railOpen: false,
         sidebarOpen: true,

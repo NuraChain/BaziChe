@@ -330,7 +330,6 @@ export default function VoiceRecorder(props: { room: string })
             }),
             IconButton({
                 icon: 'send',
-                flip: true,
                 get label() { return locale.t('chat.voice.send'); },
                 variant: 'primary',
                 class: 'rounded-full!',

@@ -148,7 +148,6 @@ export default function ChannelComposer(props: { slug: string })
                     icon: 'send',
                     get label() { return locale.t('chat.send'); },
                     get variant() { return empty() ? 'ghost' : 'primary'; },
-                    flip: true,
                     class: 'rounded-full!',
                     get disabled() { return empty() || busy(); },
                     onClick: () => void send()

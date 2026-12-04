@@ -534,7 +534,6 @@ export default function Composer(props: {
                                     get icon() { return editing() ? 'selected' : 'send'; },
                                     get label() { return locale.t(editing() ? 'chat.editSave' : 'chat.send'); },
                                     get variant() { return empty() ? 'ghost' : 'primary'; },
-                                    get flip() { return !editing(); },
                                     get class() { return empty() ? 'rounded-full! text-faint' : 'rounded-full!'; },
                                     get disabled() { return props.disabled === true || empty(); },
                                     get onClick() { return send; }

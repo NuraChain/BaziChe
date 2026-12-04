@@ -1,4 +1,4 @@
-import { untrack, createSignal, createMemo, onMount, createEffect, h, Show, componentScope } from 'azerothjs';
+import { untrack, createMemo, onMount, createEffect, h, Show, componentScope } from 'azerothjs';
 
 import { GAMES, type GameId } from '../../../shared/data/games.ts';
 import type { Collection } from '../../../engine/looks/table.ts';
@@ -6,13 +6,11 @@ import { createVoices, type SoundHandle } from '../../../engine/core/sound.ts';
 import type { Voiced } from '../../../engine/core/sound-files.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings } from '../../account/stores/settings.store.ts';
-import Button from '../../../shared/ui/button.ts';
 import SectionHeading from '../../../shared/ui/section-heading.ts';
 import LabBackgammon from './lab-backgammon.component.ts';
 import LabChess from './lab-chess.component.ts';
 import LabFelt from './lab-felt.component.ts';
 import LabLudo from './lab-ludo.component.ts';
-import LazyLabPlayground from './lazy-lab-playground.component.ts';
 
 /**
  * The fitting room's tables: a stage for each game drawn in the collection's looks, and every moment
@@ -26,7 +24,6 @@ export default function LabTables(props: { collection: Collection })
         const settings = useSettings();
 
         let voices: SoundHandle | null = null;
-        const [tuning, setTuning] = createSignal(false);
         const silent = createMemo(() => !settings.settings().sound);
         const nameOf = (game: GameId) => locale.t(GAMES.find((one) => one.id === game)?.nameKey ?? 'shop.lab.tables');
 
@@ -56,29 +53,11 @@ export default function LabTables(props: { collection: Collection })
 
         return h('section', { 'aria-labelledby': 'lab-tables', 'data-lab-tables': () => props.collection },
             SectionHeading({ id: 'lab-tables', get title() { return locale.t('shop.lab.tables'); } }),
-            h('div', { class: 'flex flex-wrap items-start justify-between gap-3' },
-                h('p', { class: 'min-w-0 flex-[1_1_16rem] text-ui-sm text-muted' },
-                    () => locale.t('shop.lab.tablesLead')
-                ),
-                Button({
-                    variant: 'outline',
-                    size: 'sm',
-                    leading: 'sparkles',
-                    get pressed() { return tuning(); },
-                    onClick: () => setTuning.set(!tuning()),
-                    children: () => locale.t('shop.lab.tune')
-                })
-            ),
+            h('p', { class: 'text-ui-sm text-muted' }, () => locale.t('shop.lab.tablesLead')),
             Show({
                 get when() { return silent(); },
                 children: () => h('p', { class: 'mt-1 text-ui-xs text-faint', 'data-lab-silent': '' },
                     () => locale.t('shop.lab.soundOff')
-                )
-            }),
-            Show({
-                get when() { return tuning(); },
-                children: () => h('div', { class: 'mt-4' },
-                    LazyLabPlayground({ get collection() { return props.collection; }, get say() { return say; } })
                 )
             }),
             h('ul', { class: 'mt-4 grid grid-cols-1 gap-3 @5xl:grid-cols-2' },

@@ -27,7 +27,7 @@ export const app = {
     'app.nav.chats': 'Chats',
     'app.nav.profile': 'Profile',
     'app.nav.leaderboard': 'Leaderboard',
-    'app.nav.discover': 'Discover',
+    'app.nav.discover': 'Discovery',
     'app.nav.shop': 'Shop',
     'off.shop': 'The shop is turned off right now',
     'off.shop.lead': 'This server sells no looks yet. You can still look around, and the looks you own work as before.',

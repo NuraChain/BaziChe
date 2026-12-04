@@ -437,17 +437,21 @@ export default function Composer(props: {
                             Show({
                                 get when() { return attaching(); },
                                 children: () => [
-                                    h('span',
-                                        { class: 'flex shrink-0', ref: (element: HTMLSpanElement) => clip = element },
-                                        IconButton({
-                                            icon: 'attach',
-                                            get label() { return locale.t('chat.attach'); },
-                                            variant: 'ghost',
-                                            class: 'rounded-full! text-muted hover:text-text',
-                                            get expanded() { return offered() !== null; },
-                                            get onClick() { return offer; }
-                                        })
-                                    ),
+                                    // The paperclip steps aside once a word is typed, as the microphone does, to give the words the room.
+                                    Show({
+                                        get when() { return empty(); },
+                                        children: () => h('span',
+                                            { class: 'flex shrink-0', ref: (element: HTMLSpanElement) => clip = element },
+                                            IconButton({
+                                                icon: 'attach',
+                                                get label() { return locale.t('chat.attach'); },
+                                                variant: 'ghost',
+                                                class: 'rounded-full! text-muted hover:text-text',
+                                                get expanded() { return offered() !== null; },
+                                                get onClick() { return offer; }
+                                            })
+                                        )
+                                    }),
                                     h('input',
                                         {
                                             type: 'file',

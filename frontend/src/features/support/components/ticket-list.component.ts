@@ -4,6 +4,7 @@ import { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES, type SupportStatus } from '.
 import { client } from '../../../shared/api/api.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import Button from '../../../shared/ui/button.ts';
+import FilterBar from '../../../shared/ui/filter-bar.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
 import Input from '../../../shared/ui/input.ts';
 
@@ -122,24 +123,17 @@ export default function TicketList(props: { staff: boolean; base: string })
                     )
                 )
             }),
-            h('div', { class: 'flex flex-wrap gap-2' },
-                For({
-                    each: ['all' as const, ...SUPPORT_STATES],
-                    key: (one) => one,
-                    children: (one) => h('span', {},
-                        Button({
-                            size: 'sm',
-                            get pressed() { return status() === one(); },
-                            onClick: () =>
-                            {
-                                setPage.set(1);
-                                setStatus.set(one());
-                            },
-                            children: () => locale.t(`support.${ one() }`)
-                        })
-                    )
-                })
-            ),
+            // The states slide in one row, as every other filter in the app does.
+            FilterBar({
+                get items() { return (['all', ...SUPPORT_STATES] as const).map((one) => ({ id: one, label: locale.t(`support.${ one }`) })); },
+                get value() { return status(); },
+                get label() { return locale.t('support.title'); },
+                onChange: (id) =>
+                {
+                    setPage.set(1);
+                    setStatus.set(id as SupportStatus | 'all');
+                }
+            }),
             Show({
                 get when() { return list.error(); },
                 children: () => ErrorState({ get error() { return list.error(); }, onRetry: () => void list.refetch() })

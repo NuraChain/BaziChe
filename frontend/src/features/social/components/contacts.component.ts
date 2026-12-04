@@ -7,14 +7,12 @@ import ErrorState from '../../../shared/ui/error-state.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
 import Pagination from '../../../shared/ui/pagination.ts';
 import SearchInput from '../../../shared/ui/search-input.ts';
-import Segmented from '../../../shared/ui/segmented.ts';
 import Skeleton from '../../../shared/ui/skeleton.ts';
 import type { Person } from '../../../shared/data/person.ts';
 import { usePeople } from '../stores/people.store.ts';
 import { useChat } from '../../chat/stores/chat.store.ts';
-import { useConnection } from '../../../shared/api/connection.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { usePresence } from '../stores/presence.store.ts';
+import { usePresence, type PresenceState } from '../stores/presence.store.ts';
 import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useSocial } from '../stores/social.store.ts';
 import { playWith } from '../../games/lib/play-with.ts';
@@ -26,9 +24,13 @@ import { namesOf, narrowed, SEARCH_FROM } from '../../../shared/lib/search.servi
 
 const LIST_PAGE = 12;
 
+/** Online first, then away, then gone. */
+const RANK: Record<PresenceState, number> = { online: 0, away: 1, offline: 2 };
+
 /**
- * The reader's friends, everyone or only those online, as the Contacts tab of Chats: a friend is
- * someone to write to or play with, so they are listed where the conversations are.
+ * The reader's friends as the Contacts tab of Chats: a friend is someone to write to or play with, so
+ * they are listed where the conversations are. Whoever is here comes first and the rest by how lately
+ * they were last seen, so the people likeliest to answer are at the top without a filter to choose.
  */
 export default function Contacts(props: { pane?: boolean } = {})
 {
@@ -40,25 +42,24 @@ export default function Contacts(props: { pane?: boolean } = {})
         const device = useDevice();
         const chat = useChat();
         const people = usePeople();
-        const connection = useConnection();
         const { navigate } = useNavigate();
 
-        const [only, setOnly] = createSignal<'all' | 'online'>('all');
         const [query, setQuery] = createSignal('');
         const [page, setPage] = createSignal(1);
         const paging = createMemo(() => pagingFor(device.posture() === 'phone'));
         const friends = createMemo(() => social.friends()
             .map((id) => people.byHandle(id))
             .filter((person): person is Person => person !== null));
-        const online = createMemo(() => friends().filter((person) => presence.isOnline(person.id)));
-        const pool = createMemo(() => only() === 'online' ? online() : friends());
+        const pool = createMemo(() => friends()
+            .map((person) => ({ person, now: presence.of(person.id) }))
+            .sort((a, b) => RANK[a.now.state] - RANK[b.now.state]
+                || b.now.since - a.now.since
+                || a.person.displayName.localeCompare(b.person.displayName))
+            .map((one) => one.person));
         const graph = createMemo(() => social.reading('graph'));
         const read = createMemo(() => graph() === 'read');
-        const cut = createMemo(() => connection.state() === 'unreached' || connection.state() === 'offline');
-        const heard = createMemo(() => only() !== 'online' || friends().length === 0 || presence.ready());
-        const asking = createMemo(() => graph() === 'reading' || (read() && !heard() && !cut()));
-        const unseen = createMemo(() => read() && !heard() && cut());
-        const shown = createMemo(() => read() && heard());
+        const asking = createMemo(() => graph() === 'reading');
+        const shown = createMemo(() => read());
         const found = createMemo(() => narrowed(pool(), query(), namesOf));
         const listed = createMemo(() => visible(found(), LIST_PAGE, page(), paging()));
         const searchable = createMemo(() => shown() && friends().length > SEARCH_FROM);
@@ -77,22 +78,6 @@ export default function Contacts(props: { pane?: boolean } = {})
         };
 
         return h('div', { class: () => props.pane === true ? 'flex flex-col gap-3 px-2 pb-3' : 'flex flex-col gap-3' },
-            Segmented({
-                get items()
-                {
-                    return [
-                        { id: 'all', label: `${ locale.t('friends.tab.all') } · ${ locale.n(friends().length) }` },
-                        { id: 'online', label: `${ locale.t('friends.tab.online') } · ${ locale.n(online().length) }` }
-                    ];
-                },
-                get value() { return only(); },
-                get label() { return locale.t('chats.tab.contacts'); },
-                onChange: (id) =>
-                {
-                    setOnly.set(id === 'online' ? 'online' : 'all');
-                    search('');
-                }
-            }),
             Show({
                 get when() { return asking(); },
                 children: () => h('div', { class: 'flex flex-col divide-y divide-line rounded-panel border border-line bg-field px-3', 'data-reading': true },
@@ -105,10 +90,6 @@ export default function Contacts(props: { pane?: boolean } = {})
             Show({
                 get when() { return graph() === 'failed'; },
                 children: () => ErrorState({ get error() { return social.failure('graph'); }, onRetry: () => void social.refresh(), class: 'py-10' })
-            }),
-            Show({
-                get when() { return unseen(); },
-                children: () => EmptyState({ icon: 'people', get title() { return locale.t('shell.friends.unknown'); }, class: 'py-10' })
             }),
             Show({
                 get when() { return searchable(); },
@@ -143,8 +124,8 @@ export default function Contacts(props: { pane?: boolean } = {})
                     get when() { return pool().length > 0; },
                     fallback: () => EmptyState({
                         icon: 'people',
-                        get title() { return locale.t(only() === 'online' ? 'friends.empty.online' : 'friends.empty.all'); },
-                        get lead() { return locale.t(only() === 'online' ? 'friends.empty.onlineLead' : 'friends.empty.allLead'); },
+                        get title() { return locale.t('friends.empty.all'); },
+                        get lead() { return locale.t('friends.empty.allLead'); },
                         get action() { return locale.t('friends.discover'); },
                         to: '/app/discover',
                         class: 'py-10'

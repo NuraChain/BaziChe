@@ -29,6 +29,21 @@ export default function GameCard(props: {
         const paused = createMemo(() => known() && catalogue.status(props.game.id) === 'disabled');
         const shut = createMemo(() => locale.t(paused() ? 'games.paused' : 'games.soon'));
 
+        /** A count on the picture: an icon and a number, the words said only to a screen reader and on hover. */
+        const pill = (icon: 'people' | 'seat', count: () => number, words: () => string) => h('span',
+            {
+                class: 'art-badge flex h-6 items-center gap-1 rounded-full px-2 text-ui-xs font-semibold text-text',
+                title: () => words()
+            },
+            Icon({ name: icon, get size() { return 13; }, class: 'shrink-0' }),
+            h('span', { class: 'tally', 'aria-hidden': 'true' }, () => locale.n(count())),
+            h('span', { class: 'sr-only' }, () => words())
+        );
+        const playing = () => stats().playersOnline;
+        const tables = () => stats().tablesOpen;
+        const playingSaid = () => `${ locale.n(playing()) } ${ locale.plural('games.live.playingLabel', playing()) }`;
+        const tablesSaid = () => `${ locale.n(tables()) } ${ locale.plural('games.live.tablesLabel', tables()) }`;
+
         return h('article',
             {
                 'data-game-color': () => props.game.id,
@@ -45,20 +60,25 @@ export default function GameCard(props: {
                         get ratio() { return props.compact === true ? 'wide' : 'card'; },
                         class: 'transition-transform duration-500 ease-[var(--ease-reveal)] group-hover:scale-[1.03]'
                     }),
-                    h('span', { class: 'absolute start-2.5 top-2.5 art-badge flex rounded-full' },
-                        Show({
-                            get when() { return live(); },
-                            children: () => Badge({ dot: true, get text() { return locale.t('games.livePill'); }, tone: 'live' })
-                        }),
-                        Show({
-                            get when() { return known() && !playable(); },
-                            children: () => Badge({
-                                dot: true,
-                                get text() { return shut(); },
-                                get tone() { return paused() ? 'gold' : 'neutral'; }
+                    // Who is playing at the top left, beside the game's own word; the tables open at the top right.
+                    h('span', { class: 'absolute start-2.5 top-2.5 flex items-center gap-1.5' },
+                        pill('people', playing, playingSaid),
+                        h('span', { class: 'art-badge flex rounded-full' },
+                            Show({
+                                get when() { return live(); },
+                                children: () => Badge({ dot: true, get text() { return locale.t('games.livePill'); }, tone: 'live' })
+                            }),
+                            Show({
+                                get when() { return known() && !playable(); },
+                                children: () => Badge({
+                                    dot: true,
+                                    get text() { return shut(); },
+                                    get tone() { return paused() ? 'gold' : 'neutral'; }
+                                })
                             })
-                        })
-                    )
+                        )
+                    ),
+                    h('span', { class: 'absolute end-2.5 top-2.5 flex' }, pill('seat', tables, tablesSaid))
                 ]
             }),
             h('div',
@@ -79,24 +99,6 @@ export default function GameCard(props: {
                         () => locale.t(props.game.blurbKey)
                     )
                 }),
-                h('p', { class: 'mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-ui-xs text-muted' },
-                    h('span', { class: 'flex items-center gap-1.5' },
-                        Icon({ name: 'people', get size() { return 13; }, class: 'shrink-0' }),
-                        h('span', {},
-                            h('span', { class: 'tally' }, () => locale.n(stats().playersOnline)),
-                            ' ',
-                            () => locale.plural('games.live.playingLabel', stats().playersOnline)
-                        )
-                    ),
-                    h('span', { class: 'flex items-center gap-1.5' },
-                        Icon({ name: 'seat', get size() { return 13; }, class: 'shrink-0' }),
-                        h('span', {},
-                            h('span', { class: 'tally' }, () => locale.n(stats().tablesOpen)),
-                            ' ',
-                            () => locale.plural('games.live.tablesLabel', stats().tablesOpen)
-                        )
-                    )
-                ),
                 h('div', { class: 'mt-auto pt-3' },
                     Show({
                         get when() { return known(); },

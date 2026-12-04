@@ -66,7 +66,7 @@ export default function DiscoverPage()
                     actions: IconButton({
                         icon: 'close',
                         get label() { return locale.t('common.close'); },
-                        variant: 'outline',
+                        variant: 'ghost',
                         get onClick() { return close; }
                     }),
                     inline: true

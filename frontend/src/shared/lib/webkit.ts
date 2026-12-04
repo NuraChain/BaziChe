@@ -22,3 +22,9 @@ export function isAppleMobile()
 
     return /iPhone|iPad|iPod/.test(agent) || (agent.includes('Macintosh') && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1);
 }
+
+/** Whether this is Android, whose Chrome reports a bottom safe area it never lets the page reach (`--safe-b`). */
+export function isAndroid()
+{
+    return typeof navigator !== 'undefined' && /Android/.test(navigator.userAgent);
+}

@@ -222,7 +222,7 @@
 
 @utility safe-b
 {
-    padding-block-end: env(safe-area-inset-bottom, 0px);
+    padding-block-end: var(--safe-b, env(safe-area-inset-bottom, 0px));
 }
 
 @utility holdable

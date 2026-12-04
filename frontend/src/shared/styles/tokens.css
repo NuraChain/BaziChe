@@ -66,7 +66,7 @@
 
     --nav-h: 3.75rem;
     /* What the island takes at the foot: its top gap, its height, and the larger of its own gap and the system bar, never both. */
-    --nav-room: calc(var(--nav-h) + 0.5rem + max(0.5rem, env(safe-area-inset-bottom, 0px)));
+    --nav-room: calc(var(--nav-h) + 0.5rem + max(0.5rem, var(--safe-b)));
     --topbar-h: 3.75rem;
     --rail-w: 4.5rem;
     --sidebar-w: 15rem;
@@ -120,6 +120,21 @@
             opacity: 0.85;
         }
     }
+}
+
+/*
+ * The room the system keeps at the foot of the screen. Chrome on Android reports its navigation bar
+ * here even while it paints that bar itself, below the page, so the room was counted twice and the
+ * bottom bar floated a bar's height above it. On Android the page never reaches under the bar.
+ */
+:root
+{
+    --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-os='android']
+{
+    --safe-b: 0px;
 }
 
 :root,

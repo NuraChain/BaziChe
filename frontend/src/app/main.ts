@@ -3,6 +3,7 @@ import { bootClient } from '@azerothjs/kit/client';
 import App from './App.ts';
 import { watchChunks } from '../shared/lib/chunks.ts';
 import { setRuntime } from '../shared/lib/runtime.ts';
+import { isAndroid } from '../shared/lib/webkit.ts';
 import { isLocale, loadCatalogue } from '../shared/i18n/locale.store.ts';
 
 if (import.meta.env.DEV)
@@ -25,6 +26,11 @@ if (import.meta.env.DEV)
 }
 
 watchChunks();
+
+if (isAndroid())
+{
+    document.documentElement.dataset.os = 'android';
+}
 
 const lang = document.documentElement.lang;
 

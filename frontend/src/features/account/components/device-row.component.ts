@@ -7,7 +7,6 @@ import type { DeviceState } from '../../../shared/crypto/device-state.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import Button from '../../../shared/ui/button.ts';
-import TrustBadge from './trust-badge.component.ts';
 
 const ICON: Record<DeviceState, IconName> = {
     ready: 'check-circle',
@@ -54,7 +53,6 @@ export default function DeviceRow(props: {
         const locale = useLocale();
         const named = createMemo(() => props.device.label === '' ? locale.t('devices.unnamed') : props.device.label);
         const own = createMemo(() => props.current);
-        const readable = createMemo(() => props.state !== 'tampered');
         const revocable = createMemo(() => props.state !== 'locked');
 
         return h('div',
@@ -76,13 +74,10 @@ export default function DeviceRow(props: {
                                 () => locale.t('devices.thisOne')
                             )
                         }),
-                        Show({
-                            get when() { return readable(); },
-                            children: () => TrustBadge({ get attested() { return props.device.attested; } })
-                        })
-                    ),
-                    h('p', { class: () => `mt-1 text-ui-sm font-semibold ${ TONE[props.state] }` },
-                        () => locale.t(SAYS[props.state])
+                        // Where the device stands, on its name's line.
+                        h('span', { class: () => `text-ui-sm font-semibold ${ TONE[props.state] }` },
+                            () => locale.t(SAYS[props.state])
+                        )
                     ),
                     h('p', { class: 'mt-1 text-ui-sm text-muted' }, () => locale.t(LEAD[props.state])),
                     h('p', { class: 'mt-2 font-mono text-ui-2xs tally text-faint', dir: 'ltr' }, () => props.device.id)

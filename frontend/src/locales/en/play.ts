@@ -25,7 +25,6 @@ export const play = {
 
     'games.leadSoon': 'The ones still being built say so on the card.',
     'games.leadPaused': 'A game that is paused says so on its card.',
-    'games.filter.all': 'All',
     'games.soon': 'Coming soon',
     'games.paused': 'Paused',
     'games.pausedLead': 'This game is paused for now. The games already on are played to their end, and tables open again as soon as it is back.',

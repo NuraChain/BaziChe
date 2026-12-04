@@ -27,7 +27,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'home.friends.title': 'دوستای آنلاین',
     'games.leadSoon': 'اونایی که هنوز آماده نشدن، روی کارتشون نوشته.',
     'games.leadPaused': 'بازی‌ای که متوقف شده، روی کارتش نوشته.',
-    'games.filter.all': 'همه',
     'games.soon': 'به‌زودی',
     'games.paused': 'متوقف',
     'games.pausedLead': 'این بازی فعلاً متوقفه. بازی‌هایی که شروع شدن تا آخر ادامه دارن، و به‌محض این‌که برگرده دوباره می‌شه میز باز کرد.',

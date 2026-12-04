@@ -28,7 +28,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
 
     'games.leadSoon': '还在开发中的游戏会在卡片上注明。',
     'games.leadPaused': '暂停中的游戏会在卡片上注明。',
-    'games.filter.all': '全部',
     'games.soon': '即将推出',
     'games.paused': '已暂停',
     'games.pausedLead': '这个游戏暂时停用。已经开始的对局会打到结束，恢复后就能重新开桌。',

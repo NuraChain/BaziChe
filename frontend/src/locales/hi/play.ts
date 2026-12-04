@@ -28,7 +28,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
 
     'games.leadSoon': 'जो गेम अभी बन रहे हैं, उनके कार्ड पर यह लिखा है।',
     'games.leadPaused': 'जो गेम रुका हुआ है, उसके कार्ड पर यह लिखा है।',
-    'games.filter.all': 'सभी',
     'games.soon': 'जल्द आ रहा है',
     'games.paused': 'रुका हुआ',
     'games.pausedLead': 'यह गेम अभी के लिए रुका हुआ है। जो गेम पहले से चल रहे हैं वे पूरे खेले जाएँगे, और इसके लौटते ही टेबलें फिर खुल जाएँगी।',

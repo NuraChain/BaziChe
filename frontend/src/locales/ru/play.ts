@@ -28,7 +28,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
 
     'games.leadSoon': 'Те, что ещё в разработке, отмечены на карточке.',
     'games.leadPaused': 'Если игра на паузе, это видно на её карточке.',
-    'games.filter.all': 'Все',
     'games.soon': 'Скоро',
     'games.paused': 'На паузе',
     'games.pausedLead': 'Эта игра пока на паузе. Уже начатые партии доигрываются до конца, а столы снова откроются, как только она вернётся.',

@@ -9,7 +9,6 @@ import EmptyState from '../../../shared/ui/empty-state.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
 import { COPY_CHIP } from '../../../shared/ui/variants.ts';
 import ShopChip from '../../shop/components/shop-chip.component.ts';
-import VaultChip from '../../wallet/components/vault-chip.component.ts';
 import { client } from '../../../shared/api/api.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
@@ -168,7 +167,6 @@ export default function MePage()
                         }
                     }),
                     h('div', { class: 'hidden flex-wrap gap-3 has-[*]:flex' },
-                        VaultChip({ class: 'min-w-0 flex-[1_1_18rem]' }),
                         ShopChip({ class: 'min-w-0 flex-[1_1_18rem]' })
                     ),
                     h('div',

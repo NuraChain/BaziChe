@@ -85,10 +85,6 @@ export function targetOf(item: Notification): string | null
     {
         return '/app/shop/collection';
     }
-    if (item.kind === 'donation')
-    {
-        return '/app/me/wallet';
-    }
     if (item.ref.tableId !== undefined)
     {
         return `/app/play/${ item.ref.tableId }`;

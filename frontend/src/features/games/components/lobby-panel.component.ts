@@ -1,4 +1,4 @@
-import { Link, createResource, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
+import { createResource, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
 
 import { sideOf } from '../../../../../backend/src/contract.ts';
 import { feeFor, potOf, shareOf } from '../../../../../backend/src/contract.ts';
@@ -380,12 +380,7 @@ export default function LobbyPanel(props: {
                 Show({
                     get when() { return short(); },
                     children: () => h('div', { class: 'flex flex-col items-center', 'data-short': true },
-                        h('p', { class: 'text-ui-sm font-semibold text-gold' }, () => shortLine()),
-                        Link({
-                            to: '/app/me/wallet',
-                            class: 'inline-flex min-h-11 items-center text-ui-sm font-semibold text-accent hover:underline',
-                            children: () => locale.t('vault.title')
-                        })
+                        h('p', { class: 'text-ui-sm font-semibold text-gold' }, () => shortLine())
                     )
                 })
             ),

@@ -1,4 +1,4 @@
-import { Link, untrack, createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
+import { untrack, createSignal, createMemo, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
@@ -177,13 +177,7 @@ export default function DonateSheet(props: OverlayProps & { match: string; to: s
             Show({
                 get when() { return terms(); },
                 children: () => h('div', { class: 'flex flex-col gap-2 rounded-tile border border-line bg-sunk p-3' },
-                    h('p', { class: 'text-ui-sm text-text' }, () => locale.t('donate.may.terms')),
-                    Link({
-                        to: '/app/me/wallet',
-                        class: 'self-start text-ui-sm font-semibold text-accent underline-offset-2 hover:underline',
-                        onClick: () => props.close(),
-                        children: () => locale.t('donate.toWallet')
-                    })
+                    h('p', { class: 'text-ui-sm text-text' }, () => locale.t('donate.may.terms'))
                 )
             }),
             Show({

@@ -1,4 +1,4 @@
-import { Link, createMemo, createSignal, h, Show, For, componentScope } from 'azerothjs';
+import { createMemo, createSignal, h, Show, For, componentScope } from 'azerothjs';
 
 import { ApiError } from '../../../shared/api/api.ts';
 import { whyRefused } from '../lib/open-table.ts';
@@ -131,7 +131,6 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
             const vaultNow = vault();
             return vaultNow === null || vaultNow.may === 'yes' ? '' : locale.t(`tables.refused.${ vaultNow.may }`);
         });
-        const pointed = createMemo(() => short() || barred());
         const config = createMemo(() =>
         {
             const wagerNow = wager();
@@ -362,14 +361,6 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
                         get when() { return barred(); },
                         children: () => h('p', { class: 'text-ui-xs text-muted' }, () => barredLine())
                     }),
-                    Show({
-                        get when() { return pointed(); },
-                        children: () => Link({
-                            to: '/app/me/wallet',
-                            class: 'inline-flex min-h-11 items-center self-start text-ui-xs font-semibold text-accent hover:underline',
-                            children: () => locale.t('vault.title')
-                        })
-                    })
                 )
             }),
             h('fieldset', { class: 'flex flex-col gap-2' },

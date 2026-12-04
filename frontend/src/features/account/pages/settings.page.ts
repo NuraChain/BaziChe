@@ -41,7 +41,6 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings, type BedChoice } from '../stores/settings.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import { useVault } from '../../wallet/stores/vault.store.ts';
 import { useWallet } from '../../wallet/stores/wallet.store.ts';
 import { useVoice } from '../../calls/stores/voice.store.ts';
 import type { MessageKey } from '../../../locales/en.ts';
@@ -72,7 +71,6 @@ export default function SettingsPage()
         const people = usePeople();
         const toasts = useToasts();
         const voice = useVoice();
-        const vaults = useVault();
         const donations = useDonations();
 
         useHead({ title: () => locale.t('settings.title') });
@@ -91,7 +89,6 @@ export default function SettingsPage()
         const current = createMemo(() => settings.settings());
         const background = createMemo(() => current().background);
         const bedHint = createMemo(() => locale.t(`settings.sound.kindHint.${ current().backgroundKind }`));
-        const vaulted = createMemo(() => vaults.open());
         const inBrowser = createMemo(() => account.inBrowser());
         const hear = async (notice: Notice) =>
         {
@@ -323,16 +320,6 @@ export default function SettingsPage()
                                                 to: '/app/me/devices',
                                                 class: 'w-full @2xl:w-auto',
                                                 children: () => locale.t('devices.title')
-                                            }),
-                                            Show({
-                                                get when() { return vaulted(); },
-                                                children: () => Button({
-                                                    variant: 'outline',
-                                                    leading: 'coins',
-                                                    to: '/app/me/wallet',
-                                                    class: 'w-full @2xl:w-auto',
-                                                    children: () => locale.t('vault.title')
-                                                })
                                             }),
                                             Button({
                                                 variant: 'outline',

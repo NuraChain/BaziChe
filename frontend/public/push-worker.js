@@ -126,11 +126,6 @@ const leadOf = (row) =>
         return '/app/invite';
     }
 
-    if (row.kind === 'donation')
-    {
-        return '/app/me/wallet';
-    }
-
     if (row.ref.tableId !== undefined)
     {
         return `/app/play/${ row.ref.tableId }`;

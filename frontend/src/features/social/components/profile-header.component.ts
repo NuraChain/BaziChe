@@ -243,7 +243,15 @@ export default function ProfileHeader(props: {
                                     size: '2xl',
                                     get presence() { return props.presence; },
                                     class: 'ring-4 ring-field @xl:h-28 @xl:w-28'
-                                })
+                                }),
+                                // A camera on the picture's edge says it can be changed; it is part of the one button, so there is one stop for the keyboard.
+                                h('span',
+                                    {
+                                        class: 'absolute end-0 bottom-0 z-3 flex size-8 items-center justify-center rounded-full border-2 border-field bg-raised text-text shadow-2 transition-colors hover:bg-lifted',
+                                        'aria-hidden': 'true'
+                                    },
+                                    Icon({ name: 'camera', get size() { return 16; } })
+                                )
                             )
                         }),
                         Show({

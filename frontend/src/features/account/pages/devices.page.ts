@@ -3,7 +3,6 @@ import { useHead, createMemo, onMount, h, Show, For, componentScope } from 'azer
 import DeviceRow from '../components/device-row.component.ts';
 import KeyNotice from '../components/key-notice.component.ts';
 import Page from '../../../shared/ui/page.ts';
-import RecoveryPanel from '../components/recovery-panel.component.ts';
 import Button from '../../../shared/ui/button.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
@@ -13,7 +12,6 @@ import { whyFailed } from '../../../shared/lib/failure.ts';
 import { useDevice } from '../../../shared/stores/device.store.ts';
 import { useDevices } from '../stores/devices.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useRecovery } from '../stores/recovery.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 
 export default function DevicesPage()
@@ -23,7 +21,6 @@ export default function DevicesPage()
         const locale = useLocale();
         const devices = useDevices();
         const device = useDevice();
-        const recovery = useRecovery();
         const toasts = useToasts();
 
         useHead({ title: () => locale.t('devices.title') });
@@ -53,11 +50,9 @@ export default function DevicesPage()
         const unknown = createMemo(() => !known() && !unlisted());
         const keyless = createMemo(() => devices.readiness() === 'absent');
         const faulted = createMemo(() => devices.failure() !== null);
-        const mine = createMemo(() => devices.readiness() === 'ready' ? devices.mine() ?? undefined : undefined);
         const suggestion = createMemo(() => locale.t(device.posture() === 'phone' ? 'devices.namePhone' : 'devices.nameDesktop'));
         onMount(() => {
             void devices.refresh();
-            void recovery.refresh();
         });
 
         return Page({
@@ -98,10 +93,6 @@ export default function DevicesPage()
                             () => locale.t(devices.failure() === 'refused' ? 'devices.refused' : 'devices.unavailable')
                         )
                     }),
-                    h('section', { 'aria-labelledby': 'devices-recovery' },
-                        SectionHeading({ id: 'devices-recovery', get title() { return locale.t('recovery.title'); } }),
-                        RecoveryPanel({ get device() { return mine(); } })
-                    ),
                     h('section', { 'aria-labelledby': 'devices-live' },
                         SectionHeading({ id: 'devices-live', get title() { return locale.t('devices.live'); } }),
                         Show({

@@ -6,7 +6,8 @@ import AvatarGroup from '../../../shared/ui/avatar-group.ts';
 import Button from '../../../shared/ui/button.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
-import FilterBar from '../../../shared/ui/filter-bar.ts';
+import ChoiceCards from '../../../shared/ui/choice-cards.ts';
+import { gameIcon } from '../components/art.ts';
 import Pagination from '../../../shared/ui/pagination.ts';
 import Skeleton from '../../../shared/ui/skeleton.ts';
 import { GAMES, type GameId } from '../../../shared/data/games.ts';
@@ -92,8 +93,8 @@ export default function WatchPage()
             };
         });
         const choices = createMemo(() => [
-            { id: 'all', label: locale.t('watch.page.all') },
-            ...GAMES.map((game) => ({ id: game.id, label: locale.t(game.nameKey), icon: undefined }))
+            { id: 'all', label: locale.t('watch.page.all'), icon: 'games' as const },
+            ...GAMES.map((game) => ({ id: game.id, label: locale.t(game.nameKey), picture: gameIcon(game.id) }))
         ]);
         const narrowed = createMemo(() => picked() !== 'all');
         const pickedName = createMemo(() => choices().find((choice) => choice.id === picked())?.label ?? '');
@@ -120,7 +121,7 @@ export default function WatchPage()
                 // No heading of its own: the bar above already names the page.
                 h('div', { class: 'flex flex-col gap-4' },
                     h('div', { ref: (element: HTMLDivElement) => filters = element },
-                        FilterBar({
+                        ChoiceCards({
                             get items() { return choices(); },
                             get value() { return picked(); },
                             get label() { return locale.t('watch.page.filter'); },

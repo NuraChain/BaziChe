@@ -94,7 +94,6 @@ export const me = {
     'settings.account.delete': 'Delete account',
     'settings.account.disconnect': 'Disconnect',
     'settings.account.disconnectAsk': 'Disconnect from this device?',
-    'settings.account.disconnectAskLead': 'You will be signed out here. Your account stays as it is, and you can connect again whenever you like.',
 
     'settings.safety.blocked': 'Blocked',
     'settings.safety.blockedLead': 'Blocked people can’t message you, invite you, join a table you’re at, or find you in search. There is no limit.',

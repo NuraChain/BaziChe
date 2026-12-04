@@ -97,7 +97,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.account.delete': 'Excluir conta',
     'settings.account.disconnect': 'Desconectar',
     'settings.account.disconnectAsk': 'Desconectar deste dispositivo?',
-    'settings.account.disconnectAskLead': 'Você sairá da conta aqui. Sua conta continua como está e você pode se conectar de novo quando quiser.',
 
     'settings.safety.blocked': 'Bloqueados',
     'settings.safety.blockedLead': 'Pessoas bloqueadas não podem te mandar mensagem, te convidar, entrar numa mesa em que você está nem te achar na busca. Não tem limite.',

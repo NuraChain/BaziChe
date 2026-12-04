@@ -97,7 +97,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.account.delete': '删除账户',
     'settings.account.disconnect': '断开连接',
     'settings.account.disconnectAsk': '要从此设备断开连接吗？',
-    'settings.account.disconnectAskLead': '你将在此处退出登录。你的账户保持不变，随时可以重新连接。',
 
     'settings.safety.blocked': '已屏蔽',
     'settings.safety.blockedLead': '被屏蔽的人不能给你发消息、邀请你、加入你所在的牌桌，也不能在搜索中找到你。数量不限。',

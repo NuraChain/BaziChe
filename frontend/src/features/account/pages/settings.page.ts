@@ -145,7 +145,6 @@ export default function SettingsPage()
                 ConfirmSheet,
                 {
                     title: locale.t('settings.account.disconnectAsk'),
-                    lead: locale.t('settings.account.disconnectAskLead'),
                     confirm: locale.t('settings.account.disconnect'),
                     destructive: true
                 },

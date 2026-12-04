@@ -97,7 +97,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.account.delete': 'حذف الحساب',
     'settings.account.disconnect': 'قطع الاتصال',
     'settings.account.disconnectAsk': 'قطع الاتصال من هذا الجهاز؟',
-    'settings.account.disconnectAskLead': 'سيتم تسجيل خروجك هنا. يبقى حسابك كما هو، ويمكنك الاتصال مجددًا متى شئت.',
 
     'settings.safety.blocked': 'المحظورون',
     'settings.safety.blockedLead': 'المحظورون لا يستطيعون مراسلتك ولا دعوتك ولا الجلوس إلى طاولة أنت عليها ولا إيجادك في البحث. لا حدّ لعددهم.',

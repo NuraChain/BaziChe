@@ -216,6 +216,17 @@ Before writing a new piece, look in `shared/ui/` for one that does it: reach for
 
 A component belongs in `ui/` when it is used, or plainly could be used, by two or more features, and it
 knows nothing about any one of them: it takes text and callbacks as props and reads no feature store.
+
+**Anything drawn in two places or more is one piece, never two copies.** That holds inside one feature
+as well: two pages that show the same card, row or list use one component, so a change made to it (a
+close button, a new state) reaches both. The look goes in `shared/ui/` (`person-card.ts` is the card
+for people to meet); what fills it from the stores stays in the feature as a thin component that
+composes it (`user-card.component.ts`), and a list both pages show is one feature component with a
+prop for how it is laid out (`suggestions.component.ts`, a row on Chats and a grid on Discover).
+Behaviour two places share, such as how an item leaves a list, goes in `shared/lib/` (`leave.ts`).
+Before writing a card, a row or a list, look for the one already drawn somewhere else and reuse it;
+when you find a second copy, merge the two before changing either.
+
 When you find one under a feature folder:
 
 1. `git mv` it into `shared/ui/`, keeping its file name.

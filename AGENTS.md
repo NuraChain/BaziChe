@@ -94,7 +94,8 @@ the user sees, load `frontend-ui`, and for which piece, colour, button, spacing,
 - Moving a file is `git mv` and fixed imports, never a rename or a logic change in the same commit.
 - Style with Tailwind classes in the component. No new `.css` file and no new rule in `shared/styles/app.css`;
   a theme token goes in `shared/styles/tokens.css`, a shared utility in `shared/styles/base.css`.
-- A component more than one feature can use lives in `frontend/src/shared/ui/`.
+- A component more than one feature can use lives in `frontend/src/shared/ui/`. Anything drawn in two
+  places or more, in one feature or across features, is one piece reused, never two copies.
 - Only `shared/ui` builds HTML (its elements come from `shared/ui/tags.ts`, which nothing else imports). A
   feature's components and pages compose `shared/ui`'s pieces, with no element, `h()` or class of their own;
   the files that have moved are listed in `frontend/tests/ui-layer.spec.ts`, starting with the onboarding page.

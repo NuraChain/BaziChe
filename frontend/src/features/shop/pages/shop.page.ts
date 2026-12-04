@@ -11,7 +11,8 @@ import FilterBar from '../../../shared/ui/filter-bar.ts';
 import SectionHeading from '../../../shared/ui/section-heading.ts';
 import Skeleton from '../../../shared/ui/skeleton.ts';
 import { NURA_PURCHASE_URL } from '../../wallet/data/chain.ts';
-import { GAMES } from '../../../shared/data/games.ts';
+import { GAMES, type GameId } from '../../../shared/data/games.ts';
+import { gameIcon } from '../../games/components/art.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { openLook } from '../lib/look-sheet.ts';
 import { nuraOf } from '../../wallet/lib/nura.ts';
@@ -67,7 +68,9 @@ export default function ShopPage()
         const unreachedLead = createMemo(() => shop.unreached() ? locale.t('shop.unreached') : undefined);
         const filters = createMemo(() => SHOP_FILTERS.map((id) => ({
             id,
-            label: id === 'all' ? locale.t('shop.for.all') : id === 'profile' ? locale.t('shop.for.profile') : locale.t(GAMES.find((game) => game.id === id)?.nameKey ?? 'shop.for.all')
+            label: id === 'all' ? locale.t('shop.for.all') : id === 'profile' ? locale.t('shop.for.profile') : locale.t(GAMES.find((game) => game.id === id)?.nameKey ?? 'shop.for.all'),
+            icon: id === 'all' ? 'bag' as const : id === 'profile' ? 'me' as const : undefined,
+            image: id === 'all' || id === 'profile' ? undefined : gameIcon(id as GameId)
         })));
         const see = async (item: string) =>
         {
@@ -205,6 +208,7 @@ export default function ShopPage()
                             get items() { return filters(); },
                             get value() { return filter(); },
                             get label() { return locale.t('shop.title'); },
+                            look: 'card',
                             onChange: (id) => address.write({ for: id === 'all' ? '' : id })
                         }),
                         Show({

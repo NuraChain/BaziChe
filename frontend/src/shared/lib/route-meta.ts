@@ -11,8 +11,6 @@ export interface RouteMeta
     parent?: string;
     immersive?: boolean;
     messenger?: boolean;
-    /** The page puts its own Close beside its heading: a phone draws no bar over it, and a wider screen's bar has no Close of its own. */
-    ownClose?: boolean;
 }
 
 export function routeMeta(match: RouteMatch | null): RouteMeta

@@ -83,7 +83,7 @@ export function targetOf(item: Notification): string | null
     }
     if (item.kind === 'gift')
     {
-        return '/app/shop/collection';
+        return '/app/me?tab=collection';
     }
     if (item.ref.tableId !== undefined)
     {

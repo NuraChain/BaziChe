@@ -37,7 +37,6 @@ export default function TopBar()
         const destination = createMemo(() => RAIL.some((item) => item.to === match()?.pathname));
         const parent = createMemo(() => meta().immersive === true || (!phone() && destination()) ? undefined : parentOf(match()));
         const titled = createMemo(() => phone() && parent() !== undefined);
-        const ownClose = createMemo(() => meta().ownClose === true);
         const goBack = () => leave({ back, replace }, shell.depth(), parent());
         const unread = createMemo(() => notifications.unread());
         const collapsible = createMemo(() => device.posture() === 'sidebar');
@@ -85,7 +84,7 @@ export default function TopBar()
         // It is not pinned: it lies over the top of the page and slides up as far as the page has
         // scrolled (`--page-y`, which the page sets), so it leaves with the page's first lines. A page
         // whose own scroller is inside it (a chat) never scrolls, so there the bar stays put.
-        return Show({ get when() { return parent() !== undefined && !(phone() && ownClose()); }, children: () => h('header',
+        return Show({ get when() { return parent() !== undefined; }, children: () => h('header',
             {
                 class: 'app-chrome z-topbar safe-t absolute inset-x-0 top-0 bg-void/85 backdrop-blur-md [translate:0_calc(-1*min(var(--page-y,0px),100%))]'
             },
@@ -160,7 +159,7 @@ export default function TopBar()
                 }),
                 // The way back is a close button at the far end, where a sheet keeps its own.
                 Show({
-                    get when() { return parent() !== undefined && !ownClose(); },
+                    get when() { return parent() !== undefined; },
                     children: () => IconButton({
                         icon: 'close',
                         get label() { return locale.t('common.close'); },

@@ -35,6 +35,8 @@ export interface Settings
     voiceThreshold: number;
     voiceRelease: number;
     voiceQuality: VoiceQuality;
+    /** Set once a device's quality has been moved up to the best, so that move is made only once. */
+    voiceQualityBest: boolean;
 
     /** How fast a voice message plays: 1, 1.5 or 2, the speed its chip was last left at. */
     voiceRate: number;
@@ -93,7 +95,8 @@ export function defaultSettings(): Settings
         voiceAuto: true,
         voiceThreshold: -50,
         voiceRelease: 200,
-        voiceQuality: 'high',
+        voiceQuality: 'best',
+        voiceQualityBest: true,
         voiceRate: 1,
         hintMoves: true,
         hintOutcome: true,
@@ -117,7 +120,16 @@ function initial(): Settings
         return defaultSettings();
     }
     const stored = recallJson(STORAGE_KEY, isSettings);
-    return stored === null ? defaultSettings() : { ...defaultSettings(), ...stored };
+    if (stored === null)
+    {
+        return defaultSettings();
+    }
+    const merged = { ...defaultSettings(), ...stored };
+    // Voice used to start on high; the best is the default now, for every device that never left
+    // high. Once only, so somebody who picks high again keeps it.
+    return stored.voiceQualityBest === true
+        ? merged
+        : { ...merged, voiceQuality: merged.voiceQuality === 'high' ? 'best' : merged.voiceQuality, voiceQualityBest: true };
 }
 
 export interface SettingsApi

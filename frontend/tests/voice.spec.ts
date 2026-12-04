@@ -1118,12 +1118,12 @@ describe('a call the server carries', () =>
     {
         await useVoice().join(TABLE);
 
-        expect(calls[0].qualities.at(-1)).toBe(64_000);
+        expect(calls[0].qualities.at(-1)).toBe(96_000);
 
-        useSettings().update({ voiceQuality: 'best' });
+        useSettings().update({ voiceQuality: 'high' });
         useVoice().tune();
 
-        expect(calls[0].qualities.at(-1)).toBe(96_000);
+        expect(calls[0].qualities.at(-1)).toBe(64_000);
 
         useSettings().update({ voiceQuality: 'standard' });
         useVoice().tune();

@@ -63,7 +63,6 @@ export const play = {
     'clock.rapid': 'Rapid',
     'clock.classical': 'Classical',
     'openHere.title': 'Open a table here',
-    'openHere.lead': 'Only the people in this conversation can see it or sit down. It stays out of the open list, so quick play cannot drop a stranger into it.',
     'openHere.game': 'Which game',
     'openHere.open': 'Open the table',
     'create.privacy': 'Who can join',

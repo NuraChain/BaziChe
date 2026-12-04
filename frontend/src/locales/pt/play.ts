@@ -66,7 +66,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'clock.rapid': 'Rápida',
     'clock.classical': 'Clássica',
     'openHere.title': 'Abrir uma mesa aqui',
-    'openHere.lead': 'Só as pessoas desta conversa podem ver ou se sentar. Ela fica fora da lista aberta, então a partida rápida não coloca um desconhecido nela.',
     'openHere.game': 'Qual jogo',
     'openHere.open': 'Abrir a mesa',
     'create.privacy': 'Quem pode entrar',

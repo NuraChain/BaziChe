@@ -66,7 +66,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'clock.rapid': 'रैपिड',
     'clock.classical': 'क्लासिकल',
     'openHere.title': 'यहीं एक टेबल खोलो',
-    'openHere.lead': 'इसे सिर्फ़ इस बातचीत के लोग देख सकते हैं या इस पर बैठ सकते हैं। यह खुली सूची में नहीं आती, इसलिए क्विक प्ले किसी अजनबी को इसमें नहीं बिठा सकता।',
     'openHere.game': 'कौन-सा गेम',
     'openHere.open': 'टेबल खोलो',
     'create.privacy': 'कौन जुड़ सकता है',

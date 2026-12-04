@@ -63,7 +63,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'clock.rapid': 'سریع',
     'clock.classical': 'کلاسیک',
     'openHere.title': 'یه میز همین‌جا باز کن',
-    'openHere.lead': 'فقط کسایی که توی این چت هستن می‌بیننش و می‌تونن بشینن. توی فهرست میزهای باز نمیاد، پس بازی سریع هیچ غریبه‌ای رو سرش نمی‌شونه.',
     'openHere.game': 'کدوم بازی؟',
     'openHere.open': 'باز کردن میز',
     'create.privacy': 'کی می‌تونه بشینه؟',

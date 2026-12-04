@@ -66,7 +66,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'clock.rapid': '快棋',
     'clock.classical': '慢棋',
     'openHere.title': '在这里开桌',
-    'openHere.lead': '只有这个对话里的人能看到它、坐下来。它不会出现在公开列表里，所以快速匹配不会把陌生人塞进来。',
     'openHere.game': '哪个游戏',
     'openHere.open': '开桌',
     'create.privacy': '谁可以加入',

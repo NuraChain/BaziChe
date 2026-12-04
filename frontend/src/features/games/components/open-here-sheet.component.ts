@@ -127,7 +127,6 @@ export default function OpenHereSheet(props: OverlayProps & { conversationId: st
         return h('div', { class: 'flex flex-col gap-5 p-5' },
             SheetHeader({
                 get title() { return locale.t('openHere.title'); },
-                get lead() { return locale.t('openHere.lead'); },
                 onClose: () => props.close(false)
             }),
             h('fieldset', { class: 'flex flex-col gap-2' },

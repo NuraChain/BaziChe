@@ -66,7 +66,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'clock.rapid': 'Рапид',
     'clock.classical': 'Классика',
     'openHere.title': 'Открыть стол здесь',
-    'openHere.lead': 'Видеть его и садиться за него могут только участники этой переписки. Его нет в открытом списке, так что быстрая игра не подсадит сюда незнакомца.',
     'openHere.game': 'Какая игра',
     'openHere.open': 'Открыть стол',
     'create.privacy': 'Кто может сесть',

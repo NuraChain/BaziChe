@@ -2,7 +2,7 @@ import { useHead, createMemo, h, componentScope } from 'azerothjs';
 
 import Page from '../../../shared/ui/page.ts';
 import PageHeader from '../../../shared/ui/page-header.ts';
-import Button from '../../../shared/ui/button.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
 import GameGrid from '../components/game-grid.component.ts';
 import { useCatalogue } from '../stores/catalogue.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
@@ -29,9 +29,28 @@ export default function GamesPage()
                 PageHeader({
                     get title() { return locale.t('app.nav.games'); },
                     get lead() { return lead() === '' ? undefined : lead(); },
-                    get actions()
-                    {
-                        return h('p', { class: 'flex flex-wrap items-center gap-x-3 gap-y-1 text-ui-sm text-muted' },
+                    // Watching live games and the leaderboard, as icons on the title's line.
+                    actions: h('div', { class: 'flex items-center gap-2' },
+                        IconButton({
+                            icon: 'watch',
+                            get label() { return locale.t('watch.page.link'); },
+                            variant: 'ghost',
+                            size: 'lg',
+                            tip: true,
+                            to: '/app/watch'
+                        }),
+                        IconButton({
+                            icon: 'trophy',
+                            get label() { return locale.t('app.nav.leaderboard'); },
+                            variant: 'ghost',
+                            size: 'lg',
+                            tip: true,
+                            to: '/app/leaderboard'
+                        })
+                    ),
+                    inline: true
+                }),
+                h('p', { class: '-mt-2 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-ui-sm text-muted' },
                             h('span',
                                 {
                                     'data-counts': true,
@@ -56,24 +75,8 @@ export default function GamesPage()
                                     ' ',
                                     () => locale.plural('games.live.tablesLabel', totals().tablesOpen)
                                 )
-                            ),
-                            Button({
-                                variant: 'outline',
-                                size: 'sm',
-                                leading: 'watch',
-                                to: '/app/watch',
-                                children: () => locale.t('watch.page.link')
-                            }),
-                            Button({
-                                variant: 'outline',
-                                size: 'sm',
-                                leading: 'trophy',
-                                to: '/app/leaderboard',
-                                children: () => locale.t('app.nav.leaderboard')
-                            })
-                        );
-                    }
-                }),
+                            )
+                ),
                 GameGrid({
                     get games() { return catalogue.games; },
                     detailed: true,

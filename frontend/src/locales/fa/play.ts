@@ -241,7 +241,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'watch.live': 'بازی‌های در جریان',
     'watch.join': 'تماشا',
     'watch.page.title': 'تماشای بازی‌های زنده',
-    'watch.page.lead': 'بازی‌هایی که همین الان دارن انجام می‌شن، سر میزهایی که همه می‌تونن تماشاشون کنن.',
     'watch.page.all': 'همه‌ی بازی‌ها',
     'watch.page.filter': 'کدوم بازی؟',
     'watch.page.empty': 'الان کسی سر یه میز باز بازی نمی‌کنه.',

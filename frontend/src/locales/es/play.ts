@@ -253,7 +253,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'watch.live': 'Partidas en curso',
     'watch.join': 'Mirar',
     'watch.page.title': 'Mira partidas en vivo',
-    'watch.page.lead': 'Partidas que se están jugando ahora mismo, en mesas que cualquiera puede mirar.',
     'watch.page.all': 'Todos los juegos',
     'watch.page.filter': 'Qué juego',
     'watch.page.empty': 'Nadie está jugando en una mesa abierta ahora mismo.',

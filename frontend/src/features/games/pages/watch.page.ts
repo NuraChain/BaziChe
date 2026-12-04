@@ -1,7 +1,6 @@
 import { createResource, untrack, useHead, useNavigate, useQuery, createMemo, createEffect, createSignal, onMount, h, Show, For, componentScope } from 'azerothjs';
 
 import Page from '../../../shared/ui/page.ts';
-import PageHeader from '../../../shared/ui/page-header.ts';
 import GameIcon from '../components/game-icon.component.ts';
 import AvatarGroup from '../../../shared/ui/avatar-group.ts';
 import Button from '../../../shared/ui/button.ts';
@@ -118,10 +117,7 @@ export default function WatchPage()
         return Page({
             get label() { return locale.t('watch.page.title'); },
             children: () => [
-                PageHeader({
-                    get title() { return locale.t('watch.page.title'); },
-                    get lead() { return locale.t('watch.page.lead'); }
-                }),
+                // No heading of its own: the bar above already names the page.
                 h('div', { class: 'flex flex-col gap-4' },
                     h('div', { ref: (element: HTMLDivElement) => filters = element },
                         FilterBar({

@@ -250,7 +250,6 @@ export const play = {
     'watch.live': 'Games in progress',
     'watch.join': 'Watch',
     'watch.page.title': 'Watch live games',
-    'watch.page.lead': 'Games being played right now, at tables anyone may watch.',
     'watch.page.all': 'All games',
     'watch.page.filter': 'Which game',
     'watch.page.empty': 'Nobody is playing at an open table right now.',

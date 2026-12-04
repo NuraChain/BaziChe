@@ -253,7 +253,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'watch.live': 'Süren oyunlar',
     'watch.join': 'İzle',
     'watch.page.title': 'Canlı oyunları izle',
-    'watch.page.lead': 'Şu an oynanan, herkesin izleyebildiği masalardaki oyunlar.',
     'watch.page.all': 'Tüm oyunlar',
     'watch.page.filter': 'Hangi oyun',
     'watch.page.empty': 'Şu an açık bir masada oynayan kimse yok.',

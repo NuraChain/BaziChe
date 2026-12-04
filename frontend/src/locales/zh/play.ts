@@ -253,7 +253,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'watch.live': '进行中的对局',
     'watch.join': '观战',
     'watch.page.title': '观看实时对局',
-    'watch.page.lead': '正在进行、任何人都能观看的对局。',
     'watch.page.all': '全部游戏',
     'watch.page.filter': '哪个游戏',
     'watch.page.empty': '现在没有人在公开桌子上对局。',

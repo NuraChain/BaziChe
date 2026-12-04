@@ -2,7 +2,12 @@
 {
     --font-display: 'Inter Variable', 'Segoe UI', system-ui, ui-sans-serif, sans-serif;
     --font-ui: 'Inter Variable', 'Segoe UI', system-ui, ui-sans-serif, sans-serif;
-    --font-persian: 'Vazirmatn Variable', Vazirmatn, 'Segoe UI', Tahoma, ui-sans-serif, sans-serif;
+    /*
+     * Inter first, for the Latin inside Persian and Arabic text (names, stores, addresses): Vazirmatn's
+     * own Latin rides on metrics made for the Arabic script's deep descenders, and sits 2.5px high in a
+     * line. Inter has no Arabic letters, so every Persian and Arabic letter still comes from Vazirmatn.
+     */
+    --font-persian: 'Inter Variable', 'Vazirmatn Variable', Vazirmatn, 'Segoe UI', Tahoma, ui-sans-serif, sans-serif;
 
     --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-ui: cubic-bezier(0.22, 0.61, 0.36, 1);

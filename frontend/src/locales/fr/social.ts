@@ -112,7 +112,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'search.results': { one: '{count} résultat', many: '{count} résultats', other: '{count} résultats' },
     'search.in': 'dans {where}',
 
-    'chats.lead': 'Chaque table a sa discussion.',
     'chats.pick': 'Choisis une conversation',
     'chats.pickLead': 'Choisis quelqu’un à gauche, ou lance une partie depuis n’importe quelle discussion.',
     'chat.day.today': 'Aujourd’hui',

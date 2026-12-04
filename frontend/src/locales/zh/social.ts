@@ -112,7 +112,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'search.results': { other: '{count} 个结果' },
     'search.in': '在 {where} 中',
 
-    'chats.lead': '每张牌桌都能聊。',
     'chats.pick': '选择一个对话',
     'chats.pickLead': '在左侧选择一个人，或者从任何对话中开一局。',
     'chat.day.today': '今天',

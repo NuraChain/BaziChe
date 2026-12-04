@@ -1,7 +1,6 @@
 import { useHead, createMemo, Show, h, componentScope } from 'azerothjs';
 
 import Page from '../../../shared/ui/page.ts';
-import PageHeader from '../../../shared/ui/page-header.ts';
 import ChatList from '../components/chat-list.component.ts';
 import ChatPane from '../components/chat-pane.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
@@ -32,13 +31,7 @@ export default function ChatsPage()
                     void chat.refresh();
                     presence.refresh();
                 },
-                children: () => [
-                    PageHeader({
-                        get title() { return locale.t('app.nav.chats'); },
-                        get lead() { return locale.t('chats.lead'); }
-                    }),
-                    ChatList()
-                ]
+                children: () => ChatList({ get title() { return locale.t('app.nav.chats'); } })
             }),
             children: () => Page({
                 get padded() { return false; },

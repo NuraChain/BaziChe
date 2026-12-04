@@ -12,7 +12,9 @@ import ConversationMenu from './conversation-menu.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
 import LoadMore from '../../../shared/ui/load-more.ts';
+import PageHeader from '../../../shared/ui/page-header.ts';
 import SearchInput from '../../../shared/ui/search-input.ts';
+import SearchToggle from '../../../shared/ui/search-toggle.ts';
 import Skeleton from '../../../shared/ui/skeleton.ts';
 import Tabs from '../../../shared/ui/tabs.ts';
 import { flip, motion, type MotionKit } from '../../../shared/lib/motion.ts';
@@ -32,7 +34,11 @@ const kept = { tab: 'all', scroll: 0 };
 
 const MINUTE_MS = 60_000;
 
-export default function ChatList(props: { active?: string; pane?: boolean; folded?: boolean; class?: string } = {})
+/**
+ * `title` is for the Chats page: the list then carries the page's heading, with its search as an icon
+ * across from it that opens into a field, instead of a field always open over the tabs.
+ */
+export default function ChatList(props: { active?: string; pane?: boolean; folded?: boolean; title?: string; class?: string } = {})
 {
     return componentScope(() =>
     {
@@ -169,12 +175,25 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                 get when() { return searching(); },
                 children: () => h('div',
                     { ref: (element: HTMLDivElement) => head = element, class: () => pane() ? 'shrink-0 px-3' : '' },
-                    SearchInput({
-                        get value() { return query(); },
-                        onInput: (value) => setQuery.set(value),
-                        get placeholder() { return locale.t('chats.search'); },
-                        get label() { return locale.t('chats.search'); },
-                        class: 'mb-3'
+                    Show({
+                        get when() { return props.title !== undefined; },
+                        fallback: () => SearchInput({
+                            get value() { return query(); },
+                            onInput: (value) => setQuery.set(value),
+                            get placeholder() { return locale.t('chats.search'); },
+                            get label() { return locale.t('chats.search'); },
+                            class: 'mb-3'
+                        }),
+                        children: () => PageHeader({
+                            get title() { return props.title ?? ''; },
+                            actions: SearchToggle({
+                                get value() { return query(); },
+                                onInput: (value) => setQuery.set(value),
+                                get placeholder() { return locale.t('chats.search'); },
+                                get label() { return locale.t('chats.search'); }
+                            }),
+                            inline: true
+                        })
                     }),
                     Tabs({
                         get items() { return items(); },

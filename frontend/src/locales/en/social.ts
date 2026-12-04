@@ -109,7 +109,6 @@ export const social = {
     'search.results': { one: '{count} result', other: '{count} results' },
     'search.in': 'in {where}',
 
-    'chats.lead': 'Every table talks.',
     'chats.pick': 'Pick a conversation',
     'chats.pickLead': 'Choose somebody on the left, or start a game from any thread.',
     'chat.day.today': 'Today',

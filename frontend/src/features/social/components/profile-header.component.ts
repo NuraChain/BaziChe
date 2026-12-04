@@ -19,7 +19,11 @@ export interface ProfileStat
     label: string;
     value: number;
     to?: string;
+    /** Said when the card is pointed at, for a figure its label alone does not explain. */
+    hint?: string;
 }
+
+const DAY_MS = 86_400_000;
 
 export default function ProfileHeader(props: {
     person: Facade & { handle: string; ai?: boolean; nameplate?: string | undefined };
@@ -52,6 +56,20 @@ export default function ProfileHeader(props: {
         const through = createMemo(() => { const progressNow = progress(); return progressNow === null || progressNow.span <= 0
             ? 0
             : Math.min(100, Math.round((progressNow.into / progressNow.span) * 100)); });
+        // How long the person has been here, as one more card beside the others: a count of days reads at
+        // a glance where a month and year has to be worked out.
+        const cards = createMemo((): ProfileStat[] =>
+        {
+            const joined = Date.parse(props.joined ?? '');
+
+            return Number.isNaN(joined)
+                ? props.stats
+                : [...props.stats, {
+                    label: locale.t('profile.stat.days'),
+                    value: Math.max(0, Math.floor((Date.now() - joined) / DAY_MS)),
+                    hint: locale.t('profile.joined', { date: locale.date(new Date(joined), { dateStyle: 'long' }) })
+                }];
+        });
         const worn = createMemo(() => frameOf(props.person.deco));
         const framed = createMemo(() => worn() !== null);
         const themed = createMemo(() => coverOf(props.theme));
@@ -269,21 +287,6 @@ export default function ProfileHeader(props: {
                                 )
                             ),
                             Show({
-                                get when() { return (props.joined ?? '') !== ''; },
-                                children: () => h('p', { class: 'flex items-center gap-1.5 text-ui-xs text-muted' },
-                                    Icon({ name: 'calendar', get size() { return 13; }, class: 'shrink-0' }),
-                                    () => locale.t(
-                                        'profile.joined',
-                                        {
-                                            date: locale.date(
-                                                new Date(props.joined ?? 0),
-                                                { month: 'long', year: 'numeric' }
-                                            )
-                                        }
-                                    )
-                                )
-                            }),
-                            Show({
                                 get when() { return preview(); },
                                 fallback: () => h('h1', { id: 'profile-title', dir: 'auto', class: () => titleClass() },
                                     () => title()
@@ -372,13 +375,14 @@ export default function ProfileHeader(props: {
                                         )
                                     )
                                 }),
-                                h('dl', { class: 'grid min-w-0 auto-cols-fr grid-flow-col @xl/stats:flex-1' },
+                                h('dl', { class: 'grid min-w-0 grid-cols-2 gap-2 @xl/stats:flex-1' },
                                     For({
-                                        get each() { return props.stats; },
+                                        get each() { return cards(); },
                                         key: (stat) => stat.label,
                                         children: (stat) => h('div',
                                             {
-                                                class: 'group relative flex min-w-0 flex-col gap-0.5 border-line pe-3 [&:not(:first-child)]:border-s [&:not(:first-child)]:ps-3'
+                                                class: 'group relative flex min-w-0 flex-col gap-0.5 rounded-tile border border-line bg-sunk/60 px-3 py-2.5 transition-colors has-[a:hover]:border-line-strong',
+                                                title: () => stat().hint
                                             },
                                             h('dt',
                                                 {
@@ -395,7 +399,7 @@ export default function ProfileHeader(props: {
                                                     get when() { return stat().to !== undefined; },
                                                     children: () => Link({
                                                         get to() { return stat().to!; },
-                                                        class: 'absolute -inset-y-1 inset-x-0 rounded-tile',
+                                                        class: 'absolute inset-0 rounded-tile',
                                                         get 'aria-label'()
                                                         {
                                                             const statNow = stat();

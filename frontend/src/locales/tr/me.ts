@@ -18,6 +18,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.stat.games': 'Oyun',
     'profile.stat.wins': 'Galibiyet',
     'profile.stat.achievements': 'Başarım',
+    'profile.stat.days': 'Gün',
     'record.won': 'Kazanılan',
     'record.drawn': 'Berabere',
     'record.winRate': 'Kazanma oranı',

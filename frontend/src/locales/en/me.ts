@@ -15,6 +15,7 @@ export const me = {
     'profile.stat.games': 'Games',
     'profile.stat.wins': 'Wins',
     'profile.stat.achievements': 'Achievements',
+    'profile.stat.days': 'Days',
     'record.won': 'Won',
     'record.drawn': 'Drawn',
     'record.winRate': 'Win rate',

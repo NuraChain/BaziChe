@@ -160,7 +160,6 @@ export default function WalletFileExport()
                 })
             ),
             h('div', { class: 'flex flex-col gap-3' },
-                h('p', { class: 'label text-ui-sm text-text' }, () => locale.t('browserWallet.import')),
                 Show({
                     get when() { return importing(); },
                     fallback: () => Button({

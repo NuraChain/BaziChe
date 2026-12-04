@@ -3,10 +3,15 @@ import { createResource, Link, useNavigate, createSignal, createMemo, h, Show, F
 import { BODY_LIMIT, SUBJECT_LIMIT, SUPPORT_STATES, type SupportStatus } from '../../../../../backend/src/contract.ts';
 import { client } from '../../../shared/api/api.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
+import Badge from '../../../shared/ui/badge.ts';
 import Button from '../../../shared/ui/button.ts';
 import FilterBar from '../../../shared/ui/filter-bar.ts';
+import type { Tone } from '../../../shared/ui/variants.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
 import Input from '../../../shared/ui/input.ts';
+
+/** Waiting on the team reads gold, answered reads live, closed reads quiet. */
+const STATUS_TONE: Record<SupportStatus, Tone> = { open: 'gold', answered: 'live', closed: 'neutral' };
 
 export default function TicketList(props: { staff: boolean; base: string })
 {
@@ -145,32 +150,35 @@ export default function TicketList(props: { staff: boolean; base: string })
                         get when() { return found().tickets.length === 0; },
                         children: () => h('p', { class: 'text-muted' }, () => locale.t('support.empty'))
                     }),
-                    h('ul', { class: 'divide-y divide-line' },
+                    // Each request a card: its subject, where it stands, and when it last moved.
+                    h('ul', { class: 'flex flex-col gap-2.5' },
                         For({
                             get each() { return found().tickets; },
                             key: (row) => row.id,
                             children: (row) => h('li', {},
                                 Link({
                                     get to() { return props.base + '/' + row().id; },
-                                    class: 'flex min-h-14 flex-wrap items-center justify-between gap-2 py-3 hover:text-accent',
+                                    class: 'flex flex-col gap-2 rounded-tile border border-line bg-field p-4 transition-colors duration-150 hover:border-line-strong',
                                     children: () => [
-                                        h('span', { class: 'min-w-0 flex-1' },
-                                            h('strong', { class: 'block break-words', dir: 'auto' },
+                                        h('span', { class: 'flex items-start justify-between gap-3' },
+                                            h('strong', { class: 'min-w-0 flex-1 break-words text-ui-md text-text', dir: 'auto' },
                                                 () => row().subject
                                             ),
-                                            Show({
-                                                get when() { return props.staff; },
-                                                children: () => h('bdi', { class: 'text-ui-sm text-muted' },
-                                                    '@',
-                                                    () => row().owner
-                                                )
+                                            Badge({
+                                                get text() { return locale.t(`support.${ row().status }`); },
+                                                get tone() { return STATUS_TONE[row().status]; },
+                                                dot: true
                                             })
                                         ),
-                                        h('span', { class: 'text-ui-sm text-muted' },
-                                            () => locale.t(`support.${ row().status }`)
-                                        ),
-                                        h('time', { class: 'text-ui-xs text-muted', datetime: () => row().updatedAt },
-                                            () => locale.date(new Date(row().updatedAt))
+                                        h('span', { class: 'flex items-center justify-between gap-3 text-ui-xs text-muted' },
+                                            Show({
+                                                get when() { return props.staff; },
+                                                fallback: () => h('span', {}),
+                                                children: () => h('bdi', {}, '@', () => row().owner)
+                                            }),
+                                            h('time', { datetime: () => row().updatedAt },
+                                                () => locale.date(new Date(row().updatedAt))
+                                            )
                                         )
                                     ]
                                 })

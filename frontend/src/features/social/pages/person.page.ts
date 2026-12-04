@@ -157,8 +157,8 @@ export default function PersonPage()
                         icon: 'people',
                         heading: true,
                         get title() { return locale.t('person.notFound'); },
-                        get action() { return locale.t('app.nav.friends'); },
-                        to: '/app/friends',
+                        get action() { return locale.t('chats.tab.contacts'); },
+                        to: '/app/chats?tab=contacts',
                         class: 'py-12'
                     })
                 }),

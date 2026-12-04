@@ -18,13 +18,12 @@ export function lit(item: NavItem, tab: Tab | undefined)
 
 const HOME: NavItem = { tab: 'home', lights: [], to: '/app', icon: 'home', labelKey: 'app.nav.home' };
 const GAMES: NavItem = { tab: 'games', lights: [], to: '/app/games', icon: 'games', labelKey: 'app.nav.games' };
-const FRIENDS: NavItem = { tab: 'friends', lights: [], to: '/app/friends', icon: 'people', labelKey: 'app.nav.friends' };
-const CHATS: NavItem = { tab: 'chats', lights: [], to: '/app/chats', icon: 'chats', labelKey: 'app.nav.chats' };
+/** Chats holds the friends too (contacts, requests, people to add), and lights for a person's or a group's page. */
+const CHATS: NavItem = { tab: 'chats', lights: ['friends', 'discover'], to: '/app/chats', icon: 'chats', labelKey: 'app.nav.chats' };
 
 export const NAV: NavItem[] = [
     HOME,
     { ...GAMES, lights: ['watch', 'leaderboard', 'shop'] },
-    { ...FRIENDS, lights: ['discover'] },
     CHATS,
     { tab: 'me', lights: ['settings', 'support'], to: '/app/me', icon: 'me', labelKey: 'app.nav.profile' }
 ];
@@ -33,7 +32,6 @@ export const RAIL: NavItem[] = [
     HOME,
     GAMES,
     { tab: 'watch', lights: [], to: '/app/watch', icon: 'watch', labelKey: 'app.nav.watch' },
-    FRIENDS,
     CHATS,
     { tab: 'notifications', lights: [], to: '/app/notifications', icon: 'bell', labelKey: 'app.nav.notifications' },
     { tab: 'leaderboard', lights: [], to: '/app/leaderboard', icon: 'trophy', labelKey: 'app.nav.leaderboard' },

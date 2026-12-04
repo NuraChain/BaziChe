@@ -2,7 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { social as reference } from '../en/social.ts';
 
 export const social: Pick<Dictionary, keyof typeof reference> = {
-    'friends.lead': 'الناس الذين تلعب معهم فعلًا.',
     'friends.discover': 'ابحث عن أشخاص',
     'friends.add.title': 'أضف صديقًا',
     'friends.add.placeholder': '@اسم_المستخدم أو الاسم',
@@ -11,7 +10,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.found': 'أشخاص وُجدوا',
     'friends.tab.all': 'الكل',
     'friends.tab.online': 'المتصلون',
-    'friends.tab.requests': 'الطلبات',
     'friends.tab.suggestions': 'اقتراحات',
     'friends.empty.all': 'لا أصدقاء بعد. الجميع يبدأ من هنا.',
     'friends.empty.allLead': 'العب بضع طاولات — ومن تستمتع باللعب معهم سيظهرون في الاقتراحات.',
@@ -119,6 +117,8 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'chats.tab.all': 'الكل',
     'chats.tab.direct': 'خاصة',
     'chats.tab.groups': 'مجموعات',
+    'chats.tab.contacts': 'جهات الاتصال',
+    'chats.tab.requests': 'الطلبات',
     'chats.tab.games': 'طاولات',
     'chats.tab.channels': 'القنوات',
     'chats.tab.calls': 'المكالمات',
@@ -569,7 +569,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'expiry.locked': 'انتهت مدة هذه الرسالة.',
     'chat.notFound': 'لا توجد محادثة كهذه.',
 
-    'groups.title': 'المجموعات',
     'groups.members': 'الأعضاء',
     'groups.searchMembers': 'ابحث في الأعضاء',
     'groups.playTogether': 'العبوا معًا',
@@ -584,8 +583,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.joined': 'انضممت إلى {name}.',
     'groups.since': 'معًا منذ {date}',
     'groups.mine': 'مجموعاتك',
-    'groups.none': 'لا مجموعات بعد',
-    'groups.noneLead': 'المجموعة حفنة من الناس ولعبة دائمة. أنشئ واحدة، أو انضم إلى إحدى المجموعات أدناه.',
     'groups.discover': 'مجموعات للانضمام',
     'groups.discoverNone': 'لم تبقَ مجموعات عامة للانضمام. المجموعات الخاصة لا تظهر إلا بعد أن تكون فيها.',
     'groups.privacy': 'من يستطيع إيجادها',

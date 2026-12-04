@@ -75,7 +75,7 @@ export function targetOf(item: Notification): string | null
 {
     if (item.kind === 'friend-request')
     {
-        return '/app/friends?tab=requests';
+        return '/app/chats?tab=requests';
     }
     if (item.kind === 'table-removed')
     {

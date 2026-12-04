@@ -108,7 +108,7 @@ const leadOf = (row) =>
 {
     if (row.kind === 'friend-request')
     {
-        return '/app/friends?tab=requests';
+        return '/app/chats?tab=requests';
     }
 
     if (row.kind === 'table-removed')

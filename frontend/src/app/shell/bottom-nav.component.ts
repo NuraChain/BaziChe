@@ -51,7 +51,7 @@ export default function BottomNav()
             },
             h('ul',
                 {
-                    class: 'mx-auto grid h-[var(--nav-h)] w-full max-w-[28rem] grid-cols-5 pointer-events-auto rounded-full border border-line/70 bg-void/35 px-1.5 shadow-[var(--shadow-2)] backdrop-blur-xl backdrop-saturate-150'
+                    class: 'mx-auto grid h-[var(--nav-h)] w-full max-w-[28rem] grid-cols-4 pointer-events-auto rounded-full border border-line/70 bg-void/35 px-1.5 shadow-[var(--shadow-2)] backdrop-blur-xl backdrop-saturate-150'
                 },
                 For({
                     get each() { return NAV; },

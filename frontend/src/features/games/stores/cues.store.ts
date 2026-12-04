@@ -251,10 +251,10 @@ export const useCues = createStore((): CuesApi =>
                         kind: 'live',
                         icon: 'friend-add',
                         text,
-                        action: { label: locale.t('cue.requests'), run: () => go.current?.('/app/friends?tab=requests') },
+                        action: { label: locale.t('cue.requests'), run: () => go.current?.('/app/chats?tab=requests') },
                         dedupe: 'cue.request'
                     });
-                    system(text, REQUEST_TAG, '/app/friends?tab=requests', true);
+                    system(text, REQUEST_TAG, '/app/chats?tab=requests', true);
                     chime();
                 });
             }

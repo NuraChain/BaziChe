@@ -52,10 +52,10 @@ describe('a click on a notice', () =>
     it('brings forward the tab that already shows it, and sends that tab nowhere', async () =>
     {
         const other = tabAt('/app');
-        const there = tabAt('/app/friends?tab=requests');
+        const there = tabAt('/app/chats?tab=requests');
         const worker = fakeWorker(SOURCE, [other, there]);
 
-        await worker.click(clicked('/app/friends?tab=requests'));
+        await worker.click(clicked('/app/chats?tab=requests'));
 
         expect(there.focused).toBe(1);
         expect(there.posted).toEqual([]);

@@ -2,7 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { social as reference } from '../en/social.ts';
 
 export const social: Pick<Dictionary, keyof typeof reference> = {
-    'friends.lead': 'کسایی که واقعاً باهاشون بازی می‌کنی.',
     'friends.discover': 'پیدا کردن آدم‌ها',
     'friends.add.title': 'اضافه کردن دوست',
     'friends.add.placeholder': '@نام‌کاربری یا اسم',
@@ -11,7 +10,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.found': 'آدمایی که پیدا شدن',
     'friends.tab.all': 'همه',
     'friends.tab.online': 'آنلاین',
-    'friends.tab.requests': 'درخواست‌ها',
     'friends.tab.suggestions': 'پیشنهادها',
     'friends.empty.all': 'هنوز هیچ دوستی نداری. همه از همین‌جا شروع می‌کنن.',
     'friends.empty.allLead': 'چند تا میز بازی کن؛ آدمایی که ازشون خوشت بیاد توی «پیشنهادها» پیدا می‌شن.',
@@ -119,6 +117,8 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'chats.tab.all': 'همه',
     'chats.tab.direct': 'خصوصی',
     'chats.tab.groups': 'گروه‌ها',
+    'chats.tab.contacts': 'مخاطبین',
+    'chats.tab.requests': 'درخواست‌ها',
     'chats.tab.games': 'میزها',
     'chats.tab.channels': 'کانال‌ها',
     'chats.tab.calls': 'تماس‌ها',
@@ -569,7 +569,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'expiry.locked': 'وقت این پیام تموم شد.',
     'chat.notFound': 'همچین چتی نداریم.',
 
-    'groups.title': 'گروه‌ها',
     'groups.members': 'اعضا',
     'groups.searchMembers': 'جست‌وجو بین اعضا',
     'groups.playTogether': 'با هم بازی کنیم',
@@ -584,8 +583,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.joined': 'عضو {name} شدی.',
     'groups.since': 'از {date} با هم',
     'groups.mine': 'گروه‌هات',
-    'groups.none': 'هنوز هیچ گروهی نداری',
-    'groups.noneLead': 'گروه یعنی چند تا آدم و یه بازی همیشگی. یکی بساز، یا عضو یکی از اینای پایین شو.',
     'groups.discover': 'گروه‌هایی واسه عضو شدن',
     'groups.discoverNone': 'دیگه گروه عمومی‌ای واسه عضو شدن نمونده. گروه‌های خصوصی رو فقط وقتی می‌بینی که عضوشون باشی.',
     'groups.privacy': 'کی می‌تونه پیداش کنه',

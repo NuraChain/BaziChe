@@ -2,7 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { social as reference } from '../en/social.ts';
 
 export const social: Pick<Dictionary, keyof typeof reference> = {
-    'friends.lead': 'As pessoas com quem você joga de verdade.',
     'friends.discover': 'Encontrar pessoas',
     'friends.add.title': 'Adicionar um amigo',
     'friends.add.placeholder': '@usuário ou nome',
@@ -11,7 +10,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.found': 'Pessoas encontradas',
     'friends.tab.all': 'Todos',
     'friends.tab.online': 'Online',
-    'friends.tab.requests': 'Pedidos',
     'friends.tab.suggestions': 'Sugestões',
     'friends.empty.all': 'Nenhum amigo ainda. Todo mundo começa assim.',
     'friends.empty.allLead': 'Jogue algumas mesas — quem você curtir vai aparecer em Sugestões.',
@@ -119,6 +117,8 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'chats.tab.all': 'Todas',
     'chats.tab.direct': 'Diretas',
     'chats.tab.groups': 'Grupos',
+    'chats.tab.contacts': 'Contatos',
+    'chats.tab.requests': 'Pedidos',
     'chats.tab.games': 'Mesas',
     'chats.tab.channels': 'Canais',
     'chats.tab.calls': 'Chamadas',
@@ -569,7 +569,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'expiry.locked': 'Esta mensagem expirou.',
     'chat.notFound': 'Essa conversa não existe.',
 
-    'groups.title': 'Grupos',
     'groups.members': 'Membros',
     'groups.searchMembers': 'Buscar membros',
     'groups.playTogether': 'Jogar juntos',
@@ -584,8 +583,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.joined': 'Você entrou em {name}.',
     'groups.since': 'Juntos desde {date}',
     'groups.mine': 'Seus grupos',
-    'groups.none': 'Nenhum grupo ainda',
-    'groups.noneLead': 'Um grupo é uma turma e uma partida de sempre. Crie um, ou entre em um aqui embaixo.',
     'groups.discover': 'Grupos para entrar',
     'groups.discoverNone': 'Não sobrou grupo público para entrar. Os privados só aparecem quando você está neles.',
     'groups.privacy': 'Quem pode encontrar',

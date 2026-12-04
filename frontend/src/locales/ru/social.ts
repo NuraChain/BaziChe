@@ -2,7 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { social as reference } from '../en/social.ts';
 
 export const social: Pick<Dictionary, keyof typeof reference> = {
-    'friends.lead': 'Те, с кем ты правда играешь.',
     'friends.discover': 'Найти людей',
     'friends.add.title': 'Добавить друга',
     'friends.add.placeholder': '@ник или имя',
@@ -11,7 +10,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.found': 'Найденные люди',
     'friends.tab.all': 'Все',
     'friends.tab.online': 'В сети',
-    'friends.tab.requests': 'Заявки',
     'friends.tab.suggestions': 'Рекомендации',
     'friends.empty.all': 'Друзей пока нет. Все с этого начинают.',
     'friends.empty.allLead': 'Сыграй за несколькими столами — те, с кем было весело, появятся в рекомендациях.',
@@ -119,6 +117,8 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'chats.tab.all': 'Все',
     'chats.tab.direct': 'Личные',
     'chats.tab.groups': 'Группы',
+    'chats.tab.contacts': 'Контакты',
+    'chats.tab.requests': 'Заявки',
     'chats.tab.games': 'Столы',
     'chats.tab.channels': 'Каналы',
     'chats.tab.calls': 'Звонки',
@@ -569,7 +569,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'expiry.locked': 'Срок этого сообщения истёк.',
     'chat.notFound': 'Такой переписки нет.',
 
-    'groups.title': 'Группы',
     'groups.members': 'Участники',
     'groups.searchMembers': 'Поиск участников',
     'groups.playTogether': 'Сыграть вместе',
@@ -584,8 +583,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.joined': 'Ты теперь в группе «{name}».',
     'groups.since': 'Вместе с {date}',
     'groups.mine': 'Твои группы',
-    'groups.none': 'Групп пока нет',
-    'groups.noneLead': 'Группа — это небольшая компания и постоянная игра. Создай свою или вступи в одну из тех, что ниже.',
     'groups.discover': 'Группы, куда можно вступить',
     'groups.discoverNone': 'Открытых групп, куда можно вступить, больше нет. Закрытые видны только их участникам.',
     'groups.privacy': 'Кто может найти',

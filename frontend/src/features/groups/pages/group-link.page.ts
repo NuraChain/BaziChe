@@ -151,7 +151,7 @@ export default function GroupLinkPage()
                         get title() { return locale.t('groups.linkPageDead'); },
                         get lead() { return locale.t('groups.linkPageDeadLead'); },
                         get action() { return locale.t('groups.mine'); },
-                        to: '/app/friends?tab=groups',
+                        to: '/app/chats?tab=groups',
                         class: 'py-12'
                     })
                 }),

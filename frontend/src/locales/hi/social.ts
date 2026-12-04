@@ -2,7 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { social as reference } from '../en/social.ts';
 
 export const social: Pick<Dictionary, keyof typeof reference> = {
-    'friends.lead': 'वो लोग जिनके साथ तुम सच में खेलते हो।',
     'friends.discover': 'लोग ढूँढो',
     'friends.add.title': 'दोस्त जोड़ो',
     'friends.add.placeholder': '@हैंडल या नाम',
@@ -11,7 +10,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.found': 'मिले हुए लोग',
     'friends.tab.all': 'सभी',
     'friends.tab.online': 'ऑनलाइन',
-    'friends.tab.requests': 'रिक्वेस्ट',
     'friends.tab.suggestions': 'सुझाव',
     'friends.empty.all': 'अभी कोई दोस्त नहीं। सब यहीं से शुरू करते हैं।',
     'friends.empty.allLead': 'कुछ टेबल खेलो — जिनके साथ मज़ा आए, वो सुझावों में दिखेंगे।',
@@ -119,6 +117,8 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'chats.tab.all': 'सभी',
     'chats.tab.direct': 'डायरेक्ट',
     'chats.tab.groups': 'ग्रुप',
+    'chats.tab.contacts': 'संपर्क',
+    'chats.tab.requests': 'अनुरोध',
     'chats.tab.games': 'टेबल',
     'chats.tab.channels': 'चैनल',
     'chats.tab.calls': 'कॉल',
@@ -569,7 +569,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'expiry.locked': 'इस मैसेज का समय खत्म हो गया।',
     'chat.notFound': 'ऐसी कोई बातचीत नहीं है।',
 
-    'groups.title': 'ग्रुप',
     'groups.members': 'सदस्य',
     'groups.searchMembers': 'सदस्य सर्च करो',
     'groups.playTogether': 'साथ खेलो',
@@ -584,8 +583,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.joined': 'तुम {name} से जुड़ गए।',
     'groups.since': '{date} से साथ',
     'groups.mine': 'तुम्हारे ग्रुप',
-    'groups.none': 'अभी कोई ग्रुप नहीं',
-    'groups.noneLead': 'ग्रुप यानी कुछ लोग और एक पक्का गेम। एक बनाओ, या नीचे किसी से जुड़ो।',
     'groups.discover': 'जुड़ने के लिए ग्रुप',
     'groups.discoverNone': 'जुड़ने के लिए कोई पब्लिक ग्रुप नहीं बचा। प्राइवेट ग्रुप तभी दिखते हैं जब तुम उनमें हो।',
     'groups.privacy': 'कौन ढूँढ सकता है',

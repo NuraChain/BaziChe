@@ -295,7 +295,7 @@ export default function GroupPage()
 
             if (await attempt(groups.leave(one.id), { kind: 'info', text: locale.t('groups.left', { name: one.name }) }))
             {
-                navigate('/app/friends');
+                navigate('/app/chats?tab=groups');
             }
         };
 
@@ -332,8 +332,8 @@ export default function GroupPage()
                         icon: 'people',
                         heading: true,
                         get title() { return locale.t('groups.notFound'); },
-                        get action() { return locale.t('app.nav.friends'); },
-                        to: '/app/friends',
+                        get action() { return locale.t('chats.tab.groups'); },
+                        to: '/app/chats?tab=groups',
                         class: 'py-12'
                     })
                 }),

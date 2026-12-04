@@ -2,7 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { social as reference } from '../en/social.ts';
 
 export const social: Pick<Dictionary, keyof typeof reference> = {
-    'friends.lead': 'Les gens avec qui tu joues vraiment.',
     'friends.discover': 'Trouver des joueurs',
     'friends.add.title': 'Ajouter un ami',
     'friends.add.placeholder': '@pseudo ou nom',
@@ -11,7 +10,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.found': 'Personnes trouvées',
     'friends.tab.all': 'Tous',
     'friends.tab.online': 'En ligne',
-    'friends.tab.requests': 'Demandes',
     'friends.tab.suggestions': 'Suggestions',
     'friends.empty.all': 'Pas encore d’amis. Tout le monde commence ici.',
     'friends.empty.allLead': 'Joue quelques tables — les gens que tu apprécies apparaîtront dans Suggestions.',
@@ -119,6 +117,8 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'chats.tab.all': 'Toutes',
     'chats.tab.direct': 'Privées',
     'chats.tab.groups': 'Groupes',
+    'chats.tab.contacts': 'Contacts',
+    'chats.tab.requests': 'Demandes',
     'chats.tab.games': 'Tables',
     'chats.tab.channels': 'Chaînes',
     'chats.tab.calls': 'Appels',
@@ -569,7 +569,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'expiry.locked': 'Ce message a expiré.',
     'chat.notFound': 'Cette conversation n’existe pas.',
 
-    'groups.title': 'Groupes',
     'groups.members': 'Membres',
     'groups.searchMembers': 'Chercher des membres',
     'groups.playTogether': 'Jouer ensemble',
@@ -584,8 +583,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.joined': 'Tu as rejoint {name}.',
     'groups.since': 'Ensemble depuis le {date}',
     'groups.mine': 'Tes groupes',
-    'groups.none': 'Pas encore de groupe',
-    'groups.noneLead': 'Un groupe, c’est une poignée de personnes et une partie régulière. Crées-en un, ou rejoins-en un ci-dessous.',
     'groups.discover': 'Groupes à rejoindre',
     'groups.discoverNone': 'Plus de groupe public à rejoindre. Les groupes privés n’apparaissent qu’une fois que tu en fais partie.',
     'groups.privacy': 'Qui peut le trouver',

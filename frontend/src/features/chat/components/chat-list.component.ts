@@ -1,4 +1,4 @@
-import { createMemo, createSignal, onMount, createEffect, h, Show, Switch, For, Match, componentScope } from 'azerothjs';
+import { createMemo, createSignal, onMount, createEffect, h, Show, Switch, For, Match, componentScope, useNavigate, useQuery, untrack } from 'azerothjs';
 
 import type { GameId } from '../../../shared/data/games.ts';
 
@@ -9,6 +9,7 @@ import ChatActions from './chat-actions.component.ts';
 import ChatListItem from './chat-list-item.component.ts';
 import { gameNameOf, groupNameOf, titleOf } from './chat-title.ts';
 import ConversationMenu from './conversation-menu.component.ts';
+import Button from '../../../shared/ui/button.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
 import LoadMore from '../../../shared/ui/load-more.ts';
@@ -29,6 +30,16 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useChannels } from '../../channels/stores/channels.store.ts';
 import { useGroups } from '../../groups/stores/groups.store.ts';
+import Contacts from '../../social/components/contacts.component.ts';
+import FriendRequests from '../../social/components/friend-requests.component.ts';
+import SuggestionStrip from '../../social/components/suggestion-strip.component.ts';
+import GroupsToJoin from '../../groups/components/groups-to-join.component.ts';
+import { addFriend } from '../../social/lib/add-friend.ts';
+import { openGroupForm } from '../../groups/lib/group-form.ts';
+import { useSocial } from '../../social/stores/social.store.ts';
+
+/** The tabs a link can open the list on, as `/app/chats?tab=requests`. */
+const TABS = ['all', 'direct', 'groups', 'contacts', 'requests', 'games', 'channels', 'calls'];
 
 const kept = { tab: 'all', scroll: 0 };
 
@@ -50,12 +61,25 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
         const channels = useChannels();
         const people = usePeople();
         const device = useDevice();
+        const social = useSocial();
+        const address = useQuery();
+        const { navigate } = useNavigate();
 
         const gameName = (game: GameId) => locale.t(catalogue.byId(game).nameKey);
         const pane = createMemo(() => props.pane === true);
         const folded = createMemo(() => props.folded === true);
         const searching = createMemo(() => !folded());
-        const [tab, setTab] = createSignal(props.pane === true ? kept.tab : 'all');
+        const asked = () => TABS.find((one) => one === address().tab);
+        const [tab, setTab] = createSignal(untrack(asked) ?? (props.pane === true ? kept.tab : 'all'));
+        // A link that names a tab (a friend request's notice) opens it even when the list is already showing.
+        createEffect(() => {
+            const named = asked();
+
+            if (named !== undefined)
+            {
+                untrack(() => setTab.set(named));
+            }
+        });
         const [query, setQuery] = createSignal('');
         const [menu, setMenu] = createSignal(null as { id: string; at: MenuPoint } | null);
         /** What a row's time is measured against: a line of today says its time until midnight, then its weekday. */
@@ -161,6 +185,8 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
             { id: 'all', label: locale.t('chats.tab.all'), count: chat.totalUnread() },
             { id: 'direct', label: locale.t('chats.tab.direct') },
             { id: 'groups', label: locale.t('chats.tab.groups') },
+            { id: 'contacts', label: locale.t('chats.tab.contacts'), count: social.friends().length },
+            { id: 'requests', label: locale.t('chats.tab.requests'), count: social.incoming().length },
             { id: 'games', label: locale.t('chats.tab.games') },
             { id: 'channels', label: locale.t('chats.tab.channels'), count: channels.unread() },
             { id: 'calls', label: locale.t('chats.tab.calls') }
@@ -168,7 +194,27 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
         /** The Channels tab draws the channels instead of the rooms, and Calls the calls; a folded list keeps the rooms. */
         const channelled = createMemo(() => tab() === 'channels' && !folded());
         const called = createMemo(() => tab() === 'calls' && !folded());
-        const roomed = createMemo(() => !channelled() && !called());
+        const contacted = createMemo(() => tab() === 'contacts' && !folded());
+        const requested = createMemo(() => tab() === 'requests' && !folded());
+        const roomed = createMemo(() => !channelled() && !called() && !contacted() && !requested());
+        const grouping = createMemo(() => tab() === 'groups' && !folded());
+        /** Adding a friend and finding people, which the Friends page held before Chats took in its tabs. */
+        const reach = () => [
+            Button({
+                variant: 'primary',
+                size: 'sm',
+                leading: 'friend-add',
+                get onClick() { return addFriend; },
+                children: () => locale.t('person.add')
+            }),
+            Button({
+                variant: 'outline',
+                size: 'sm',
+                leading: 'discover',
+                to: '/app/discover',
+                children: () => locale.t('friends.discover')
+            })
+        ];
 
         return h('div', { class: () => [ 'flex min-h-0 flex-col', props.class ?? '' ].filter(Boolean).join(' ') },
             Show({
@@ -195,6 +241,8 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                             inline: true
                         })
                     }),
+                    h('div', { class: 'mb-4 grid grid-cols-2 gap-2' }, reach()),
+                    SuggestionStrip({ class: 'mb-4' }),
                     Tabs({
                         get items() { return items(); },
                         get value() { return tab(); },
@@ -211,6 +259,18 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                 )
             }),
             Show({
+                get when() { return contacted(); },
+                children: () => h('div', { class: () => pane() ? 'min-h-0 flex-1 overflow-y-auto' : '' },
+                    Contacts({ get pane() { return pane(); } })
+                )
+            }),
+            Show({
+                get when() { return requested(); },
+                children: () => h('div', { class: () => pane() ? 'min-h-0 flex-1 overflow-y-auto' : '' },
+                    FriendRequests({ get pane() { return pane(); } })
+                )
+            }),
+            Show({
                 get when() { return called(); },
                 children: () => h('div', { class: () => pane() ? 'min-h-0 flex-1 overflow-y-auto' : '' },
                     LazyCallHistory({ get pane() { return pane(); } })
@@ -221,6 +281,17 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                     ref: (element: HTMLDivElement) => scroller = pane() ? element : null,
                     class: () => [ pane() ? 'min-h-0 flex-1 overflow-y-auto px-2 pb-3' : '', roomed() ? '' : 'hidden' ].filter(Boolean).join(' ')
                 },
+                Show({
+                    get when() { return grouping(); },
+                    children: () => Button({
+                        variant: 'outline',
+                        size: 'sm',
+                        leading: 'add',
+                        class: 'mb-3',
+                        onClick: () => openGroupForm(navigate),
+                        children: () => locale.t('groups.create')
+                    })
+                }),
                 Switch({
                     fallback: () => [
                         h('ul',
@@ -321,8 +392,8 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                                 icon: 'chats',
                                 get title() { return locale.t('chats.empty'); },
                                 get lead() { return locale.t('chats.emptyLead'); },
-                                get action() { return locale.t('app.nav.friends'); },
-                                to: '/app/friends',
+                                get action() { return locale.t('friends.discover'); },
+                                to: '/app/discover',
                                 class: 'py-10'
                             })
                         }),
@@ -349,6 +420,10 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                             })
                         })
                     ]
+                }),
+                Show({
+                    get when() { return grouping(); },
+                    children: () => GroupsToJoin({ class: 'mt-6' })
                 })
             ),
             Show({

@@ -333,7 +333,7 @@ export default function HomePage()
                             id: 'home-friends',
                             get title() { return locale.t('home.friends.title'); },
                             get more() { return locale.t('common.seeAll'); },
-                            to: '/app/friends?tab=online'
+                            to: '/app/chats?tab=contacts'
                         }),
                         Show({
                             get when() { return waiting(); },

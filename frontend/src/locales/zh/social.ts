@@ -2,7 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { social as reference } from '../en/social.ts';
 
 export const social: Pick<Dictionary, keyof typeof reference> = {
-    'friends.lead': '真正和你一起玩的人。',
     'friends.discover': '寻找玩家',
     'friends.add.title': '添加好友',
     'friends.add.placeholder': '@用户名或名字',
@@ -11,7 +10,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.found': '找到的玩家',
     'friends.tab.all': '全部',
     'friends.tab.online': '在线',
-    'friends.tab.requests': '请求',
     'friends.tab.suggestions': '推荐',
     'friends.empty.all': '还没有好友。每个人都是从这里开始的。',
     'friends.empty.allLead': '多玩几桌，你喜欢的玩家会出现在推荐里。',
@@ -119,6 +117,8 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'chats.tab.all': '全部',
     'chats.tab.direct': '私聊',
     'chats.tab.groups': '群组',
+    'chats.tab.contacts': '联系人',
+    'chats.tab.requests': '请求',
     'chats.tab.games': '牌桌',
     'chats.tab.channels': '频道',
     'chats.tab.calls': '通话',
@@ -569,7 +569,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'expiry.locked': '这条消息已过期。',
     'chat.notFound': '没有这个对话。',
 
-    'groups.title': '群组',
     'groups.members': '成员',
     'groups.searchMembers': '搜索成员',
     'groups.playTogether': '一起玩',
@@ -584,8 +583,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.joined': '你加入了 {name}。',
     'groups.since': '自 {date} 起相聚',
     'groups.mine': '你的群组',
-    'groups.none': '还没有群组',
-    'groups.noneLead': '群组就是几个人加上一个固定的牌局。建一个，或者加入下面的群组。',
     'groups.discover': '可加入的群组',
     'groups.discoverNone': '没有更多可加入的公开群组了。私密群组只有加入后才会显示。',
     'groups.privacy': '谁能找到它',

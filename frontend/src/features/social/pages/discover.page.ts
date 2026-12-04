@@ -65,7 +65,7 @@ export default function DiscoverPage()
                         SectionHeading({
                             get title() { return locale.t('discover.people'); },
                             get more() { return locale.t('common.seeAll'); },
-                            to: '/app/friends?tab=suggestions'
+                            to: '/app/chats'
                         }),
                         Show({
                             get when() { return suggesting(); },
@@ -124,7 +124,7 @@ export default function DiscoverPage()
                         SectionHeading({
                             get title() { return locale.t('discover.rooms'); },
                             get more() { return locale.t('common.seeAll'); },
-                            to: '/app/friends?tab=groups'
+                            to: '/app/chats?tab=groups'
                         }),
                         Show({
                             get when() { return seeking(); },

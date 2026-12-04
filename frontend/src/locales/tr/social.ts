@@ -2,7 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { social as reference } from '../en/social.ts';
 
 export const social: Pick<Dictionary, keyof typeof reference> = {
-    'friends.lead': 'Gerçekten birlikte oynadığın insanlar.',
     'friends.discover': 'Kişi bul',
     'friends.add.title': 'Arkadaş ekle',
     'friends.add.placeholder': '@kullanıcıadı ya da isim',
@@ -11,7 +10,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'friends.add.found': 'Bulunan kişiler',
     'friends.tab.all': 'Tümü',
     'friends.tab.online': 'Çevrimiçi',
-    'friends.tab.requests': 'İstekler',
     'friends.tab.suggestions': 'Öneriler',
     'friends.empty.all': 'Henüz arkadaşın yok. Herkes buradan başlar.',
     'friends.empty.allLead': 'Birkaç masa oyna — keyif aldığın insanlar Öneriler’de görünür.',
@@ -119,6 +117,8 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'chats.tab.all': 'Tümü',
     'chats.tab.direct': 'Birebir',
     'chats.tab.groups': 'Gruplar',
+    'chats.tab.contacts': 'Kişiler',
+    'chats.tab.requests': 'İstekler',
     'chats.tab.games': 'Masalar',
     'chats.tab.channels': 'Kanallar',
     'chats.tab.calls': 'Aramalar',
@@ -569,7 +569,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'expiry.locked': 'Bu mesajın süresi doldu.',
     'chat.notFound': 'Böyle bir sohbet yok.',
 
-    'groups.title': 'Gruplar',
     'groups.members': 'Üyeler',
     'groups.searchMembers': 'Üyelerde ara',
     'groups.playTogether': 'Birlikte oyna',
@@ -584,8 +583,6 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'groups.joined': 'Gruba katıldın: {name}.',
     'groups.since': 'Birlikte: {date} tarihinden beri',
     'groups.mine': 'Grupların',
-    'groups.none': 'Henüz grup yok',
-    'groups.noneLead': 'Grup, bir avuç insan ve sabit bir oyundur. Bir tane kur ya da aşağıdan birine katıl.',
     'groups.discover': 'Katılınacak gruplar',
     'groups.discoverNone': 'Katılacak herkese açık grup kalmadı. Gizli gruplar yalnızca içindeysen görünür.',
     'groups.privacy': 'Kimler bulabilir',

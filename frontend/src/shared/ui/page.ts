@@ -74,9 +74,12 @@ export default function Page(props: { children?: Child; padded?: boolean; width?
          */
         let depth = 0;
 
+        /** How far down the page is, told to the shell around it so its top bar can scroll away in step. */
+        const publish = () => root?.parentElement?.style.setProperty('--page-y', `${ Math.max(0, root.scrollTop) }px`);
         const track = () =>
         {
             depth = root?.scrollTop ?? depth;
+            publish();
         };
         const parent = createMemo(() => parentOf(match()));
         const leaving = createMemo(() => parent() !== undefined || shell.depth() > 0);
@@ -104,6 +107,7 @@ export default function Page(props: { children?: Child; padded?: boolean; width?
             {
                 depth = restored ? scrollMemory.take(key) ?? 0 : 0;
                 root.scrollTop = depth;
+                publish();
                 root.addEventListener('scroll', track, { passive: true });
 
                 release = attachGestures(root, {
@@ -139,7 +143,8 @@ export default function Page(props: { children?: Child; padded?: boolean; width?
                 class: () => [
             'page absolute inset-0 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] [--page-pad:1rem] sm:[--page-pad:1.5rem] lg:[--page-pad:2rem] bg-void',
             slide() > 0 ? '[translate:calc(var(--slide,0px)*var(--lead,1))_0] [box-shadow:var(--shadow-3)] [transition:none] rtl:[--lead:-1]' : '',
-            props.padded === false ? '' : 'page-pad pb-8 pt-[var(--page-pad)]',
+            // `--bar-room` keeps the first lines clear of the shell's top bar, which lies over the page.
+            props.padded === false ? 'pt-[var(--bar-room,0px)]' : 'page-pad pb-8 pt-[calc(var(--page-pad)+var(--bar-room,0px))]',
             props.class ?? ''
         ].filter(Boolean).join(' '),
                 style: () =>

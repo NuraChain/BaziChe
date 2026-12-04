@@ -80,8 +80,14 @@ export default function TopBar()
 
         // The bar is drawn only where it has a way back: a top-level page (Home, Games, Me…) carries its
         // own heading, and the brand over it was only a second header.
+        //
+        // It is not pinned: it lies over the top of the page and slides up as far as the page has
+        // scrolled (`--page-y`, which the page sets), so it leaves with the page's first lines. A page
+        // whose own scroller is inside it (a chat) never scrolls, so there the bar stays put.
         return Show({ get when() { return parent() !== undefined; }, children: () => h('header',
-            { class: 'app-chrome z-topbar safe-t sticky top-0 bg-void/85 backdrop-blur-md' },
+            {
+                class: 'app-chrome z-topbar safe-t absolute inset-x-0 top-0 bg-void/85 backdrop-blur-md [translate:0_calc(-1*min(var(--page-y,0px),100%))]'
+            },
             h('div', { class: 'flex h-[var(--topbar-h)] w-full items-center gap-1.5 px-3 sm:gap-2 sm:px-6' },
                 Show({
                     get when() { return collapsible(); },

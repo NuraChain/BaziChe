@@ -176,21 +176,23 @@ export default function AppShell(props: { children?: MountNode })
                     children: () => Sidebar()
                 }),
                 h('div', { class: 'relative flex h-dvh min-h-0 min-w-0 flex-col' },
-                    Show({ get when() { return !bare(); }, children: () => TopBar() }),
                     Show({ get when() { return stripped() && !immersive(); }, children: () => strips.draw?.() ?? [] }),
                     h('div', { class: 'flex min-h-0 flex-1' },
+                        // The top bar lies inside the page's area, over its top, and scrolls away with it;
+                        // `--bar-room` is the room each page leaves for it, and is nothing when no bar is drawn.
                         h('main',
                             {
                                 id: 'app-main',
-                                class: 'relative min-h-0 min-w-0 flex-1 overflow-hidden focus:outline-none'
+                                class: 'relative min-h-0 min-w-0 flex-1 overflow-hidden focus:outline-none has-[>header]:[--bar-room:calc(var(--topbar-h)+env(safe-area-inset-top,0px))]'
                             },
+                            Show({ get when() { return !bare(); }, children: () => TopBar() }),
                             ErrorBoundary({
                                 fallback: (error, reset) => PageFailed({
                                     get error() { return error; },
                                     get reset() { return reset; },
                                     home: '/app',
                                     get homeLabel() { return locale.t('page.home'); },
-                                    class: 'h-full overflow-y-auto'
+                                    class: 'h-full overflow-y-auto pt-[var(--bar-room,0px)]'
                                 }),
                                 children: () => Outlet({ get children() { return props.children; } })
                             })

@@ -161,7 +161,7 @@ export default function GamePage()
                         get when() { return playable(); },
                         children: () => h('div',
                             {
-                                class: 'bleed-pad fixed inset-x-0 bottom-(--nav-room) z-nav flex gap-2 border-t border-line bg-void/92 py-3 backdrop-blur-md sm:hidden'
+                                class: 'bleed-pad pointer-events-none fixed inset-x-0 bottom-(--nav-room) z-nav flex gap-2 py-3 sm:hidden [&>*]:pointer-events-auto'
                             },
                             Button({
                                 variant: 'primary',

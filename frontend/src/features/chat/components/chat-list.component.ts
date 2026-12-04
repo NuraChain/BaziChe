@@ -211,7 +211,7 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                     IconButton({
                         icon: 'friend-add',
                         get label() { return locale.t('person.add'); },
-                        variant: 'primary',
+                        variant: 'ghost',
                         size: 'lg',
                         tip: true,
                         get onClick() { return addFriend; }
@@ -219,7 +219,7 @@ export default function ChatList(props: { active?: string; pane?: boolean; folde
                     IconButton({
                         icon: 'discover',
                         get label() { return locale.t('friends.discover'); },
-                        variant: 'outline',
+                        variant: 'ghost',
                         size: 'lg',
                         tip: true,
                         to: '/app/discover'

@@ -72,7 +72,8 @@ export default function SearchToggle(props: {
                 get label() { return props.label; },
                 enterkeyhint: 'search',
                 autocomplete: 'off',
-                class: 'overflow-hidden',
+                // Closed, it is a bare icon like the buttons beside it; the field's frame shows once it opens.
+                get class() { return open() ? 'overflow-hidden' : 'overflow-hidden border-transparent! bg-transparent! text-muted hover:bg-raised!'; },
                 // Reached by Tab or a shortcut rather than a press, it opens all the same.
                 onFocus: () => setAsked.set(true),
                 onBlur: () =>

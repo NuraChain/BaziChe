@@ -92,8 +92,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.sound': 'الصوت',
     'settings.appearance': 'المظهر',
 
-    'settings.account.wallet': 'سجّلت الدخول عبر {wallet}',
-    'settings.account.network': 'الشبكة',
+    'settings.account.yours': 'حسابك',
     'settings.account.disconnect': 'قطع الاتصال',
 
     'settings.safety.blocked': 'المحظورون',

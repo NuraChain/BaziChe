@@ -15,7 +15,6 @@ import Segmented from '../../../shared/ui/segmented.ts';
 import Skeleton from '../../../shared/ui/skeleton.ts';
 import Slider from '../../../shared/ui/slider.ts';
 import Toggle from '../../../shared/ui/switch.ts';
-import { NURA_CHAIN } from '../../wallet/data/chain.ts';
 import type { Person } from '../../../shared/data/person.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import type { IconName } from '../../../shared/icons/registry.ts';
@@ -40,7 +39,6 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings, type BedChoice } from '../stores/settings.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import { useWallet } from '../../wallet/stores/wallet.store.ts';
 import { useVoice } from '../../calls/stores/voice.store.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { NOTICES, type Notice } from '../../../../../backend/src/contract.ts';
@@ -63,7 +61,6 @@ export default function SettingsPage()
     {
         const locale = useLocale();
         const account = useAccount();
-        const wallet = useWallet();
         const social = useSocial();
         const settings = useSettings();
         const device = useDevice();
@@ -283,22 +280,10 @@ export default function SettingsPage()
                                             ),
                                             h('span', { class: 'flex min-w-0 flex-1 flex-col' },
                                                 h('span', { class: 'text-ui-md font-semibold text-text' },
-                                                    () => locale.t(
-                                                        'settings.account.wallet',
-                                                        {
-                                                            wallet: inBrowser()
-                                                                ? locale.t('browserWallet.title')
-                                                                : wallet.name() ?? locale.t('wallet.unnamed')
-                                                        }
-                                                    )
+                                                    () => locale.t('settings.account.yours')
                                                 ),
                                                 h('code', { class: 'tally truncate text-ui-sm text-muted', dir: 'ltr' },
                                                     () => shortAddress(account.address() ?? '')
-                                                ),
-                                                h('span', { class: 'mt-1 text-ui-xs text-faint' },
-                                                    () => locale.t('settings.account.network'),
-                                                    ': ',
-                                                    NURA_CHAIN.name
                                                 )
                                             )
                                         ),

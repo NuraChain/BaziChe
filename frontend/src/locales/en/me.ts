@@ -89,8 +89,7 @@ export const me = {
     'settings.sound': 'Sound',
     'settings.appearance': 'Appearance',
 
-    'settings.account.wallet': 'Signed in with {wallet}',
-    'settings.account.network': 'Network',
+    'settings.account.yours': 'Your account',
     'settings.account.disconnect': 'Disconnect',
 
     'settings.safety.blocked': 'Blocked',

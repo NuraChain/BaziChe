@@ -71,7 +71,6 @@ export const me = {
     'profile.pictureView': 'View picture',
     'profile.pictureChange': 'Change picture',
     'profile.pictureOf': 'Picture of {name}',
-    'profile.pictureDownload': 'Download',
     'profile.picture': 'Picture',
     'profile.pictureChoose': 'Choose a picture',
     'profile.pictureRemove': 'Remove picture',

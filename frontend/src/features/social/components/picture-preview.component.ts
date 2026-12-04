@@ -1,34 +1,46 @@
-import { createMemo, h, componentScope } from 'azerothjs';
+import { createSignal, h, componentScope } from 'azerothjs';
 
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { OverlayProps } from '../../../shared/stores/overlay.store.ts';
 import Button from '../../../shared/ui/button.ts';
 
+/** A person's picture, large. A tap on it zooms in and a second tap back out; the one way out is a full-width Close. */
 export default function PicturePreview(props: OverlayProps & { src: string; name: string })
 {
     return componentScope(() =>
     {
         const locale = useLocale();
-        const file = createMemo(() => `${ props.name.replace(/[^\p{L}\p{N}._-]+/gu, '-') || 'picture' }.${ props.src.split('.').pop() ?? 'webp' }`);
+        const [zoomed, setZoomed] = createSignal(false);
 
         return h('div', { class: 'flex flex-col gap-4 p-5' },
-            h('img',
+            h('button',
                 {
-                    class: 'aspect-square w-full rounded-panel border border-line bg-sunk object-cover',
-                    src: () => props.src,
-                    alt: () => locale.t('profile.pictureOf', { name: props.name })
-                }
+                    type: 'button',
+                    class: () => [
+                        'block aspect-square w-full overflow-hidden rounded-panel border border-line bg-sunk',
+                        zoomed() ? 'cursor-zoom-out' : 'cursor-zoom-in'
+                    ].join(' '),
+                    'aria-pressed': () => zoomed(),
+                    onClick: () => setZoomed.set(!zoomed())
+                },
+                h('img',
+                    {
+                        class: () => [
+                            'h-full w-full object-cover transition-transform duration-300 ease-[var(--ease-ui)] motion-reduce:transition-none',
+                            zoomed() ? 'scale-[1.8]' : ''
+                        ].join(' '),
+                        src: () => props.src,
+                        alt: () => locale.t('profile.pictureOf', { name: props.name })
+                    }
+                )
             ),
-            h('div', { class: 'flex justify-end gap-2' },
-                Button({ variant: 'ghost', onClick: () => props.close(), children: () => locale.t('common.close') }),
-                Button({
-                    variant: 'primary',
-                    leading: 'download',
-                    get href() { return props.src; },
-                    get download() { return file(); },
-                    children: () => locale.t('profile.pictureDownload')
-                })
-            )
+            Button({
+                variant: 'secondary',
+                size: 'lg',
+                block: true,
+                onClick: () => props.close(),
+                children: () => locale.t('common.close')
+            })
         );
     });
 }

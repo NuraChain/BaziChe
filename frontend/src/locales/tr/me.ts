@@ -74,7 +74,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureView': 'Resmi gör',
     'profile.pictureChange': 'Resmi değiştir',
     'profile.pictureOf': 'Resim: {name}',
-    'profile.pictureDownload': 'İndir',
     'profile.picture': 'Resim',
     'profile.pictureChoose': 'Resim seç',
     'profile.pictureRemove': 'Resmi kaldır',

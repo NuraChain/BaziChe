@@ -74,7 +74,6 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'profile.pictureView': 'फ़ोटो देखो',
     'profile.pictureChange': 'फ़ोटो बदलो',
     'profile.pictureOf': '{name} की फ़ोटो',
-    'profile.pictureDownload': 'डाउनलोड',
     'profile.picture': 'फ़ोटो',
     'profile.pictureChoose': 'फ़ोटो चुनो',
     'profile.pictureRemove': 'फ़ोटो हटाओ',

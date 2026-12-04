@@ -37,7 +37,7 @@ export const site: Pick<Dictionary, keyof typeof reference> = {
     'games.players': 'بازیکن',
 
     'games.hokm.name': 'حکم',
-    'games.hokm.blurb': "خالِ حکم می‌تواند دست را برگرداند. خالِ زمینه را دنبال کن و برای بریدن، وقتش را بشناس.",
+    'games.hokm.blurb': "حکم یک بازی کارتی محبوب است. هدف، بردن دست‌ها با انتخاب خال حکم و همکاری تیمی برای رسیدن به ۷ دست است.",
     'games.poker.name': 'پوکر',
     'games.poker.blurb': "دو ورق در دست داری و پنج ورق روی میز باز می‌شود. از بینشان بهترین دست پنج‌ورقی را بساز، یا با یک بلوف بقیه را کنار بزن.",
     'games.backgammon.name': 'تخته‌نرد',

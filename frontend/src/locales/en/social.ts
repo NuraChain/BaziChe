@@ -164,6 +164,7 @@ export const social = {
     'chat.toLatest': 'Go to the latest message',
     'chat.read': 'Read',
     'chat.gameMenu': 'Start a game',
+    'chat.menu': 'Chat menu',
     'chat.invite.title': '{name} opened a {game} table',
     'chat.invite.titleMine': 'You opened a {game} table',
     'chat.invite.join': 'Sit down',

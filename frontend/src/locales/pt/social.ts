@@ -167,6 +167,7 @@ export const social: Pick<Dictionary, keyof typeof reference> = {
     'chat.toLatest': 'Ir para a mensagem mais recente',
     'chat.read': 'Lida',
     'chat.gameMenu': 'Começar uma partida',
+    'chat.menu': 'Menu da conversa',
     'chat.invite.title': '{name} abriu uma mesa de {game}',
     'chat.invite.titleMine': 'Você abriu uma mesa de {game}',
     'chat.invite.join': 'Sentar',

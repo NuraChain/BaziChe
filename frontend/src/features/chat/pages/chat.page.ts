@@ -41,6 +41,7 @@ import Icon from '../../../shared/icons/icon.component.ts';
 import Button from '../../../shared/ui/button.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
+import ActionMenu from '../../../shared/ui/action-menu.ts';
 import LoadMore from '../../../shared/ui/load-more.ts';
 import { CHAT_WELL } from '../../../shared/ui/variants.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
@@ -1115,30 +1116,29 @@ export default function ChatPage()
                                             })
                                         )
                                     }),
+                                    // Search, the media and a game share one menu, so the head keeps room for the name.
                                     h('span',
-                                        { class: 'contents', ref: (element: HTMLSpanElement) => opener = element },
+                                        { class: 'contents', ref: (element: HTMLSpanElement) => opener = element, 'data-head-menu': true },
                                         IconButton({
-                                            icon: 'search',
-                                            get label() { return locale.t('chat.search.label'); },
+                                            icon: 'menu',
+                                            get label() { return locale.t('chat.menu'); },
                                             variant: 'ghost',
                                             get pressed() { return searching(); },
-                                            onClick: () => searching() ? closeSearch() : openSearch()
+                                            onClick: () => void overlay.open(ActionMenu, {
+                                                title: locale.t('chat.menu'),
+                                                items: [
+                                                    {
+                                                        id: 'search',
+                                                        icon: 'search',
+                                                        label: locale.t('chat.search.label'),
+                                                        run: () => searching() ? closeSearch() : openSearch()
+                                                    },
+                                                    { id: 'gallery', icon: 'image', label: locale.t('chat.gallery.title'), run: () => openGallery(id) },
+                                                    { id: 'game', icon: 'dice', label: locale.t('chat.gameMenu'), run: () => startGame() }
+                                                ]
+                                            }, { label: locale.t('chat.menu') })
                                         })
                                     ),
-                                    h('span', { class: 'contents', 'data-head-gallery': true },
-                                        IconButton({
-                                            icon: 'image',
-                                            get label() { return locale.t('chat.gallery.title'); },
-                                            variant: 'ghost',
-                                            onClick: () => openGallery(id)
-                                        })
-                                    ),
-                                    IconButton({
-                                        icon: 'dice',
-                                        get label() { return locale.t('chat.gameMenu'); },
-                                        variant: 'ghost',
-                                        get onClick() { return startGame; }
-                                    }),
                                     h('span', { class: 'hidden @md:contents', 'data-head-mute': true },
                                         IconButton({
                                             get icon() { return muted() ? 'sound-off' : 'sound'; },

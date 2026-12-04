@@ -11,7 +11,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.signing': 'Подпиши сообщение в {wallet}',
     'wallet.signingLead': 'Одна подпись доказывает, что кошелёк твой. Это бесплатно и ничего не переводит.',
     'wallet.chainSwitch': 'Мы попросим кошелёк переключиться на {chain}.',
-    'wallet.chainExplainer': 'Baziche работает на {chain}. Вход ничего не стоит: кошелёк подписывает сообщение, а не транзакцию, и ни один {token} из него не уходит.',
+    'wallet.chainExplainer': 'Baziche работает на {chain}. Вход ничего не стоит: кошелёк подписывает сообщение, а не транзакцию, и ни один алмаз из него не уходит.',
     'wallet.chainUnset': 'Данные сети ещё не заданы — используем ту сеть, в которой сейчас твой кошелёк.',
     'wallet.free': 'Подпись бесплатна',
     'wallet.noGas': 'Без газа и транзакций',
@@ -34,7 +34,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.suspended.cheating': 'Нечестная игра',
     'wallet.suspended.inappropriate': 'Неуместный контент',
     'wallet.suspended.other': 'Другое',
-    'wallet.suspended.nura': 'Весь NURA в хранилище по-прежнему твой: кошелёк может вывести его из хранилища напрямую, без этого сайта.',
+    'wallet.suspended.nura': 'Все алмазы в хранилище по-прежнему твои: кошелёк может вывести их из хранилища напрямую, без этого сайта.',
     'wallet.suspended.vault': 'Открыть хранилище в NuraChain',
     'wallet.retry': 'Попробовать снова',
     'wallet.address': 'Адрес кошелька',
@@ -90,10 +90,11 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.error.short': 'Используйте не меньше 8 символов.',
     'browserWallet.error.mismatch': 'Пароли не совпадают.',
     'browserWallet.error.noKey': 'В этом браузере нет ключа от этого аккаунта, поэтому экспортировать его здесь нельзя.',
-    'wallet.error.funds': 'В вашем кошельке недостаточно NURA для этого и комиссии сети.',
+    'wallet.error.funds': 'В вашем кошельке недостаточно алмазов для этого и комиссии сети.',
 
     'wallet.nuraGet': 'Скачать Nura Wallet',
     'wallet.nuraApk': '{platform} (APK)',
     'wallet.nuraAll': 'Все сборки и версии',
-    'wallet.nuraSoon': '{platforms}: скоро'
+    'wallet.nuraSoon': '{platforms}: скоро',
+    'wallet.unit': { one: 'алмаз', few: 'алмаза', many: 'алмазов', other: 'алмаза' }
 };

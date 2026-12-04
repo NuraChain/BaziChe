@@ -56,7 +56,7 @@ export default function OrderRow(props: { order: ShopOrderView })
             h('span', { class: 'flex min-w-0 flex-1 flex-col gap-0.5' },
                 h('span', { class: 'truncate text-ui-sm font-semibold text-text' }, () => name()),
                 h('span', { class: 'flex flex-wrap items-center gap-x-2 text-ui-xs text-muted' },
-                    h('span', {}, h('span', { class: 'tally' }, () => price()), ' NURA'),
+                    h('span', {}, h('span', { class: 'tally' }, () => price()), ' ', () => locale.plural('wallet.unit', nuraOf(props.order.price))),
                     Show({ get when() { return gift(); }, children: () => h('span', { dir: 'auto' }, () => forWords()) }),
                     h('span', {}, () => at())
                 )

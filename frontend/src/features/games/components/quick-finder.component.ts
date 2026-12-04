@@ -284,7 +284,7 @@ export default function QuickFinder(props: OverlayProps & { game: GameId })
                                         onClick: () => setStake.set(amount()),
                                         children: () => h('span', {},
                                             h('span', { class: 'tally' }, () => locale.n(nuraOf(amount()))),
-                                            ' NURA'
+                                            ' ', () => locale.plural('wallet.unit', nuraOf(amount()))
                                         )
                                     })
                                 )

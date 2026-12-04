@@ -121,7 +121,7 @@ export default function ShopPage()
                                     h('span', {}, () => locale.t('shop.inWallet')),
                                     h('span', { class: 'font-semibold text-text' },
                                         h('span', { class: 'tally' }, () => inWallet()),
-                                        ' NURA'
+                                        ' ', () => locale.plural('wallet.unit', nuraOf(wallet()?.wallet ?? '0'))
                                     )
                                 )
                             }),

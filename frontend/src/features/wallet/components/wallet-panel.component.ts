@@ -95,7 +95,7 @@ export default function WalletPanel(props: { onConnected: (account: Account) => 
                     {
                         return locale.t(
                             'wallet.chainExplainer',
-                            { chain: NURA_CHAIN.name, token: NURA_CHAIN.currency.symbol }
+                            { chain: NURA_CHAIN.name }
                         );
                     },
                     side: 'bottom',

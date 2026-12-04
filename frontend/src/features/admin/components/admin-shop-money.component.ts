@@ -225,7 +225,7 @@ export default function AdminShopMoney()
                             h('dt', { class: 'text-ui-xs text-muted' }, () => locale.t('admin.shopMoney.revenue')),
                             h('dd', { class: 'text-ui-lg font-semibold text-text' },
                                 h('span', { class: 'tally' }, () => revenue()),
-                                ' NURA'
+                                ' ', () => locale.plural('wallet.unit', nuraOf(open()?.revenue ?? '0'))
                             )
                         ),
                         h('div',
@@ -236,7 +236,7 @@ export default function AdminShopMoney()
                             h('dt', { class: 'text-ui-xs text-muted' }, () => locale.t('admin.shopMoney.owed')),
                             h('dd', { class: 'text-ui-lg font-semibold text-text' },
                                 h('span', { class: 'tally' }, () => owed()),
-                                ' NURA'
+                                ' ', () => locale.plural('wallet.unit', nuraOf(open()?.owed ?? '0'))
                             )
                         ),
                         h('div',
@@ -247,7 +247,7 @@ export default function AdminShopMoney()
                             h('dt', { class: 'text-ui-xs text-muted' }, () => locale.t('admin.shopMoney.held')),
                             h('dd', { class: 'text-ui-lg font-semibold text-text' },
                                 h('span', { class: 'tally' }, () => holds()),
-                                ' NURA'
+                                ' ', () => locale.plural('wallet.unit', nuraOf(open()?.held ?? '0'))
                             ),
                             h('dd', { class: 'flex', 'data-solvent': () => solvent() ? 'yes' : 'no' },
                                 Badge({

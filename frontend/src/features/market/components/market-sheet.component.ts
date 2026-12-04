@@ -438,7 +438,7 @@ export default function MarketSheet(props: OverlayProps & { match: string })
                                         onClick: () => pickAmount(wei())
                                     },
                                     h('span', { class: 'tally' }, () => figure(wei())),
-                                    ' NURA '
+                                    ' ', () => locale.plural('wallet.unit', nuraOf(wei())), ' '
                                 )
                             )
                         })

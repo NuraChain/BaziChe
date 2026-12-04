@@ -11,7 +11,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.signing': 'Signe le message dans {wallet}',
     'wallet.signingLead': 'Une signature prouve que le portefeuille est à toi. C’est gratuit et rien ne bouge.',
     'wallet.chainSwitch': 'On va demander à ton portefeuille de passer sur {chain}.',
-    'wallet.chainExplainer': 'Baziche fonctionne sur {chain}. Se connecter ne coûte rien : ton portefeuille signe un message, jamais une transaction, et aucun {token} n’en sort.',
+    'wallet.chainExplainer': 'Baziche fonctionne sur {chain}. Se connecter ne coûte rien : ton portefeuille signe un message, jamais une transaction, et aucun diamant n’en sort.',
     'wallet.chainUnset': 'Les détails du réseau ne sont pas encore réglés — on utilisera le réseau sur lequel est ton portefeuille.',
     'wallet.free': 'Signature gratuite',
     'wallet.noGas': 'Pas de gas, pas de transaction',
@@ -34,7 +34,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.suspended.cheating': 'Triche',
     'wallet.suspended.inappropriate': 'Contenu inapproprié',
     'wallet.suspended.other': 'Autre chose',
-    'wallet.suspended.nura': 'Les NURA que tu as dans le coffre sont toujours à toi : ton portefeuille peut les retirer directement du coffre, sans passer par ce site.',
+    'wallet.suspended.nura': 'Les diamants que tu as dans le coffre sont toujours à toi : ton portefeuille peut les retirer directement du coffre, sans passer par ce site.',
     'wallet.suspended.vault': 'Voir le coffre sur NuraChain',
     'wallet.retry': 'Réessayer',
     'wallet.address': 'Adresse du portefeuille',
@@ -90,10 +90,11 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.error.short': 'Utilisez au moins 8 caractères.',
     'browserWallet.error.mismatch': 'Les deux mots de passe ne correspondent pas.',
     'browserWallet.error.noKey': 'Ce navigateur ne détient pas la clé de ce compte : il ne peut pas être exporté ici.',
-    'wallet.error.funds': 'Il n’y a pas assez de NURA dans votre portefeuille pour ceci et ses frais de réseau.',
+    'wallet.error.funds': 'Il n’y a pas assez de diamants dans votre portefeuille pour ceci et ses frais de réseau.',
 
     'wallet.nuraGet': 'Obtenir Nura Wallet',
     'wallet.nuraApk': '{platform} (APK)',
     'wallet.nuraAll': 'Toutes les versions',
-    'wallet.nuraSoon': '{platforms} : bientôt'
+    'wallet.nuraSoon': '{platforms} : bientôt',
+    'wallet.unit': { one: 'diamant', many: 'diamants', other: 'diamants' }
 };

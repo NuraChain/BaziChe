@@ -57,7 +57,7 @@ export default function TableRow(props: { table: TableSummary })
                                 },
                                 h('span', { class: 'sr-only' }, () => locale.t('create.stake'), ' '),
                                 h('span', { class: 'tally' }, () => stakeFigure()),
-                                ' NURA'
+                                ' ', () => locale.plural('wallet.unit', nuraOf(props.table.stake ?? '0'))
                             )
                         }),
                         Show({

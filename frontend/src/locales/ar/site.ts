@@ -9,7 +9,7 @@ export const site: Pick<Dictionary, keyof typeof reference> = {
 
     'nav.games': 'الألعاب',
     'nav.connect': 'اربط المحفظة',
-    'nav.buyNura': 'شراء NURA',
+    'nav.buyNura': 'شراء الماس',
     'nav.menu': 'القائمة',
     'nav.close': 'أغلق القائمة',
 

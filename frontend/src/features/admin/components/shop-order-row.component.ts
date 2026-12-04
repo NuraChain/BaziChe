@@ -75,7 +75,7 @@ export default function ShopOrderRow(props: { order: AdminShopOrder; chainId: nu
                 h('p', { class: 'flex flex-wrap items-center gap-x-2 text-ui-xs @2xl:contents' },
                     h('span', { class: 'text-text @2xl:text-ui-sm', 'data-price': true },
                         h('span', { class: 'tally' }, () => price()),
-                        ' NURA'
+                        ' ', () => locale.plural('wallet.unit', nuraOf(props.order.price))
                     ),
                     h('span', { class: 'text-faint @2xl:text-ui-sm', 'data-at': true },
                         When({ get at() { return props.order.at; } })

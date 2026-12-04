@@ -90,7 +90,7 @@ export default function ShopItemRow(props: { item: AdminShopItem; onChange: () =
                     h('span', { class: 'flex flex-col @2xl:text-ui-sm', 'data-price': true },
                         h('span', { class: 'text-text', 'data-now': true },
                             h('span', { class: 'tally' }, () => price()),
-                            ' NURA'
+                            ' ', () => locale.plural('wallet.unit', nuraOf(props.item.price))
                         ),
                         h('span', { class: 'text-ui-2xs text-faint', 'data-listed': true, hidden: () => !moved() },
                             () => listed()

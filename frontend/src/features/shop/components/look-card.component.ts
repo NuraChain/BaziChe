@@ -88,7 +88,7 @@ export default function LookCard(props: { item: string; onOpen: (item: string) =
                         get when() { return priced(); },
                         children: () => h('span', { class: 'font-semibold text-text' },
                             h('span', { class: 'tally' }, () => price()),
-                            ' NURA'
+                            ' ', () => locale.plural('wallet.unit', nuraOf(asked()?.price ?? '0'))
                         )
                     }),
                     Show({

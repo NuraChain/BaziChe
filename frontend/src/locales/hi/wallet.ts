@@ -11,7 +11,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.signing': '{wallet} में मैसेज साइन करो',
     'wallet.signingLead': 'एक साइन से साबित होता है कि वॉलेट तुम्हारा है। यह मुफ़्त है और इससे कुछ भी ट्रांसफ़र नहीं होता।',
     'wallet.chainSwitch': 'हम तुम्हारे वॉलेट से {chain} पर स्विच करने को कहेंगे।',
-    'wallet.chainExplainer': 'बाज़ीचे {chain} पर चलता है। साइन इन करने में कुछ नहीं लगता: तुम्हारा वॉलेट एक मैसेज साइन करता है, कोई ट्रांज़ैक्शन नहीं, और कोई {token} बाहर नहीं जाता।',
+    'wallet.chainExplainer': 'बाज़ीचे {chain} पर चलता है। साइन इन करने में कुछ नहीं लगता: तुम्हारा वॉलेट एक मैसेज साइन करता है, कोई ट्रांज़ैक्शन नहीं, और कोई हीरा बाहर नहीं जाता।',
     'wallet.chainUnset': 'नेटवर्क की जानकारी अभी सेट नहीं है — तुम्हारा वॉलेट जिस नेटवर्क पर है, हम वही इस्तेमाल करेंगे।',
     'wallet.free': 'साइन करना मुफ़्त',
     'wallet.noGas': 'न गैस, न ट्रांज़ैक्शन',
@@ -34,7 +34,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.suspended.cheating': 'चीटिंग',
     'wallet.suspended.inappropriate': 'अनुचित सामग्री',
     'wallet.suspended.other': 'कुछ और',
-    'wallet.suspended.nura': 'वॉल्ट में तुम्हारा जो भी NURA है, वह अब भी तुम्हारा है: तुम्हारा वॉलेट इस साइट के बिना उसे सीधे वॉल्ट से निकाल सकता है।',
+    'wallet.suspended.nura': 'वॉल्ट में तुम्हारे जो भी हीरे हैं, वे अब भी तुम्हारे हैं: तुम्हारा वॉलेट इस साइट के बिना उन्हें सीधे वॉल्ट से निकाल सकता है।',
     'wallet.suspended.vault': 'NuraChain पर वॉल्ट देखो',
     'wallet.retry': 'फिर से कोशिश करो',
     'wallet.address': 'वॉलेट एड्रेस',
@@ -90,10 +90,11 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.error.short': 'कम से कम 8 अक्षर रखें।',
     'browserWallet.error.mismatch': 'दोनों पासवर्ड एक जैसे नहीं हैं।',
     'browserWallet.error.noKey': 'इस ब्राउज़र में इस खाते की कुंजी नहीं है, इसलिए इसे यहाँ से निर्यात नहीं किया जा सकता।',
-    'wallet.error.funds': 'आपके वॉलेट में इसके और इसके नेटवर्क शुल्क के लिए पर्याप्त NURA नहीं है।',
+    'wallet.error.funds': 'आपके वॉलेट में इसके और इसके नेटवर्क शुल्क के लिए पर्याप्त हीरे नहीं हैं।',
 
     'wallet.nuraGet': 'Nura Wallet पाएँ',
     'wallet.nuraApk': '{platform} (APK)',
     'wallet.nuraAll': 'सभी बिल्ड और संस्करण',
-    'wallet.nuraSoon': '{platforms}: जल्द आ रहा है'
+    'wallet.nuraSoon': '{platforms}: जल्द आ रहा है',
+    'wallet.unit': { one: 'हीरा', other: 'हीरे' }
 };

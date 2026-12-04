@@ -393,14 +393,14 @@ export default function LookSheet(props: OverlayProps & { item: string })
                                 children: () => h('div', { class: 'flex flex-wrap items-baseline gap-x-2 gap-y-1' },
                                     h('span', { class: 'text-ui-2xl font-bold text-text' },
                                         h('span', { class: 'tally' }, () => price()),
-                                        ' NURA'
+                                        ' ', () => locale.plural('wallet.unit', nuraOf(asked()?.price ?? '0'))
                                     ),
                                     Show({
                                         get when() { return onSale(); },
                                         children: () => [
                                             h('s', { class: 'text-ui-sm text-faint' },
                                                 h('span', { class: 'tally' }, () => was()),
-                                                ' NURA'
+                                                ' ', () => locale.plural('wallet.unit', nuraOf(asked()?.was ?? '0'))
                                             ),
                                             h('span', { class: 'text-ui-xs text-gold' }, () => sale())
                                         ]

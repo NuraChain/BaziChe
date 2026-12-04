@@ -416,7 +416,7 @@ export default function AdminVault()
                             h('dt', { class: 'text-ui-xs text-muted' }, () => locale.t('admin.vault.ceiling')),
                             h('dd', { class: 'text-ui-lg font-semibold text-text' },
                                 h('span', { class: 'tally' }, () => ceiling()),
-                                ' NURA'
+                                ' ', () => locale.plural('wallet.unit', nuraOf(open()?.maxStake ?? '0'))
                             )
                         ),
                         h('div',
@@ -427,7 +427,7 @@ export default function AdminVault()
                             h('dt', { class: 'text-ui-xs text-muted' }, () => locale.t('admin.vault.locked')),
                             h('dd', { class: 'text-ui-lg font-semibold text-text' },
                                 h('span', { class: 'tally' }, () => locked()),
-                                ' NURA'
+                                ' ', () => locale.plural('wallet.unit', nuraOf(open()?.locked ?? '0'))
                             ),
                             h('dd', { class: 'text-ui-xs text-muted' }, () => playing())
                         ),
@@ -439,7 +439,7 @@ export default function AdminVault()
                             h('dt', { class: 'text-ui-xs text-muted' }, () => locale.t('admin.vault.free')),
                             h('dd', { class: 'text-ui-lg font-semibold text-text' },
                                 h('span', { class: 'tally' }, () => free()),
-                                ' NURA'
+                                ' ', () => locale.plural('wallet.unit', nuraOf(open()?.free ?? '0'))
                             )
                         ),
                         h('div',
@@ -450,7 +450,7 @@ export default function AdminVault()
                             h('dt', { class: 'text-ui-xs text-muted' }, () => locale.t('admin.vault.fees')),
                             h('dd', { class: 'text-ui-lg font-semibold text-text' },
                                 h('span', { class: 'tally' }, () => fees()),
-                                ' NURA'
+                                ' ', () => locale.plural('wallet.unit', nuraOf(open()?.fees ?? '0'))
                             )
                         ),
                         h('div',
@@ -461,7 +461,7 @@ export default function AdminVault()
                             h('dt', { class: 'text-ui-xs text-muted' }, () => locale.t('admin.vault.held')),
                             h('dd', { class: 'text-ui-lg font-semibold text-text' },
                                 h('span', { class: 'tally' }, () => holds()),
-                                ' NURA'
+                                ' ', () => locale.plural('wallet.unit', nuraOf(open()?.held ?? '0'))
                             ),
                             h('dd', { class: 'flex', 'data-solvent': () => solvent() ? 'yes' : 'no' },
                                 Badge({
@@ -502,7 +502,7 @@ export default function AdminVault()
                                 h('span', {}, () => locale.t('admin.vault.gas')),
                                 h('span', { class: 'font-semibold text-text' },
                                     h('span', { class: 'tally' }, () => gas()),
-                                    ' NURA'
+                                    ' ', () => locale.plural('wallet.unit', nuraOf(open()?.referee.gas ?? '0'))
                                 )
                             ),
                             Show({

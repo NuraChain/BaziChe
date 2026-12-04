@@ -203,8 +203,9 @@ export function failureOf(error: unknown): WalletFailure
     {
         return 'chain';
     }
-    // No code says "not enough to pay"; wallets send JSON-RPC's generic server error with the node's words.
-    if (code === SERVER_ERROR && /insufficient funds|not enough NURA/i.test((error as { message?: string }).message ?? ''))
+    // No code says "not enough to pay"; wallets send JSON-RPC's generic server error with the node's words
+    // (the token's own NURA), and the relay says it in Diamonds.
+    if (code === SERVER_ERROR && /insufficient funds|not enough NURA|enough Diamonds/i.test((error as { message?: string }).message ?? ''))
     {
         return 'funds';
     }

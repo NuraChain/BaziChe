@@ -11,7 +11,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.signing': 'Assine a mensagem na {wallet}',
     'wallet.signingLead': 'Uma assinatura prova que a carteira é sua. É grátis e não movimenta nada.',
     'wallet.chainSwitch': 'Vamos pedir para a sua carteira mudar para a {chain}.',
-    'wallet.chainExplainer': 'O Baziche roda na {chain}. Entrar não custa nada: sua carteira assina uma mensagem, nunca uma transação, e nenhum {token} sai dela.',
+    'wallet.chainExplainer': 'O Baziche roda na {chain}. Entrar não custa nada: sua carteira assina uma mensagem, nunca uma transação, e nenhum diamante sai dela.',
     'wallet.chainUnset': 'Os dados da rede ainda não foram definidos — vamos usar a rede em que a sua carteira estiver.',
     'wallet.free': 'Assinatura grátis',
     'wallet.noGas': 'Sem gas, sem transação',
@@ -34,7 +34,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.suspended.cheating': 'Trapaça',
     'wallet.suspended.inappropriate': 'Conteúdo impróprio',
     'wallet.suspended.other': 'Outro motivo',
-    'wallet.suspended.nura': 'Qualquer NURA que você tenha no cofre continua sendo seu: sua carteira pode tirá-lo do cofre direto, sem este site.',
+    'wallet.suspended.nura': 'Os diamantes que você tiver no cofre continuam sendo seus: sua carteira pode tirá-los do cofre direto, sem este site.',
     'wallet.suspended.vault': 'Ver o cofre na NuraChain',
     'wallet.retry': 'Tentar de novo',
     'wallet.address': 'Endereço da carteira',
@@ -90,10 +90,11 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.error.short': 'Use pelo menos 8 caracteres.',
     'browserWallet.error.mismatch': 'As duas senhas não são iguais.',
     'browserWallet.error.noKey': 'Este navegador não tem a chave desta conta, então ela não pode ser exportada aqui.',
-    'wallet.error.funds': 'Não há NURA suficiente na sua carteira para isto e a taxa de rede.',
+    'wallet.error.funds': 'Não há diamantes suficientes na sua carteira para isto e a taxa de rede.',
 
     'wallet.nuraGet': 'Baixe a Nura Wallet',
     'wallet.nuraApk': '{platform} (APK)',
     'wallet.nuraAll': 'Todas as versões',
-    'wallet.nuraSoon': '{platforms}: em breve'
+    'wallet.nuraSoon': '{platforms}: em breve',
+    'wallet.unit': { one: 'diamante', many: 'diamantes', other: 'diamantes' }
 };

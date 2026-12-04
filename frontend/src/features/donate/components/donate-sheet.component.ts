@@ -209,7 +209,7 @@ export default function DonateSheet(props: OverlayProps & { match: string; to: s
                                         onClick: () => pick(wei())
                                     },
                                     h('span', { class: 'tally' }, () => figure(wei())),
-                                    ' NURA '
+                                    ' ', () => locale.plural('wallet.unit', nuraOf(wei())), ' '
                                 )
                             )
                         })

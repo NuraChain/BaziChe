@@ -43,7 +43,7 @@ export default function WaitingRow(props: { table: AdminTableRow; reader?: PlayR
         const opened = createMemo(() => locale.t('admin.play.table.opened', { when: locale.relative(Date.parse(props.table.at)) }));
         const quick = createMemo(() => props.table.quick);
         const staked = createMemo(() => props.table.stake !== undefined);
-        const stake = createMemo(() => props.table.stake === undefined ? '' : `${ locale.n(nuraOf(props.table.stake), { maximumFractionDigits: 4 }) } NURA`);
+        const stake = createMemo(() => props.table.stake === undefined ? '' : `${ locale.n(nuraOf(props.table.stake), { maximumFractionDigits: 4 }) } ${ locale.plural('wallet.unit', nuraOf(props.table.stake)) }`);
         const hostHandle = createMemo(() => props.table.host?.handle ?? '');
         const peopled = createMemo(() => props.table.people.length > 0);
         const reader = createMemo(() => props.reader ?? null);

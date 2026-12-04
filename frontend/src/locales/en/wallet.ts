@@ -8,7 +8,7 @@ export const wallet = {
     'wallet.signing': 'Sign the message in {wallet}',
     'wallet.signingLead': 'One signature proves the wallet is yours. It is free and moves nothing.',
     'wallet.chainSwitch': 'We’ll ask your wallet to switch to {chain}.',
-    'wallet.chainExplainer': 'Baziche runs on {chain}. Signing in costs nothing: your wallet signs a message, never a transaction, and no {token} leaves it.',
+    'wallet.chainExplainer': 'Baziche runs on {chain}. Signing in costs nothing: your wallet signs a message, never a transaction, and not one Diamond leaves it.',
     'wallet.chainUnset': 'Network details not set yet — we’ll use whatever network your wallet is on.',
     'wallet.free': 'Free to sign',
     'wallet.noGas': 'No gas, no transaction',
@@ -31,7 +31,7 @@ export const wallet = {
     'wallet.suspended.cheating': 'Cheating',
     'wallet.suspended.inappropriate': 'Inappropriate content',
     'wallet.suspended.other': 'Something else',
-    'wallet.suspended.nura': 'Any NURA you have in the vault is still yours: your wallet can take it out of the vault directly, without this site.',
+    'wallet.suspended.nura': 'Any Diamonds you have in the vault are still yours: your wallet can take them out of the vault directly, without this site.',
     'wallet.suspended.vault': 'See the vault on NuraChain',
     'wallet.retry': 'Try again',
     'wallet.address': 'Wallet address',
@@ -87,10 +87,11 @@ export const wallet = {
     'browserWallet.error.short': 'Use at least 8 characters.',
     'browserWallet.error.mismatch': 'The two passwords are not the same.',
     'browserWallet.error.noKey': 'This browser does not hold the key for this account, so it cannot be exported here.',
-    'wallet.error.funds': 'There isn’t enough NURA in your wallet for this and its network fee.',
+    'wallet.error.funds': 'There aren’t enough Diamonds in your wallet for this and its network fee.',
 
     'wallet.nuraGet': 'Get Nura Wallet',
     'wallet.nuraApk': '{platform} (APK)',
     'wallet.nuraAll': 'All builds and versions',
-    'wallet.nuraSoon': '{platforms}: coming soon'
+    'wallet.nuraSoon': '{platforms}: coming soon',
+    'wallet.unit': { one: 'Diamond', other: 'Diamonds' }
 };

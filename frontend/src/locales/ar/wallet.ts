@@ -11,7 +11,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.signing': 'وقّع الرسالة في {wallet}',
     'wallet.signingLead': 'توقيع واحد يثبت أن المحفظة لك. إنه مجاني ولا ينقل شيئًا.',
     'wallet.chainSwitch': 'سنطلب من محفظتك التبديل إلى {chain}.',
-    'wallet.chainExplainer': 'تعمل بازيچه على {chain}. تسجيل الدخول لا يكلّف شيئًا: محفظتك توقّع رسالة، لا معاملة أبدًا، ولا يخرج منها أي {token}.',
+    'wallet.chainExplainer': 'تعمل بازيچه على {chain}. تسجيل الدخول لا يكلّف شيئًا: محفظتك توقّع رسالة، لا معاملة أبدًا، ولا يخرج منها أي ماس.',
     'wallet.chainUnset': 'تفاصيل الشبكة لم تُضبط بعد — سنستخدم أي شبكة تعمل عليها محفظتك.',
     'wallet.free': 'التوقيع مجاني',
     'wallet.noGas': 'لا رسوم غاز، ولا معاملة',
@@ -34,7 +34,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.suspended.cheating': 'غش',
     'wallet.suspended.inappropriate': 'محتوى غير لائق',
     'wallet.suspended.other': 'سبب آخر',
-    'wallet.suspended.nura': 'أي NURA لك في الخزنة ما زالت لك: يمكن لمحفظتك سحبها من الخزنة مباشرة، من دون هذا الموقع.',
+    'wallet.suspended.nura': 'أي ماس لك في الخزنة ما زال لك: يمكن لمحفظتك سحبه من الخزنة مباشرة، من دون هذا الموقع.',
     'wallet.suspended.vault': 'اعرض الخزنة على NuraChain',
     'wallet.retry': 'حاول مجددًا',
     'wallet.address': 'عنوان المحفظة',
@@ -90,10 +90,11 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.error.short': 'استخدم 8 أحرف على الأقل.',
     'browserWallet.error.mismatch': 'كلمتا المرور غير متطابقتين.',
     'browserWallet.error.noKey': 'لا يحمل هذا المتصفح مفتاح هذا الحساب، لذا لا يمكن تصديره هنا.',
-    'wallet.error.funds': 'لا يوجد في محفظتك ما يكفي من NURA لهذا ولرسوم الشبكة.',
+    'wallet.error.funds': 'لا يوجد في محفظتك ما يكفي من الماس لهذا ولرسوم الشبكة.',
 
     'wallet.nuraGet': 'احصل على محفظة نورا',
     'wallet.nuraApk': '{platform} (ملف APK)',
     'wallet.nuraAll': 'كل الإصدارات والنسخ',
-    'wallet.nuraSoon': '{platforms}: قريبًا'
+    'wallet.nuraSoon': '{platforms}: قريبًا',
+    'wallet.unit': { zero: 'ماسة', one: 'ماسة', two: 'ماستان', few: 'ماسات', many: 'ماسة', other: 'ماسة' }
 };

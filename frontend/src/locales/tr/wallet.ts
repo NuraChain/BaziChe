@@ -11,7 +11,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.signing': 'Mesajı cüzdanında imzala: {wallet}',
     'wallet.signingLead': 'Tek bir imza cüzdanın sana ait olduğunu kanıtlar. Ücretsizdir ve hiçbir şey göndermez.',
     'wallet.chainSwitch': 'Cüzdanından ağı değiştirmesini isteyeceğiz: {chain}.',
-    'wallet.chainExplainer': 'Baziche şu ağda çalışır: {chain}. Giriş yapmak bedava: cüzdanın bir işlem değil, yalnızca bir mesaj imzalar ve cüzdandan hiç {token} çıkmaz.',
+    'wallet.chainExplainer': 'Baziche şu ağda çalışır: {chain}. Giriş yapmak bedava: cüzdanın bir işlem değil, yalnızca bir mesaj imzalar ve cüzdandan hiç elmas çıkmaz.',
     'wallet.chainUnset': 'Ağ bilgileri henüz ayarlanmadı — cüzdanın hangi ağdaysa onu kullanacağız.',
     'wallet.free': 'İmzalamak ücretsiz',
     'wallet.noGas': 'Gas yok, işlem yok',
@@ -34,7 +34,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.suspended.cheating': 'Hile',
     'wallet.suspended.inappropriate': 'Uygunsuz içerik',
     'wallet.suspended.other': 'Başka bir şey',
-    'wallet.suspended.nura': 'Kasadaki NURA hâlâ senin: cüzdanın onu bu site olmadan doğrudan kasadan çekebilir.',
+    'wallet.suspended.nura': 'Kasadaki elmas hâlâ senin: cüzdanın onu bu site olmadan doğrudan kasadan çekebilir.',
     'wallet.suspended.vault': 'Kasayı NuraChain üzerinde gör',
     'wallet.retry': 'Tekrar dene',
     'wallet.address': 'Cüzdan adresi',
@@ -90,10 +90,11 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.error.short': 'En az 8 karakter kullan.',
     'browserWallet.error.mismatch': 'İki parola aynı değil.',
     'browserWallet.error.noKey': 'Bu tarayıcıda bu hesabın anahtarı yok, bu yüzden burada dışa aktarılamaz.',
-    'wallet.error.funds': 'Cüzdanında bu işlem ve ağ ücreti için yeterli NURA yok.',
+    'wallet.error.funds': 'Cüzdanında bu işlem ve ağ ücreti için yeterli elmas yok.',
 
     'wallet.nuraGet': 'Nura Wallet’ı edin',
     'wallet.nuraApk': '{platform} (APK)',
     'wallet.nuraAll': 'Tüm sürümler',
-    'wallet.nuraSoon': '{platforms}: yakında'
+    'wallet.nuraSoon': '{platforms}: yakında',
+    'wallet.unit': { one: 'elmas', other: 'elmas' }
 };

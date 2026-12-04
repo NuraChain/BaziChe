@@ -11,7 +11,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.signing': 'Firma el mensaje en {wallet}',
     'wallet.signingLead': 'Una firma demuestra que la billetera es tuya. Es gratis y no mueve nada.',
     'wallet.chainSwitch': 'Le pediremos a tu billetera que cambie a {chain}.',
-    'wallet.chainExplainer': 'Baziche funciona en {chain}. Iniciar sesión no cuesta nada: tu billetera firma un mensaje, nunca una transacción, y no sale de ella ningún {token}.',
+    'wallet.chainExplainer': 'Baziche funciona en {chain}. Iniciar sesión no cuesta nada: tu billetera firma un mensaje, nunca una transacción, y no sale de ella ningún diamante.',
     'wallet.chainUnset': 'Los datos de la red aún no están configurados — usaremos la red en la que esté tu billetera.',
     'wallet.free': 'Firmar es gratis',
     'wallet.noGas': 'Sin gas ni transacciones',
@@ -34,7 +34,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.suspended.cheating': 'Trampas',
     'wallet.suspended.inappropriate': 'Contenido inapropiado',
     'wallet.suspended.other': 'Otro motivo',
-    'wallet.suspended.nura': 'Los NURA que tengas en la bóveda siguen siendo tuyos: tu billetera puede sacarlos de la bóveda directamente, sin este sitio.',
+    'wallet.suspended.nura': 'Los diamantes que tengas en la bóveda siguen siendo tuyos: tu billetera puede sacarlos de la bóveda directamente, sin este sitio.',
     'wallet.suspended.vault': 'Ver la bóveda en NuraChain',
     'wallet.retry': 'Reintentar',
     'wallet.address': 'Dirección de la billetera',
@@ -90,10 +90,11 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.error.short': 'Usa al menos 8 caracteres.',
     'browserWallet.error.mismatch': 'Las dos contraseñas no coinciden.',
     'browserWallet.error.noKey': 'Este navegador no tiene la clave de esta cuenta, así que no se puede exportar aquí.',
-    'wallet.error.funds': 'No hay suficiente NURA en tu billetera para esto y su comisión de red.',
+    'wallet.error.funds': 'No hay suficientes diamantes en tu billetera para esto y su comisión de red.',
 
     'wallet.nuraGet': 'Consigue Nura Wallet',
     'wallet.nuraApk': '{platform} (APK)',
     'wallet.nuraAll': 'Todas las versiones',
-    'wallet.nuraSoon': '{platforms}: muy pronto'
+    'wallet.nuraSoon': '{platforms}: muy pronto',
+    'wallet.unit': { one: 'diamante', many: 'diamantes', other: 'diamantes' }
 };

@@ -6,7 +6,7 @@ export const site = {
 
     'nav.games': 'Games',
     'nav.connect': 'Connect wallet',
-    'nav.buyNura': 'Buy NURA',
+    'nav.buyNura': 'Buy Diamonds',
     'nav.menu': 'Menu',
     'nav.close': 'Close menu',
 

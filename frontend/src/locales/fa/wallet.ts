@@ -11,7 +11,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.signing': 'پیام رو توی {wallet} امضا کن',
     'wallet.signingLead': 'یه امضا نشون می‌ده کیف پول مال خودته. مجانیه و هیچی جابه‌جا نمی‌شه.',
     'wallet.chainSwitch': 'از کیف پولت می‌خوایم بره روی {chain}.',
-    'wallet.chainExplainer': 'بازیچه روی {chain} کار می‌کنه. ورود هیچ هزینه‌ای نداره: کیف پولت فقط یه پیام رو امضا می‌کنه، نه یه تراکنش رو، و یه ذره {token} هم ازش کم نمی‌شه.',
+    'wallet.chainExplainer': 'بازیچه روی {chain} کار می‌کنه. ورود هیچ هزینه‌ای نداره: کیف پولت فقط یه پیام رو امضا می‌کنه، نه یه تراکنش رو، و حتی یه الماس هم ازش کم نمی‌شه.',
     'wallet.chainUnset': 'مشخصات شبکه هنوز تنظیم نشده؛ از همون شبکه‌ای استفاده می‌کنیم که کیف پولت روشه.',
     'wallet.free': 'امضا مجانیه',
     'wallet.noGas': 'بدون گس، بدون تراکنش',
@@ -34,7 +34,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.suspended.cheating': 'تقلب',
     'wallet.suspended.inappropriate': 'محتوای نامناسب',
     'wallet.suspended.other': 'یه چیز دیگه',
-    'wallet.suspended.nura': 'هر چی NURA توی صندوق داری هنوز مال خودته و کیف پولت می‌تونه بدون این سایت، مستقیم از خود صندوق برش داره.',
+    'wallet.suspended.nura': 'هر چی الماس توی صندوق داری هنوز مال خودته و کیف پولت می‌تونه بدون این سایت، مستقیم از خود صندوق برش داره.',
     'wallet.suspended.vault': 'صندوق رو توی NuraChain ببین',
     'wallet.retry': 'دوباره امتحان کن',
     'wallet.address': 'آدرس کیف پول',
@@ -90,10 +90,11 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.error.short': 'دست‌کم ۸ نویسه بنویسید.',
     'browserWallet.error.mismatch': 'دو رمز یکسان نیستند.',
     'browserWallet.error.noKey': 'کلید این حساب در این مرورگر نیست، پس اینجا نمی‌شود از آن خروجی گرفت.',
-    'wallet.error.funds': 'موجودی NURA کیف پولتان برای این کار و کارمزد شبکه‌اش کافی نیست.',
+    'wallet.error.funds': 'موجودی الماس کیف پولتان برای این کار و کارمزد شبکه‌اش کافی نیست.',
 
     'wallet.nuraGet': 'دریافت کیف پول نورا',
     'wallet.nuraApk': '{platform} (فایل APK)',
     'wallet.nuraAll': 'همه‌ی نسخه‌ها و ساخت‌ها',
-    'wallet.nuraSoon': '{platforms}: به‌زودی'
+    'wallet.nuraSoon': '{platforms}: به‌زودی',
+    'wallet.unit': { one: 'الماس', other: 'الماس' }
 };

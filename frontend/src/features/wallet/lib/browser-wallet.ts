@@ -193,9 +193,9 @@ const signerOf = async (secret: string) => (await import('viem/accounts')).priva
 
 type TypedData = Parameters<Awaited<ReturnType<typeof signerOf>>['signTypedData']>[0];
 
-/** The relay's "not enough NURA" as the error every wallet gives for it. */
+/** The relay's "not enough Diamonds" as the error every wallet gives for it. */
 const fromRelay = (error: unknown) => error instanceof ApiError && error.code === 'no-funds'
-    ? refusal(NO_FUNDS, 'There is not enough NURA in this wallet for this and its network fee.')
+    ? refusal(NO_FUNDS, 'There aren’t enough Diamonds in this wallet for this and its network fee.')
     : error;
 
 /**

@@ -47,7 +47,7 @@ export default function MatchRow(props: { match: AdminMatchRow; reader?: PlayRea
         const timed = createMemo(() => deadline() !== '');
         const turn = createMemo(() => timed() ? locale.t('admin.play.match.turn', { when: locale.relative(Date.parse(deadline())) }) : '');
         const staked = createMemo(() => props.match.stake !== undefined);
-        const stake = createMemo(() => props.match.stake === undefined ? '' : `${ locale.n(nuraOf(props.match.stake), { maximumFractionDigits: 4 }) } NURA`);
+        const stake = createMemo(() => props.match.stake === undefined ? '' : `${ locale.n(nuraOf(props.match.stake), { maximumFractionDigits: 4 }) } ${ locale.plural('wallet.unit', nuraOf(props.match.stake)) }`);
         const stuck = createMemo(() => props.match.stuck ?? null);
         const stranded = createMemo(() => stuck() !== null);
         const why = createMemo(() =>

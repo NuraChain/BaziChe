@@ -11,7 +11,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.signing': '在 {wallet} 中签署消息',
     'wallet.signingLead': '一次签名就能证明钱包属于你。它免费，也不会转移任何资产。',
     'wallet.chainSwitch': '我们会请你的钱包切换到 {chain}。',
-    'wallet.chainExplainer': 'Baziche 运行在 {chain} 上。登录不花任何费用：你的钱包签署的是一条消息，绝不是交易，也不会有任何 {token} 离开钱包。',
+    'wallet.chainExplainer': 'Baziche 运行在 {chain} 上。登录不花任何费用：你的钱包签署的是一条消息，绝不是交易，也不会有任何钻石离开钱包。',
     'wallet.chainUnset': '网络信息尚未设置，我们会使用你钱包当前所在的网络。',
     'wallet.free': '免费签名',
     'wallet.noGas': '无 Gas，无交易',
@@ -34,7 +34,7 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.suspended.cheating': '作弊',
     'wallet.suspended.inappropriate': '不当内容',
     'wallet.suspended.other': '其他原因',
-    'wallet.suspended.nura': '你在金库中的 NURA 仍然属于你：你的钱包可以不经过此网站，直接从金库中取出。',
+    'wallet.suspended.nura': '你在金库中的钻石仍然属于你：你的钱包可以不经过此网站，直接从金库中取出。',
     'wallet.suspended.vault': '在 NuraChain 上查看金库',
     'wallet.retry': '重试',
     'wallet.address': '钱包地址',
@@ -90,10 +90,11 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'browserWallet.error.short': '请至少使用 8 个字符。',
     'browserWallet.error.mismatch': '两次输入的密码不一致。',
     'browserWallet.error.noKey': '此浏览器没有这个账户的密钥，因此无法在这里导出。',
-    'wallet.error.funds': '你的钱包中 NURA 不足以支付此操作及其网络手续费。',
+    'wallet.error.funds': '你的钱包中钻石不足以支付此操作及其网络手续费。',
 
     'wallet.nuraGet': '获取 Nura 钱包',
     'wallet.nuraApk': '{platform}（APK）',
     'wallet.nuraAll': '所有版本',
-    'wallet.nuraSoon': '{platforms}：即将推出'
+    'wallet.nuraSoon': '{platforms}：即将推出',
+    'wallet.unit': { other: '钻石' }
 };

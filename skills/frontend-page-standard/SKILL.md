@@ -94,6 +94,5 @@ The page is done when every line below holds, checked, not assumed:
    tests/boundaries.spec.ts` and the page's own specs.
 3. Screenshots, looked at: 390×844 and 360×640 (a small phone, the column scrolls instead of
    squeezing), 1440×900, Persian (`fa`, right to left: labels, fields and rows start on the right),
-   the error state (press the primary with the field empty), and every capped field at its `maxlength`.
-   `node skills/frontend-page-standard/shoot.mjs <url> <folder>` takes all of them from the running
-   dev server (`npm run dev` in `frontend/`, port 3100).
+   the error state (press the primary with the field empty), and every capped field at its `maxlength`,
+   on the running dev server (`npm run dev` in `frontend/`, port 3100).

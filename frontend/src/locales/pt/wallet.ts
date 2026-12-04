@@ -81,7 +81,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'Conectar carteira',
     'wallet.connectWallet': 'Conectar à carteira',
     'browserWallet.error.notAKey': 'Isso não é a chave privada de uma carteira.',
-    'browserWallet.settingsLead': 'A chave desta carteira fica só neste navegador. Exporte-a para um arquivo para guardá-la ou levá-la a outro dispositivo.',
     'browserWallet.export': 'Exportar carteira',
     'browserWallet.exportLead': 'O arquivo fica trancado com esta senha. Quem tiver o arquivo e a senha controla sua carteira; sem a senha ninguém consegue abri-lo, nem nós.',
     'browserWallet.exportGo': 'Baixar arquivo da carteira',

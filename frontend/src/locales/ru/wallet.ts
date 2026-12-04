@@ -81,7 +81,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'Подключить кошелёк',
     'wallet.connectWallet': 'Подключиться к кошельку',
     'browserWallet.error.notAKey': 'Это не закрытый ключ кошелька.',
-    'browserWallet.settingsLead': 'Ключ этого кошелька хранится только в этом браузере. Экспортируйте его в файл, чтобы не потерять или перенести на другое устройство.',
     'browserWallet.export': 'Экспортировать кошелёк',
     'browserWallet.exportLead': 'Файл защищён этим паролем. У кого есть и файл, и пароль, тот управляет вашим кошельком; без пароля открыть его не сможет никто, даже мы.',
     'browserWallet.exportGo': 'Скачать файл кошелька',

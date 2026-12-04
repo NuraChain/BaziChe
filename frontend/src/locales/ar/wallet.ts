@@ -81,7 +81,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'ربط المحفظة',
     'wallet.connectWallet': 'الاتصال بالمحفظة',
     'browserWallet.error.notAKey': 'هذا ليس مفتاحًا خاصًا لمحفظة.',
-    'browserWallet.settingsLead': 'مفتاح هذه المحفظة موجود في هذا المتصفح فقط. صدّره إلى ملف لتحفظه بأمان أو لتنقله إلى جهاز آخر.',
     'browserWallet.export': 'تصدير المحفظة',
     'browserWallet.exportLead': 'الملف مقفل بكلمة المرور هذه. من يملك الملف وكلمة المرور معًا يتحكم في محفظتك؛ ومن دون كلمة المرور لا يستطيع أحد فتحه، ولا نحن.',
     'browserWallet.exportGo': 'تنزيل ملف المحفظة',

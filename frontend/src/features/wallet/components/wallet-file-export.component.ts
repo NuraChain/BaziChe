@@ -1,6 +1,5 @@
 import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
-import Icon from '../../../shared/icons/icon.component.ts';
 import { browserAddress, walletFileName, heldBrowserKey, sealAccountFile } from '../lib/browser-wallet.ts';
 import { leaveReach } from '../../notifications/lib/push.ts';
 import type { MessageKey } from '../../../locales/en.ts';
@@ -111,18 +110,6 @@ export default function WalletFileExport()
         };
 
         return h('div', { class: 'flex flex-col gap-5', 'data-wallet-export': true },
-            h('div', { class: 'flex items-start gap-3' },
-                h('span',
-                    {
-                        class: 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent'
-                    },
-                    Icon({ name: 'wallet', get size() { return 18; } })
-                ),
-                h('span', { class: 'flex min-w-0 flex-col gap-1' },
-                    h('span', { class: 'text-ui-md font-semibold text-text' }, () => locale.t('browserWallet.title')),
-                    h('span', { class: 'text-ui-sm text-muted' }, () => locale.t('browserWallet.settingsLead'))
-                )
-            ),
             h('div', { class: 'flex flex-col gap-3' },
                 h('p', { class: 'label text-ui-sm text-text' }, () => locale.t('browserWallet.export')),
                 Show({

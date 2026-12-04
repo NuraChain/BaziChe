@@ -81,7 +81,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': '连接钱包',
     'wallet.connectWallet': '连接钱包',
     'browserWallet.error.notAKey': '这不是钱包私钥。',
-    'browserWallet.settingsLead': '此钱包的密钥只保存在此浏览器中。导出为文件以妥善保管，或带到其他设备。',
     'browserWallet.export': '导出钱包',
     'browserWallet.exportLead': '文件由此密码锁定。同时拥有文件和密码的人即可控制你的钱包；没有密码，任何人都无法打开，包括我们。',
     'browserWallet.exportGo': '下载钱包文件',

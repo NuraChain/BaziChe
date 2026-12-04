@@ -78,7 +78,6 @@ export const wallet = {
     'wallet.loadConnect': 'Connect wallet',
     'wallet.connectWallet': 'Connect to wallet',
     'browserWallet.error.notAKey': 'That is not a wallet private key.',
-    'browserWallet.settingsLead': 'This wallet’s key lives in this browser only. Export it to a file to keep it safe, or to take it to another device.',
     'browserWallet.export': 'Export wallet',
     'browserWallet.exportLead': 'The file is locked with this password. Anyone with both the file and the password controls your wallet; without the password nobody can open it, us included.',
     'browserWallet.exportGo': 'Download wallet file',

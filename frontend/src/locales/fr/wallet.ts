@@ -81,7 +81,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'Connecter un portefeuille',
     'wallet.connectWallet': 'Se connecter au portefeuille',
     'browserWallet.error.notAKey': 'Ce n’est pas la clé privée d’un portefeuille.',
-    'browserWallet.settingsLead': 'La clé de ce portefeuille n’existe que dans ce navigateur. Exportez-la dans un fichier pour la garder en sécurité ou l’emporter sur un autre appareil.',
     'browserWallet.export': 'Exporter le portefeuille',
     'browserWallet.exportLead': 'Le fichier est verrouillé par ce mot de passe. Quiconque a le fichier et le mot de passe contrôle votre portefeuille ; sans le mot de passe personne ne peut l’ouvrir, pas même nous.',
     'browserWallet.exportGo': 'Télécharger le fichier du portefeuille',

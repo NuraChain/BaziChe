@@ -81,7 +81,6 @@ export const wallet: Pick<Dictionary, keyof typeof reference> = {
     'wallet.loadConnect': 'اتصال کیف پول',
     'wallet.connectWallet': 'اتصال به کیف پول',
     'browserWallet.error.notAKey': 'این کلید خصوصی یک کیف پول نیست.',
-    'browserWallet.settingsLead': 'کلید این کیف پول فقط در همین مرورگر است. برای امن نگه داشتن یا بردن به دستگاه دیگر، از آن فایل خروجی بگیرید.',
     'browserWallet.export': 'خروجی گرفتن از کیف پول',
     'browserWallet.exportLead': 'فایل با این رمز قفل می‌شود. هر کس فایل و رمز را داشته باشد کیف پول شما را در دست دارد؛ بدون رمز هیچ‌کس، حتی ما، نمی‌تواند بازش کند.',
     'browserWallet.exportGo': 'دانلود فایل کیف پول',

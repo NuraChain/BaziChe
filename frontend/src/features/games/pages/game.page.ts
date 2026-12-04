@@ -3,7 +3,6 @@ import { untrack, useHead, useParams, createMemo, onMount, Show, h, componentSco
 import Page from '../../../shared/ui/page.ts';
 import GameHero from '../components/game-hero.component.ts';
 import LazyGameLooks from '../components/lazy-game-looks.component.ts';
-import Leaderboard from '../components/leaderboard.component.ts';
 import PersonRecord from '../../social/components/person-record.component.ts';
 import WatchableList from '../components/watchable-list.component.ts';
 import Button from '../../../shared/ui/button.ts';
@@ -98,8 +97,7 @@ export default function GamePage()
                     h('div', { class: 'grid gap-6 @4xl:grid-cols-[minmax(0,1fr)_22rem]' },
                         h('div', { class: 'flex min-w-0 flex-col gap-6' },
                             LazyGameLooks({ get game() { return game()!.id; } }),
-                            WatchableList({ get game() { return game()!.id; } }),
-                            Leaderboard({ get game() { return game()!.id; }, seeAll: true })
+                            WatchableList({ get game() { return game()!.id; } })
                         ),
                         h('aside', { class: 'flex flex-col gap-6' },
                             Show({

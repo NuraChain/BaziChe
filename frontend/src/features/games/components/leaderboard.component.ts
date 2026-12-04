@@ -26,7 +26,7 @@ const WINDOWS: { id: LeaderboardWindow; key: 'board.season' | 'board.today' | 'b
     { id: 'all', key: 'board.all' }
 ];
 
-export default function Leaderboard(props: { game: GameId; titled?: boolean; seeAll?: boolean })
+export default function Leaderboard(props: { game: GameId; titled?: boolean })
 {
     return componentScope(() =>
     {
@@ -111,10 +111,7 @@ export default function Leaderboard(props: { game: GameId; titled?: boolean; see
                 get when() { return props.titled !== false; },
                 children: () => SectionHeading({
                     id: 'game-board',
-                    get title() { return locale.t('board.title'); },
-                    ...props.seeAll === true
-                        ? { more: locale.t('common.seeAll'), to: `/app/leaderboard?game=${ props.game }` }
-                        : {}
+                    get title() { return locale.t('board.title'); }
                 })
             }),
             h('div', { class: 'mb-3' },

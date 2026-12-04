@@ -9,7 +9,8 @@ import { useLocale } from '../i18n/locale.store.ts';
 
 const CHOSEN = '[aria-pressed="true"], [aria-current="true"], [aria-current="page"]';
 
-const FADE = 56;
+/** How far in from the edge the chosen item is brought when it is scrolled into view. The edges have no fade. */
+const EDGE = 16;
 
 export default function Rail(props: { children?: Child; label?: string; bleed?: boolean; class?: string; inner?: string })
 {
@@ -51,7 +52,7 @@ export default function Rail(props: { children?: Child; label?: string; bleed?: 
 
             if (scroller !== null && chosen !== null)
             {
-                revealIn(scroller, chosen, FADE, behavior);
+                revealIn(scroller, chosen, EDGE, behavior);
             }
         };
         onMount(() => {
@@ -78,14 +79,14 @@ export default function Rail(props: { children?: Child; label?: string; bleed?: 
 
         return h('div',
             {
-                class: () => [ 'group/rail relative min-inline-0 data-[start=false]:ltr:[--fade-left:3.5rem] data-[end=false]:ltr:[--fade-right:3.5rem] data-[start=false]:rtl:[--fade-right:3.5rem] data-[end=false]:rtl:[--fade-left:3.5rem]', props.bleed === true ? 'bleed' : '', props.class ?? '' ].filter(Boolean).join(' '),
+                class: () => [ 'group/rail relative min-inline-0', props.bleed === true ? 'bleed' : '', props.class ?? '' ].filter(Boolean).join(' '),
                 'data-start': () => atStart() ? 'true' : 'false',
                 'data-end': () => atEnd() ? 'true' : 'false'
             },
             h('div',
                 {
                     ref: (element: HTMLDivElement) => scroller = element,
-                    class: () => [ 'rail-x flex snap-x gap-2.5 scroll-smooth py-[2px] [mask-image:linear-gradient(to_right,transparent_0,black_var(--fade-left,0px),black_calc(100%-var(--fade-right,0px)),transparent_100%)] fine:group-not-[[data-start=true][data-end=true]]/rail:cursor-grab focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[-2px] focus-visible:rounded-tile motion-reduce:scroll-auto', props.bleed === true ? 'bleed-pad' : '', props.inner ?? '' ].filter(Boolean).join(' '),
+                    class: () => [ 'rail-x flex snap-x gap-2.5 scroll-smooth py-[2px] fine:group-not-[[data-start=true][data-end=true]]/rail:cursor-grab focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[-2px] focus-visible:rounded-tile motion-reduce:scroll-auto', props.bleed === true ? 'bleed-pad' : '', props.inner ?? '' ].filter(Boolean).join(' '),
                     role: () => props.label === undefined ? undefined : 'group',
                     'aria-label': () => props.label,
                     tabindex: () => scrolls() ? '0' : undefined,

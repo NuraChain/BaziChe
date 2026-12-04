@@ -79,7 +79,9 @@ export default function TopBar()
             return () => window.removeEventListener('keydown', onKey);
         });
 
-        return h('header',
+        // The bar is drawn only where it has a way back: a top-level page (Home, Games, Me…) carries its
+        // own heading, and the brand and Buy NURA over it were only a second header.
+        return Show({ get when() { return parent() !== undefined; }, children: () => h('header',
             { class: 'app-chrome z-topbar safe-t sticky top-0 border-b border-line bg-void/85 backdrop-blur-md' },
             h('div', { class: 'flex h-[var(--topbar-h)] w-full items-center gap-1.5 px-3 sm:gap-2 sm:px-6' },
                 Show({
@@ -188,6 +190,6 @@ export default function TopBar()
                     ]
                 })
             )
-        );
+        ) });
     });
 }

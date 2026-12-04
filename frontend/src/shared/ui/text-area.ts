@@ -1,5 +1,7 @@
 import { createEffect, createMemo, h, componentScope } from 'azerothjs';
 
+import { useLocale } from '../i18n/locale.store.ts';
+
 /**
  * How many lines it may grow to before it scrolls instead.
  *
@@ -41,6 +43,7 @@ export default function TextArea(props: {
 {
     return componentScope(() =>
     {
+        const locale = useLocale();
         let field: HTMLTextAreaElement | null = null;
 
         const fit = () =>
@@ -87,7 +90,9 @@ export default function TextArea(props: {
             h('textarea',
                 {
                     class: 'min-h-9 w-full min-w-0 flex-1 resize-none bg-transparent py-1.5 text-ui-input leading-6 text-text outline-none placeholder:text-faint coarse:min-h-11 coarse:py-2.5',
-                    dir: 'auto',
+                    // Empty, it reads in the page's direction: `auto` lays an empty box, placeholder and caret
+                    // included, left to right in a right-to-left page. Once something is typed, the words decide.
+                    dir: () => props.value === '' ? locale.dir() : 'auto',
                     rows: '1',
                     ref: (element: HTMLTextAreaElement) =>
                     {

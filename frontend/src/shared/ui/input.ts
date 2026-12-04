@@ -50,9 +50,10 @@ export default function Input(props: {
             h('input',
                 {
                     class: 'h-full min-w-0 flex-1 bg-transparent text-ui-input text-text outline-none placeholder:text-faint',
-                    // A password reads in the page's direction: its dots carry none of their own, and `auto`
-                    // lays an empty one, placeholder included, left to right in a right-to-left page.
-                    dir: () => secret() ? locale.dir() : 'auto',
+                    // A password, and an empty box, read in the page's direction: dots carry none of their own,
+                    // and `auto` lays an empty box, placeholder and caret included, left to right in a
+                    // right-to-left page. Once something is typed, the words decide.
+                    dir: () => secret() || props.value === '' ? locale.dir() : 'auto',
                     ref: (element: HTMLInputElement) => field = element,
                     id: () => props.id,
                     type: () => secret() && shown() ? 'text' : props.type ?? 'text',

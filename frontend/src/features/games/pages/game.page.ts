@@ -178,13 +178,6 @@ export default function GamePage()
                                 variant: 'outline',
                                 size: 'lg',
                                 get to() { return `/app/games/${ game()!.slug }/create`; }
-                            }),
-                            IconButton({
-                                icon: 'bag',
-                                get label() { return locale.t('app.nav.shop'); },
-                                variant: 'outline',
-                                size: 'lg',
-                                get to() { return `/app/shop?for=${ game()!.id }`; }
                             })
                         )
                     })

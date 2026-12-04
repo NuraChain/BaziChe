@@ -21,9 +21,11 @@ const GAMES: NavItem = { tab: 'games', lights: [], to: '/app/games', icon: 'game
 /** Chats holds the friends too (contacts, requests, people to add), and lights for a person's or a group's page. */
 const CHATS: NavItem = { tab: 'chats', lights: ['friends', 'discover'], to: '/app/chats', icon: 'chats', labelKey: 'app.nav.chats' };
 
+/** Shop sits in the middle, the one place a phone reaches it from: a game's page no longer carries its own way there. */
 export const NAV: NavItem[] = [
     HOME,
-    { ...GAMES, lights: ['watch', 'leaderboard', 'shop'] },
+    { ...GAMES, lights: ['watch', 'leaderboard'] },
+    { tab: 'shop', lights: [], to: '/app/shop', icon: 'bag', labelKey: 'app.nav.shop' },
     CHATS,
     { tab: 'me', lights: ['settings', 'support'], to: '/app/me', icon: 'me', labelKey: 'app.nav.profile' }
 ];

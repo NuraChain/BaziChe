@@ -87,7 +87,7 @@ export default function DeviceRow(props: {
                 Show({
                     get when() { return revocable(); },
                     children: () => Button({
-                        variant: 'destructive-ghost',
+                        variant: 'destructive',
                         size: 'sm',
                         leading: 'sign-out',
                         get loading() { return props.busy; },

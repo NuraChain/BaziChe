@@ -7,7 +7,7 @@ import GameGrid from '../../games/components/game-grid.component.ts';
 import GroupCard from '../../groups/components/group-card.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
-import UserCard from '../components/user-card.component.ts';
+import Suggestions from '../components/suggestions.component.ts';
 import SectionHeading from '../../../shared/ui/section-heading.ts';
 import Skeleton from '../../../shared/ui/skeleton.ts';
 
@@ -16,8 +16,8 @@ import { useGroups } from '../../groups/stores/groups.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { usePresence } from '../stores/presence.store.ts';
 import { useSocial } from '../stores/social.store.ts';
-import { attempt } from '../../../shared/lib/attempt.ts';
 import { openGroupForm } from '../../groups/lib/group-form.ts';
+import { passedOver } from '../lib/passed-over.ts';
 import { leave, useShell } from '../../../shared/stores/shell.store.ts';
 
 export default function DiscoverPage()
@@ -40,7 +40,8 @@ export default function DiscoverPage()
             social.want('people');
             groups_.want();
         });
-        const suggestions = createMemo(() => social.suggestions().slice(0, 8));
+        // Those closed on this device count as gone, so a list of only them says there is nobody.
+        const suggestions = createMemo(() => social.suggestions().filter((person) => !passedOver().has(person.id)));
         const suggestionsRead = createMemo(() => social.reading('suggestions'));
         const suggesting = createMemo(() => suggestionsRead() === 'reading');
         const unsuggested = createMemo(() => suggestionsRead() === 'failed');
@@ -110,24 +111,7 @@ export default function DiscoverPage()
                                 class: 'rounded-panel border border-dashed border-line py-8'
                             })
                         }),
-                        h('ul',
-                            {
-                                class: 'grid grid-cols-2 gap-3 @lg:grid-cols-3 @3xl:grid-cols-4 @5xl:grid-cols-5 @7xl:grid-cols-6',
-                                'aria-label': () => locale.t('discover.people')
-                            },
-                            For({
-                                get each() { return suggestions(); },
-                                key: (person) => person.id,
-                                children: (person) => h('li', { class: 'flex min-w-0' },
-                                    h('div', { class: 'flex-1' },
-                                        UserCard({
-                                            get person() { return person(); },
-                                            onAdd: (id) => void attempt(social.add(id), locale.t('person.added'))
-                                        })
-                                    )
-                                )
-                            })
-                        )
+                        Suggestions({ layout: 'grid', most: 8, get label() { return locale.t('discover.people'); } })
                     ),
                     h('section', {},
                         SectionHeading({

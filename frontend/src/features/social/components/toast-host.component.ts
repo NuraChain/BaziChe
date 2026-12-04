@@ -190,7 +190,9 @@ export default function ToastHost()
                             },
                             onPointerdown: (event: PointerEvent) =>
                             {
-                                if (!device.coarse() || !toast().dismissible)
+                                // A press on the close or action button is a tap, not a swipe: capturing it here
+                                // would send its click to the toast instead, and the button would do nothing.
+                                if (!device.coarse() || !toast().dismissible || (event.target as Element).closest('button') !== null)
                                 {
                                     return;
                                 }

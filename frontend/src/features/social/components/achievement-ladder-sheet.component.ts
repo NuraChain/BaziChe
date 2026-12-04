@@ -34,7 +34,7 @@ export default function AchievementLadderSheet(props: OverlayProps & { handle: s
         return h('div', { class: 'flex flex-col gap-4 p-5' },
             h('header',
                 {
-                    class: 'sticky top-0 z-10 -mx-5 -mt-5 flex items-start gap-3 border-b border-line bg-lifted px-5 pb-4 pt-5',
+                    class: 'sticky top-0 z-10 -mx-5 -mt-5 flex items-start gap-3 bg-lifted px-5 pb-4 pt-5',
                     'data-sticky': true
                 },
                 h('span', { 'aria-hidden': 'true', class: MEDAL, 'data-tier': () => summary().tier ?? 'locked' },

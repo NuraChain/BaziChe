@@ -2,19 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { play as reference } from '../en/play.ts';
 
 export const play: Pick<Dictionary, keyof typeof reference> = {
-    'home.hero.eyebrow': '玩游戏。交朋友。比高下。',
-    'home.hero.lead': '今天就来',
-    'home.hero.accent': '玩点精彩的',
-    'home.hero.body': '加入快速匹配，或者开一张自己的桌子，和朋友一起玩。',
-    'home.hero.pulse': { other: '人正在桌上游戏' },
-    'home.continue.heading': '继续游戏',
-    'home.recent.title': '最近的对局',
-    'home.recent.empty': '你打完的对局会显示在这里，还有它们对你积分的影响。',
-    'home.recent.won': '你在 {game} 中获胜',
-    'home.recent.drawn': '你和对手在 {game} 中战平',
-    'home.recent.lost': '你在 {game} 中落败',
-    'home.recent.abandoned': '你中途离开了一局 {game}',
-    'home.recent.void': '一局 {game} 不计成绩',
     'home.table.seated': '已入座',
     'home.table.open': '等待中',
     'home.table.ready': '已准备',

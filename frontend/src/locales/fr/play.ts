@@ -2,19 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { play as reference } from '../en/play.ts';
 
 export const play: Pick<Dictionary, keyof typeof reference> = {
-    'home.hero.eyebrow': 'Joue. Rencontre. Affronte.',
-    'home.hero.lead': 'Joue à quelque chose',
-    'home.hero.accent': 'de génial aujourd’hui',
-    'home.hero.body': 'Lance une partie rapide ou ouvre ta propre table et joue avec tes amis.',
-    'home.hero.pulse': { one: 'personne aux tables en ce moment', many: 'personnes aux tables en ce moment', other: 'personnes aux tables en ce moment' },
-    'home.continue.heading': 'Reprendre une partie',
-    'home.recent.title': 'Parties récentes',
-    'home.recent.empty': 'Les parties que tu termines apparaissent ici, avec leur effet sur ta cote.',
-    'home.recent.won': '{game} : tu as gagné',
-    'home.recent.drawn': '{game} : match nul',
-    'home.recent.lost': '{game} : tu as perdu',
-    'home.recent.abandoned': '{game} : tu as quitté la partie',
-    'home.recent.void': '{game} : partie non comptée',
     'home.table.seated': 'assis',
     'home.table.open': 'En attente',
     'home.table.ready': 'Prêt',

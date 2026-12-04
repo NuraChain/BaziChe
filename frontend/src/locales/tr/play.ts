@@ -2,19 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { play as reference } from '../en/play.ts';
 
 export const play: Pick<Dictionary, keyof typeof reference> = {
-    'home.hero.eyebrow': 'Oyna. Bağlan. Yarış.',
-    'home.hero.lead': 'Bugün harika',
-    'home.hero.accent': 'bir şey oyna',
-    'home.hero.body': 'Hızlı bir maça katıl ya da kendi masanı aç, arkadaşlarınla oyna.',
-    'home.hero.pulse': { one: 'kişi şu an masalarda', other: 'kişi şu an masalarda' },
-    'home.continue.heading': 'Oynamaya devam et',
-    'home.recent.title': 'Son oyunlar',
-    'home.recent.empty': 'Bitirdiğin oyunlar, puanına ne yaptıklarıyla birlikte burada görünür.',
-    'home.recent.won': 'Kazandın · {game}',
-    'home.recent.drawn': 'Berabere bitti · {game}',
-    'home.recent.lost': 'Kaybettin · {game}',
-    'home.recent.abandoned': 'Oyundan ayrıldın · {game}',
-    'home.recent.void': 'Sayılmayan oyun · {game}',
     'home.table.seated': 'oturuyor',
     'home.table.open': 'Bekliyor',
     'home.table.ready': 'Hazır',

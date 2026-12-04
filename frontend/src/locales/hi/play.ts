@@ -2,19 +2,6 @@ import type { Dictionary } from '../en/index.ts';
 import type { play as reference } from '../en/play.ts';
 
 export const play: Pick<Dictionary, keyof typeof reference> = {
-    'home.hero.eyebrow': 'खेलो। जुड़ो। मुक़ाबला करो।',
-    'home.hero.lead': 'आज कुछ',
-    'home.hero.accent': 'शानदार खेलो',
-    'home.hero.body': 'झटपट मैच में शामिल हो जाओ या अपनी टेबल खोलकर दोस्तों के साथ खेलो।',
-    'home.hero.pulse': { one: 'व्यक्ति अभी टेबलों पर है', other: 'लोग अभी टेबलों पर हैं' },
-    'home.continue.heading': 'खेलना जारी रखो',
-    'home.recent.title': 'हाल के गेम',
-    'home.recent.empty': 'जो गेम तुम पूरे करोगे वे यहाँ दिखेंगे, साथ में यह भी कि उनसे तुम्हारी रेटिंग पर क्या असर पड़ा।',
-    'home.recent.won': '{game} में तुम जीते',
-    'home.recent.drawn': '{game} का गेम बराबरी पर छूटा',
-    'home.recent.lost': '{game} में तुम हारे',
-    'home.recent.abandoned': 'तुमने {game} का गेम बीच में छोड़ा',
-    'home.recent.void': '{game} का एक गेम गिना नहीं गया',
     'home.table.seated': 'बैठे हैं',
     'home.table.open': 'इंतज़ार में',
     'home.table.ready': 'तैयार',

@@ -146,6 +146,11 @@ export default function TopBar()
                         )
                     })
                 }),
+                // The open page's own actions, just before the way back.
+                Show({
+                    get when() { return shell.actions(); },
+                    children: () => h('span', { class: 'contents' }, shell.actions()!())
+                }),
                 // The way back is a close button at the far end, where a sheet keeps its own.
                 Show({
                     get when() { return parent() !== undefined; },

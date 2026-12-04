@@ -53,6 +53,16 @@ export default function GamePage()
         onMount(() => {
             return shell.claimTitle(() => name());
         });
+        // The full rules sit in the top bar, an icon beside the close button.
+        onMount(() => shell.claimActions(() => Show({
+            get when() { return game() !== null; },
+            children: () => IconButton({
+                icon: 'info',
+                get label() { return locale.t('rules.open'); },
+                variant: 'ghost',
+                onClick: () => void openRules(game()!.id)
+            })
+        })));
         const rules = createMemo(() =>
         {
             const gameNow = game();
@@ -121,15 +131,7 @@ export default function GamePage()
                                             h('span', { class: 'pt-1' }, () => locale.t(key()))
                                         )
                                     })
-                                ),
-                                Button({
-                                    variant: 'outline',
-                                    size: 'sm',
-                                    leading: 'info',
-                                    class: 'mt-3 self-start',
-                                    onClick: () => void openRules(game()!.id),
-                                    children: () => locale.t('rules.open')
-                                })
+                                )
                             ),
                             LazyGameLooks({ get game() { return game()!.id; } }),
                             WatchableList({ get game() { return game()!.id; } }),

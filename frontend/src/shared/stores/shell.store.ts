@@ -1,4 +1,4 @@
-import { createStore, createSignal, type Getter } from 'azerothjs';
+import { createStore, createSignal, type Child, type Getter } from 'azerothjs';
 
 export interface Leaving
 {
@@ -31,6 +31,9 @@ export interface ShellApi
     resetDepth(): void;
     title: Getter<string | null>;
     claimTitle(read: () => string): () => void;
+    /** What the open page puts in the top bar beside its close button: icon buttons, drawn by the bar. */
+    actions: Getter<(() => Child) | null>;
+    claimActions(draw: () => Child): () => void;
     reset(): void;
 }
 
@@ -38,6 +41,7 @@ export const useShell = createStore((): ShellApi =>
 {
     const [depth, setDepth] = createSignal(0);
     const [claims, setClaims] = createSignal<Array<() => string>>([]);
+    const [drawn, setDrawn] = createSignal<Array<() => Child>>([]);
     let seen = '';
 
     return {
@@ -74,11 +78,22 @@ export const useShell = createStore((): ShellApi =>
             setClaims((current) => [...current, read]);
             return () => setClaims((current) => current.filter((claim) => claim !== read));
         },
+        actions: () =>
+        {
+            const stack = drawn();
+            return stack.length === 0 ? null : stack[stack.length - 1];
+        },
+        claimActions: (draw) =>
+        {
+            setDrawn((current) => [...current, draw]);
+            return () => setDrawn((current) => current.filter((claim) => claim !== draw));
+        },
         reset: () =>
         {
             seen = '';
             setDepth(0);
             setClaims([]);
+            setDrawn([]);
         }
     };
 });

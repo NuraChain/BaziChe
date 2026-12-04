@@ -1,17 +1,13 @@
 import { createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import { browserAddress, walletFileName, heldBrowserKey, sealAccountFile } from '../lib/browser-wallet.ts';
-import { leaveReach } from '../../notifications/lib/push.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
 import { useLocale } from '../../../shared/i18n/locale.store.ts';
-import { useSession } from '../../account/stores/session.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
-import { useWallet } from '../stores/wallet.store.ts';
 import Button from '../../../shared/ui/button.ts';
 import Field from '../../../shared/ui/field.ts';
 import Input from '../../../shared/ui/input.ts';
-import WalletFileImport from './wallet-file-import.component.ts';
 
 /** Long enough that the file is not opened by guessing, short enough to type on a phone. */
 const PASSWORD_LEAST = 8;
@@ -29,13 +25,11 @@ export default function WalletFileExport()
     {
         const locale = useLocale();
         const account = useAccount();
-        const wallet = useWallet();
         const toasts = useToasts();
         const [password, setPassword] = createSignal('');
         const [repeat, setRepeat] = createSignal('');
         const [tried, setTried] = createSignal(false);
         const [exporting, setExporting] = createSignal(false);
-        const [importing, setImporting] = createSignal(false);
         const held = createMemo(() => (() =>
         {
             const key = heldBrowserKey();
@@ -97,18 +91,6 @@ export default function WalletFileExport()
             }
         };
 
-        /** Another browser wallet, from its file: this session ends, and the page reloads signed in as that one. */
-        const switchTo = async (secret: string) =>
-        {
-            wallet.disconnect();
-            await leaveReach();
-            await useSession().signOut();
-
-            const signedIn = await wallet.connectInBrowser(secret);
-
-            window.location.replace(signedIn === null ? '/' : '/app');
-        };
-
         return h('div', { class: 'flex flex-col gap-5', 'data-wallet-export': true },
             h('div', { class: 'flex flex-col gap-3' },
                 h('p', { class: 'label text-ui-sm text-text' }, () => locale.t('browserWallet.export')),
@@ -157,23 +139,6 @@ export default function WalletFileExport()
                             children: () => locale.t('browserWallet.exportGo')
                         })
                     )
-                })
-            ),
-            h('div', { class: 'flex flex-col gap-3' },
-                Show({
-                    get when() { return importing(); },
-                    fallback: () => Button({
-                        variant: 'outline',
-                        leading: 'file',
-                        class: 'self-start',
-                        onClick: () => setImporting.set(true),
-                        children: () => locale.t('browserWallet.import')
-                    }),
-                    children: () => WalletFileImport({
-                        idPrefix: 'settings-browser',
-                        replaces: true,
-                        get onOpened() { return switchTo; }
-                    })
                 })
             )
         );

@@ -32,7 +32,6 @@ export {
     type AchievementRarity,
     type AchievementSummary,
     type AchievementTier,
-    type ChainPort,
     type EarnedAchievement,
     type MatchHistory,
     type MatchHistoryEntry,

@@ -6,9 +6,8 @@ description: Use when adding or changing work the server runs by itself (a sweep
 # Background passes
 
 The server runs its own passes: turn and table sweeps, system seats, calls, stakes, shop, donations, markets,
-NFTs, reconciliation, the monitor's sample, expiry and housekeeping. They start in
-`backend/src/start/jobs.ts` (`startJobs`) after the HTTP server is up, and stop in the shutdown in
-`backend/src/main.ts`.
+reconciliation, the monitor's sample, expiry and housekeeping. They start in `backend/src/start/jobs.ts`
+(`startJobs`) after the HTTP server is up, and stop in the shutdown in `backend/src/main.ts`.
 
 ## Where the work goes
 

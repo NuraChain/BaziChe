@@ -3,7 +3,6 @@ import { Link, useHead, h, componentScope } from 'azerothjs';
 import AdminVault from '../components/admin-vault.component.ts';
 import AdminStakeRate from '../components/admin-stake-rate.component.ts';
 import AdminHead from '../components/admin-head.component.ts';
-import AdminMinters from '../components/admin-minters.component.ts';
 import AdminMarketsMoney from '../components/admin-markets-money.component.ts';
 import AdminShopMoney from '../components/admin-shop-money.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
@@ -36,8 +35,7 @@ export default function MoneyPage()
             AdminVault(),
             AdminStakeRate(),
             AdminShopMoney(),
-            AdminMarketsMoney(),
-            AdminMinters()
+            AdminMarketsMoney()
         );
     });
 }

@@ -26,7 +26,6 @@ import type { MetaPort } from './api/meta/meta.contract.ts';
 import { metaRoutes } from './api/meta/meta.routes.ts';
 import type { NotifyPort } from './api/notifications/notifications.contract.ts';
 import { notificationsRoutes } from './api/notifications/notifications.routes.ts';
-import type { ChainPort } from './api/profile/profile.contract.ts';
 import { profileRoutes } from './api/profile/profile.routes.ts';
 import type { ShopPort } from './api/shop/shop.contract.ts';
 import { shopRoutes } from './api/shop/shop.routes.ts';
@@ -51,7 +50,6 @@ export type Ports =
     & { device: DevicePort }
     & { notify: NotifyPort }
     & { social: SocialPort }
-    & { chain: ChainPort }
     & { group: GroupPort }
     & { channels: ChannelPort }
     & { chat: ChatPort }
@@ -85,7 +83,7 @@ export function buildApi(ports: Ports)
         ...metaRoutes(ports),
         ...gamesRoutes(ports),
         ...authRoutes(ports, session),
-        ...profileRoutes(ports, session),
+        ...profileRoutes(ports),
         ...adminRoutes(ports, session),
         ...vaultRoutes(ports, session),
         ...walletRoutes(ports, session),

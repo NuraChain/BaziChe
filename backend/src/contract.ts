@@ -10,7 +10,7 @@ export type { Api } from './api.ts';
 
 // api/admin
 export { ACTION_KINDS, outranks as adminOutranks, GRANTED_ROLES, isStaffRefusal, LIVE_PAGE, LOG_PAGE, may, NOTICE_HOURS, NOTICE_MAX, PEOPLE_LISTS, PEOPLE_PAGE, PLAY_PAGE, REPORT_LISTS, REPORTS_PAGE, SALE_HOURS, SEASON_NAME_MOST, SHOP_ORDERS_PAGE, STAFF_REFUSALS, STAFF_ROLES, SUSPEND_CATEGORIES } from './api/admin/admin.contract.ts';
-export type { Ability, ActionKind, AdminCheck, AdminChecks, AdminLive, AdminMarkets, AdminMatches, AdminMinters, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, ClearPart, GrantedRole, MatchList, MinterState, NoticeHours, PeopleList, ReportList, ReportOutcome, ReportStatus, SaleHours, SeasonView, StaffList, StaffLog, StaffRefusal, StaffRole, StuckKind, SuspendCategory, SuspendDays } from './api/admin/admin.contract.ts';
+export type { Ability, ActionKind, AdminCheck, AdminChecks, AdminLive, AdminMarkets, AdminMatches, AdminNotice, AdminOverview, AdminPeople, AdminPerson, AdminPlay, AdminReport, AdminReports, AdminShop, AdminShopMoney, AdminShopOrders, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, AdminTables, AdminVault, ClearPart, GrantedRole, MatchList, NoticeHours, PeopleList, ReportList, ReportOutcome, ReportStatus, SaleHours, SeasonView, StaffList, StaffLog, StaffRefusal, StaffRole, StuckKind, SuspendCategory, SuspendDays } from './api/admin/admin.contract.ts';
 
 // api/auth
 export { deviceText, signInText, verifySignature } from './api/auth/auth.contract.ts';
@@ -57,9 +57,6 @@ export type { MatchProof, MatchView, MatchWatch, WatchableTables } from './api/m
 
 // api/meta
 export type { ServerInfo } from './api/meta/meta.contract.ts';
-
-// api/nfts
-export type { NftItem, NftPage } from './api/nfts/nfts.contract.ts';
 
 // api/notifications
 export { NOTICE_OF, NOTICES } from './api/notifications/notifications.contract.ts';

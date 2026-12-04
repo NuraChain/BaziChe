@@ -6,7 +6,6 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import type { AchievementRarity, AchievementTier } from '../../../shared/api/api.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import type { LocalizedText } from '../../../shared/lib/text.ts';
-import NftMark from '../../shop/components/nft-mark.component.ts';
 import Badge from '../../../shared/ui/badge.ts';
 import { MEDAL } from '../../../shared/ui/variants.ts';
 
@@ -25,9 +24,6 @@ export interface Medal
     rarity?: AchievementRarity;
     holders?: number;
     earnedAt?: string;
-
-    /** A legendary achievement minted, or being minted, into its earner's wallet. */
-    nft?: { state: 'minting' | 'minted'; hash?: string };
 }
 
 export default function AchievementTile(props: { achievement: Medal; class?: string })
@@ -71,8 +67,7 @@ export default function AchievementTile(props: { achievement: Medal; class?: str
                             ),
                             ' ',
                             () => locale.t('rarity.holders')
-                        ),
-                        NftMark({ get mark() { return props.achievement.nft; } })
+                        )
                     )
                 })
             ),

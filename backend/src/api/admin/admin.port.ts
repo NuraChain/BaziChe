@@ -1,6 +1,5 @@
 import type { DataSource } from 'typeorm';
 import type { MarketsChain } from '../../core/chain/markets.ts';
-import type { NftChain } from '../../core/chain/minting.ts';
 import type { ShopChain } from '../../core/chain/shop.ts';
 import type { Vault } from '../../core/chain/vault.ts';
 import type { OpsReader } from '../../core/http/ops.ts';
@@ -19,7 +18,6 @@ import { createVaultAdmin } from '../vault/index.ts';
 import type { createStakeService } from '../vault/index.ts';
 import { createLiveService } from './overview/overview.live.ts';
 import { createMarketsMoney } from './markets/markets.money.ts';
-import { createMintersAdmin } from './minters/minters.service.ts';
 import type { createNoticeService } from './notices/notices.service.ts';
 import type { createPeopleService } from './people/people.service.ts';
 import { createPlayService, type Stuck } from './play/play.service.ts';
@@ -40,7 +38,6 @@ import { createAdminOverviewPort } from './overview/overview.port.ts';
 import { createAdminNoticesPort } from './notices/notices.port.ts';
 import { createAdminShopPort } from './shop/shop.port.ts';
 import { createAdminMarketsPort } from './markets/markets.port.ts';
-import { createAdminMintersPort } from './minters/minters.port.ts';
 import { createAdminSystemPort } from './system/system.port.ts';
 
 /** What createAdminPort is given by the composition root. */
@@ -68,7 +65,6 @@ export interface AdminPortDeps
     ai: ReturnType<typeof createAiRuntime>;
     shownOwners: () => string[];
     forecasts: MarketsChain;
-    minting: NftChain;
     pushMatch: (matchId: string, before: number) => Promise<void>;
     nudgeTurn: (load: MatchLoad, actor: string | null) => Promise<void>;
     finished: (matchId: string) => Promise<void>;
@@ -80,7 +76,7 @@ export interface AdminPortDeps
 /** The services and helpers every area of the admin port shares, built once. */
 function adminKit(deps: AdminPortDeps)
 {
-    const { accounts, table, courtesy, live, match, vaults, looksShop, db, aiFigures, ai, shownOwners, forecasts, minting, pushMatch, nudgeTurn, finished, stakes, stuckMatches, owners } = deps;
+    const { accounts, table, courtesy, live, match, vaults, looksShop, db, aiFigures, ai, shownOwners, forecasts, pushMatch, nudgeTurn, finished, stakes, stuckMatches, owners } = deps;
 
     const systemAdmin = createSystemAdmin(db, aiFigures ?? (() => ai.figures()), strategiesOf(AGENTS, OPENNESS));
 
@@ -118,8 +114,6 @@ function adminKit(deps: AdminPortDeps)
     const playNow = async () => ({ games: await plays.games(), stuck: (await stuckNow()).size });
 
     const marketsFunds = createMarketsMoney(forecasts);
-
-    const minterDesk = createMintersAdmin(db, minting, courtesy);
 
     const afterVoid = async (matchId: string, ended: { tableId: string; before: number }) =>
     {
@@ -181,7 +175,7 @@ function adminKit(deps: AdminPortDeps)
         };
     };
 
-    return { ...deps, systemAdmin, vaultAdmin, shopFunds, team, desk, plays, onlineNow, seasons, shopAdmin, stuckNow, playNow, marketsFunds, minterDesk, afterVoid, reportOf, personOf };
+    return { ...deps, systemAdmin, vaultAdmin, shopFunds, team, desk, plays, onlineNow, seasons, shopAdmin, stuckNow, playNow, marketsFunds, afterVoid, reportOf, personOf };
 }
 
 /** What every area of the admin port is built from. */
@@ -202,7 +196,6 @@ export function createAdminPort(deps: AdminPortDeps): AdminPort
         ...createAdminNoticesPort(kit),
         ...createAdminShopPort(kit),
         ...createAdminMarketsPort(kit),
-        ...createAdminMintersPort(kit),
         ...createAdminSystemPort(kit)
     };
 }

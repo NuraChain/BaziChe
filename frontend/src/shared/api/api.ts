@@ -49,7 +49,9 @@ export type {
     GroupRole,
     GroupSummary,
     ChannelPost,
-    ChannelSummary,
+    ChannelSummary,
+
+
     LeaderboardWindow,
     Standing,
     MatchHistory,
@@ -61,8 +63,6 @@ export type {
     MatchWatch,
     WatchableTables,
     MuteSubject,
-    NftItem,
-    NftPage,
     Notification,
     NotificationKind,
     PartyInvite,
@@ -79,7 +79,8 @@ export type {
     ServerInfo,
     SessionState,
     ShopBalance,
-    ShopCollectionView,
+    ShopCollectionView,
+
     ShopOrders,
     ShopOrderView,
     ShopPurchase,

@@ -10,7 +10,6 @@ import { Game, GameRule } from '../../api/games/index.ts';
 import { Group, GroupBan, GroupEvent, GroupInvite, GroupMember, GroupMute, GroupReport, GroupRequest } from '../../api/groups/index.ts';
 import { Market, MarketDisclosure, MarketPosition } from '../../api/markets/index.ts';
 import { Match, MatchAction, MatchPlayer, PlayerStats } from '../../api/matches/index.ts';
-import { MinterChange, NftToken } from '../../api/nfts/index.ts';
 import { Notification, PushSubscription } from '../../api/notifications/index.ts';
 import { Achievement, Avatar, UserAchievement } from '../../api/profile/index.ts';
 import { Discrepancy } from '../../api/reconcile/index.ts';
@@ -41,7 +40,7 @@ export const entities: Function[] = [
     Notification, PushSubscription,
     PaidAccount, TableStake, StakeConsent, Escrow, EscrowSeat,
     StaffMember, StaffAction, Suspension, Notice, Season, Setting,
-    ShopItem, ShopCollection, ShopOrder, OwnedItem, EquippedItem, NftToken, MinterChange,
+    ShopItem, ShopCollection, ShopOrder, OwnedItem, EquippedItem,
     Donation, DonationsOff,
     Market, MarketPosition, MarketDisclosure,
     Discrepancy,

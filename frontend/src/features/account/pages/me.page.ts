@@ -1,4 +1,4 @@
-import { createResource, useHead, useNavigate, useQuery, createMemo, Show, h, componentScope } from 'azerothjs';
+import { useHead, useNavigate, useQuery, createMemo, Show, h, componentScope } from 'azerothjs';
 
 import Page from '../../../shared/ui/page.ts';
 import PersonRecord, { type RecordPart } from '../../social/components/person-record.component.ts';
@@ -8,7 +8,6 @@ import ProfileSheet from '../components/profile-sheet.component.ts';
 import EmptyState from '../../../shared/ui/empty-state.ts';
 import IconButton from '../../../shared/ui/icon-button.ts';
 import { COPY_CHIP } from '../../../shared/ui/variants.ts';
-import { client } from '../../../shared/api/api.ts';
 import LazyCollection from '../../shop/components/lazy-collection.component.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
 import { shortAddress } from '../../wallet/lib/wallet.ts';
@@ -68,20 +67,10 @@ export default function MePage()
         useHead({ title: () => locale.t('app.nav.profile') });
         const user = createMemo(() => account.user());
         const held = createMemo(() => record.record());
-        const nfts = createResource(
-            () => account.address(),
-            () => client.chain.nfts({ query: { limit: '0' } }),
-            { name: 'chain.nfts' }
-        );
-
-        const nftStat = createMemo(() => nfts.data()?.configured === true
-            ? [{ label: locale.t('profile.stat.nfts'), value: nfts.data()!.total, to: '/app/me/nfts' }]
-            : []);
         const stats = createMemo(() => { const heldNow = held(); return [
             { label: locale.t('profile.stat.friends'), value: social.friends().length },
             { label: locale.t('profile.stat.games'), value: (heldNow?.games ?? []).reduce((sum, one) => sum + one.played, 0) },
-            { label: locale.t('profile.stat.achievements'), value: (heldNow?.achievements.scopes ?? []).reduce((total, one) => total + one.earned, 0) },
-            ...nftStat()
+            { label: locale.t('profile.stat.achievements'), value: (heldNow?.achievements.scopes ?? []).reduce((total, one) => total + one.earned, 0) }
         ]; });
         const share = async () =>
         {

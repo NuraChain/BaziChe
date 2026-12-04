@@ -1,11 +1,10 @@
-/** Profile: a person's public page, achievements, avatar and handle, and the NFTs their wallet holds. The module's public surface. */
+/** Profile: a person's public page, achievements, avatar and handle. The module's public surface. */
 import { Achievement } from './entities/achievement.entity.ts';
 import { Avatar } from './entities/avatar.entity.ts';
 import { UserAchievement } from './entities/user-achievement.entity.ts';
 
 export * from './profile.contract.ts';
 export { type AchieveService, createAchieveService, ownMatches, ownOf } from './achievements/achievements.service.ts';
-export { type ChainPortDeps, createChainPort } from './profile.port.ts';
 export { Achievement, Avatar, UserAchievement };
 
 /** The module's entities, for the data source. */

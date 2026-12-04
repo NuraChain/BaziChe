@@ -15,7 +15,7 @@ import { chairFor, quickOf, type QuickAsk } from '../../backend/src/contract.ts'
 import { TABLE_REFUSALS, type TableRefusal } from '../../backend/src/contract.ts';
 import { guestChairs, teamsOf } from '../../backend/src/contract.ts';
 import type { VoiceScope } from '../../backend/src/contract.ts';
-import type { Account, CallHistory, CallView, AdminPeople, AdminPerson, AdminLive, AdminMatches, AdminNotice, AdminCheck, AdminOverview, AdminPlay, AdminTables, AdminReport, AdminReports, AdminShop, AdminMarkets, AdminShopMoney, AdminShopOrders, AdminVault, AdminMinters, ChatMessage, ConversationDevices, ConversationSummary, Device, DonationsState, DonationView, MarketPositionView, MarketsState, MarketView, MatchHistoryEntry, MuteSubject, NftItem, PersonSummary, Privacy, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, ShopBalance, ShopCollectionView, ShopOrderView, ShopState, Standing, StaffList, StaffLog, StakeTerms, TableMoney, VaultGames, VaultState, WalletCall } from '../../backend/src/contract.ts';
+import type { Account, CallHistory, CallView, AdminPeople, AdminPerson, AdminLive, AdminMatches, AdminNotice, AdminCheck, AdminOverview, AdminPlay, AdminTables, AdminReport, AdminReports, AdminShop, AdminMarkets, AdminShopMoney, AdminShopOrders, AdminVault, ChatMessage, ConversationDevices, ConversationSummary, Device, DonationsState, DonationView, MarketPositionView, MarketsState, MarketView, MatchHistoryEntry, MuteSubject, PersonSummary, Privacy, AdminSystem, AdminSystemPlayer, AdminSystemPlayers, ShopBalance, ShopCollectionView, ShopOrderView, ShopState, Standing, StaffList, StaffLog, StakeTerms, TableMoney, VaultGames, VaultState, WalletCall } from '../../backend/src/contract.ts';
 import { BUNDLES, FEATURED_FIRST, LOOKS, SHOP_COLLECTIONS, bundleOf, lookOf } from '../../backend/src/contract.ts';
 import { repriced } from '../../backend/src/contract.ts';
 import { ESCROW_STATES, STAKE_LADDER } from '../../backend/src/contract.ts';
@@ -35,7 +35,7 @@ import { accountIdOf, buildSealedFixtures } from './sealed-fixtures.ts';
 import { TABLE_RULES } from '../src/features/games/data/tables.ts';
 import { runtime } from '../src/shared/lib/runtime.ts';
 
-export type Refusal = 'challenge-unreachable' | 'challenge-busy' | 'bad-signature' | 'wallet-unreachable' | 'wallet-busy' | 'wallet-suspended' | 'chain-unreachable';
+export type Refusal = 'challenge-unreachable' | 'challenge-busy' | 'bad-signature' | 'wallet-unreachable' | 'wallet-busy' | 'wallet-suspended';
 
 interface GroupWire
 {
@@ -658,21 +658,8 @@ export const adminState = (): AdminVault => ({
     stuck: []
 });
 
-const mintersFresh = (): AdminMinters => ({
-    configured: true,
-    chainId: 31337,
-    minter: '0x7f21c8c503F28897C16b20614e1312b9f53c77E7',
-    admin: '0x71c7656ec7ab88b098defb751b7401b5f6d8976f',
-    contracts: [
-        { key: 'looks', name: 'Baziche Looks', address: '0x5FbDB2315678afecb367f032d93F642f64180aa3', state: 'ready', role: `0x${ '1'.repeat(64) }`, minter: false, admin: true },
-        { key: 'achievements', name: 'Baziche Achievements', address: '0x8A791620dd6260079BF849Dc5567aDC3F2FdC318', state: 'ready', role: `0x${ '2'.repeat(64) }`, minter: false, admin: true }
-    ],
-    changes: []
-});
-
 const adminFresh = () => ({
     state: adminState(),
-    minters: mintersFresh(),
     owner: true,
     refuse: null as { status: number; code: string } | null
 });
@@ -1323,7 +1310,6 @@ export const server =
     refuse: null as Refusal | null,
     suspension: {} as Record<string, string>,
     uploaded: null as string | null,
-    nfts: { configured: false, items: [] as NftItem[] },
     calls: [] as string[],
     sessions: 3,
 
@@ -1735,7 +1721,6 @@ export const server =
         server.refuse = null;
         server.suspension = {};
         server.uploaded = null;
-        server.nfts = { configured: false, items: [] };
         server.calls = [];
         server.sessions = 3;
         server.mutes = [];
@@ -1964,7 +1949,7 @@ export function fixtureAccount(handle: string): Account | undefined
  * A fixture account on the server, for a spec that just needs somebody signed in.
  *
  * `auth.wallet` is the only door into an account and it needs a provider, so this sets the account
- * the server would have minted - which is what the chain and NFT reads are keyed on - and hands it
+ * the server would have minted - which is what the chain reads are keyed on - and hands it
  * back for `useSession().establish`.
  */
 export function establishAccount(handle = 'alex', overrides: Partial<Account> = {})
@@ -2076,30 +2061,6 @@ export const client =
             return structuredClone(held.players.find((one) => one.handle === params.handle) as AdminSystemPlayer);
         },
 
-        async minters()
-        {
-            server.calls.push('admin.minters');
-            adminRefusal();
-            return structuredClone(server.admin.minters);
-        },
-        async minterGrant({ params }: { params: { contract: string } })
-        {
-            server.calls.push(`admin.minterGrant ${ params.contract }`);
-            adminRefusal();
-            return { change: '00000000-0000-4000-8000-000000000001', call: server.nura.call };
-        },
-        async minterRevoke({ params }: { params: { contract: string } })
-        {
-            server.calls.push(`admin.minterRevoke ${ params.contract }`);
-            adminRefusal();
-            return { change: '00000000-0000-4000-8000-000000000002', call: server.nura.call };
-        },
-        async minterSent()
-        {
-            server.calls.push('admin.minterSent');
-            adminRefusal();
-            return structuredClone(server.admin.minters);
-        },
         async vault()
         {
             server.calls.push('admin.vault');
@@ -3373,26 +3334,6 @@ export const client =
             server.calls.push(`vault.reclaim ${ input.id }`);
             nuraRefusal();
             return { ...server.nura.call, data: '0xreclaim' };
-        }
-    },
-
-    chain:
-    {
-        async nfts(input: { query: { offset?: string; limit?: string } })
-        {
-            server.calls.push('chain.nfts');
-            if (server.refuse === 'chain-unreachable')
-            {
-                throw new ApiError(503, 'chain-unreachable', 'We could not reach the network. Try again in a moment.', undefined);
-            }
-            const offset = Number(input.query.offset ?? '0');
-            const limit = Number(input.query.limit ?? '24');
-            const held = server.account?.address === undefined ? [] : server.nfts.items;
-            return {
-                configured: server.nfts.configured,
-                total: server.nfts.configured ? held.length : 0,
-                items: server.nfts.configured ? held.slice(offset, offset + limit).map((item) => ({ ...item })) : []
-            };
         }
     },
 

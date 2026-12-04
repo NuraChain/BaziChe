@@ -14,9 +14,7 @@ import { createMarketPort, type MarketSweep } from '../api/markets/index.ts';
 import { createMatchPort } from '../api/matches/index.ts';
 import { createMetaPort } from '../api/meta/index.ts';
 import type { Pulse } from '../api/meta/meta.contract.ts';
-import type { NftSweep } from '../api/nfts/index.ts';
 import { createNotifyPort } from '../api/notifications/index.ts';
-import { createChainPort } from '../api/profile/index.ts';
 import type { ReconcileSweep } from '../api/reconcile/index.ts';
 import { createShopPort, type ShopSweep } from '../api/shop/index.ts';
 import { createSupportPort } from '../api/support/index.ts';
@@ -28,7 +26,6 @@ import { createWalletPort } from '../api/wallet/index.ts';
 import type { Ports } from '../api.ts';
 import type { AiError } from '../engines/ai/runtime.ts';
 import type { MarketsChain } from './chain/markets.ts';
-import type { NftChain } from './chain/minting.ts';
 import type { ShopChain } from './chain/shop.ts';
 import type { TipsChain } from './chain/tips.ts';
 import type { Vault } from './chain/vault.ts';
@@ -84,8 +81,6 @@ export interface Services extends Ports
         sweepDonations(forMs: number): Promise<DonateSweep>;
         sweepMarkets(forMs: number): Promise<MarketSweep>;
 
-        /** Owed NFTs written down and a few asked of the chain and sent; nothing when the minter is not configured. */
-        sweepNfts(): Promise<NftSweep>;
         reconcile(forMs: number): Promise<ReconcileSweep>;
 
         /** What only the database knows of the work behind: the queues, the stuck payments and the open disagreements. */
@@ -108,7 +103,7 @@ export interface Services extends Ports
     pulse(): Promise<Pulse>;
 }
 
-export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteListener, presence?: PresenceReader, note?: Note, vault?: Vault, ops?: OpsReader, shopChain?: ShopChain, tipsChain?: TipsChain, marketsChain?: MarketsChain, nftChain?: NftChain, aiFigures?: () => AiFigures): Services
+export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteListener, presence?: PresenceReader, note?: Note, vault?: Vault, ops?: OpsReader, shopChain?: ShopChain, tipsChain?: TipsChain, marketsChain?: MarketsChain, aiFigures?: () => AiFigures): Services
 {
     const here = (userIds: readonly string[]) => presence?.present(userIds) ?? new Set(userIds);
 
@@ -121,7 +116,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
     const games = createGames({ db, live, presence, services, bells, kick });
     const call = createCalls({ live, services, bells });
-    const money = createMoney({ db, config, live, presence, note, chains: { vault, shopChain, tipsChain, marketsChain, nftChain }, services, bells, games });
+    const money = createMoney({ db, config, live, presence, note, chains: { vault, shopChain, tipsChain, marketsChain }, services, bells, games });
     const sweep = createSweeps({ db, live, here, services, bells, games, kick });
 
     const {
@@ -131,7 +126,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
     const { courtesy, keys, wake, tell, retract, announce, ring, ringTable, ringRooms, ringProfile } = bells;
     const { asMatch, logged, pushMatch, party, startPushed, finished, nudgeTurn, walkAway, played, ai } = games;
     const { rung, afterCall, recall } = call;
-    const { vaults, looksShop, orders, stakes, minting, mirror, donations, forecasts, markets, reconciler, sampleWork } = money;
+    const { vaults, looksShop, orders, stakes, donations, forecasts, markets, reconciler, sampleWork } = money;
     const { otherServers, tidy, stuckMatches, sweepTurns, sweepTables, fillSeats } = sweep;
 
     return {
@@ -145,7 +140,6 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
             sweepShop: (forMs) => orders.sweep(forMs),
             sweepDonations: (forMs) => donations.sweep(forMs),
             sweepMarkets: (forMs) => markets.sweep(forMs),
-            sweepNfts: () => mirror.pass(),
             reconcile: (forMs) => reconciler.sweep(forMs),
             sample: sampleWork,
             waiting: () => table.waitingByGame(),
@@ -180,9 +174,7 @@ export function buildPorts(db: DataSource, config: ServerConfig, live?: WriteLis
 
         markets: createMarketPort({ markets }),
 
-        admin: createAdminPort({ ableTo, accounts, table, courtesy, walkAway, live, recall, notify, ringProfile, match, party, vaults, reconciler, looksShop, ops, presence, db, notices, aiFigures, ai, shownOwners, forecasts, minting, pushMatch, nudgeTurn, finished, stakes, stuckMatches, owners }),
-
-        chain: createChainPort({ config, identity }),
+        admin: createAdminPort({ ableTo, accounts, table, courtesy, walkAway, live, recall, notify, ringProfile, match, party, vaults, reconciler, looksShop, ops, presence, db, notices, aiFigures, ai, shownOwners, forecasts, pushMatch, nudgeTurn, finished, stakes, stuckMatches, owners }),
 
         wallet: createWalletPort({ rpcUrl: config.rpcUrl, chainId: config.chainId }),
 

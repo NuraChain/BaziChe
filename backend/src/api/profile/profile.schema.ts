@@ -1,7 +1,6 @@
 import { enumOf, object, number, record, array, literal } from '@azerothjs/schema';
 import { RARITY_IDS } from './achievements/achievements.rarity.ts';
 import { string, localizedText } from '../../core/lib/wire.ts';
-import { nftMark } from '../nfts/nfts.contract.ts';
 
 export const achievementTier = enumOf(['bronze', 'silver', 'gold', 'platinum', 'diamond']);
 
@@ -16,10 +15,7 @@ export const earnedAchievement = object({
     rarity: achievementRarity,
     holders: number(),
     game: string().optional(),
-    earnedAt: string(),
-
-    /** A legendary achievement minted, or being minted, into its earner's wallet. */
-    nft: nftMark.optional()
+    earnedAt: string()
 });
 
 /**

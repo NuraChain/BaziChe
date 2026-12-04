@@ -1,7 +1,7 @@
 import { object, enumOf, number, union, literal, array, boolean, record } from '@azerothjs/schema';
-import { said, SAYS_SOMETHING, string, walletCall, WEI } from '../../core/lib/wire.ts';
+import { said, SAYS_SOMETHING, string, WEI } from '../../core/lib/wire.ts';
 import { ESCROW_STATES } from '../vault/vault.contract.ts';
-import { GRANTED_ROLES, ACTION_KINDS, STAFF_ROLES, MINTER_STATES, MINTER_OPERATIONS, MINTER_CONTRACT_STATES, PEOPLE_LISTS, SUSPEND_DAYS, SUSPEND_CATEGORIES, REPORT_STATUSES, CLEAR_PARTS, REPORT_OUTCOMES, REPORT_LISTS, NOTICE_MAX, NOTICE_HOURS, SEASON_NAME_MOST, STUCK_KINDS, MATCH_LISTS, SALE_HOURS } from './admin.roles.ts';
+import { GRANTED_ROLES, ACTION_KINDS, STAFF_ROLES, PEOPLE_LISTS, SUSPEND_DAYS, SUSPEND_CATEGORIES, REPORT_STATUSES, CLEAR_PARTS, REPORT_OUTCOMES, REPORT_LISTS, NOTICE_MAX, NOTICE_HOURS, SEASON_NAME_MOST, STUCK_KINDS, MATCH_LISTS, SALE_HOURS } from './admin.roles.ts';
 import { reportCategory } from '../friends/friends.contract.ts';
 import { ORDER_STATES, OWNED_VIA, SHOP_ITEM_STATUSES } from '../shop/shop.contract.ts';
 import { gameStatus } from '../games/games.contract.ts';
@@ -145,57 +145,6 @@ export const adminMarkets = union([
         owner: boolean()
     })
 ]);
-
-const adminMinterChange = object({
-    id: string(),
-    contract: string(),
-    operation: enumOf(MINTER_OPERATIONS),
-    state: enumOf(MINTER_STATES),
-    by: string(),
-    reason: string(),
-    hash: string().optional(),
-    failure: string().optional(),
-    at: string(),
-    settledAt: string().optional()
-});
-
-/**
- * Who may mint the NFTs: the address of the minting key, each NFT contract with what NuraChain says of
- * the key's `MINTER_ROLE` and of the reader's wallet's `DEFAULT_ADMIN_ROLE`, and the changes asked of
- * those roles, newest first. A contract is named by a key the staff address it with, and carries the
- * change that is waiting on the owner's wallet or on NuraChain, if there is one.
- */
-export const adminMinters = union([
-    object({ configured: literal(false) }),
-    object({
-        configured: literal(true),
-        chainId: number(),
-        minter: string(),
-        admin: string().optional(),
-        contracts: array(object({
-            key: string(),
-            name: string(),
-            address: string(),
-            state: enumOf(MINTER_CONTRACT_STATES),
-
-            /** The chain the node answered on, where it is not the one this server is set to. */
-            node: number().optional(),
-            role: string().optional(),
-            minter: boolean().optional(),
-            admin: boolean().optional(),
-            open: adminMinterChange.optional()
-        })),
-        changes: array(adminMinterChange),
-        updatedAt: string().optional()
-    })
-]);
-
-export const adminMinterInput = object({ reason: said() });
-
-export const adminMinterSentInput = object({ hash: string({ pattern: /^0x[0-9a-fA-F]{64}$/ }) });
-
-/** A change recorded as asked, and the call the owner's wallet sends for it. */
-export const adminMinterAsked = object({ change: string(), call: walletCall });
 
 export const adminShopRefundInput = object({ reason: said() });
 

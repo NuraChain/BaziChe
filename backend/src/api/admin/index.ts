@@ -10,8 +10,6 @@ export * from './admin.contract.ts';
 export { type AdminKit, type AdminPortDeps, createAdminPort } from './admin.port.ts';
 export { createMarketsMoney } from './markets/markets.money.ts';
 export { createAdminMarketsPort } from './markets/markets.port.ts';
-export { createAdminMintersPort } from './minters/minters.port.ts';
-export { createMintersAdmin, type Signer } from './minters/minters.service.ts';
 export { createAdminNoticesPort } from './notices/notices.port.ts';
 export { createSeasonService, runningSeason, type SeasonAsk, type SeasonWindow } from './notices/notices.seasons.ts';
 export { createNoticeService, type NoticeAsk } from './notices/notices.service.ts';

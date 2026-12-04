@@ -278,22 +278,6 @@ export function startJobs({ ports, chat, monitor, ops, log }: JobsStart)
         })
         .catch((error: unknown) => log.error('market sweep failed', { error })));
 
-    /**
-     * Owned looks and legendary achievements mirrored on NuraChain (`api/nfts/`):
-     * a minute apart and a few sends a pass, because nothing on a page waits for a token, and a backfill
-     * sent all at once would empty the minter's gas. Off, with nothing asked of the chain, until the
-     * minter key and both contracts are set.
-     */
-    const stopNfts = repeating(60_000, 60_000, () => ports.jobs.sweepNfts()
-        .then((moved) =>
-        {
-            if (Object.values(moved).some((count) => count > 0))
-            {
-                log.info('nfts moved', { ...moved });
-            }
-        })
-        .catch((error: unknown) => log.error('nft sweep failed', { error })));
-
     const reconcileTold = new Map<string, string>();
 
     const stopReconcile = repeating(30_000, 60_000, () => ports.jobs.reconcile(20_000)
@@ -330,7 +314,6 @@ export function startJobs({ ports, chat, monitor, ops, log }: JobsStart)
             stopShop();
             stopDonations();
             stopMarkets();
-            stopNfts();
             stopReconcile();
             stopSampling();
         }

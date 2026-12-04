@@ -4,13 +4,11 @@ import { createDonationService, donationLineOf } from '../../api/donations/index
 import { PAID_GAMES } from '../../api/games/games.contract.ts';
 import { createMarketService } from '../../api/markets/index.ts';
 import { ENGINES } from '../../api/matches/index.ts';
-import { createNftService } from '../../api/nfts/index.ts';
 import type { Auditor, CheckFamily, Holder } from '../../api/reconcile/reconcile.contract.ts';
 import { createReconciler, createSampler } from '../../api/reconcile/index.ts';
 import { createOrderService } from '../../api/shop/index.ts';
 import { createStakeService } from '../../api/vault/index.ts';
 import { createMarketsChain, type MarketsChain } from '../chain/markets.ts';
-import { createNftChain, type NftChain } from '../chain/minting.ts';
 import type { Books } from '../chain/rpc.ts';
 import { createShopChain, type ShopChain } from '../chain/shop.ts';
 import { createTipsChain, type TipsChain } from '../chain/tips.ts';
@@ -29,7 +27,6 @@ export interface Chains
     shopChain?: ShopChain;
     tipsChain?: TipsChain;
     marketsChain?: MarketsChain;
-    nftChain?: NftChain;
 }
 
 export interface MoneyDeps
@@ -46,9 +43,9 @@ export interface MoneyDeps
 }
 
 /**
- * What touches NuraChain: the vault's stakes, the looks shop's orders, donations, the forecast
- * markets and the NFT mirror, each over its chain client, and the reconciler and sampler that watch
- * the books of whichever of them is configured.
+ * What touches NuraChain: the vault's stakes, the looks shop's orders, donations and the forecast
+ * markets, each over its chain client, and the reconciler and sampler that watch the books of
+ * whichever of them is configured.
  */
 export function createMoney({ db, config, live, presence, note, chains, services, bells, games }: MoneyDeps)
 {
@@ -111,17 +108,6 @@ export function createMoney({ db, config, live, presence, note, chains, services
     });
 
     const tipping = chains.tipsChain ?? createTipsChain({ rpcUrl: config.rpcUrl, chainId: config.chainId, tips: config.tipsAddress });
-
-    const minting = chains.nftChain ?? createNftChain({
-        rpcUrl: config.rpcUrl,
-        chainId: config.chainId,
-        minterKey: config.minterKey,
-        looks: config.looksAddress,
-        achievements: config.achievementsAddress
-    });
-
-    /** Owned looks and legendary achievements mirrored as soulbound tokens on NuraChain. */
-    const mirror = createNftService(db, minting);
 
     /** A confirmed gift's line in its game's table chat: after the gift, which it can never undo. */
     const giftLine = async (donationId: string) =>
@@ -209,5 +195,5 @@ export function createMoney({ db, config, live, presence, note, chains, services
         checks: reconciler.watching.length > 0
     });
 
-    return { vaults, looksShop, orders, stakes, minting, mirror, donations, forecasts, markets, reconciler, sampleWork };
+    return { vaults, looksShop, orders, stakes, donations, forecasts, markets, reconciler, sampleWork };
 }

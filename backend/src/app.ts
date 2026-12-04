@@ -8,7 +8,6 @@ import { buildApi } from './api.ts';
 import { FILE_REFUSALS, FILE_SEALED_MOST } from './api/chat/chat.contract.ts';
 import { VOICE_FILE_MOST, VOICE_REFUSALS } from './api/chat/chat.contract.ts';
 import { avatarFile } from './api/profile/profile.contract.ts';
-import { achievementMedal, achievementMetadata, lookMetadata } from './api/nfts/index.ts';
 import { sameSiteWrites } from './core/http/origin.ts';
 import { wellFormed } from './core/http/well-formed.ts';
 import type { Ports } from './api.ts';
@@ -138,28 +137,6 @@ export function buildApp(deps: AppDeps)
     // one (vite in development serves the page, so there is nothing to embed into).
     app.get('/api/_manifest', () => json(manifestOf(api)));
 
-    app.get('/api/nfts/image/:contract/:tokenId', async (context) =>
-    {
-        const principal = await ports.identity.principal(context.request);
-        if (principal === null)
-        {
-            return new Response(null, { status: 401 });
-        }
-        const found = await ports.chain.nftImage(principal.userId, context.params.contract, context.params.tokenId);
-        if (found === null)
-        {
-            return new Response(null, { status: 404 });
-        }
-        return new Response(new Uint8Array(found.bytes), {
-            headers: {
-                'content-type': found.type,
-                'cache-control': 'private, max-age=86400',
-                'x-content-type-options': 'nosniff',
-                'content-security-policy': "default-src 'none'"
-            }
-        });
-    });
-
     // A voice message's file, as the ciphertext its sender's browser made. Raw rather than through
     // `api`, because the body is bytes and not JSON; the session, the cross-site rule and the
     // limiter stand in front of it as they do in front of every route.
@@ -228,47 +205,6 @@ export function buildApp(deps: AppDeps)
 
     // A photo, a video or a file, as the ciphertext its sender's browser made: a voice file's route
     // with a file's bound. The server cannot tell which of the three it is.
-    // What a wallet or an explorer shows of a look or a legendary achievement minted on NuraChain,
-    // under the contracts' `{id}` templates: public, the same for everybody, and naming nothing about
-    // who holds a token. A path that is no token's answers 404 as any missing page does.
-    const NFT_HEADERS = { 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff', 'access-control-allow-origin': '*' };
-    const NFT_FILE = /^([0-9a-f]{64})\.(json|svg)$/;
-
-    app.get('/api/nft/looks/:file', (context) =>
-    {
-        const [, path, as] = NFT_FILE.exec(context.params.file) ?? [];
-        const found = path === undefined || as !== 'json' ? null : lookMetadata(deps.config.origin, path);
-
-        if (found === null)
-        {
-            throw new NotFoundError('No such look.');
-        }
-        return json(found, { headers: NFT_HEADERS });
-    });
-
-    app.get('/api/nft/achievements/:file', (context) =>
-    {
-        const [, path, as] = NFT_FILE.exec(context.params.file) ?? [];
-
-        if (path !== undefined && as === 'svg')
-        {
-            const medal = achievementMedal(path);
-
-            if (medal !== null)
-            {
-                return new Response(medal, { headers: { ...NFT_HEADERS, 'content-type': 'image/svg+xml', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" } });
-            }
-        }
-
-        const found = path === undefined || as !== 'json' ? null : achievementMetadata(deps.config.origin, path);
-
-        if (found === null)
-        {
-            throw new NotFoundError('No such achievement.');
-        }
-        return json(found, { headers: NFT_HEADERS });
-    });
-
     app.put('/api/chat/files/:id', async (context) =>
     {
         const principal = await ports.identity.principal(context.request);

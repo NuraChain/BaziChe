@@ -261,7 +261,7 @@ describe('a migration\'s file', () =>
 
     it('is named in PascalCase', () =>
     {
-        expect(['AddChannelTopic', 'Nft2'].every((name) => MIGRATION_NAME.test(name))).toBe(true);
+        expect(['AddChannelTopic', 'Rank2'].every((name) => MIGRATION_NAME.test(name))).toBe(true);
         expect(['add-topic', 'x', 'Drop Table', ''].some((name) => MIGRATION_NAME.test(name))).toBe(false);
     });
 });

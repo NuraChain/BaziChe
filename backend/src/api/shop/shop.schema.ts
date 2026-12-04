@@ -1,6 +1,5 @@
 import { object, enumOf, array, union, number, literal, boolean } from '@azerothjs/schema';
 import { string, walletCall } from '../../core/lib/wire.ts';
-import { nftMark } from '../nfts/nfts.contract.ts';
 import { SHOP_COLLECTIONS, SLOT_IDS } from './shop.catalogue.ts';
 import { ORDER_STATES, OWNED_VIA, SHOP_MAY } from './shop.policy.ts';
 
@@ -9,10 +8,7 @@ export const ownedLook = object({
     item: string(),
     via: enumOf(OWNED_VIA),
     at: string(),
-    from: string().optional(),
-
-    /** The look minted, or being minted, into the reader's wallet. */
-    nft: nftMark.optional()
+    from: string().optional()
 });
 
 /** Everything the reader owns and what they chose for each slot; a slot with nothing chosen is Classic. */

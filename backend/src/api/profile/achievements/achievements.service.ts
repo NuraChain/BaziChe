@@ -11,7 +11,6 @@ import type { AchievementFamily, AchievementLadder, AchievementSummary, EarnedAc
 import { GAME_FAMILIES, RUNGS, familiesOf } from './achievements.families.ts';
 import { measure, reached, rungId, scopeOf, type Family, type GlobalFacts, type LadderFacts, type Pace, type Rung } from './achievements.ladders.ts';
 import { levelOf } from '../../../engines/shared/levels.ts';
-import { markOf, nftsOf, unlinked, type NftMark } from '../../nfts/index.ts';
 import { PROFILE_LOOKS, chosenIn, worn, type ProfileLooks } from '../../shop/shop.contract.ts';
 import { runningSeason } from '../../admin/index.ts';
 import { hasSystemSeat, isSystem, notSystem } from '../../system/system.contract.ts';
@@ -221,7 +220,7 @@ function summaryOf(facts: Facts, game: string | null, family: Family, held: Read
     };
 }
 
-const asEarned = (rung: Rung, earnedAt: Date, holders: ReadonlyMap<string, number>, minted: ReadonlyMap<string, NftMark> = new Map()): EarnedAchievement => ({
+const asEarned = (rung: Rung, earnedAt: Date, holders: ReadonlyMap<string, number>): EarnedAchievement => ({
     id: rung.id,
     name: { en: rung.nameEn, fa: rung.nameFa },
     blurb: { en: rung.blurbEn, fa: rung.blurbFa },
@@ -230,8 +229,7 @@ const asEarned = (rung: Rung, earnedAt: Date, holders: ReadonlyMap<string, numbe
     rarity: rung.rarity,
     holders: holders.get(rung.id) ?? 0,
     ...(rung.game === null ? {} : { game: rung.game }),
-    earnedAt: new Date(earnedAt).toISOString(),
-    ...markOf(minted, rung.id)
+    earnedAt: new Date(earnedAt).toISOString()
 });
 
 const recentOf = (held: readonly HeldRow[]) => held
@@ -239,7 +237,7 @@ const recentOf = (held: readonly HeldRow[]) => held
     .sort((a, b) => new Date(b.earnedAt).getTime() - new Date(a.earnedAt).getTime() || b.achievementId.localeCompare(a.achievementId))
     .slice(0, RECENT);
 
-function summarise(facts: Facts, held: readonly HeldRow[], holders: ReadonlyMap<string, number>, minted: ReadonlyMap<string, NftMark>): AchievementSummary
+function summarise(facts: Facts, held: readonly HeldRow[], holders: ReadonlyMap<string, number>): AchievementSummary
 {
     const when = new Map(held.map((row) => [row.achievementId, row.earnedAt]));
     const known = held.filter((row) => RUNG_BY_ID.has(row.achievementId));
@@ -256,7 +254,7 @@ function summarise(facts: Facts, held: readonly HeldRow[], holders: ReadonlyMap<
             };
         }),
         families: SCOPES.flatMap((game) => familiesOf(game).map((family) => summaryOf(facts, game, family, when))),
-        recent: recentOf(known).map((row) => asEarned(RUNG_BY_ID.get(row.achievementId)!, row.earnedAt, holders, minted))
+        recent: recentOf(known).map((row) => asEarned(RUNG_BY_ID.get(row.achievementId)!, row.earnedAt, holders))
     };
 }
 
@@ -614,7 +612,7 @@ export function createAchieveService(db: DataSource)
                     tallies: row.tallies,
                     xp: row.xp
                 })),
-                achievements: summarise(await factsOf(db.manager, who.id), held, holders, unlinked(await nftsOf(db, who.id, 'achievement')))
+                achievements: summarise(await factsOf(db.manager, who.id), held, holders)
             };
         }
     };

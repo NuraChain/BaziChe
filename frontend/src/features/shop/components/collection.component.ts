@@ -1,7 +1,6 @@
 import { untrack, createMemo, onMount, createEffect, Show, h, For, componentScope } from 'azerothjs';
 
 import { CELEBRATION_SLOT, GAME_SLOTS, PROFILE_SLOTS, SHOP_SLOTS, type ShopSlot } from '../../../../../backend/src/contract.ts';
-import NftMark from './nft-mark.component.ts';
 import OrderRow from './order-row.component.ts';
 import Button from '../../../shared/ui/button.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
@@ -30,8 +29,8 @@ interface Area
 
 /**
  * What the reader owns from the shop: the look chosen for each place (the profile, each game's
- * table), the gifts they were given, the looks minted into their wallet, and their orders. The
- * collection page shows it under its own header, and the profile in its Collection tab.
+ * table), the gifts they were given, and their orders. The collection page shows it under its own
+ * header, and the profile in its Collection tab.
  */
 export default function Collection()
 {
@@ -60,8 +59,6 @@ export default function Collection()
         const shown = createMemo(() => held() !== null);
         const gifts = createMemo(() => held()?.owned.filter((one) => one.via === 'gift') ?? []);
         const given = createMemo(() => gifts().length > 0);
-        /** The looks minted, or being minted, into the reader's wallet: nothing until the minter runs. */
-        const chained = createMemo(() => held()?.owned.filter((one) => one.nft !== undefined) ?? []);
         const orders = createMemo(() => [...shop.orders()]);
         const ordered = createMemo(() => orders().length > 0);
         const quiet = createMemo(() => !ordered() && !shop.ordersLoading());
@@ -297,52 +294,6 @@ export default function Collection()
                                     )
                                 })
                             ]
-                        }),
-                        Show({
-                            get when() { return chained().length > 0; },
-                            children: () => Panel({
-                                section: true,
-                                stack: 'md',
-                                labelledBy: 'collection-chain',
-                                children: () => [
-                                    h('h2', { id: 'collection-chain', class: 'text-ui-lg font-semibold text-text' },
-                                        () => locale.t('shop.collection.chain')
-                                    ),
-                                    h('p', { class: 'text-ui-sm text-muted' },
-                                        () => locale.t('shop.collection.chainLead')
-                                    ),
-                                    h('ul', { class: 'divide-y divide-line' },
-                                        For({
-                                            get each() { return chained(); },
-                                            key: (one) => one.item,
-                                            children: (one) => h('li',
-                                                {
-                                                    class: 'flex items-center gap-3 py-2.5',
-                                                    'data-chained': () => one().item
-                                                },
-                                                h('img',
-                                                    {
-                                                        alt: '',
-                                                        width: '64',
-                                                        height: '48',
-                                                        loading: 'lazy',
-                                                        decoding: 'async',
-                                                        class: 'block aspect-[4/3] w-16 shrink-0 rounded-control',
-                                                        src: () => `/looks/${ one().item }.svg`
-                                                    }
-                                                ),
-                                                h('span',
-                                                    {
-                                                        class: 'min-w-0 flex-1 truncate text-ui-sm font-semibold text-text'
-                                                    },
-                                                    () => itemName(one().item, locale)
-                                                ),
-                                                NftMark({ get mark() { return one().nft; }, class: 'shrink-0' })
-                                            )
-                                        })
-                                    )
-                                ]
-                            })
                         }),
                         Panel({
                             section: true,

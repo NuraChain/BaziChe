@@ -7,9 +7,7 @@ import type { DataSource } from 'typeorm';
 import { NotFoundError } from '@azerothjs/http';
 
 import { buildApp, requestLog } from '../app.ts';
-import { tokenIdOf, tokenPathOf } from '../core/chain/minting.ts';
 import { Unanswered, reached } from '../core/chain/rpc.ts';
-import { RUNGS } from '../api/profile/achievements/achievements.families.ts';
 import { VOICE_FILE_MOST } from '../api/chat/chat.voice.ts';
 import { CALL_REFUSALS, type CallRefusal } from '../api/calls/calls.refusals.ts';
 import { callRefusal } from '../api/calls/calls.service.ts';
@@ -222,7 +220,7 @@ describe('a chain that cannot be reached', () =>
         return { lines, log };
     };
 
-    const asking = (nfts: () => Promise<unknown>, log: Parameters<typeof buildApp>[0]['log']) => buildApp({
+    const asking = (state: () => Promise<unknown>, log: Parameters<typeof buildApp>[0]['log']) => buildApp({
         db: fakeDb({ initialized: true }),
         config,
         log,
@@ -230,14 +228,14 @@ describe('a chain that cannot be reached', () =>
             identity: {
                 principal: () => Promise.resolve({ userId: 'somebody', handle: 'somebody', isMinor: false, sessionId: 'a-session' })
             },
-            chain: { nfts }
+            vault: { state }
         } as unknown as Ports
     });
 
     it('is answered as that, in a sentence, and written down as a warning and not as a fault of ours', async () =>
     {
         const { lines, log } = heard();
-        const response = await call(asking(() => reached(Promise.reject(new Unanswered('the explorer answered 502'))), log), '/api/chain/nfts');
+        const response = await call(asking(() => reached(Promise.reject(new Unanswered('the explorer answered 502'))), log), '/api/vault');
 
         expect(response.status).toBe(503);
         expect(await response.json()).toEqual({ error: { code: 'chain-unreachable', message: 'We could not reach the network. Try again in a moment.' } });
@@ -249,10 +247,10 @@ describe('a chain that cannot be reached', () =>
         const { lines, log } = heard();
         const written = requestLog(log);
 
-        written.error('request failed', { status: 503, path: '/api/chain/nfts' });
-        written.error('request failed', { status: 500, path: '/api/chain/nfts' });
+        written.error('request failed', { status: 503, path: '/api/vault' });
+        written.error('request failed', { status: 500, path: '/api/vault' });
         written.error('request failed');
-        written.info('request', { status: 200, path: '/api/chain/nfts' });
+        written.info('request', { status: 200, path: '/api/vault' });
 
         expect(lines).toEqual(['warn: request failed', 'error: request failed', 'error: request failed', 'info: request']);
     });
@@ -275,7 +273,7 @@ describe('a chain that cannot be reached', () =>
     it('is not what a fault of our own is answered as, or written down as', async () =>
     {
         const { lines, log } = heard();
-        const response = await call(asking(() => Promise.reject(new TypeError('held.slice is not a function')), log), '/api/chain/nfts');
+        const response = await call(asking(() => Promise.reject(new TypeError('held.slice is not a function')), log), '/api/vault');
 
         expect(response.status).toBe(500);
         expect(await response.json()).toMatchObject({ error: { code: 'internal' } });
@@ -1572,7 +1570,7 @@ describe('the owner\'s view of the vault', () =>
             identity: {
                 principal: () => Promise.resolve({ userId: 'somebody', handle: 'somebody', isMinor: false, sessionId: 'a-session' })
             },
-            admin: Object.fromEntries(['vault', 'fee', 'ceiling', 'fees', 'pause', 'staff', 'setStaff', 'log', 'people', 'person', 'history', 'note', 'suspend', 'lift', 'clear', 'signOut', 'minor', 'reports', 'reportsWaiting', 'report', 'review', 'play', 'switchGame', 'liveMatches', 'waitingTables', 'voidMatch', 'closeTable', 'overview', 'checks', 'closeCheck', 'live', 'notice', 'putNotice', 'endNotice', 'shop', 'shopItem', 'shopFeature', 'shopOrders', 'giveLook', 'takeLook', 'shopMoney', 'shopWithdraw', 'shopSeller', 'shopPause', 'shopRefund', 'minters', 'minterGrant', 'minterRevoke', 'minterSent', 'system', 'systemPlayers', 'switchSystem', 'setSystemGames', 'setSystemSettings', 'retireSystemPlayer'].map((verb) => [verb, (...said: unknown[]) =>
+            admin: Object.fromEntries(['vault', 'fee', 'ceiling', 'fees', 'pause', 'staff', 'setStaff', 'log', 'people', 'person', 'history', 'note', 'suspend', 'lift', 'clear', 'signOut', 'minor', 'reports', 'reportsWaiting', 'report', 'review', 'play', 'switchGame', 'liveMatches', 'waitingTables', 'voidMatch', 'closeTable', 'overview', 'checks', 'closeCheck', 'live', 'notice', 'putNotice', 'endNotice', 'shop', 'shopItem', 'shopFeature', 'shopOrders', 'giveLook', 'takeLook', 'shopMoney', 'shopWithdraw', 'shopSeller', 'shopPause', 'shopRefund', 'system', 'systemPlayers', 'switchSystem', 'setSystemGames', 'setSystemSettings', 'retireSystemPlayer'].map((verb) => [verb, (...said: unknown[]) =>
             {
                 told.push([verb, ...said]);
 
@@ -2010,51 +2008,6 @@ describe('the owner\'s view of the vault', () =>
         expect((await sent(app, `/shop/orders/${ order }/refund`, { reason: 'no' })).status).toBe(422);
         expect((await sent(app, '/shop/money/pause', {})).status).toBe(422);
         expect(told).toHaveLength(5);
-    });
-
-    it('answers anybody who may not see or change the NFT minter\'s roles as a page that is not there, and takes a change only in the shapes the wire offers', async () =>
-    {
-        const told: unknown[][] = [];
-        const app = owned(told, null);
-        const change = '0a6a3f0e-1111-4222-8333-444455556666';
-        const hash = `0x${ 'ab'.repeat(32) }`;
-        const answers = [
-            await sent(app, '/minters'),
-            await sent(app, '/minters/looks/grant', { reason: 'The minter was refused' }),
-            await sent(app, '/minters/achievements/revoke', { reason: 'The key was replaced' }),
-            await sent(app, `/minters/changes/${ change }/sent`, { hash })
-        ];
-
-        for (const response of answers)
-        {
-            const body = await response.json() as { error: { code: string; message: string } };
-
-            expect([response.status, body.error.code, body.error.message]).toEqual([404, 'not-found', 'Nothing there.']);
-        }
-
-        expect(told).toEqual([
-            ['minters', 'somebody'],
-            ['minterGrant', 'somebody', 'looks', { reason: 'The minter was refused' }],
-            ['minterRevoke', 'somebody', 'achievements', { reason: 'The key was replaced' }],
-            ['minterSent', 'somebody', change, { hash }]
-        ]);
-        expect((await sent(app, '/minters/looks/grant', { reason: 'no' })).status).toBe(422);
-        expect((await sent(app, '/minters/looks/grant', {})).status).toBe(422);
-        expect((await sent(app, '/minters/looks/revoke', { reason: 'x'.repeat(501) })).status).toBe(422);
-        expect((await sent(app, `/minters/changes/${ change }/sent`, { hash: '0x1234' })).status).toBe(422);
-        expect((await sent(app, `/minters/changes/${ change }/sent`, { hash: `0x${ 'zz'.repeat(32) }` })).status).toBe(422);
-        expect((await sent(app, `/minters/changes/${ change }/sent`, {})).status).toBe(422);
-        expect(told).toHaveLength(4);
-    });
-
-    it('hands the owner\'s wallet the call the port composed for a change and its id, and nothing the wire does not declare', async () =>
-    {
-        const id = '0a6a3f0e-1111-4222-8333-444455556666';
-        const call = { from: `0x${ 'ab'.repeat(20) }`, to: `0x${ '12'.repeat(20) }`, data: '0x1234', value: '0x0', chainId: 31337 };
-        const response = await sent(owned([], { change: id, call: { ...call, secret: 'x' }, key: 'not-for-the-wire' }), '/minters/looks/grant', { reason: 'The minter was refused' });
-
-        expect(response.status).toBe(200);
-        expect(await response.json()).toEqual({ change: id, call });
     });
 
     it('hands the owner\'s wallet the shop\'s call as the port composed it', async () =>
@@ -2612,55 +2565,6 @@ describe('who is signed in, asked by the browser', () =>
     it('says nothing of a session that only ran out, so the same person signing back in reads what they read before', async () =>
     {
         expect(await (await me(appAs(false, null))).json()).toEqual({});
-    });
-});
-
-describe('what a wallet shows of a minted look or legendary achievement', () =>
-{
-    const app = buildApp({ db: fakeDb({ initialized: true }), config, log: silent, ports: {} as unknown as Ports });
-    const read = (path: string) => app.handle(new Request(`http://local/api/nft/${ path }`));
-    const pathOf = (key: string) => tokenPathOf(tokenIdOf(key));
-    const legendary = RUNGS.find((rung) => rung.rarity === 'legendary')!;
-    const normal = RUNGS.find((rung) => rung.rarity === 'normal')!;
-
-    it('names a look by its collection and kind, draws it with the shop\'s own preview, and says it is soulbound', async () =>
-    {
-        const response = await read(`looks/${ pathOf('dice.shiraz') }.json`);
-        const body = await response.json() as { name: string; image: string; description: string; attributes: unknown[] };
-
-        expect(response.status).toBe(200);
-        expect(response.headers.get('cache-control')).toBe('public, max-age=3600');
-        expect(body.name).toBe('Shiraz Garden Dice');
-        expect(body.image).toBe(`${ config.origin }/looks/dice.shiraz.svg`);
-        expect(body.description).toContain('soulbound');
-        expect(body.attributes).toEqual([
-            { trait_type: 'Kind', value: 'Dice' },
-            { trait_type: 'Collection', value: 'Shiraz Garden' },
-            { trait_type: 'Tier', value: expect.any(String) }
-        ]);
-    });
-
-    it('names a legendary achievement and draws its medal, escaping nothing it did not need to', async () =>
-    {
-        const meta = await (await read(`achievements/${ pathOf(legendary.id) }.json`)).json() as { name: string; image: string; attributes: { trait_type: string; value: string }[] };
-
-        expect(meta.name).toBe(legendary.nameEn);
-        expect(meta.image).toBe(`${ config.origin }/api/nft/achievements/${ pathOf(legendary.id) }.svg`);
-        expect(meta.attributes).toContainEqual({ trait_type: 'Rarity', value: 'Legendary' });
-
-        const medal = await read(`achievements/${ pathOf(legendary.id) }.svg`);
-        expect(medal.headers.get('content-type')).toBe('image/svg+xml');
-        expect(medal.headers.get('content-security-policy')).toContain("default-src 'none'");
-        expect(await medal.text()).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
-    });
-
-    it('answers 404 for what is no token: an achievement that is not legendary, a look under the wrong name, an id that is not one', async () =>
-    {
-        expect((await read(`achievements/${ pathOf(normal.id) }.json`)).status, 'only legendary achievements are minted').toBe(404);
-        expect((await read(`looks/${ pathOf(legendary.id) }.json`)).status, 'an achievement is not a look').toBe(404);
-        expect((await read(`looks/${ pathOf('dice.shiraz') }.svg`)).status, 'a look is drawn by the shop').toBe(404);
-        expect((await read(`looks/${ pathOf('dice.shiraz').toUpperCase() }.json`)).status, 'the id in lower case only').toBe(404);
-        expect((await read('looks/nope.json')).status).toBe(404);
     });
 });
 

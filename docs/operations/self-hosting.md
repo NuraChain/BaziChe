@@ -40,8 +40,8 @@ another one using its database says so in its log.
 
    - `ADMIN_WALLET_ADDRESS`: the wallet that opens `/admin` as its owner. Write your own.
    - The NuraChain block, `NURA_CHAIN_ID` to `NURA_MARKETS_ADDRESS`: the public NuraChain
-     deployment. With it, the server verifies smart-contract wallets, reads people's on-chain
-     profiles and NFTs, and offers donations, which it confirms on NuraChain. Paid tables, the shop
+     deployment. With it, the server verifies smart-contract wallets and offers donations, which it
+     confirms on NuraChain. Paid tables, the shop
      and markets also need `NURA_REFEREE_KEY`, the key of the address those contracts name as their
      referee, seller and operator, so without it they stay off; a deployment of the contracts of your
      own ([NuraChain/SmartContract](https://github.com/NuraChain/SmartContract)) names a key of your

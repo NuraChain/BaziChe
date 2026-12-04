@@ -1,15 +1,12 @@
 import { feature } from '@azerothjs/http/api';
-import type { SessionGuard } from '../../core/http/auth.ts';
 import { orNotFound } from '../../core/http/found.ts';
 import type { MatchPort } from '../matches/matches.contract.ts';
 import type { IdentityPort } from '../auth/auth.contract.ts';
 import type { SocialPort } from '../friends/friends.contract.ts';
-import { nftPage, nftQuery } from '../nfts/nfts.contract.ts';
 import { achievementLadder, ladderQuery, personRecord, publicPerson } from './profile.schema.ts';
-import type { ChainPort } from './profile.types.ts';
 
-/** Profile: a person's public page, achievements, avatar and handle, and the NFTs their wallet holds: the routes. */
-export function profileRoutes(ports: { chain: ChainPort; identity: IdentityPort; match: MatchPort; social: SocialPort }, session: SessionGuard)
+/** Profile: a person's public page, achievements, avatar and handle: the routes. */
+export function profileRoutes(ports: { identity: IdentityPort; match: MatchPort; social: SocialPort })
 {
     return {
         /**
@@ -41,14 +38,6 @@ export function profileRoutes(ports: { chain: ChainPort; identity: IdentityPort;
                     return orNotFound(await ports.match.ladder(context.params.handle, context.query.game ?? null, context.params.family), 'No such achievements.');
                 })
             };
-        }),
-
-        chain: feature('/chain', [session], (routes) => ({
-            nfts: routes.get('/nfts', { output: nftPage, query: nftQuery }, (context) => ports.chain.nfts(
-                context.principal.userId,
-                Math.max(0, Number.parseInt(context.query.offset ?? '0', 10) || 0),
-                Math.min(48, Math.max(0, Number.parseInt(context.query.limit ?? '24', 10) || 0))
-            ))
-        }))
+        })
     };
 }

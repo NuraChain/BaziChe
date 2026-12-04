@@ -25,7 +25,6 @@ import VoiceInputSettings from '../../calls/components/voice-input-settings.comp
 import VoiceOutputSettings from '../../calls/components/voice-output-settings.component.ts';
 import { signOut } from '../components/sign-out.ts';
 import { runtime } from '../../../shared/lib/runtime.ts';
-import { shortAddress } from '../../wallet/lib/wallet.ts';
 import { attempt } from '../../../shared/lib/attempt.ts';
 import { whyFailed } from '../../../shared/lib/failure.ts';
 import { REPORT_TONES } from '../../admin/lib/report-status.ts';
@@ -282,8 +281,9 @@ export default function SettingsPage()
                                                 h('span', { class: 'text-ui-md font-semibold text-text' },
                                                     () => locale.t('settings.account.yours')
                                                 ),
-                                                h('code', { class: 'tally truncate text-ui-sm text-muted', dir: 'ltr' },
-                                                    () => shortAddress(account.address() ?? '')
+                                                // The whole address, wrapped where it must: it is what the account is.
+                                                h('code', { class: 'tally break-all text-ui-sm text-muted', dir: 'ltr' },
+                                                    () => account.address() ?? ''
                                                 )
                                             )
                                         ),

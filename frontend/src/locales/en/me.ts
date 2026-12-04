@@ -90,6 +90,7 @@ export const me = {
     'settings.appearance': 'Appearance',
 
     'settings.account.yours': 'Your account',
+    'settings.account.address': 'Account address',
     'settings.account.disconnect': 'Disconnect',
     'settings.account.disconnectAsk': 'Disconnect from this device?',
     'settings.account.disconnectAskLead': 'You will be signed out here. Your account stays as it is, and you can connect again whenever you like.',

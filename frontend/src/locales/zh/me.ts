@@ -93,6 +93,7 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
     'settings.appearance': '外观',
 
     'settings.account.yours': '你的账户',
+    'settings.account.address': '账户地址',
     'settings.account.disconnect': '断开连接',
     'settings.account.disconnectAsk': '要从此设备断开连接吗？',
     'settings.account.disconnectAskLead': '你将在此处退出登录。你的账户保持不变，随时可以重新连接。',

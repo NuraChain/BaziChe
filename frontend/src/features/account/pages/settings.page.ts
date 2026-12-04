@@ -5,6 +5,8 @@ import FriendRow from '../../social/components/friend-row.component.ts';
 import LanguageSwitch from '../../../shared/ui/language-switch.ts';
 import ThemePicker from '../../../shared/ui/theme-picker.ts';
 import Panel from '../../../shared/ui/panel.ts';
+import IconButton from '../../../shared/ui/icon-button.ts';
+import { copyText } from '../../../shared/lib/clipboard.ts';
 import Badge from '../../../shared/ui/badge.ts';
 import Button from '../../../shared/ui/button.ts';
 import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
@@ -300,10 +302,6 @@ export default function SettingsPage()
                                                 h('span', { class: 'text-ui-md font-semibold text-text' },
                                                     () => locale.t('settings.account.yours')
                                                 ),
-                                                // The whole address, wrapped where it must: it is what the account is.
-                                                h('code', { class: 'tally break-all text-ui-sm text-muted', dir: 'ltr' },
-                                                    () => account.address() ?? ''
-                                                )
                                             )
                                         ),
                                         h('div', { class: 'flex flex-col gap-2 @md:flex-row @2xl:shrink-0' },
@@ -897,7 +895,37 @@ export default function SettingsPage()
                                         })
                                     ]
                                 })
-                            )
+                            ),
+                            // The account's whole address, last on the page, in a box of its own with a copy button.
+                            Panel({
+                                stack: 'sm',
+                                children: () => [
+                                    h('span', { class: 'text-ui-sm font-semibold text-text' }, () => locale.t('settings.account.address')),
+                                    h('div', { class: 'flex items-center gap-2 rounded-control border border-line bg-sunk py-1 pe-1 ps-3' },
+                                        h('code',
+                                            {
+                                                class: 'tally min-w-0 flex-1 break-all text-ui-sm text-text rtl:text-right',
+                                                dir: 'ltr',
+                                                'data-address': true
+                                            },
+                                            () => account.address() ?? ''
+                                        ),
+                                        IconButton({
+                                            icon: 'copy',
+                                            get label() { return locale.t('wallet.address.copy'); },
+                                            variant: 'ghost',
+                                            onClick: () =>
+                                            {
+                                                const address = account.address();
+                                                if (address !== null)
+                                                {
+                                                    void copyText(address, 'wallet.address.copied', { dedupe: 'wallet.address' });
+                                                }
+                                            }
+                                        })
+                                    )
+                                ]
+                            })
                         )
                     )
                 )

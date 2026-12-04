@@ -24,7 +24,6 @@ interface Area
     id: string;
     name: MessageKey;
     slots: readonly ShopSlot[];
-    table: boolean;
 }
 
 /**
@@ -44,14 +43,13 @@ export default function Collection()
         let voices: SoundHandle | null = null;
 
         const areas: Area[] = [
-            { id: 'profile', name: 'shop.collection.profile', slots: PROFILE_SLOTS, table: false },
+            { id: 'profile', name: 'shop.collection.profile', slots: PROFILE_SLOTS },
             ...GAMES.filter((game) => Object.hasOwn(GAME_SLOTS, game.id)).map((game) => ({
                 id: game.id,
                 name: game.nameKey,
-                slots: GAME_SLOTS[game.id as keyof typeof GAME_SLOTS],
-                table: true
+                slots: GAME_SLOTS[game.id as keyof typeof GAME_SLOTS]
             })),
-            { id: 'table', name: 'shop.collection.everyTable', slots: [CELEBRATION_SLOT], table: true }
+            { id: 'table', name: 'shop.collection.everyTable', slots: [CELEBRATION_SLOT] }
         ];
         const held = createMemo(() => shop.collection());
         const awaited = createMemo(() => held() === null && shop.collectionLoading());
@@ -125,20 +123,12 @@ export default function Collection()
                                     stack: 'md',
                                     get labelledBy() { return `area-${ area().id }`; },
                                     children: () => [
-                                        h('div', { class: 'flex flex-wrap items-baseline justify-between gap-2' },
-                                            h('h2',
-                                                {
-                                                    class: 'text-ui-lg font-semibold text-text',
-                                                    id: () => `area-${ area().id }`
-                                                },
-                                                () => locale.t(area().name)
-                                            ),
-                                            Show({
-                                                get when() { return area().table; },
-                                                children: () => h('span', { class: 'text-ui-xs text-muted' },
-                                                    () => locale.t('shop.nextGame')
-                                                )
-                                            })
+                                        h('h2',
+                                            {
+                                                class: 'text-ui-lg font-semibold text-text',
+                                                id: () => `area-${ area().id }`
+                                            },
+                                            () => locale.t(area().name)
                                         ),
                                         For({
                                             get each() { return [...area().slots]; },

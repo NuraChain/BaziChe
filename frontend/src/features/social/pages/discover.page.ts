@@ -74,9 +74,7 @@ export default function DiscoverPage()
                 h('div', { class: 'flex flex-col gap-8' },
                     h('section', {},
                         SectionHeading({
-                            get title() { return locale.t('discover.people'); },
-                            get more() { return locale.t('common.seeAll'); },
-                            to: '/app/chats'
+                            get title() { return locale.t('discover.people'); }
                         }),
                         Show({
                             get when() { return suggesting(); },

@@ -30,6 +30,25 @@ describe('a 12-word wallet phrase', () =>
     });
 });
 
+describe('a 24-word wallet phrase', () =>
+{
+    /** All-zero entropy: 23 times the first word, then the one whose bits end in the 8-bit checksum. */
+    const ZERO = `${ 'abandon '.repeat(23) }art`;
+
+    it('opens a wallet when its 8-bit checksum holds, and a different one from 12 words', async () =>
+    {
+        const secret = await phraseKey(words(ZERO));
+
+        expect(secret).toMatch(/^0x[0-9a-f]{64}$/u);
+        expect(secret).not.toBe(await phraseKey(words(JUNK)));
+    });
+
+    it('is refused when its checksum does not hold', async () =>
+    {
+        expect(await phraseKey(words(`${ 'abandon '.repeat(23) }about`))).toBeNull();
+    });
+});
+
 describe('a private key typed in', () =>
 {
     it('is taken with or without 0x, in either case, and refused when it is not a key', () =>

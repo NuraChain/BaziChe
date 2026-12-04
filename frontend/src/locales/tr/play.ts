@@ -32,7 +32,7 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'rules.title': 'Kurallar',
     'rules.open': 'Tüm kurallar',
     'rules.heading': '{game} kuralları',
-    'game.modes': 'Tempo',
+    'game.tab.looks': 'Görünümler',
     'game.notFound': 'Böyle bir oyun yok.',
 
     'create.lead': 'Varsayılan olarak özel. İstediğini davet et; başka kimse görmez.',

@@ -24,7 +24,8 @@ import { useRecord } from '../../games/stores/record.store.ts';
 
 export type RecordPart = 'level' | 'record' | 'achievements' | 'history';
 
-export default function PersonRecord(props: { handle: string; history?: boolean; mine?: boolean; show?: RecordPart[]; game?: string; blank?: string; signedOut?: boolean })
+/** `untitled` drops the record's and the achievements' own headings, for a page whose tabs already name them. */
+export default function PersonRecord(props: { handle: string; history?: boolean; mine?: boolean; show?: RecordPart[]; game?: string; blank?: string; signedOut?: boolean; untitled?: boolean })
 {
     return componentScope(() =>
     {
@@ -115,7 +116,10 @@ export default function PersonRecord(props: { handle: string; history?: boolean;
             Show({
                 get when() { return parts().includes('record'); },
                 children: () => h('section', { class: '@container' },
-                    SectionHeading({ get title() { return locale.t('record.title'); } }),
+                    Show({
+                        get when() { return props.untitled !== true; },
+                        children: () => SectionHeading({ get title() { return locale.t('record.title'); } })
+                    }),
                     Show({
                         get when() { return pending(); },
                         children: () => Skeleton({ class: 'h-28 w-full rounded-panel' })
@@ -162,16 +166,19 @@ export default function PersonRecord(props: { handle: string; history?: boolean;
             Show({
                 get when() { return achieved(); },
                 children: () => h('section', { class: '@container' },
-                    SectionHeading({
-                        get title() { return locale.t('achievements.title'); },
-                        get actions()
-                        {
-                            return h('span', { class: 'text-ui-xs text-muted' },
-                                h('span', { class: 'tally font-semibold text-text' }, () => locale.n(earned())),
-                                ' ',
-                                () => locale.t('achievements.of', { total: locale.n(total()) })
-                            );
-                        }
+                    Show({
+                        get when() { return props.untitled !== true; },
+                        children: () => SectionHeading({
+                            get title() { return locale.t('achievements.title'); },
+                            get actions()
+                            {
+                                return h('span', { class: 'text-ui-xs text-muted' },
+                                    h('span', { class: 'tally font-semibold text-text' }, () => locale.n(earned())),
+                                    ' ',
+                                    () => locale.t('achievements.of', { total: locale.n(total()) })
+                                );
+                            }
+                        })
                     }),
                     h('div', { class: 'flex flex-col gap-4' },
                         Show({

@@ -30,7 +30,7 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'rules.title': 'قوانین',
     'rules.open': 'قوانین کامل',
     'rules.heading': 'قوانین {game}',
-    'game.modes': 'سرعت بازی',
+    'game.tab.looks': 'استایل‌ها',
     'game.notFound': 'همچین بازی‌ای نداریم.',
     'create.lead': 'از اول خصوصیه. هر کی رو می‌خوای دعوت کن؛ هیچ کس دیگه‌ای نمی‌بینتش.',
     'create.refused': 'این میز با این تنظیمات باز نمی‌شه.',

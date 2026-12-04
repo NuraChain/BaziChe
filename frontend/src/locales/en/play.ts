@@ -29,7 +29,7 @@ export const play = {
     'rules.title': 'Rules',
     'rules.open': 'Full rules',
     'rules.heading': '{game} rules',
-    'game.modes': 'Pace',
+    'game.tab.looks': 'Looks',
     'game.notFound': 'No such game.',
 
     'create.lead': 'Private by default. Invite who you want; nobody else sees it.',

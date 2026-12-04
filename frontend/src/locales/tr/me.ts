@@ -94,6 +94,8 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'settings.account.yours': 'Hesabın',
     'settings.account.disconnect': 'Bağlantıyı kes',
+    'settings.account.disconnectAsk': 'Bu cihazdan bağlantı kesilsin mi?',
+    'settings.account.disconnectAskLead': 'Burada oturumun kapanacak. Hesabın olduğu gibi kalır ve istediğin zaman yeniden bağlanabilirsin.',
 
     'settings.safety.blocked': 'Engellenenler',
     'settings.safety.blockedLead': 'Engellediğin kişiler sana mesaj atamaz, seni davet edemez, oturduğun masaya katılamaz ve seni aramada bulamaz. Sınır yok.',

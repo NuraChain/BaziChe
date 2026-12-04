@@ -94,6 +94,8 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'settings.account.yours': 'حساب کاربری',
     'settings.account.disconnect': 'قطع اتصال',
+    'settings.account.disconnectAsk': 'از این دستگاه قطع اتصال بشه؟',
+    'settings.account.disconnectAskLead': 'اینجا از حسابت بیرون میای. حسابت سر جاش می‌مونه و هر وقت خواستی می‌تونی دوباره وصل بشی.',
 
     'settings.safety.blocked': 'بلاک‌شده‌ها',
     'settings.safety.blockedLead': 'کسایی که بلاک کردی نمی‌تونن بهت پیام بدن، دعوتت کنن، سر میزی که هستی بشینن یا توی جست‌وجو پیدات کنن. محدودیتی هم نداره.',

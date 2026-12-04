@@ -94,6 +94,8 @@ export const me: Pick<Dictionary, keyof typeof reference> = {
 
     'settings.account.yours': 'आपका खाता',
     'settings.account.disconnect': 'डिस्कनेक्ट करो',
+    'settings.account.disconnectAsk': 'इस डिवाइस से डिस्कनेक्ट करें?',
+    'settings.account.disconnectAskLead': 'यहाँ से आप साइन आउट हो जाएँगे। आपका खाता जैसा है वैसा ही रहेगा, और आप जब चाहें फिर से जुड़ सकते हैं।',
 
     'settings.safety.blocked': 'ब्लॉक किए गए',
     'settings.safety.blockedLead': 'ब्लॉक किए गए लोग तुम्हें मैसेज नहीं कर सकते, न्योता नहीं दे सकते, तुम्हारी टेबल पर नहीं आ सकते और सर्च में तुम्हें नहीं ढूँढ सकते। इसकी कोई सीमा नहीं है।',

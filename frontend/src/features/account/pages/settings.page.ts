@@ -7,6 +7,7 @@ import ThemePicker from '../../../shared/ui/theme-picker.ts';
 import Panel from '../../../shared/ui/panel.ts';
 import Badge from '../../../shared/ui/badge.ts';
 import Button from '../../../shared/ui/button.ts';
+import ConfirmSheet from '../../../shared/ui/confirm-sheet.ts';
 import ErrorState from '../../../shared/ui/error-state.ts';
 import Pagination from '../../../shared/ui/pagination.ts';
 import Rail from '../../../shared/ui/rail.ts';
@@ -38,6 +39,7 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useSettings, type BedChoice } from '../stores/settings.store.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
+import { useOverlay } from '../../../shared/stores/overlay.store.ts';
 import { useVoice } from '../../calls/stores/voice.store.ts';
 import type { MessageKey } from '../../../locales/en.ts';
 import { NOTICES, type Notice } from '../../../../../backend/src/contract.ts';
@@ -133,8 +135,25 @@ export default function SettingsPage()
         const reportsFailed = createMemo(() => reportsRead() === 'failed');
         const unreported = createMemo(() => reportsRead() === 'read' && !reported());
         const [leaving, setLeaving] = createSignal(false);
+        const overlay = useOverlay();
+        /** Disconnecting ends this session on this device, so it is asked first. */
         const leave = async () =>
         {
+            const yes = await overlay.open(
+                ConfirmSheet,
+                {
+                    title: locale.t('settings.account.disconnectAsk'),
+                    lead: locale.t('settings.account.disconnectAskLead'),
+                    confirm: locale.t('settings.account.disconnect'),
+                    destructive: true
+                },
+                { label: locale.t('settings.account.disconnect') }
+            ).closed === true;
+
+            if (!yes)
+            {
+                return;
+            }
             setLeaving.set(true);
             setLeaving.set(await signOut());
         };

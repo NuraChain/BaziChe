@@ -722,7 +722,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'voice.line.lost': 'खोया {share}',
     'voice.line.rate': '{kbps} kbps',
     'voice.line.measuring': 'लाइन माप रहे हैं…',
-    'voice.privacy': 'कॉल इस सर्वर से शुरू होती है, जो हर खिलाड़ी के सुरक्षित कनेक्शन पर आवाज़ आगे भेजता है और उसमें से कुछ नहीं रखता। जैसे ही दो खिलाड़ियों के कनेक्शन एक-दूसरे तक पहुँचते हैं, उनकी आवाज़ ब्राउज़र से एन्क्रिप्ट होकर सीधे उनके बीच जाने लगती है, और वह लिंक टूटे तो फिर सर्वर से होकर।',
 
     'board.season': 'सीज़न',
     'board.seasonNumber': 'सीज़न {number}',

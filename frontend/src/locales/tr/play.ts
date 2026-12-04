@@ -722,7 +722,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'voice.line.lost': 'Kayıp {share}',
     'voice.line.rate': '{kbps} kbps',
     'voice.line.measuring': 'Hat ölçülüyor…',
-    'voice.privacy': 'Bir görüşme bu sunucu üzerinden başlar; sunucu sesi her oyuncunun güvenli bağlantısı üzerinden iletir ve hiçbirini saklamaz. İki oyuncunun bağlantısı birbirine ulaşır ulaşmaz sesleri doğrudan aralarında, tarayıcı tarafından şifrelenerek gider; bu bağlantı koparsa yeniden sunucu üzerinden geçer.',
 
     'board.season': 'Sezon',
     'board.seasonNumber': 'Sezon {number}',

@@ -856,15 +856,7 @@ export default function SettingsPage()
                                                 onChange: (checked) => settings.update({ voiceTeam: checked })
                                             })
                                         ]
-                                    }),
-                                    h('p', { class: 'flex items-start gap-2 text-ui-xs text-muted' },
-                                        Icon({
-                                            name: 'shield',
-                                            get size() { return 13; },
-                                            class: 'mt-0.5 shrink-0 text-live'
-                                        }),
-                                        () => locale.t('voice.privacy')
-                                    )
+                                    })
                                 )
                             ),
                             h('section',

@@ -722,7 +722,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'voice.line.lost': 'المفقود {share}',
     'voice.line.rate': '{kbps} كيلوبت/ث',
     'voice.line.measuring': 'جارٍ قياس الخط…',
-    'voice.privacy': 'تبدأ المكالمة عبر هذا الخادم، الذي يمرّر الصوت عبر الاتصال الآمن لكل لاعب ولا يحتفظ بشيء منه. وحالما يصل اتصالا لاعبين إلى بعضهما، يذهب صوتهما مباشرة بينهما بدلًا من ذلك، مشفّرًا من المتصفح، ويعود عبر الخادم إن انقطع ذلك الرابط.',
 
     'board.season': 'الموسم',
     'board.seasonNumber': 'الموسم {number}',

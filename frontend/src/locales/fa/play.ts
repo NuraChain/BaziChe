@@ -710,7 +710,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'voice.line.lost': '{share} گم شده',
     'voice.line.rate': '{kbps} کیلوبیت',
     'voice.line.measuring': 'داریم اتصال رو می‌سنجیم…',
-    'voice.privacy': 'تماس اول از طریق این سرور شروع می‌شه؛ سرور صدا رو از راه اتصال امن هر بازیکن می‌رسونه و هیچی ازش نگه نمی‌داره. همین که اتصال دو تا بازیکن به هم برسه، صداشون مستقیم بین خودشون می‌ره و مرورگر رمزگذاریش می‌کنه، و اگه اون راه قطع بشه، دوباره از طریق سرور می‌ره.',
 
     'board.season': 'فصل',
     'board.seasonNumber': 'فصل {number}',

@@ -131,7 +131,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.lab.again': 'Tekrar oynat',
     'shop.lab.inLists': 'Listelerde adın',
     'shop.lab.looks': '{collection} içindeki tüm görünümler',
-    'shop.lab.trying': 'Bunu burada yalnızca sen görüyorsun. Bir görünümü kullanana kadar hiçbir şey değişmez.',
     'shop.lab.tables': 'Masada',
     'shop.lab.tablesLead': 'Bir anın masada nasıl oynandığını sesiyle görmek için ona bas.',
     'shop.lab.soundOff': 'Bu cihazda masa sesleri kapalı, bu yüzden anlar sessiz oynuyor.',

@@ -128,7 +128,6 @@ export const shop = {
     'shop.lab.again': 'Play again',
     'shop.lab.inLists': 'Your name in lists',
     'shop.lab.looks': 'Every look in {collection}',
-    'shop.lab.trying': 'Only you see this here. Nothing changes until you use a look.',
     'shop.lab.tables': 'At the table',
     'shop.lab.tablesLead': 'Press a moment to see it as a table plays it, with its voice.',
     'shop.lab.soundOff': 'Table sounds are off on this device, so the moments play without their voices.',

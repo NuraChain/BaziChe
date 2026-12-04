@@ -131,7 +131,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.lab.again': '再播放一次',
     'shop.lab.inLists': '你在列表中的名字',
     'shop.lab.looks': '{collection}的全部外观',
-    'shop.lab.trying': '这里只有你能看到。在你使用某个外观之前，什么都不会改变。',
     'shop.lab.tables': '在牌桌上',
     'shop.lab.tablesLead': '点一个时刻，看看它在牌桌上的样子，还有它的声音。',
     'shop.lab.soundOff': '此设备上的牌桌音效已关闭，所以这些时刻会无声播放。',

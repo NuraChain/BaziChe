@@ -145,7 +145,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.lab.again': 'أعد التشغيل',
     'shop.lab.inLists': 'اسمك في القوائم',
     'shop.lab.looks': 'كل مظاهر {collection}',
-    'shop.lab.trying': 'أنت وحدك ترى هذا هنا. لا يتغير شيء حتى تستخدم مظهرًا.',
     'shop.lab.tables': 'على الطاولة',
     'shop.lab.tablesLead': 'اضغط على لحظة لتراها كما تعرضها الطاولة، مع صوتها.',
     'shop.lab.soundOff': 'أصوات الطاولة مطفأة على هذا الجهاز، لذا تُعرض اللحظات بلا أصواتها.',

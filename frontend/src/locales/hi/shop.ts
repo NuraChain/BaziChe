@@ -131,7 +131,6 @@ export const shop: Pick<Dictionary, keyof typeof reference> = {
     'shop.lab.again': 'फिर से चलाओ',
     'shop.lab.inLists': 'सूचियों में तुम्हारा नाम',
     'shop.lab.looks': '{collection} के सारे लुक',
-    'shop.lab.trying': 'यहाँ यह सिर्फ़ तुम देखते हो। जब तक तुम कोई लुक इस्तेमाल नहीं करते, कुछ नहीं बदलता।',
     'shop.lab.tables': 'टेबल पर',
     'shop.lab.tablesLead': 'किसी पल को दबाओ और देखो टेबल पर वह कैसा चलता है, उसकी आवाज़ के साथ।',
     'shop.lab.soundOff': 'इस डिवाइस पर टेबल की आवाज़ें बंद हैं, इसलिए पल बिना आवाज़ के चलते हैं।',

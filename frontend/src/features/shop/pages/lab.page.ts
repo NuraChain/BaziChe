@@ -132,8 +132,7 @@ export default function LabPage()
                                         )
                                     )
                                 )
-                            }),
-                            h('p', { class: 'mt-3 text-ui-xs text-faint' }, () => locale.t('shop.lab.trying'))
+                            })
                         )
                     }),
                     LazyLabTables({ get collection() { return collection(); } }),

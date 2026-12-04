@@ -85,16 +85,7 @@ export default function LabPage()
             children: () => [
                 PageHeader({
                     get title() { return locale.t('shop.lab.title'); },
-                    get lead() { return locale.t('shop.lab.lead'); },
-                    get actions()
-                    {
-                        return Button({
-                            variant: 'outline',
-                            leading: 'bag',
-                            to: '/app/shop',
-                            children: () => locale.t('shop.title')
-                        });
-                    }
+                    get lead() { return locale.t('shop.lab.lead'); }
                 }),
                 h('div', { class: 'flex flex-col gap-8' },
                     FilterBar({

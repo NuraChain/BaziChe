@@ -40,13 +40,16 @@ export default function UserCard(props: { person: Person; onAdd: (id: string) =>
             },
             Show({
                 get when() { return props.onPass !== undefined; },
-                children: () => IconButton({
-                    icon: 'close',
-                    get label() { return locale.t('friends.suggestion.pass'); },
-                    size: 'xs',
-                    class: 'absolute end-1 top-1 text-muted',
-                    onClick: () => props.onPass?.(props.person.id)
-                })
+                // The button is positioned by a frame of its own: its own class keeps it relative.
+                children: () => h('span', { class: 'absolute end-1 top-1' },
+                    IconButton({
+                        icon: 'close',
+                        get label() { return locale.t('friends.suggestion.pass'); },
+                        size: 'xs',
+                        class: 'text-muted',
+                        onClick: () => props.onPass?.(props.person.id)
+                    })
+                )
             }),
             h('button',
                 {

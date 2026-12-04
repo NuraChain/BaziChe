@@ -32,7 +32,6 @@ export default function LeaderboardPage()
             children: () => h('div', { class: 'flex flex-col gap-6' },
                 PageHeader({
                     get title() { return locale.t('app.nav.leaderboard'); },
-                    get lead() { return locale.t('leaderboard.lead'); },
                     flush: true
                 }),
                 Show({

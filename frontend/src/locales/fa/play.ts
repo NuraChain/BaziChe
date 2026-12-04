@@ -238,7 +238,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'watch.page.link': 'تماشای بازی‌های زنده',
     'watch.page.more': 'همه‌ی بازی‌های زنده',
     'board.title': 'جدول برترین‌ها',
-    'leaderboard.lead': 'بر اساس تجربه‌ای که آدما سر میز جمع می‌کنن. یه بازی و یه بازه‌ی زمانی انتخاب کن.',
     'leaderboard.pick': 'یه بازی انتخاب کن',
     'board.empty': 'هنوز کسی این‌جا پنج تا بازی نکرده. هر چی آدما بیشتر بازی کنن، جدول پرتر می‌شه.',
     'board.played': { one: '۱ بازی', other: '{count} بازی' },

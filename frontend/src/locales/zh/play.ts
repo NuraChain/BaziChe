@@ -250,7 +250,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'watch.page.link': '观看实时对局',
     'watch.page.more': '查看所有实时对局',
     'board.title': '排行榜',
-    'leaderboard.lead': '按玩家在桌上获得的经验排名。选一个游戏和时间范围。',
     'leaderboard.pick': '选择游戏',
     'board.empty': '还没有人在这里玩满五局。随着大家开玩，榜单会逐渐填满。',
     'board.played': { other: '{count} 局' },

@@ -250,7 +250,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'watch.page.link': 'Canlı oyunları izle',
     'watch.page.more': 'Tüm canlı oyunları gör',
     'board.title': 'Liderlik tablosu',
-    'leaderboard.lead': 'Masada kazanılan deneyime göre sıralanır. Bir oyun ve bir zaman aralığı seç.',
     'leaderboard.pick': 'Bir oyun seç',
     'board.empty': 'Burada henüz kimse beş oyun oynamadı. İnsanlar oynadıkça tablo dolar.',
     'board.played': { one: '1 oyun', other: '{count} oyun' },

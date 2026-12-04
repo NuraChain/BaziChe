@@ -250,7 +250,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'watch.page.link': 'Regarder des parties en direct',
     'watch.page.more': 'Voir toutes les parties en direct',
     'board.title': 'Classement',
-    'leaderboard.lead': 'Classé selon l’expérience gagnée à la table. Choisis un jeu et une période.',
     'leaderboard.pick': 'Choisis un jeu',
     'board.empty': 'Personne n’a encore joué cinq parties ici. Le classement se remplit au fil des parties.',
     'board.played': { one: '{count} partie', many: '{count} parties', other: '{count} parties' },

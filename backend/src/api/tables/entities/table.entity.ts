@@ -38,6 +38,7 @@ export type TableStatus = 'open' | 'closed';
 @Check('tables_link_audience_known', `link_audience is null or link_audience in ('friends', 'everyone')`)
 @Check('tables_link_token_paired', `(link_audience is null) = (link_token is null)`)
 @Check('tables_mode_known', `mode in ('live', 'turns')`)
+@Check('tables_name_shape', `name is null or name ~ '^[A-Za-z0-9_]{1,16}$'`)
 @Check('tables_privacy_known', `privacy in ('invite', 'room', 'friends', 'public')`)
 @Check('tables_room_is_private', `room_id is null or privacy = 'room'`)
 @Check('tables_seats_range', `seats between 2 and 9`)
@@ -56,6 +57,10 @@ export class Table
     /** The short shareable code. `citext`, claimed by INSERT against the unique index. */
     @Column({ type: 'citext' })
     code!: string;
+
+    /** What the host called the table: English letters, digits and `_`, at most 16. Null when left unnamed. */
+    @Column({ type: 'varchar', length: 16, nullable: true })
+    name!: string | null;
 
     @Column({ type: 'varchar', length: 32 })
     game!: string;

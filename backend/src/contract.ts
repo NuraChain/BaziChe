@@ -83,7 +83,7 @@ export { isSkill, POOL_LEAST, POOL_MOST, SKILLS, WAIT_LEAST, WAIT_MOST } from '.
 export type { Skill } from './api/system/system.contract.ts';
 
 // api/tables
-export { chairFor, CLOCK_DEFAULT, clockOf, createParties, createRegistry, guestChairs, INVITE_MS, isPartyRefusal, isTableRefusal, PARTY_REFUSALS, quickOf, scopeFor, seatsByDefault, TABLE_REFUSALS, teamsOf } from './api/tables/tables.contract.ts';
+export { chairFor, CLOCK_DEFAULT, clockOf, createParties, createRegistry, guestChairs, INVITE_MS, isPartyRefusal, isTableRefusal, PARTY_REFUSALS, quickOf, scopeFor, seatsByDefault, TABLE_NAME, TABLE_NAME_MAX, TABLE_REFUSALS, teamsOf } from './api/tables/tables.contract.ts';
 export type { ClockId, Parties, Partners, PartyInvite, PartyState, PartyView, PartyWhy, QuickAsk, TableLinkAudience, TableMoney, TableRefusal, TableSeat, TableStatus, TableSummary, VoiceScope } from './api/tables/tables.contract.ts';
 
 // api/vault

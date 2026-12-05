@@ -38,6 +38,7 @@ export function createTablePort({ note, stakes, table, here, match, mustTable, c
         const summary: TableSummary = {
             id: row.id,
             code: row.code,
+            ...(row.name === null ? {} : { name: row.name }),
             game: row.game,
             seats: row.seats,
             mode: row.mode,

@@ -86,6 +86,9 @@ export interface TableRow
 {
     id: string;
     code: string;
+
+    /** What the host called the table, or null for one left unnamed. */
+    name: string | null;
     game: string;
     seats: number;
     mode: TableMode;
@@ -180,6 +183,7 @@ const tableQuery = (db: DataSource, me: string) => db.getRepository(Table)
     .createQueryBuilder('t')
     .select('t.id', 'id')
     .addSelect('t.code::text', 'code')
+    .addSelect('t.name', 'name')
     .addSelect('t.game', 'game')
     .addSelect('t.seats', 'seats')
     .addSelect('t.mode', 'mode')
@@ -424,6 +428,7 @@ export const standUp = async (tx: EntityManager, tableId: string, userId: string
 
 interface Opening
 {
+    name?: string | null;
     game: string;
     seats: number;
     mode: TableMode;
@@ -1017,6 +1022,7 @@ export function createTableService(db: DataSource, social: SocialService)
          * seat a single UPDATE can claim.
          */
         async create(me: string, input: {
+            name?: string;
             game: string;
             seats: number;
             mode: TableMode;
@@ -1182,6 +1188,7 @@ export function createTableService(db: DataSource, social: SocialService)
                     const tableId = await db.transaction(async (tx) =>
                     {
                         const opened = await openRow(tx, me, {
+                            name: input.name ?? null,
                             game: input.game,
                             seats: input.seats,
                             mode: input.mode,

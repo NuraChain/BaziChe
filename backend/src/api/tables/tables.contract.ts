@@ -74,6 +74,7 @@ export {
     type QuickRules,
     seatsByDefault
 } from './tables.quick.ts';
+export { TABLE_NAME, TABLE_NAME_MAX } from './tables.name.ts';
 export { isTableRefusal, TABLE_REFUSALS, type TableRefusal } from './tables.refusals.ts';
 export { strikes, type WaitingSeat } from './tables.sweep.ts';
 export { guestChairs, type Partners, PARTNERS, teamsOf } from './tables.teams.ts';

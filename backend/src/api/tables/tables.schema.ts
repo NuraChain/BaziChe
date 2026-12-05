@@ -3,6 +3,7 @@ import { VOICE_SCOPES } from './tables.voices.ts';
 import { string } from '../../core/lib/wire.ts';
 import { ESCROW_STATES } from '../vault/vault.contract.ts';
 import { CLOCKS } from './tables.clocks.ts';
+import { TABLE_NAME, TABLE_NAME_MAX } from './tables.name.ts';
 import { PARTY_STAGES, PARTY_ENDS } from './party/party.rules.ts';
 
 export const voiceScope = enumOf(VOICE_SCOPES);
@@ -69,6 +70,9 @@ export const tableSeat = object({
 export const tableSummary = object({
     id: string(),
     code: string(),
+
+    /** What the host called the table, absent when they left it unnamed. */
+    name: string().optional(),
     game: string(),
     seats: number(),
     mode: tableMode,
@@ -129,6 +133,9 @@ export const tableList = object({ tables: array(tableSummary) });
 
 export const tableCreateInput = object({
     linkAudience: tableLinkAudience.optional(),
+
+    /** Optional: English letters, digits and `_`, at most 16 (`tables.name.ts`). */
+    name: string({ min: 1, max: TABLE_NAME_MAX, pattern: TABLE_NAME }).optional(),
     game: string({ max: 32 }),
     seats: number({ int: true, min: 2, max: 32 }),
     mode: tableMode,

@@ -24,7 +24,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'games.mode.turns': '回合制',
     'games.mode.liveHint': '所有人同时在桌上。',
     'games.mode.turnsHint': '有空就走一步，一局可以下一整周。',
-    'games.stakes.playMoney': '娱乐筹码',
     'games.stakes.playMoneyHint': '筹码离开桌子就毫无价值。不用买，也不会输掉什么。',
     'games.partners.required': '四人时组队',
     'games.partners.optional': '四人可 2 对 2',

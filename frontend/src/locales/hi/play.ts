@@ -24,7 +24,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'games.mode.turns': 'बारी-बारी से',
     'games.mode.liveHint': 'सब एक साथ टेबल पर।',
     'games.mode.turnsHint': 'जब समय मिले तब चाल चलो। एक गेम पूरा हफ़्ता चल सकता है।',
-    'games.stakes.playMoney': 'नकली पैसे',
     'games.stakes.playMoneyHint': 'चिप्स जिनका टेबल के बाहर कोई मोल नहीं। न कुछ ख़रीदना, न कुछ खोना।',
     'games.partners.required': 'चार में जोड़ीदार',
     'games.partners.optional': 'चार में 2 बनाम 2',

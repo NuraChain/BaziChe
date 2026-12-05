@@ -24,7 +24,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'games.mode.turns': 'Sıra tabanlı',
     'games.mode.liveHint': 'Herkes aynı anda masada.',
     'games.mode.turnsHint': 'Fırsat buldukça hamleni yap. Bir oyun bütün hafta sürebilir.',
-    'games.stakes.playMoney': 'Oyun parası',
     'games.stakes.playMoneyHint': 'Masa dışında hiçbir değeri olmayan fişler. Alınacak bir şey yok, kaybedilecek bir şey yok.',
     'games.partners.required': 'Dörtte eşli',
     'games.partners.optional': 'Dörtte 2’ye 2',

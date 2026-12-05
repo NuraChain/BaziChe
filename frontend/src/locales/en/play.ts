@@ -21,7 +21,6 @@ export const play = {
     'games.mode.turns': 'Turn-based',
     'games.mode.liveHint': 'Everyone at the table at once.',
     'games.mode.turnsHint': 'Move when you can. A game can take all week.',
-    'games.stakes.playMoney': 'Play money',
     'games.stakes.playMoneyHint': 'Chips that mean nothing outside the table. Nothing to buy, nothing to lose.',
     'games.partners.required': 'Partners at four',
     'games.partners.optional': '2 v 2 at four',

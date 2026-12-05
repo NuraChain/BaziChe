@@ -24,7 +24,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'games.mode.turns': 'بالأدوار',
     'games.mode.liveHint': 'الجميع على الطاولة في الوقت نفسه.',
     'games.mode.turnsHint': 'العب حين تستطيع. قد تستغرق اللعبة أسبوعًا كاملًا.',
-    'games.stakes.playMoney': 'أموال لعب',
     'games.stakes.playMoneyHint': 'رقائق لا قيمة لها خارج الطاولة. لا شيء تشتريه، ولا شيء تخسره.',
     'games.partners.required': 'شركاء عند الأربعة',
     'games.partners.optional': '2 ضد 2 عند الأربعة',

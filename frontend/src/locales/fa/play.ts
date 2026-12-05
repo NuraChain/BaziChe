@@ -23,7 +23,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'games.mode.turns': 'نوبتی',
     'games.mode.liveHint': 'همه با هم سر میز.',
     'games.mode.turnsHint': 'هر وقت تونستی حرکتت رو بزن. یه بازی ممکنه یه هفته طول بکشه.',
-    'games.stakes.playMoney': 'ژتون بازی',
     'games.stakes.playMoneyHint': 'ژتون‌هایی که بیرون از میز هیچ ارزشی ندارن. نه چیزی هست که بخری، نه چیزی که ببازی.',
     'games.partners.required': 'چهارنفره، دو به دو',
     'games.partners.optional': 'چهارنفره دو به دو هم داره',

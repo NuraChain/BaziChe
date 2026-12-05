@@ -58,10 +58,6 @@ export default function GameHero(props: { game: Game; onQuickPlay: () => void })
                             Show({
                                 get when() { return pairable(); },
                                 children: () => Chip({ icon: 'versus', children: () => locale.t('games.partners.optional') })
-                            }),
-                            Show({
-                                get when() { return rules().stakes === 'play-money'; },
-                                children: () => Chip({ icon: 'coins', tone: 'accent', children: () => locale.t('games.stakes.playMoney') })
                             })
                         ),
                         h('p', { class: 'mt-2 max-w-[48ch] text-ui-md text-muted' },

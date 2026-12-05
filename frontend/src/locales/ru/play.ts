@@ -24,7 +24,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'games.mode.turns': 'По ходам',
     'games.mode.liveHint': 'Все за столом одновременно.',
     'games.mode.turnsHint': 'Ходи, когда удобно. Партия может длиться всю неделю.',
-    'games.stakes.playMoney': 'Игровые фишки',
     'games.stakes.playMoneyHint': 'Фишки ничего не стоят за пределами стола. Нечего покупать, нечего терять.',
     'games.partners.required': 'Вчетвером — в парах',
     'games.partners.optional': '2 на 2 вчетвером',

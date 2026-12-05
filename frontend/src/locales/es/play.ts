@@ -24,7 +24,6 @@ export const play: Pick<Dictionary, keyof typeof reference> = {
     'games.mode.turns': 'Por turnos',
     'games.mode.liveHint': 'Todos en la mesa a la vez.',
     'games.mode.turnsHint': 'Mueve cuando puedas. Una partida puede durar toda la semana.',
-    'games.stakes.playMoney': 'Dinero de juego',
     'games.stakes.playMoneyHint': 'Fichas que no valen nada fuera de la mesa. Nada que comprar, nada que perder.',
     'games.partners.required': 'En parejas a cuatro',
     'games.partners.optional': '2 contra 2 a cuatro',

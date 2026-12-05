@@ -6,11 +6,12 @@ import type { Game } from '../../../shared/data/games.ts';
 import type { Person } from '../../../shared/data/person.ts';
 import { cubeLive } from '../../../../../backend/src/contract.ts';
 import { teamsOf } from '../../../../../backend/src/contract.ts';
-import { MAX_STAKE_WEI, MIN_TABLE_STAKE_WEI, STAKE_STEP_WEI, cutOf, feeFor, potOf, shareOf } from '../../../../../backend/src/contract.ts';
+import { MAX_STAKE_WEI, TABLE_NAME, TABLE_NAME_MAX, cutOf, feeFor, potOf, shareOf } from '../../../../../backend/src/contract.ts';
 import { TEAMS_HINT, formatsOf, isValidTable, type Blinds, type TableConfig, type TableFormat, type TableMode, type TablePrivacy } from '../data/tables.ts';
 import Icon from '../../../shared/icons/icon.component.ts';
-import { faceOf, paceOf } from '../lib/clocks.ts';
-import { amountOf, nuraOf } from '../../wallet/lib/nura.ts';
+import { paceOf } from '../lib/clocks.ts';
+import { blindsAt, BLINDS_OPENING, clockOf, HANDS_PER_LEVEL, type ClockId } from '../../../../../backend/src/contract.ts';
+import { nuraOf } from '../../wallet/lib/nura.ts';
 import { useSocial } from '../../social/stores/social.store.ts';
 import { usePeople } from '../../social/stores/people.store.ts';
 import { useAccount } from '../../account/stores/account.store.ts';
@@ -20,18 +21,22 @@ import { useLocale } from '../../../shared/i18n/locale.store.ts';
 import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { usePresence } from '../../social/stores/presence.store.ts';
 import { useVault } from '../../wallet/stores/vault.store.ts';
-import FeatureOff from '../../wallet/components/feature-off.component.ts';
 import Avatar from '../../../shared/ui/avatar.ts';
 import Button from '../../../shared/ui/button.ts';
-import Chip from '../../../shared/ui/chip.ts';
 import Input from '../../../shared/ui/input.ts';
 import SearchInput from '../../../shared/ui/search-input.ts';
 import Segmented, { type SegmentItem } from '../../../shared/ui/segmented.ts';
 import Toggle from '../../../shared/ui/switch.ts';
 import { PANEL_TONE } from '../../../shared/ui/variants.ts';
 
-/** The dollar shortcuts a paid table is offered, once the staff have said what a dollar is in NURA. */
-const USD_SHORTCUTS = [1, 3, 10];
+/** The three clocks a table is opened with, none adding time per move: classical, rapid and blitz. */
+const CREATE_CLOCKS: readonly ClockId[] = ['30+0', '10+0', '5+0'];
+
+/** The Diamonds a table can be entered with, besides none. */
+const STAKES = [5, 10, 25];
+
+/** One Diamond in wei, the unit a stake is sent in. */
+const WEI_PER_DIAMOND = 10n ** 18n;
 
 export default function CreateGameForm(props: { game: Game; onCreated: (tableId: string) => void })
 {
@@ -52,7 +57,8 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
         const [paired, setPaired] = createSignal(defaults().teams);
         const [mode, setMode] = createSignal(defaults().mode as TableMode);
         const [privacy, setPrivacy] = createSignal(defaults().privacy as TablePrivacy);
-        const [linkAudience, setLinkAudience] = createSignal('friends' as 'friends' | 'everyone');
+        /** Anyone holding a table's link may sit at it: the one way a link works, so it is not asked. */
+        const linkAudience = 'everyone' as const;
         const [target, setTarget] = createSignal(defaults().target);
         const [cube, setCube] = createSignal(defaults().cube);
         const [blinds, setBlinds] = createSignal(defaults().blinds as Blinds);
@@ -62,9 +68,12 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
         const [invitees, setInvitees] = createSignal([] as string[]);
         const [query, setQuery] = createSignal('');
         const [pending, setPending] = createSignal(false);
-        /** Free, one of the dollar shortcuts by how many dollars, or an amount typed in NURA. */
-        const [pick, setPick] = createSignal('free' as 'free' | 'custom' | number);
-        const [typed, setTyped] = createSignal('');
+        /** The name typed for the table; empty leaves it unnamed. */
+        const [named, setNamed] = createSignal('');
+        const name = createMemo(() => named().trim());
+        const misnamed = createMemo(() => name() !== '' && !TABLE_NAME.test(name()));
+        /** Free, or how many Diamonds a seat is entered with. */
+        const [pick, setPick] = createSignal('free' as 'free' | number);
         const hasCube = createMemo(() => rules().hasCube);
         const hasBlinds = createMemo(() => rules().hasBlinds);
         const clocked = createMemo(() => rules().clocks.length > 0 && mode() === 'live');
@@ -97,19 +106,12 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
                 ? '0'
                 : BigInt(vaultNow.maxStake) < MAX_STAKE_WEI ? vaultNow.maxStake : MAX_STAKE_WEI.toString();
         });
-        /** What the staff say a dollar is, rounded down to a step a stake can be: a guide, never the amount signed for. */
-        const perDollar = createMemo(() => vault()?.usd ?? null);
-        const shortcuts = createMemo(() => perDollar() === null
-            ? []
-            : USD_SHORTCUTS
-                .map((usd) => ({ usd, wei: (BigInt(perDollar()!) * BigInt(usd) / STAKE_STEP_WEI * STAKE_STEP_WEI).toString() }))
-                .filter((one) => BigInt(one.wei) >= MIN_TABLE_STAKE_WEI && BigInt(one.wei) <= BigInt(most())));
-        const customWei = createMemo(() => amountOf(typed(), MIN_TABLE_STAKE_WEI.toString(), most()));
-        const chosen = createMemo(() => pick() === 'custom' ? customWei() : (shortcuts().find((one) => one.usd === pick())?.wei ?? null));
+        /** The stakes on offer, past the vault's ceiling left out once the vault has said what that is. */
+        const stakes = createMemo(() => STAKES
+            .map((diamonds) => ({ diamonds, wei: (BigInt(diamonds) * WEI_PER_DIAMOND).toString() }))
+            .filter((one) => vault() === null || BigInt(one.wei) <= BigInt(most())));
+        const chosen = createMemo(() => stakes().find((one) => one.diamonds === pick())?.wei ?? null);
         const wager = createMemo(() => paying() && payable() ? chosen() : null);
-        const typing = createMemo(() => pick() === 'custom' && offering());
-        const mistyped = createMemo(() => pick() === 'custom' && typed().trim() !== '' && customWei() === null);
-        const mistypedLine = createMemo(() => locale.t('create.stake.amountBad', { min: locale.n(nuraOf(MIN_TABLE_STAKE_WEI.toString())), max: locale.n(nuraOf(most()), { maximumFractionDigits: 4 }) }));
         const staked = createMemo(() => wager() !== null);
         const fee = createMemo(() =>
         {
@@ -135,10 +137,10 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
         {
             const wagerNow = wager();
             const clockNow = clock();
-            return ({ game: props.game.id, seats: seats(), mode: mode(), privacy: privacy(), linkAudience: linkAudience(), target: target(), cube: cubed(), blinds: blinds(), chat: chat(), voice: voice(), teams: teams(), ...(wagerNow === null ? {} : { stake: wagerNow }), ...(clocked() && clockNow !== undefined ? { clock: clockNow } : {}) } satisfies TableConfig);
+            return ({ game: props.game.id, seats: seats(), mode: mode(), privacy: privacy(), linkAudience, target: target(), cube: cubed(), blinds: blinds(), chat: chat(), voice: voice(), teams: teams(), ...(wagerNow === null ? {} : { stake: wagerNow }), ...(name() === '' ? {} : { name: name() }), ...(clocked() && clockNow !== undefined ? { clock: clockNow } : {}) } satisfies TableConfig);
         });
         const tooMany = createMemo(() => invitees().length > seats() - 1);
-        const valid = createMemo(() => isValidTable(config(), rules()) && !tooMany() && !(paying() && pick() !== 'free' && wager() === null));
+        const valid = createMemo(() => isValidTable(config(), rules()) && !misnamed() && !tooMany() && !(paying() && pick() !== 'free' && wager() === null));
         const friends = createMemo(() => ((): Person[] =>
         {
             const user = account.user();
@@ -156,9 +158,6 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
         })());
         const alone = createMemo(() => friends().length === 0);
         const nobody = createMemo(() => locale.t(query().trim() === '' ? 'create.friendless' : 'create.noFriends'));
-        const privacyHint = createMemo(() => { const privacyNow = privacy(); return locale.t(privacyNow === 'friends'
-            ? 'create.privacy.friendsHint'
-            : (privacyNow === 'public' ? 'create.privacy.publicHint' : 'create.privacy.inviteHint')); });
         const choose = (format: TableFormat) =>
         {
             setSeats.set(format.seats);
@@ -196,36 +195,61 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
                     submit();
                 }
             },
+            // The table's name and the way to open it come first, in reach before the options under them.
+            h('div', { class: 'flex flex-col gap-2' },
+                Input({
+                    id: 'create-table-name',
+                    get value() { return named(); },
+                    onInput: (value) => setNamed.set(value),
+                    get placeholder() { return locale.t('create.name'); },
+                    get label() { return locale.t('create.name'); },
+                    get invalid() { return misnamed(); },
+                    maxlength: TABLE_NAME_MAX,
+                    autocomplete: 'off',
+                    describedBy: 'create-table-name-bad'
+                }),
+                Show({
+                    get when() { return misnamed(); },
+                    children: () => h('p', { id: 'create-table-name-bad', class: 'text-ui-xs font-semibold text-danger', role: 'alert' },
+                        () => locale.t('create.nameBad', { max: locale.n(TABLE_NAME_MAX) })
+                    )
+                })
+            ),
+            Button({
+                variant: 'primary',
+                size: 'lg',
+                block: true,
+                submit: true,
+                get leading() { return invitees().length > 0 ? 'invite' : 'add'; },
+                get disabled() { return !valid(); },
+                get loading() { return pending(); },
+                children: () => invitees().length > 0 ? locale.t('create.submitInvite') : locale.t('create.submit')
+            }),
             Show({
                 get when() { return choosable(); },
                 children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                     h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.seats')),
-                    h('ul', { class: 'flex flex-wrap gap-2' },
-                        For({
-                            get each() { return formats(); },
-                            key: (format) => `${ format.seats }/${ format.teams }`,
-                            children: (format) => h('li', {},
-                                Chip({
-                                    get icon() { return format().teams ? 'versus' : 'people'; },
-                                    get selected()
-                                    {
-                                        const formatNow = format();
-                                        return seats() === formatNow.seats && teams() === formatNow.teams;
-                                    },
-                                    onClick: () => choose(format()),
-                                    children: () => h('span', {},
-                                        () =>
-                                        {
-                                            const formatNow = format();
-                                            return formatNow.teams
-                                                ? locale.t('create.format.teams')
-                                                : locale.plural('common.players', formatNow.seats);
-                                        }
-                                    )
-                                })
-                            )
-                        })
-                    ),
+                    // No icons: four ways to sit (ludo) have to fit a phone's width side by side.
+                    Segmented({
+                        block: true,
+                        get label() { return locale.t('create.seats'); },
+                        get value() { return `${ seats() }/${ teams() }`; },
+                        get items(): SegmentItem[]
+                        {
+                            return formats().map((format) => ({
+                                id: `${ format.seats }/${ format.teams }`,
+                                label: format.teams ? locale.t('create.format.teams') : locale.plural('common.players', format.seats)
+                            }));
+                        },
+                        onChange: (id) =>
+                        {
+                            const format = formats().find((one) => `${ one.seats }/${ one.teams }` === id);
+                            if (format !== undefined)
+                            {
+                                choose(format);
+                            }
+                        }
+                    }),
                     Show({
                         get when() { return teamsHint(); },
                         children: (hint) => h('p', { class: 'text-ui-xs text-faint' }, () => locale.t(hint()))
@@ -258,96 +282,43 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
                 get when() { return clocked(); },
                 children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                     h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.clock')),
-                    h('ul', { class: 'flex flex-wrap gap-2' },
-                        For({
-                            get each() { return [...rules().clocks]; },
-                            key: (id) => id,
-                            children: (id) => h('li', {},
-                                Chip({
-                                    icon: 'timer',
-                                    get selected() { return clock() === id(); },
-                                    onClick: () => setClock.set(id()),
-                                    children: () => h('span', {},
-                                        h('span', { class: 'tally' }, () => faceOf(locale, id())),
-                                        ' ',
-                                        () => locale.t(`clock.${ paceOf(id()) }`)
-                                    )
-                                })
-                            )
-                        })
-                    ),
-                    h('p', { class: 'text-ui-xs text-faint' }, () => locale.t('create.clockHint'))
+                    Segmented({
+                        block: true,
+                        get label() { return locale.t('create.clock'); },
+                        get value() { return clock() ?? ''; },
+                        get items(): SegmentItem[]
+                        {
+                            return CREATE_CLOCKS
+                                .filter((id) => rules().clocks.includes(id))
+                                .map((id) => ({
+                                    id,
+                                    label: locale.t('create.clockMinutes', { pace: locale.t(`clock.${ paceOf(id) }`), minutes: locale.n(clockOf(id)!.base / 60_000) })
+                                }));
+                        },
+                        onChange: (id) => setClock.set(id as ClockId)
+                    })
                 )
             }),
             Show({
                 get when() { return offering(); },
                 children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                     h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.stake')),
-                    h('ul', { class: 'flex flex-wrap gap-2' },
-                        h('li', {},
-                            Chip({
-                                get selected() { return pick() === 'free'; },
-                                onClick: () => setPick.set('free'),
-                                children: () => h('span', {}, () => locale.t('create.stake.free'))
-                            })
-                        ),
-                        For({
-                            get each() { return shortcuts(); },
-                            key: (one) => one.usd,
-                            children: (one) => h('li', {},
-                                Chip({
-                                    icon: 'coins',
-                                    get selected() { return pick() === one().usd; },
-                                    get disabled() { return !payable(); },
-                                    onClick: () => setPick.set(one().usd),
-                                    children: () => h('span', {},
-                                        () =>
-                                        {
-                                            const oneNow = one();
-                                            return locale.t(
-                                                'create.stake.usd',
-                                                {
-                                                    usd: locale.n(oneNow.usd),
-                                                    nura: locale.n(nuraOf(oneNow.wei), { maximumFractionDigits: 4 })
-                                                }
-                                            );
-                                        }
-                                    )
-                                })
-                            )
-                        }),
-                        h('li', {},
-                            Chip({
-                                icon: 'edit',
-                                get selected() { return pick() === 'custom'; },
-                                get disabled() { return !payable(); },
-                                onClick: () => setPick.set('custom'),
-                                children: () => h('span', {}, () => locale.t('create.stake.custom'))
-                            })
-                        )
-                    ),
-                    Show({
-                        get when() { return typing(); },
-                        children: () => Input({
-                            id: 'create-stake-amount',
-                            inputmode: 'decimal',
-                            get value() { return typed(); },
-                            onInput: (value) => setTyped.set(value),
-                            placeholder: '0.0',
-                            get label() { return locale.t('create.stake.amount'); },
-                            get invalid() { return mistyped(); },
-                            autofocus: true
-                        })
-                    }),
-                    Show({
-                        get when() { return mistyped(); },
-                        children: () => h('p', { class: 'text-ui-xs font-semibold text-danger', role: 'alert' },
-                            () => mistypedLine()
-                        )
-                    }),
-                    Show({
-                        get when() { return paidOff(); },
-                        children: () => FeatureOff({ feature: 'paid', brief: true })
+                    Segmented({
+                        block: true,
+                        get label() { return locale.t('create.stake'); },
+                        get value() { return String(pick()); },
+                        get items(): SegmentItem[]
+                        {
+                            return [
+                                { id: 'free', label: locale.t('create.stake.diamonds', { amount: locale.n(0) }) },
+                                ...stakes().map((one) => ({
+                                    id: String(one.diamonds),
+                                    label: locale.t('create.stake.diamonds', { amount: locale.n(one.diamonds) }),
+                                    disabled: !payable()
+                                }))
+                            ];
+                        },
+                        onChange: (id) => setPick.set(id === 'free' ? 'free' : Number(id))
                     }),
                     Show({
                         get when() { return staked(); },
@@ -378,48 +349,23 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
                         ];
                     },
                     onChange: (id) => setPrivacy.set(id as TablePrivacy)
-                }),
-                h('p', { class: 'text-ui-xs text-faint' }, () => privacyHint())
-            ),
-            h('fieldset', { class: 'flex flex-col gap-2' },
-                h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.linkAudience')),
-                Segmented({
-                    block: true,
-                    get label() { return locale.t('create.linkAudience'); },
-                    get value() { return linkAudience(); },
-                    get items(): SegmentItem[]
-                    {
-                        return [
-                            { id: 'friends', label: locale.t('create.linkFriends'), icon: 'people' },
-                            { id: 'everyone', label: locale.t('create.linkEveryone'), icon: 'discover' }
-                        ];
-                    },
-                    onChange: (id) => setLinkAudience.set(id === 'everyone' ? 'everyone' : 'friends')
                 })
             ),
             Show({
                 get when() { return rules().targets.length > 0; },
                 children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                     h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.target')),
-                    h('ul', { class: 'flex flex-wrap gap-2' },
-                        For({
-                            get each() { return [...rules().targets]; },
-                            key: (value) => value,
-                            children: (value) => h('li', {},
-                                Chip({
-                                    icon: 'target',
-                                    get selected() { return target() === value(); },
-                                    onClick: () => setTarget.set(value()),
-                                    children: () => h('span', {},
-                                        () => locale.plural(
-                                            props.game.id === 'hokm' ? 'create.target.hands' : 'create.target.points',
-                                            value()
-                                        )
-                                    )
-                                })
-                            )
-                        })
-                    )
+                    Segmented({
+                        block: true,
+                        get label() { return locale.t('create.target'); },
+                        get value() { return String(target()); },
+                        get items(): SegmentItem[]
+                        {
+                            const unit = props.game.id === 'hokm' ? 'create.target.hands' : 'create.target.points';
+                            return rules().targets.map((value) => ({ id: String(value), label: locale.plural(unit, value), icon: 'target' }));
+                        },
+                        onChange: (id) => setTarget.set(Number(id))
+                    })
                 )
             }),
             Show({
@@ -451,7 +397,11 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
                         onChange: (id) => setBlinds.set(id as Blinds)
                     }),
                     h('p', { class: 'text-ui-xs text-faint' },
-                        () => locale.t(staked() ? 'create.stake.chips' : 'games.stakes.playMoneyHint')
+                        () =>
+                        {
+                            const opening = blindsAt(BLINDS_OPENING[blinds()]);
+                            return locale.t('create.blinds.hint', { small: locale.n(opening.small), big: locale.n(opening.big), hands: locale.n(HANDS_PER_LEVEL) });
+                        }
                     )
                 )
             }),
@@ -559,17 +509,7 @@ export default function CreateGameForm(props: { game: Game; onCreated: (tableId:
                         )
                     })
                 )
-            ),
-            Button({
-                variant: 'primary',
-                size: 'lg',
-                block: true,
-                submit: true,
-                get leading() { return invitees().length > 0 ? 'invite' : 'add'; },
-                get disabled() { return !valid(); },
-                get loading() { return pending(); },
-                children: () => invitees().length > 0 ? locale.t('create.submitInvite') : locale.t('create.submit')
-            })
+            )
         );
     });
 }

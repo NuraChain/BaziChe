@@ -175,7 +175,7 @@ export type { Category } from './engines/poker/rules/evaluator.ts';
 export { leftOf, split, standing } from './engines/poker/rules/pots.ts';
 
 // engines/poker/rules/state
-export { HANDS_PER_LEVEL, STACK } from './engines/poker/rules/state.ts';
+export { blindsAt, HANDS_PER_LEVEL, OPENING as BLINDS_OPENING, STACK } from './engines/poker/rules/state.ts';
 export type { PokerAction, PokerState, Street } from './engines/poker/rules/state.ts';
 
 // engines/shared/cards

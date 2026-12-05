@@ -79,17 +79,17 @@ describe('the stakes a table may be played for', () =>
         expect(MAX_STAKE_WEI).toBe(10_000_000n * WEI_PER_NURA);
     });
 
-    it('a table is opened with may be any amount from 100 to 10,000,000 NURA the vault holds, to a ten-thousandth of a NURA', () =>
+    it('a table is opened with may be any amount from 5 to 10,000,000 NURA the vault holds, to a ten-thousandth of a NURA', () =>
     {
         const ceiling = 500n * WEI_PER_NURA;
-        const hundred = 100n * WEI_PER_NURA;
+        const least = 5n * WEI_PER_NURA;
 
         expect(fitsVault((250n * WEI_PER_NURA + STAKE_STEP_WEI * 5n).toString(), ceiling), 'off the ladder').toBe(true);
-        expect(fitsVault(hundred.toString(), ceiling), 'the least').toBe(true);
-        expect(fitsVault((hundred - STAKE_STEP_WEI).toString(), ceiling), 'under the least').toBe(false);
+        expect(fitsVault(least.toString(), ceiling), 'the least').toBe(true);
+        expect(fitsVault((least - STAKE_STEP_WEI).toString(), ceiling), 'under the least').toBe(false);
         expect(fitsVault(ceiling.toString(), ceiling), 'the ceiling itself').toBe(true);
         expect(fitsVault((ceiling + STAKE_STEP_WEI).toString(), ceiling), 'past the vault').toBe(false);
-        expect(fitsVault((hundred + 1n).toString(), ceiling), 'finer than anybody is shown').toBe(false);
+        expect(fitsVault((least + 1n).toString(), ceiling), 'finer than anybody is shown').toBe(false);
         expect(fitsVault('0', ceiling)).toBe(false);
         expect(fitsVault('-1', ceiling)).toBe(false);
         expect(fitsVault('1.5', ceiling)).toBe(false);

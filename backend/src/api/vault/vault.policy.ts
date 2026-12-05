@@ -73,11 +73,11 @@ export function weiOf(text: string)
  */
 export const STAKE_STEP_WEI = 10n ** 14n;
 
-/** The least a table may be opened for: 100 NURA. */
-export const MIN_TABLE_STAKE_WEI = 100n * WEI_PER_NURA;
+/** The least a table may be opened for: 5 NURA, the smallest stake the create page offers. */
+export const MIN_TABLE_STAKE_WEI = 5n * WEI_PER_NURA;
 
 /**
- * A stake somebody chose for a table they open: from 100 NURA to the app's most (10,000,000), and never
+ * A stake somebody chose for a table they open: from 5 NURA to the app's most (10,000,000), and never
  * past what the vault itself will hold. Quick play keeps to the ladder, where two people have to ask for the same one.
  */
 export function fitsVault(amount: string, ceiling: bigint)

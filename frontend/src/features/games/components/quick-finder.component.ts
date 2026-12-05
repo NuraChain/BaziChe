@@ -1,9 +1,8 @@
-import { useNavigate, createSignal, createMemo, h, Show, For, componentScope } from 'azerothjs';
+import { useNavigate, createSignal, createMemo, h, Show, componentScope } from 'azerothjs';
 
 import FeatureOff from '../../wallet/components/feature-off.component.ts';
 import Button from '../../../shared/ui/button.ts';
 import Toggle from '../../../shared/ui/switch.ts';
-import Chip from '../../../shared/ui/chip.ts';
 import Segmented, { type SegmentItem } from '../../../shared/ui/segmented.ts';
 import SheetHeader from '../../../shared/ui/sheet-header.ts';
 import { STAKE_LADDER } from '../../../../../backend/src/contract.ts';
@@ -21,6 +20,10 @@ import { useToasts } from '../../../shared/stores/toasts.store.ts';
 import { useVault } from '../../wallet/stores/vault.store.ts';
 
 const BLINDS = ['low', 'mid', 'high'] as const;
+
+/** The option that asks for no particular value, and the free seat among the stakes. */
+const ANY = 'any';
+const FREE = 'free';
 
 export default function QuickFinder(props: OverlayProps & { game: GameId })
 {
@@ -149,63 +152,46 @@ export default function QuickFinder(props: OverlayProps & { game: GameId })
                     get when() { return several(); },
                     children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                         h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('quickMatch.game')),
-                        h('ul', { class: 'flex flex-wrap gap-2' },
-                            For({
-                                get each() { return playable(); },
-                                key: (entry) => entry.id,
-                                children: (entry) => h('li', {},
-                                    Chip({
-                                        get selected() { return entry().id === game(); },
-                                        onClick: () => pick(entry().id),
-                                        children: () => h('span', {}, () => locale.t(entry().nameKey))
-                                    })
-                                )
-                            })
-                        )
+                        Segmented({
+                            block: true,
+                            get label() { return locale.t('quickMatch.game'); },
+                            get value() { return game(); },
+                            get items(): SegmentItem[]
+                            {
+                                return playable().map((entry) => ({ id: entry.id, label: locale.t(entry.nameKey) }));
+                            },
+                            onChange: (id) => pick(id as GameId)
+                        })
                     )
                 }),
                 Show({
                     get when() { return sized(); },
                     children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                         h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.seats')),
-                        h('ul', { class: 'flex flex-wrap gap-2' },
-                            h('li', {},
-                                Chip({
-                                    get selected() { return ask().seats === undefined; },
-                                    onClick: () => choose({ ...ask(), seats: undefined, teams: undefined }),
-                                    children: () => h('span', {}, () => locale.t('quickMatch.any'))
-                                })
-                            ),
-                            For({
-                                get each() { return formats(); },
-                                key: (format) => `${ format.seats }/${ format.teams }`,
-                                children: (format) => h('li', {},
-                                    Chip({
-                                        get icon() { return format().teams ? 'versus' : 'people'; },
-                                        get selected()
-                                        {
-                                            const askNow = ask();
-                                            const formatNow = format();
-                                            return askNow.seats === formatNow.seats && askNow.teams === formatNow.teams;
-                                        },
-                                        onClick: () =>
-                                        {
-                                            const formatNow = format();
-                                            return choose({ ...ask(), seats: formatNow.seats, teams: formatNow.teams });
-                                        },
-                                        children: () => h('span', {},
-                                            () =>
-                                            {
-                                                const formatNow = format();
-                                                return formatNow.teams
-                                                    ? locale.t('create.format.teams')
-                                                    : locale.plural('common.players', formatNow.seats);
-                                            }
-                                        )
-                                    })
-                                )
-                            })
-                        )
+                        Segmented({
+                            block: true,
+                            get label() { return locale.t('create.seats'); },
+                            get value()
+                            {
+                                const askNow = ask();
+                                return askNow.seats === undefined ? ANY : `${ askNow.seats }/${ askNow.teams }`;
+                            },
+                            get items(): SegmentItem[]
+                            {
+                                return [
+                                    { id: ANY, label: locale.t('quickMatch.any') },
+                                    ...formats().map((format) => ({
+                                        id: `${ format.seats }/${ format.teams }`,
+                                        label: format.teams ? locale.t('create.format.teams') : locale.plural('common.players', format.seats)
+                                    }))
+                                ];
+                            },
+                            onChange: (id) =>
+                            {
+                                const format = formats().find((one) => `${ one.seats }/${ one.teams }` === id);
+                                choose({ ...ask(), seats: format?.seats, teams: format?.teams });
+                            }
+                        })
                     )
                 }),
                 Show({
@@ -234,62 +220,42 @@ export default function QuickFinder(props: OverlayProps & { game: GameId })
                     get when() { return clocked(); },
                     children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                         h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.clock')),
-                        h('ul', { class: 'flex flex-wrap gap-2' },
-                            h('li', {},
-                                Chip({
-                                    get selected() { return ask().clock === undefined; },
-                                    onClick: () => choose({ ...ask(), clock: undefined }),
-                                    children: () => h('span', {}, () => locale.t('quickMatch.any'))
-                                })
-                            ),
-                            For({
-                                get each() { return [...rules().clocks]; },
-                                key: (id) => id,
-                                children: (id) => h('li', {},
-                                    Chip({
-                                        icon: 'timer',
-                                        get selected() { return ask().clock === id(); },
-                                        onClick: () => choose({ ...ask(), clock: id() }),
-                                        children: () => h('span', {},
-                                            h('span', { class: 'tally' }, () => faceOf(locale, id())),
-                                            ' ',
-                                            () => locale.t(`clock.${ paceOf(id()) }`)
-                                        )
-                                    })
-                                )
-                            })
-                        )
+                        Segmented({
+                            block: true,
+                            get label() { return locale.t('create.clock'); },
+                            get value() { return ask().clock ?? ANY; },
+                            get items(): SegmentItem[]
+                            {
+                                return [
+                                    { id: ANY, label: locale.t('quickMatch.any') },
+                                    ...rules().clocks.map((id) => ({ id, label: `${ faceOf(locale, id) } ${ locale.t(`clock.${ paceOf(id) }`) }` }))
+                                ];
+                            },
+                            onChange: (id) => choose({ ...ask(), clock: id === ANY ? undefined : id })
+                        })
                     )
                 }),
                 Show({
                     get when() { return offering(); },
                     children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                         h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.stake')),
-                        h('ul', { class: 'flex flex-wrap gap-2' },
-                            h('li', {},
-                                Chip({
-                                    get selected() { return !wagering(); },
-                                    onClick: () => setStake.set(null),
-                                    children: () => h('span', {}, () => locale.t('create.stake.free'))
-                                })
-                            ),
-                            For({
-                                get each() { return ladder(); },
-                                key: (amount) => amount,
-                                children: (amount) => h('li', {},
-                                    Chip({
-                                        icon: 'coins',
-                                        get selected() { return staking() === amount(); },
-                                        get disabled() { return !paying(); },
-                                        onClick: () => setStake.set(amount()),
-                                        children: () => h('span', {},
-                                            h('span', { class: 'tally' }, () => locale.n(nuraOf(amount()))),
-                                            ' ', () => locale.plural('wallet.unit', nuraOf(amount()))
-                                        )
-                                    })
-                                )
-                            })
-                        ),
+                        Segmented({
+                            block: true,
+                            get label() { return locale.t('create.stake'); },
+                            get value() { return staking() ?? FREE; },
+                            get items(): SegmentItem[]
+                            {
+                                return [
+                                    { id: FREE, label: locale.t('create.stake.free') },
+                                    ...ladder().map((amount) => ({
+                                        id: amount,
+                                        label: `${ locale.n(nuraOf(amount)) } ${ locale.plural('wallet.unit', nuraOf(amount)) }`,
+                                        disabled: !paying()
+                                    }))
+                                ];
+                            },
+                            onChange: (id) => setStake.set(id === FREE ? null : id)
+                        }),
                         Show({
                             get when() { return paidOff(); },
                             children: () => FeatureOff({ feature: 'paid', brief: true })
@@ -306,87 +272,59 @@ export default function QuickFinder(props: OverlayProps & { game: GameId })
                     get when() { return aimed(); },
                     children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                         h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.target')),
-                        h('ul', { class: 'flex flex-wrap gap-2' },
-                            h('li', {},
-                                Chip({
-                                    get selected() { return ask().target === undefined; },
-                                    onClick: () => choose({ ...ask(), target: undefined }),
-                                    children: () => h('span', {}, () => locale.t('quickMatch.any'))
-                                })
-                            ),
-                            For({
-                                get each() { return [...rules().targets]; },
-                                key: (value) => value,
-                                children: (value) => h('li', {},
-                                    Chip({
-                                        icon: 'target',
-                                        get selected() { return ask().target === value(); },
-                                        onClick: () => choose({ ...ask(), target: value() }),
-                                        children: () => h('span', {},
-                                            () => locale.plural(
-                                                handed() ? 'create.target.hands' : 'create.target.points',
-                                                value()
-                                            )
-                                        )
-                                    })
-                                )
-                            })
-                        )
+                        Segmented({
+                            block: true,
+                            get label() { return locale.t('create.target'); },
+                            get value() { return ask().target === undefined ? ANY : String(ask().target); },
+                            get items(): SegmentItem[]
+                            {
+                                const unit = handed() ? 'create.target.hands' : 'create.target.points';
+                                return [
+                                    { id: ANY, label: locale.t('quickMatch.any') },
+                                    ...rules().targets.map((value) => ({ id: String(value), label: locale.plural(unit, value) }))
+                                ];
+                            },
+                            onChange: (id) => choose({ ...ask(), target: id === ANY ? undefined : Number(id) })
+                        })
                     )
                 }),
                 Show({
                     get when() { return cubed(); },
                     children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                         h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.cube')),
-                        h('ul', { class: 'flex flex-wrap gap-2' },
-                            h('li', {},
-                                Chip({
-                                    get selected() { return ask().cube === undefined; },
-                                    onClick: () => choose({ ...ask(), cube: undefined }),
-                                    children: () => h('span', {}, () => locale.t('quickMatch.any'))
-                                })
-                            ),
-                            h('li', {},
-                                Chip({
-                                    get selected() { return ask().cube === true; },
-                                    onClick: () => choose({ ...ask(), cube: true }),
-                                    children: () => h('span', {}, () => locale.t('quickMatch.cube.on'))
-                                })
-                            ),
-                            h('li', {},
-                                Chip({
-                                    get selected() { return ask().cube === false; },
-                                    onClick: () => choose({ ...ask(), cube: false }),
-                                    children: () => h('span', {}, () => locale.t('quickMatch.cube.off'))
-                                })
-                            )
-                        )
+                        Segmented({
+                            block: true,
+                            get label() { return locale.t('create.cube'); },
+                            get value() { return ask().cube === undefined ? ANY : String(ask().cube); },
+                            get items(): SegmentItem[]
+                            {
+                                return [
+                                    { id: ANY, label: locale.t('quickMatch.any') },
+                                    { id: 'true', label: locale.t('quickMatch.cube.on') },
+                                    { id: 'false', label: locale.t('quickMatch.cube.off') }
+                                ];
+                            },
+                            onChange: (id) => choose({ ...ask(), cube: id === ANY ? undefined : id === 'true' })
+                        })
                     )
                 }),
                 Show({
                     get when() { return staked(); },
                     children: () => h('fieldset', { class: 'flex flex-col gap-2' },
                         h('legend', { class: 'label mb-2 text-ui-sm text-muted' }, () => locale.t('create.blinds')),
-                        h('ul', { class: 'flex flex-wrap gap-2' },
-                            h('li', {},
-                                Chip({
-                                    get selected() { return ask().blinds === undefined; },
-                                    onClick: () => choose({ ...ask(), blinds: undefined }),
-                                    children: () => h('span', {}, () => locale.t('quickMatch.any'))
-                                })
-                            ),
-                            For({
-                                get each() { return [...BLINDS]; },
-                                key: (level) => level,
-                                children: (level) => h('li', {},
-                                    Chip({
-                                        get selected() { return ask().blinds === level(); },
-                                        onClick: () => choose({ ...ask(), blinds: level() }),
-                                        children: () => h('span', {}, () => locale.t(`create.blinds.${ level() }`))
-                                    })
-                                )
-                            })
-                        )
+                        Segmented({
+                            block: true,
+                            get label() { return locale.t('create.blinds'); },
+                            get value() { return ask().blinds ?? ANY; },
+                            get items(): SegmentItem[]
+                            {
+                                return [
+                                    { id: ANY, label: locale.t('quickMatch.any') },
+                                    ...BLINDS.map((level) => ({ id: level, label: locale.t(`create.blinds.${ level }`) }))
+                                ];
+                            },
+                            onChange: (id) => choose({ ...ask(), blinds: id === ANY ? undefined : id })
+                        })
                     )
                 })
             ),

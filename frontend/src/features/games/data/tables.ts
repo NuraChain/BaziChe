@@ -50,6 +50,9 @@ export interface TableConfig
 
     stake?: string;
 
+    /** What the host calls the table: English letters, digits and `_`, at most 16. Absent when left unnamed. */
+    name?: string;
+
     clock?: ClockId;
 }
 

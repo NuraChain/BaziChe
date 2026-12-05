@@ -47,7 +47,7 @@ export default function TableRow(props: { table: TableSummary })
                         {
                             class: 'flex h-[1lh] min-w-0 flex-wrap content-start items-baseline gap-x-1.5 overflow-hidden text-ui-sm'
                         },
-                        h('span', { class: 'truncate font-semibold text-text' }, () => locale.t(game().nameKey)),
+                        h('span', { class: 'truncate font-semibold text-text', dir: 'auto' }, () => props.table.name ?? locale.t(game().nameKey)),
                         Show({
                             get when() { return paid(); },
                             children: () => h('span',

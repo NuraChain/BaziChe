@@ -293,6 +293,7 @@ export const useLobby = createStore((): LobbyApi =>
         voice: TableConfig['voice'];
         teams: boolean;
         invitees: string[];
+        name?: string;
     }
 
     const asInput = (game: GameId, config: TableConfig, privacy: TableConfig['privacy'], invitees: readonly string[]): TableInput =>
@@ -320,6 +321,7 @@ export const useLobby = createStore((): LobbyApi =>
             ...(config.linkAudience === undefined ? {} : { linkAudience: config.linkAudience }),
             ...(config.roomId === undefined ? {} : { roomId: config.roomId }),
             ...(config.stake === undefined ? {} : { stake: config.stake }),
+            ...(config.name === undefined ? {} : { name: config.name }),
             ...(config.clock === undefined ? {} : { clock: config.clock })
         };
     };

@@ -8,6 +8,8 @@ export interface SegmentItem
     id: string;
     label: string;
     icon?: IconName;
+    /** Shown but not choosable, for an option that is off for now (playing for Diamonds while it is off). */
+    disabled?: boolean;
 }
 
 /**
@@ -15,6 +17,98 @@ export interface SegmentItem
  * shrink and truncate, so on a narrow screen a five-way choice such as the leaderboard's range
  * showed clipped words nobody could read. A picked option is scrolled into view.
  */
+/**
+ * A mouse wheel over a row that runs past its width moves the row sideways, toward its end when
+ * rolled down. At either end the wheel is left to the page, so a row never traps the page's scroll.
+ * A trackpad's own sideways swipe is the browser's to handle.
+ */
+function slide(event: WheelEvent)
+{
+    const rail = event.currentTarget as HTMLElement;
+    const most = rail.scrollWidth - rail.clientWidth;
+
+    if (most <= 0 || Math.abs(event.deltaX) >= Math.abs(event.deltaY))
+    {
+        return;
+    }
+
+    // In a right-to-left row `scrollLeft` runs from 0 down to -most, and its end is to the left.
+    const rtl = getComputedStyle(rail).direction === 'rtl';
+    const step = (event.deltaMode === 1 ? 16 : 1) * event.deltaY * (rtl ? -1 : 1);
+    const low = rtl ? -most : 0;
+    const high = rtl ? 0 : most;
+
+    if ((step < 0 && rail.scrollLeft <= low + 1) || (step > 0 && rail.scrollLeft >= high - 1))
+    {
+        return;
+    }
+
+    event.preventDefault();
+    rail.scrollBy({ left: step, behavior: 'smooth' });
+}
+
+/** How far a mouse moves before a press on the row becomes a drag, so a slightly shaky click still picks. */
+const DRAG_FROM = 4;
+
+/**
+ * A mouse can drag a row that runs past its width sideways, the way a finger already can. Once the
+ * press has moved, the click it ends in is swallowed, so letting go over an option does not pick it.
+ */
+function draggable(rail: HTMLElement)
+{
+    rail.addEventListener('pointerdown', (down: PointerEvent) =>
+    {
+        if (down.pointerType !== 'mouse' || down.button !== 0 || rail.scrollWidth <= rail.clientWidth)
+        {
+            return;
+        }
+
+        const from = rail.scrollLeft;
+        let dragged = false;
+
+        const move = (event: PointerEvent) =>
+        {
+            const dx = event.clientX - down.clientX;
+
+            if (!dragged && Math.abs(dx) < DRAG_FROM)
+            {
+                return;
+            }
+
+            if (!dragged)
+            {
+                dragged = true;
+                rail.setPointerCapture(down.pointerId);
+                rail.style.scrollBehavior = 'auto';
+                rail.style.cursor = 'grabbing';
+            }
+
+            // `scrollLeft` is a physical offset in either direction, so pulling the row left shows what lies right of it.
+            rail.scrollLeft = from - dx;
+        };
+
+        const up = () =>
+        {
+            rail.removeEventListener('pointermove', move);
+            rail.removeEventListener('pointerup', up);
+            rail.removeEventListener('pointercancel', up);
+            rail.style.scrollBehavior = '';
+            rail.style.cursor = '';
+
+            if (dragged)
+            {
+                rail.addEventListener('click', (click) => { click.stopPropagation(); click.preventDefault(); }, { capture: true, once: true });
+                // A drag that ends outside the row fires no click there, and must not eat the next real one.
+                setTimeout(() => rail.dispatchEvent(new Event('click')), 0);
+            }
+        };
+
+        rail.addEventListener('pointermove', move);
+        rail.addEventListener('pointerup', up);
+        rail.addEventListener('pointercancel', up);
+    });
+}
+
 export default function Segmented(props: {
     items: SegmentItem[];
     value: string;
@@ -30,11 +124,13 @@ export default function Segmented(props: {
             {
                 role: 'group',
                 class: () => [
-            'rail-x inline-flex max-inline-full items-center gap-0.5 rounded-control border border-line bg-sunk p-0.5 coarse:p-1',
+            'rail-x inline-flex max-inline-full scroll-smooth items-center gap-0.5 rounded-control border border-line bg-sunk p-0.5 coarse:p-1',
             props.block === true ? '@container w-full' : '',
             props.class ?? ''
         ].filter(Boolean).join(' '),
-                'aria-label': () => props.label
+                'aria-label': () => props.label,
+                onWheel: (event: WheelEvent) => slide(event),
+                ref: (element: HTMLElement) => draggable(element)
             },
             For({
                 get each() { return props.items; },
@@ -43,11 +139,12 @@ export default function Segmented(props: {
                     {
                         type: 'button',
                         value: () => item().id,
+                        disabled: () => item().disabled === true,
                         class: () => [
                             'flex h-8 shrink-0 grow basis-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-[0.375rem] px-3 text-ui-sm font-semibold transition-colors duration-150 coarse:h-11',
                             props.value === item().id
                                 ? 'bg-field text-accent shadow-1 ring-1 ring-inset ring-accent/40'
-                                : 'cursor-pointer text-muted hover:text-text'
+                                : item().disabled === true ? 'text-muted opacity-50' : 'cursor-pointer text-muted hover:text-text'
                         ].join(' '),
                         'aria-pressed': () => props.value === item().id,
                         onClick: (event: MouseEvent) =>

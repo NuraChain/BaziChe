@@ -28,10 +28,22 @@ export default function TopBar()
         const match = useMatch();
         const { navigate, back, replace } = useNavigate();
         const meta = createMemo(() => routeMeta(match()));
+        const claimed = createMemo(() => shell.title());
         const title = createMemo(() =>
         {
+            const claimedNow = claimed();
             const metaNow = meta();
-            return shell.title() ?? (metaNow.title === undefined ? '' : locale.t(metaNow.title));
+            if (claimedNow !== null)
+            {
+                return typeof claimedNow === 'string' ? claimedNow : claimedNow.text;
+            }
+            return metaNow.title === undefined ? '' : locale.t(metaNow.title);
+        });
+        /** The name a page sets apart after its words, drawn in the accent colour. */
+        const named = createMemo(() =>
+        {
+            const claimedNow = claimed();
+            return claimedNow === null || typeof claimedNow === 'string' ? null : claimedNow.name;
         });
         const phone = createMemo(() => device.posture() === 'phone');
         const destination = createMemo(() => RAIL.some((item) => item.to === match()?.pathname));
@@ -107,7 +119,11 @@ export default function TopBar()
                             dir: 'auto',
                             'data-bar-title': true
                         },
-                        () => title()
+                        () => title(),
+                        Show({
+                            get when() { return named() !== null; },
+                            children: () => [' ', h('span', { class: 'text-accent', 'data-bar-name': true }, () => named())]
+                        })
                     )
                 }),
                 Show({

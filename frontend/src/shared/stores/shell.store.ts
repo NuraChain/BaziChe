@@ -24,13 +24,19 @@ export interface Arrival
     delta: number;
 }
 
+/**
+ * What a page puts in the top bar: plain words, or words and then a name the bar sets apart in the
+ * accent colour (the create page: "Create a table" and the game's name).
+ */
+export type BarTitle = string | { text: string; name: string };
+
 export interface ShellApi
 {
     depth: Getter<number>;
     arrive(location: Arrival): boolean;
     resetDepth(): void;
-    title: Getter<string | null>;
-    claimTitle(read: () => string): () => void;
+    title: Getter<BarTitle | null>;
+    claimTitle(read: () => BarTitle): () => void;
     /** What the open page puts in the top bar beside its close button: icon buttons, drawn by the bar. */
     actions: Getter<(() => Child) | null>;
     claimActions(draw: () => Child): () => void;
@@ -40,7 +46,7 @@ export interface ShellApi
 export const useShell = createStore((): ShellApi =>
 {
     const [depth, setDepth] = createSignal(0);
-    const [claims, setClaims] = createSignal<Array<() => string>>([]);
+    const [claims, setClaims] = createSignal<Array<() => BarTitle>>([]);
     const [drawn, setDrawn] = createSignal<Array<() => Child>>([]);
     let seen = '';
 

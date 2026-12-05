@@ -46,6 +46,7 @@ export const app = {
     'app.nav.back': 'Back',
     'app.nav.primary': 'Main navigation',
     'create.title': 'Create a table',
+    'create.titleFor': 'Create a {game} table',
     'app.nav.quickPlay': 'Quick play',
     'app.sidebar.collapse': 'Collapse the menu',
     'app.sidebar.expand': 'Expand the menu',

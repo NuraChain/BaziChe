@@ -49,6 +49,7 @@ export const app: Pick<Dictionary, keyof typeof reference> = {
     'app.nav.back': 'رجوع',
     'app.nav.primary': 'التنقل الرئيسي',
     'create.title': 'أنشئ طاولة',
+    'create.titleFor': 'أنشئ طاولة {game}',
     'app.nav.quickPlay': 'لعب سريع',
     'app.sidebar.collapse': 'طيّ القائمة',
     'app.sidebar.expand': 'توسيع القائمة',

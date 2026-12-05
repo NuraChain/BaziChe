@@ -49,6 +49,7 @@ export const app: Pick<Dictionary, keyof typeof reference> = {
     'app.nav.back': 'Geri',
     'app.nav.primary': 'Ana menü',
     'create.title': 'Masa aç',
+    'create.titleFor': '{game} masası aç',
     'app.nav.quickPlay': 'Hızlı oyun',
     'app.sidebar.collapse': 'Menüyü daralt',
     'app.sidebar.expand': 'Menüyü genişlet',

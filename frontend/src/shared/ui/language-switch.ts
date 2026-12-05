@@ -5,7 +5,8 @@ import { LOCALES, LOCALE_LABEL, useLocale, type Locale } from '../i18n/locale.st
 
 const OPTIONS = LOCALES.map((name) => ({ value: name, label: LOCALE_LABEL[name], lang: name, image: `/flags/${ name }.svg` }));
 
-export default function LanguageSwitch(props: { class?: string; iconOnly?: boolean })
+/** The language picker. `glass` draws its trigger as a pane of the onboarding's glass, for over its sky. */
+export default function LanguageSwitch(props: { class?: string; iconOnly?: boolean; glass?: boolean })
 {
     return componentScope(() =>
     {
@@ -21,6 +22,7 @@ export default function LanguageSwitch(props: { class?: string; iconOnly?: boole
 
         return Select({
             get class() { return props.class; },
+            get glass() { return props.glass; },
             get icon() { return props.iconOnly === true ? 'language' as const : undefined; },
             get label() { return locale.t('locale.label'); },
             hideLabel: true,

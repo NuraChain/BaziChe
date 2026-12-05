@@ -4,7 +4,7 @@ import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
 import Spinner from './spinner.ts';
 import { a, button, div, img, input, span } from './tags.ts';
-import { BUTTON_VARIANT } from './variants.ts';
+import { BUTTON_VARIANT, GLASS_EDGE, GLASS_HOVER, GLASS_PANE } from './variants.ts';
 
 const LOOK = {
     // The app's own primary fill (base.css), so the main action reads the same here as on Home.
@@ -13,10 +13,22 @@ const LOOK = {
     ghost: 'border-transparent bg-raised text-text hover:bg-lifted active:bg-lifted'
 };
 
+/** The glow is a filter so it stays clear of the primary fill's own shadow. */
+const GLASS_LOOK = {
+    primary: `${ BUTTON_VARIANT.primary } border-accent/60 drop-shadow-[0_0_14px_color-mix(in_oklab,var(--accent-fill)_70%,transparent)]`,
+    ghost: `${ GLASS_PANE } ${ GLASS_EDGE } ${ GLASS_HOVER } text-text`
+};
+
 const SIZE = {
     md: 'h-10 px-4 text-ui-base coarse:h-11',
     lg: 'h-12 px-6 text-ui-lg'
 } as const;
+
+/** The second action on glass is a step smaller than the primary over it. */
+const GLASS_GHOST_SIZE: Record<keyof typeof SIZE, string> = {
+    md: 'h-10 px-4 text-ui-sm coarse:h-11',
+    lg: 'h-12 px-6 text-ui-base'
+};
 
 /**
  * A screen's button: `primary` for the screen's one main action, `ghost` for the quieter ones beside it.
@@ -24,6 +36,7 @@ const SIZE = {
  * While `busy` it holds still: the words stay where they were, unseen, so the button keeps its width,
  * and a spinner turns in their place. `aura` gives it a silver light running round its rim
  * (`aura-silver` in base.css), for the one action a screen leads to. `icon` leads its words.
+ * `glass` is for a button on a glass card.
  *
  * Given `pick`, it chooses a file: a press opens the device's picker for the types `accept` names,
  * and the file chosen goes to `onFile`. The picker's own input is out of sight and out of the tab
@@ -41,6 +54,7 @@ export default function Action(props: {
     disabled?: boolean;
     aura?: boolean;
     icon?: IconName;
+    glass?: boolean;
     /** A small picture leading the words in place of `icon` while it has one: an app's own logo. */
     picture?: string;
     pick?: { accept: string; onFile: (file: File) => void };
@@ -56,12 +70,14 @@ export default function Action(props: {
         let chooser: HTMLInputElement | null = null;
         const look = [
             'group/action relative inline-flex shrink-0 cursor-pointer touch-manipulation select-none items-center justify-center',
-            'rounded-control border font-semibold',
+            props.glass === true ? 'rounded-[0.75rem]' : 'rounded-control',
+            'border',
+            props.glass === true && props.look === 'ghost' ? 'font-normal' : 'font-semibold',
             'transition-[color,background-color,box-shadow,scale] duration-150 ease-ui active:scale-[0.985]',
             // A busy button is disabled too, but it is working, not refused, so it keeps its colour.
             'disabled:cursor-not-allowed disabled:opacity-50 aria-busy:cursor-wait aria-busy:opacity-100',
-            LOOK[props.look],
-            SIZE[props.size ?? 'md'],
+            (props.glass === true ? GLASS_LOOK : LOOK)[props.look],
+            (props.glass === true && props.look === 'ghost' ? GLASS_GHOST_SIZE : SIZE)[props.size ?? 'md'],
             props.block === true && 'w-full'
         ];
         const inside = [

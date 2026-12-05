@@ -3,6 +3,7 @@ import { Portal, createSignal, createMemo, onMount, h, Show, For, componentScope
 import Icon from '../icons/icon.component.ts';
 import type { IconName } from '../icons/registry.ts';
 import { boxOf, place, viewportOf } from '../lib/anchor.ts';
+import { GLASS_EDGE, GLASS_HOVER, GLASS_PANE, GLASS_SHEET } from './variants.ts';
 
 export interface SelectOption
 {
@@ -21,9 +22,18 @@ const LOOK = {
     open: 'border-accent',
     chevron: 'text-muted',
     chevronOpen: 'text-accent',
-    list: 'rounded-panel border-line-strong bg-lifted',
+    list: 'rounded-panel border-line-strong bg-lifted [box-shadow:var(--shadow-2)]',
     option: 'rounded-control text-text data-[active=true]:bg-raised',
     tick: 'text-accent'
+};
+
+/** The list's radius less its padding is the options' radius, so the two curves run together. */
+const GLASS_LOOK: typeof LOOK = {
+    ...LOOK,
+    trigger: `${ GLASS_PANE } ${ GLASS_HOVER } text-text`,
+    idle: GLASS_EDGE,
+    list: `rounded-[1rem] ${ GLASS_SHEET } shadow-[inset_0_1px_0_color-mix(in_oklab,var(--accent)_30%,transparent),var(--shadow-2)]`,
+    option: 'rounded-[0.75rem] text-text data-[active=true]:bg-[color-mix(in_oklab,var(--accent)_18%,transparent)]'
 };
 
 export default function Select(props: {
@@ -41,6 +51,8 @@ export default function Select(props: {
     invalid?: boolean;
     describedBy?: string;
     class?: string;
+    /** Draws the trigger as glass (`GLASS_PANE`) rather than on the app's sunk surface. */
+    glass?: boolean;
     onChange: (value: string) => void;
 })
 {
@@ -48,6 +60,7 @@ export default function Select(props: {
     {
         serial += 1;
         const id = `select-${ serial }`;
+        const look = props.glass === true ? GLASS_LOOK : LOOK;
         const [open, setOpen] = createSignal(false);
         const [active, setActive] = createSignal(0);
         const [at, setAt] = createSignal({ x: 0, y: 0, width: 0, placed: false });
@@ -236,10 +249,10 @@ export default function Select(props: {
                     class: () => [
                         'flex h-11 min-w-0 cursor-pointer items-center gap-2 border text-start text-ui-md transition-[color,background-color,border-color,box-shadow,filter,scale] duration-150 disabled:cursor-not-allowed disabled:opacity-50',
                         props.icon === undefined ? 'w-full px-3' : 'w-11 justify-center px-0',
-                        LOOK.trigger,
+                        look.trigger,
                         open()
-                            ? LOOK.open
-                            : props.invalid === true ? 'border-danger' : LOOK.idle
+                            ? look.open
+                            : props.invalid === true ? 'border-danger' : look.idle
                     ].join(' '),
                     'aria-expanded': () => open(),
                     'aria-controls': () => open() ? `${ id }-list` : undefined,
@@ -283,8 +296,8 @@ export default function Select(props: {
                         get class()
                         {
                             return open()
-                                ? `shrink-0 rotate-180 transition-transform duration-150 ${ LOOK.chevronOpen }`
-                                : `shrink-0 transition-transform duration-150 ${ LOOK.chevron }`;
+                                ? `shrink-0 rotate-180 transition-transform duration-150 ${ look.chevronOpen }`
+                                : `shrink-0 transition-transform duration-150 ${ look.chevron }`;
                         }
                     })
                 })
@@ -301,7 +314,7 @@ export default function Select(props: {
                             {
                                 role: 'listbox',
                                 tabindex: '-1',
-                                class: () => `${ LOOK.list } absolute left-(--x) top-(--y) min-inline-(--w) max-inline-[calc(100vw-1rem)] max-block-[min(18rem,50dvh)] overflow-y-auto overscroll-contain border p-1 [box-shadow:var(--shadow-2)] pointer-events-auto opacity-0 [outline:none] data-[placed=true]:opacity-100 data-[placed=true]:[animation:tooltip-in_120ms_var(--ease-ui)_both] motion-reduce:data-[placed=true]:animate-none`,
+                                class: () => `${ look.list } absolute left-(--x) top-(--y) min-inline-(--w) max-inline-[calc(100vw-1rem)] max-block-[min(18rem,50dvh)] overflow-y-auto overscroll-contain border p-1 pointer-events-auto opacity-0 [outline:none] data-[placed=true]:opacity-100 data-[placed=true]:[animation:tooltip-in_120ms_var(--ease-ui)_both] motion-reduce:data-[placed=true]:animate-none`,
                                 ref: (element: HTMLUListElement) => list = element,
                                 id: () => `${ id }-list`,
                                 'data-placed': () => at().placed ? 'true' : 'false',
@@ -320,7 +333,7 @@ export default function Select(props: {
                                 children: (one) => h('li',
                                     {
                                         role: 'option',
-                                        class: () => `${ LOOK.option } flex min-block-10 cursor-pointer items-center gap-2 px-3 text-[length:var(--text-ui-md)] aria-selected:font-semibold coarse:min-block-11`,
+                                        class: () => `${ look.option } flex min-block-10 cursor-pointer items-center gap-2 px-3 text-[length:var(--text-ui-md)] aria-selected:font-semibold coarse:min-block-11`,
                                         id: () => `${ id }-option-${ one().index }`,
                                         'data-index': () => one().index,
                                         'data-active': () => one().index === active() ? 'true' : undefined,
@@ -348,7 +361,7 @@ export default function Select(props: {
                                         children: () => Icon({
                                             name: 'selected',
                                             get size() { return 16; },
-                                            get class() { return `shrink-0 ${ LOOK.tick }`; }
+                                            get class() { return `shrink-0 ${ look.tick }`; }
                                         })
                                     })
                                 )

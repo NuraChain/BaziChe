@@ -5,7 +5,20 @@ import type { IconName } from '../icons/registry.ts';
 import { useLocale } from '../i18n/locale.store.ts';
 import Alert from './alert.ts';
 import { button, div, input, label, p } from './tags.ts';
-import { FIELD_BOX, FIELD_EDGE, FIELD_INPUT } from './variants.ts';
+import { FIELD_BOX, FIELD_EDGE, FIELD_INPUT, GLASS_EDGE, GLASS_PANE } from './variants.ts';
+
+/** The field's box, and its edge while what is in it is right. */
+const BOX = {
+    plain: { box: FIELD_BOX, right: FIELD_EDGE.right },
+    glass: {
+        box: [
+            'flex w-full cursor-text items-center border text-text',
+            GLASS_PANE,
+            'transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent'
+        ].join(' '),
+        right: `${ GLASS_EDGE } hover:border-line-strong`
+    }
+};
 
 /**
  * A line of text to type, in a large field: its label with a short hint beside it, an icon inside
@@ -16,12 +29,14 @@ import { FIELD_BOX, FIELD_EDGE, FIELD_INPUT } from './variants.ts';
  *
  * A `password` field has an eye at its far end that shows what was typed and hides it again. A field
  * whose purpose the screen already names can keep its label for a screen reader only (`quietLabel`).
+ * `glass` is for a field on a glass card.
  */
 export default function TextField(props: {
     id: string;
     label: string;
     hint?: string;
     quietLabel?: boolean;
+    glass?: boolean;
     type?: 'text' | 'password';
     icon?: IconName;
     error?: string;
@@ -44,13 +59,14 @@ export default function TextField(props: {
         const hintId = `${ props.id }-hint`;
         const errorId = `${ props.id }-error`;
         const wrong = () => (props.error ?? '') !== '';
+        const look = BOX[props.glass === true ? 'glass' : 'plain'];
         const described = () => [wrong() && errorId, props.hint !== undefined && hintId].filter(Boolean).join(' ') || undefined;
 
         return div('flex w-full flex-col gap-1.5',
             div(['flex flex-wrap items-baseline gap-x-2', props.quietLabel === true && 'sr-only'],
                 label({ class: 'text-ui-base font-semibold', for: props.id }, () => props.label),
                 props.hint === undefined ? null : p({ id: hintId, class: 'm-0 text-ui-xs text-muted' }, () => props.hint ?? '')),
-            label([FIELD_BOX, 'h-12 gap-2 px-3', () => FIELD_EDGE[wrong() ? 'wrong' : 'right']],
+            label([look.box, 'h-12 gap-2 px-3', () => (wrong() ? FIELD_EDGE.wrong : look.right)],
                 props.icon === undefined ? null : Icon({ name: props.icon, size: 20, class: 'shrink-0 text-faint' }),
                 input({
                     id: props.id,

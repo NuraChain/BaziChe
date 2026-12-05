@@ -4,8 +4,8 @@ import Icon from '../icons/icon.component.ts';
 import { fieldset, img, input, label, legend, span } from './tags.ts';
 
 /**
- * A row of round pictures to choose one of: the chosen one grows a little and wears the theme's
- * primary ring and a check.
+ * A row of round pictures to choose one of, each in a rim of glass: the chosen one grows a little and
+ * wears the theme's primary ring, a glow of it and a check.
  *
  * Each is a native radio laid over its picture, so the arrow keys move along the row and a screen
  * reader hears a group of choices, named by `legend` and each by `label`. A `<label>` may hold no
@@ -37,9 +37,10 @@ export default function PictureChoices<T extends string>(props: {
                 }),
                 span({
                     class: [
-                        'block aspect-square w-16 overflow-hidden rounded-full ring-2 ring-line ring-offset-2 ring-offset-field',
-                        'transition-[scale,box-shadow] duration-(--duration-ui) ease-ui',
-                        'group-hover/choice:ring-line-strong group-data-on/choice:scale-105 group-data-on/choice:ring-accent-fill',
+                        'block aspect-square w-16 overflow-hidden rounded-full border-2 border-[color-mix(in_oklab,var(--accent)_35%,transparent)] bg-[color-mix(in_oklab,var(--field)_50%,transparent)]',
+                        'transition-[scale,box-shadow,border-color] duration-(--duration-ui) ease-ui',
+                        'group-hover/choice:border-line-strong group-data-on/choice:scale-105 group-data-on/choice:border-accent',
+                        'group-data-on/choice:shadow-[0_0_20px_color-mix(in_oklab,var(--accent-fill)_60%,transparent)]',
                         // Pressed wins over chosen, so a press on the chosen one still gives way under the finger.
                         'group-active/choice:scale-95! group-active/choice:duration-(--duration-fast)!',
                         'group-has-[:focus-visible]/choice:outline-2 group-has-[:focus-visible]/choice:outline-offset-6 group-has-[:focus-visible]/choice:outline-accent'

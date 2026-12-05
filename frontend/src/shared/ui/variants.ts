@@ -194,6 +194,24 @@ export const FIELD_BOX = [
 /** The input inside a `FIELD_BOX`, which draws the ring the input would otherwise draw on itself. */
 export const FIELD_INPUT = 'h-full min-w-0 grow bg-transparent text-ui-input text-text outline-none placeholder:text-faint';
 
+/** Frosted glass for a surface over the onboarding's sky. Its radius and shadow are the surface's own. */
+export const GLASS_SHEET = [
+    'border border-[color-mix(in_oklab,var(--accent)_30%,transparent)]',
+    'bg-[color-mix(in_oklab,var(--accent-fill)_12%,color-mix(in_oklab,var(--field)_55%,transparent))]',
+    'bg-[linear-gradient(180deg,color-mix(in_oklab,var(--accent)_12%,transparent),transparent_40%)]',
+    'backdrop-blur-xl backdrop-saturate-150'
+].join(' ');
+
+/** A pane of glass for a control on the glass card or over the sky. `GLASS_EDGE` is its border, `GLASS_HOVER` a pressable pane's hover. */
+export const GLASS_PANE = [
+    'rounded-[0.75rem] backdrop-blur-md',
+    'bg-[color-mix(in_oklab,var(--lifted)_40%,transparent)] shadow-[inset_0_1px_0_color-mix(in_oklab,var(--accent)_30%,transparent)]'
+].join(' ');
+
+export const GLASS_EDGE = 'border-[color-mix(in_oklab,var(--accent)_35%,transparent)]';
+
+export const GLASS_HOVER = 'hover:bg-[color-mix(in_oklab,var(--lifted)_65%,transparent)]';
+
 /** A `FIELD_BOX`'s edge: red while what is in it is wrong. */
 export const FIELD_EDGE: Record<'right' | 'wrong', string> = {
     right: 'border-line hover:border-line-strong',

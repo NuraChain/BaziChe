@@ -195,7 +195,7 @@ export default function OnboardingPage()
 
         return Screen({
             get title() { return locale.t('onboarding.title'); },
-            corner: LanguageSwitch({ iconOnly: true }),
+            corner: LanguageSwitch({ iconOnly: true, glass: true }),
             children: [
                 // The emblem over the wordmark, one drawing in the brand's own colours.
                 Img({ src: '/images/onboarding.svg', get alt() { return locale.t('brand.name'); }, width: 290, height: 233, size: 'md' }),
@@ -237,6 +237,7 @@ export default function OnboardingPage()
                             id: 'ob-name',
                             name: 'name',
                             icon: 'person',
+                            glass: true,
                             get label() { return locale.t('onboarding.name'); },
                             get hint() { return locale.t('onboarding.nameHint'); },
                             get placeholder() { return locale.t('onboarding.namePlaceholder'); },
@@ -252,13 +253,13 @@ export default function OnboardingPage()
                         Stack({
                             gap: 2,
                             children: [
-                                // Start is the screen's one primary action, so it alone wears the silver aura.
+                                // Start is the screen's one primary action, so it alone glows.
                                 Action({
                                     look: 'primary',
                                     size: 'lg',
                                     block: true,
                                     submit: true,
-                                    aura: true,
+                                    glass: true,
                                     get busy() { return busy(); },
                                     children: () => locale.t('onboarding.start')
                                 }),
@@ -266,6 +267,7 @@ export default function OnboardingPage()
                                     look: 'ghost',
                                     size: 'lg',
                                     block: true,
+                                    glass: true,
                                     get disabled() { return busy(); },
                                     onClick: openDialog,
                                     children: () => locale.t('onboarding.load')
